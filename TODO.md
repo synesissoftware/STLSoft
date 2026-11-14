@@ -135,6 +135,7 @@ The enumerator-comma fix, the CMake program-name generator, the secure-CRT worke
   * [ ] "file-system" => "filesystem";
   * [ ] . . .;
 * [ ] `cbegin()` / `cend()` / `crbegin()` / `crend()` wherever missing;
+* [ ] `basic_environment_block`: `begin()` / `end()` / `cbegin()` / `cend()` over the environment entries (`char_type const*`), excluding the terminating null that `base()` keeps. `value_type` is the character type and must match the entry iterator. Unit tests for an empty block, one entry, and several entries - ⏸️ deferred;
 
 
 ### 1.11.11
