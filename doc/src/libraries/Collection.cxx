@@ -9,6 +9,8 @@
  *
  * \brief This library defines collections that extend the STL.
  *
+ * \sa \ref group__concept__collection "Collection Concept"
+ *
  * The STL-collections provided by the STLSoft libraries include:
  *
  * - The acestl::message_queue_sequence - adapts an ACE_Message_Queue to an
