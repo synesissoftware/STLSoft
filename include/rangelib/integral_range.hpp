@@ -4,7 +4,7 @@
  * Purpose: Integral range class.
  *
  * Created: 4th November 2003
- * Updated: 12th November 2026
+ * Updated: 15th November 2026
  *
  * Home:    http://stlsoft.org/
  *
@@ -50,7 +50,7 @@
 # define RANGELIB_VER_RANGELIB_HPP_INTEGRAL_RANGE_MAJOR     2
 # define RANGELIB_VER_RANGELIB_HPP_INTEGRAL_RANGE_MINOR     6
 # define RANGELIB_VER_RANGELIB_HPP_INTEGRAL_RANGE_REVISION  13
-# define RANGELIB_VER_RANGELIB_HPP_INTEGRAL_RANGE_EDIT      76
+# define RANGELIB_VER_RANGELIB_HPP_INTEGRAL_RANGE_EDIT      77
 #endif /* !STLSOFT_DOCUMENTATION_SKIP_SECTION */
 
 
@@ -357,7 +357,15 @@ public:
 /// \name Comparison
 /// @{
 public:
-    /// Evaluates whether two ranges are equal
+    /** Evaluates whether two ranges are equal
+     *
+     * \param rhs The range to compare. It must denote the same sequence,
+     *   which means the same end point;
+     *
+     * \return true if the current positions are equal.
+     *
+     * \pre m_last == rhs.m_last
+     */
     bool operator ==(class_type const& rhs) const
     {
         STLSOFT_MESSAGE_ASSERT("Comparing unrelated ranges!", m_last == rhs.m_last);
