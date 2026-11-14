@@ -4,7 +4,7 @@
  * Purpose: Platform header for the file_lines components.
  *
  * Created: 25th October 2007
- * Updated: 9th November 2026
+ * Updated: 15th November 2026
  *
  * Home:    http://stlsoft.org/
  *
@@ -49,7 +49,7 @@
 # define PLATFORMSTL_VER_PLATFORMSTL_FILESYSTEM_HPP_FILE_LINES_MAJOR    2
 # define PLATFORMSTL_VER_PLATFORMSTL_FILESYSTEM_HPP_FILE_LINES_MINOR    1
 # define PLATFORMSTL_VER_PLATFORMSTL_FILESYSTEM_HPP_FILE_LINES_REVISION 5
-# define PLATFORMSTL_VER_PLATFORMSTL_FILESYSTEM_HPP_FILE_LINES_EDIT     56
+# define PLATFORMSTL_VER_PLATFORMSTL_FILESYSTEM_HPP_FILE_LINES_EDIT     57
 #endif /* !STLSOFT_DOCUMENTATION_SKIP_SECTION */
 
 /** \file platformstl/filesystem/file_lines.hpp
@@ -257,6 +257,8 @@ public: // accessors
 
     /// Returns a non-mutable (const) reference to the line at \c index
     ///
+    /// \pre index < size()
+    ///
     /// \note The behaviour is undefined if index >= size()
     const_reference operator [](size_type index) const
     {
@@ -376,6 +378,7 @@ private: // implementation
         create_from_ref_(mmf, stlsoft::w2m(path));
     }
 
+    /// \pre NULL != path
     void create_from_ref_(HRW_Ref_type mmf, ss_char_a_t const* path)
     {
         STLSOFT_ASSERT(NULL != path);

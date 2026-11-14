@@ -55,7 +55,7 @@
 # define PLATFORMSTL_VER_PLATFORMSTL_SYSTEM_HPP_ENVIRONMENT_MAP_MAJOR       2
 # define PLATFORMSTL_VER_PLATFORMSTL_SYSTEM_HPP_ENVIRONMENT_MAP_MINOR       6
 # define PLATFORMSTL_VER_PLATFORMSTL_SYSTEM_HPP_ENVIRONMENT_MAP_REVISION    1
-# define PLATFORMSTL_VER_PLATFORMSTL_SYSTEM_HPP_ENVIRONMENT_MAP_EDIT        84
+# define PLATFORMSTL_VER_PLATFORMSTL_SYSTEM_HPP_ENVIRONMENT_MAP_EDIT        85
 #endif /* !STLSOFT_DOCUMENTATION_SKIP_SECTION */
 
 
@@ -293,6 +293,13 @@ public:
 
     /// Inserts or updates and environment variable
     ///
+    /// \param name The name of the variable to insert or update;
+    /// \param value The new value of the variable;
+    ///
+    /// \pre !name.empty()
+    /// \pre name.end() == std::find(name.begin(), name.end(), '=')
+    /// \pre !value.empty()
+    ///
     /// \note This method is strongly exception-safe. The insertion into the
     /// snapshot is done first. If that does not throw an exception, but the
     /// insertion into the process' environment fails, it is removed from
@@ -302,18 +309,35 @@ public:
 
     /// The semantics of this function are identical to the string object overload
     ///
-    /// \param name The name of the variable to insert/update
-    /// \param value The new value of the variable
+    /// \param name The name of the variable to insert/update;
+    /// \param value The new value of the variable;
+    ///
+    /// \pre NULL != name
+    /// \pre 0 != ::strlen(name)
+    /// \pre NULL == ::strchr(name, '=')
+    /// \pre NULL != value
+    /// \pre 0 != ::strlen(value)
     void insert(char const* name, char const* value);
 #endif /* PLATFORMSTL_ENVVAR_SET_SUPPORTED */
 #ifdef PLATFORMSTL_ENVVAR_ERASE_SUPPORTED
 
     /// Removes the entry of the given name
     ///
+    /// \param name The name of the variable to remove;
+    ///
+    /// \pre !name.empty()
+    /// \pre name.end() == std::find(name.begin(), name.end(), '=')
+    ///
     /// \note If the given entry does not exist
     size_type erase(first_type const& name);
 
     /// Removes the entry of the given name
+    ///
+    /// \param name The name of the variable to remove;
+    ///
+    /// \pre NULL != name
+    /// \pre 0 != ::strlen(name)
+    /// \pre NULL == ::strchr(name, '=')
     ///
     /// \note If the given entry does not exist
     size_type erase(char const* name);
