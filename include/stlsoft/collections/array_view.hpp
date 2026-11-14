@@ -6,7 +6,7 @@
  *          problems.
  *
  * Created: 11th November 2002
- * Updated: 13th November 2026
+ * Updated: 15th November 2026
  *
  * Home:    http://stlsoft.org/
  *
@@ -57,7 +57,7 @@
 # define STLSOFT_VER_STLSOFT_COLLECTIONS_HPP_ARRAY_VIEW_MAJOR       4
 # define STLSOFT_VER_STLSOFT_COLLECTIONS_HPP_ARRAY_VIEW_MINOR       2
 # define STLSOFT_VER_STLSOFT_COLLECTIONS_HPP_ARRAY_VIEW_REVISION    1
-# define STLSOFT_VER_STLSOFT_COLLECTIONS_HPP_ARRAY_VIEW_EDIT        91
+# define STLSOFT_VER_STLSOFT_COLLECTIONS_HPP_ARRAY_VIEW_EDIT        92
 #endif /* !STLSOFT_DOCUMENTATION_SKIP_SECTION */
 
 
@@ -100,9 +100,8 @@ namespace stlsoft
  * classes
  */
 
-/** Acts as a view for built-in arrays, ensuring functions passed
- *    array proxies have safe access to both array pointer and length, to
- *    avoid polymorphic array problems.
+/** Acts as a view over a built-in array, giving the callee the pointer and
+ *    the length together, and so avoiding polymorphic array problems.
  *
  * \ingroup group__library__Collection
  */

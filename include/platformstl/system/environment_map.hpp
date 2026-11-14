@@ -4,7 +4,7 @@
  * Purpose: Definition of the environment_map class.
  *
  * Created: 14th November 2005
- * Updated: 13th November 2026
+ * Updated: 15th November 2026
  *
  * Home:    http://stlsoft.org/
  *
@@ -55,7 +55,7 @@
 # define PLATFORMSTL_VER_PLATFORMSTL_SYSTEM_HPP_ENVIRONMENT_MAP_MAJOR       2
 # define PLATFORMSTL_VER_PLATFORMSTL_SYSTEM_HPP_ENVIRONMENT_MAP_MINOR       6
 # define PLATFORMSTL_VER_PLATFORMSTL_SYSTEM_HPP_ENVIRONMENT_MAP_REVISION    1
-# define PLATFORMSTL_VER_PLATFORMSTL_SYSTEM_HPP_ENVIRONMENT_MAP_EDIT        83
+# define PLATFORMSTL_VER_PLATFORMSTL_SYSTEM_HPP_ENVIRONMENT_MAP_EDIT        84
 #endif /* !STLSOFT_DOCUMENTATION_SKIP_SECTION */
 
 
@@ -143,9 +143,10 @@ namespace platformstl_project
 /** Provides an associative STL-collection interface to the current
  *   process's system environment.
  *
+ * \ingroup group__library__Collection
+ *
  * \note The design and implementation of this class is documented in Part 2
- *  of the forthcoming book
- *  <a href = "http://extendedstl.com">Extended STL</a>.
+ *  of the book <a href = "http://extendedstl.com">Extended STL</a>.
  */
 class environment_map
     : public STLSOFT_NS_QUAL(stl_collection_tag)
