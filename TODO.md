@@ -127,6 +127,7 @@ The enumerator-comma fix, the CMake program-name generator, the secure-CRT worke
 
 ### 1.11.10
 
+* [x] ~~~Collection and Container designation: `environment_map` in the Collection library; `CString` adaptors in the String library; `array_view` brief; `associative_container_veneer` parameter; drop empty `pod_collections`; `unicode_point_map` no longer aliases itself as `collection_type`; **Collection.cxx** lists its members~~~ - ✅;
 * [ ] Correct/ensure (and write coding guidelines for) test-function naming;
 * [ ] Review the relationship between **include/\*stl\*/error** and **include/\*stl\*/diagnostics**, and retain or consolidate only distinct responsibilities;
 * [ ] All precondition enforcements => \pre;
