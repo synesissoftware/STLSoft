@@ -4,7 +4,7 @@
  * Purpose: Contains the shared_ptr template class.
  *
  * Created: 17th June 2002
- * Updated: 9th November 2026
+ * Updated: 15th November 2026
  *
  * Home:    http://stlsoft.org/
  *
@@ -55,7 +55,7 @@
 # define STLSOFT_VER_STLSOFT_SMARTPTR_HPP_SHARED_PTR_MAJOR      3
 # define STLSOFT_VER_STLSOFT_SMARTPTR_HPP_SHARED_PTR_MINOR      6
 # define STLSOFT_VER_STLSOFT_SMARTPTR_HPP_SHARED_PTR_REVISION   2
-# define STLSOFT_VER_STLSOFT_SMARTPTR_HPP_SHARED_PTR_EDIT       67
+# define STLSOFT_VER_STLSOFT_SMARTPTR_HPP_SHARED_PTR_EDIT       68
 #endif /* !STLSOFT_DOCUMENTATION_SKIP_SECTION */
 
 
@@ -678,13 +678,13 @@ template<
 inline
 S&
 operator <<(
-    S&                      s
+    S&                      stm
 ,   shared_ptr<T> const&    p
 )
 {
     STLSOFT_ASSERT(NULL != p.get());
 
-    return s << *p;
+    return stm << *p;
 }
 #endif /* compiler */
 

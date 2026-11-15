@@ -4,7 +4,7 @@
  * Purpose: Current working directory scoping class.
  *
  * Created: 12th November 1998
- * Updated: 13th November 2026
+ * Updated: 15th November 2026
  *
  * Home:    http://stlsoft.org/
  *
@@ -55,7 +55,7 @@
 # define WINSTL_VER_WINSTL_FILESYSTEM_HPP_CURRENT_DIRECTORY_SCOPE_MAJOR     5
 # define WINSTL_VER_WINSTL_FILESYSTEM_HPP_CURRENT_DIRECTORY_SCOPE_MINOR     3
 # define WINSTL_VER_WINSTL_FILESYSTEM_HPP_CURRENT_DIRECTORY_SCOPE_REVISION  1
-# define WINSTL_VER_WINSTL_FILESYSTEM_HPP_CURRENT_DIRECTORY_SCOPE_EDIT      151
+# define WINSTL_VER_WINSTL_FILESYSTEM_HPP_CURRENT_DIRECTORY_SCOPE_EDIT      152
 #endif /* !STLSOFT_DOCUMENTATION_SKIP_SECTION */
 
 
@@ -300,13 +300,13 @@ template<
 inline
 S&
 operator <<(
-    S&                                          s
+    S&                                          stm
 ,   basic_current_directory_scope<C, T> const&  b
 )
 {
-    s << b.get_previous();
+    stm << b.get_previous();
 
-    return s;
+    return stm;
 }
 
 

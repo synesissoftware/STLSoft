@@ -4,7 +4,7 @@
  * Purpose: Contains the ref_ptr template class.
  *
  * Created: 2nd November 1994
- * Updated: 13th November 2026
+ * Updated: 15th November 2026
  *
  * Home:    http://stlsoft.org/
  *
@@ -55,7 +55,7 @@
 # define STLSOFT_VER_STLSOFT_SMARTPTR_HPP_REF_PTR_MAJOR     5
 # define STLSOFT_VER_STLSOFT_SMARTPTR_HPP_REF_PTR_MINOR     5
 # define STLSOFT_VER_STLSOFT_SMARTPTR_HPP_REF_PTR_REVISION  2
-# define STLSOFT_VER_STLSOFT_SMARTPTR_HPP_REF_PTR_EDIT      521
+# define STLSOFT_VER_STLSOFT_SMARTPTR_HPP_REF_PTR_EDIT      522
 #endif /* !STLSOFT_DOCUMENTATION_SKIP_SECTION */
 
 
@@ -682,13 +682,13 @@ template<
 inline
 S&
 operator <<(
-    S&                      s
+    S&                      stm
 ,   ref_ptr<T, I, U> const& p
 )
 {
     STLSOFT_ASSERT(!p.empty());
 
-    return s << *p;
+    return stm << *p;
 }
 
 
@@ -736,8 +736,6 @@ namespace std
 #ifdef STLSOFT_PPF_pragma_message_SUPPORT
 # pragma once
 #endif /* STLSOFT_PPF_pragma_message_SUPPORT */
-
-/* ////////////////////////////////////////////////////////////////////// */
 
 #endif /* !STLSOFT_INCL_STLSOFT_SMARTPTR_HPP_REF_PTR */
 

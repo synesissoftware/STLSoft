@@ -4,7 +4,7 @@
  * Purpose: resource_string class.
  *
  * Created: 1st November 1994
- * Updated: 11th November 2026
+ * Updated: 15th November 2026
  *
  * Home:    http://stlsoft.org/
  *
@@ -54,7 +54,7 @@
 # define MFCSTL_VER_MFCSTL_STRING_HPP_RESOURCE_STRING_MAJOR     4
 # define MFCSTL_VER_MFCSTL_STRING_HPP_RESOURCE_STRING_MINOR     0
 # define MFCSTL_VER_MFCSTL_STRING_HPP_RESOURCE_STRING_REVISION  9
-# define MFCSTL_VER_MFCSTL_STRING_HPP_RESOURCE_STRING_EDIT      100
+# define MFCSTL_VER_MFCSTL_STRING_HPP_RESOURCE_STRING_EDIT      101
 #endif /* !STLSOFT_DOCUMENTATION_SKIP_SECTION */
 
 
@@ -253,13 +253,13 @@ template <ss_typename_param_k S>
 inline
 S&
 operator <<(
-    S& s
-,   resource_string const& str
+    S&                      stm
+,   resource_string const&  str
 )
 {
-    s << str.c_str();
+    stm << str.c_str();
 
-    return s;
+    return stm;
 }
 
 
