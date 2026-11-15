@@ -418,9 +418,9 @@ operator <<(
 ,   COMSTL_NS_QUAL(errorinfo_desc) const&   eid
 )
 {
-    s << eid.c_str();
+    stm << eid.c_str();
 
-    return s;
+    return stm;
 }
 
 
