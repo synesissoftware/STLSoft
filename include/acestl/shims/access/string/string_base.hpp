@@ -259,9 +259,9 @@ operator <<(
 ,   ACE_String_Base<C> const&   str
 )
 {
-    s.write(str.fast_rep(), str.length());
+    stm.write(str.fast_rep(), str.length());
 
-    return s;
+    return stm;
 }
 
 namespace stlsoft
