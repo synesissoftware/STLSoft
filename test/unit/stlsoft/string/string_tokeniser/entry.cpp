@@ -4,7 +4,7 @@
  * Purpose: Unit tests for stlsoft::string_tokeniser.
  *
  * Created: 9th August 2026
- * Updated: 18th November 2026
+ * Updated: 19th November 2026
  *
  * ////////////////////////////////////////////////////////////////////// */
 
@@ -34,17 +34,17 @@
 
 namespace {
 
-    static void TEST_char_preserve_blanks(void);
-    static void TEST_char_skip_blanks(void);
-    static void TEST_constructors(void);
-    static void TEST_documented_examples(void);
-    static void TEST_empty_input(void);
-    static void TEST_ignore_blanks_alias(void);
-    static void TEST_iterators(void);
-    static void TEST_string_delimiter_preserve_blanks(void);
-    static void TEST_string_delimiter_skip_blanks(void);
-    static void TEST_value_type_string_view(void);
-    static void TEST_wchar_t(void);
+    static void TEST_char_AND_PRESERVE_BLANKS();
+    static void TEST_char_AND_skip_blank_tokens();
+    static void TEST_CONSTRUCTORS();
+    static void TEST_DOCUMENTED_EXAMPLES();
+    static void TEST_EMPTY_INPUT();
+    static void TEST_string_tokeniser_ignore_blanks();
+    static void TEST_ITERATORS();
+    static void TEST_string_AND_PRESERVE_BLANKS();
+    static void TEST_string_AND_skip_blank_tokens();
+    static void TEST_string_AND_view();
+    static void TEST_wchar_t();
 } // anonymous namespace
 
 
@@ -61,16 +61,16 @@ int main(int argc, char* argv[])
 
     if (XTESTS_START_RUNNER(__FILE__, verbosity))
     {
-        XTESTS_RUN_CASE(TEST_char_preserve_blanks);
-        XTESTS_RUN_CASE(TEST_char_skip_blanks);
-        XTESTS_RUN_CASE(TEST_constructors);
-        XTESTS_RUN_CASE(TEST_documented_examples);
-        XTESTS_RUN_CASE(TEST_empty_input);
-        XTESTS_RUN_CASE(TEST_ignore_blanks_alias);
-        XTESTS_RUN_CASE(TEST_iterators);
-        XTESTS_RUN_CASE(TEST_string_delimiter_preserve_blanks);
-        XTESTS_RUN_CASE(TEST_string_delimiter_skip_blanks);
-        XTESTS_RUN_CASE(TEST_value_type_string_view);
+        XTESTS_RUN_CASE(TEST_char_AND_PRESERVE_BLANKS);
+        XTESTS_RUN_CASE(TEST_char_AND_skip_blank_tokens);
+        XTESTS_RUN_CASE(TEST_CONSTRUCTORS);
+        XTESTS_RUN_CASE(TEST_DOCUMENTED_EXAMPLES);
+        XTESTS_RUN_CASE(TEST_EMPTY_INPUT);
+        XTESTS_RUN_CASE(TEST_string_tokeniser_ignore_blanks);
+        XTESTS_RUN_CASE(TEST_ITERATORS);
+        XTESTS_RUN_CASE(TEST_string_AND_PRESERVE_BLANKS);
+        XTESTS_RUN_CASE(TEST_string_AND_skip_blank_tokens);
+        XTESTS_RUN_CASE(TEST_string_AND_view);
         XTESTS_RUN_CASE(TEST_wchar_t);
 
         XTESTS_PRINT_RESULTS();
@@ -156,7 +156,7 @@ typedef stlsoft::string_tokeniser<
     } while (0)
 
 
-static void TEST_empty_input(void)
+static void TEST_EMPTY_INPUT()
 {
     {
         skip_char_tokeniser_t const tokens("", ':');
@@ -179,7 +179,7 @@ static void TEST_empty_input(void)
     }
 }
 
-static void TEST_char_skip_blanks(void)
+static void TEST_char_AND_skip_blank_tokens()
 {
     {
         skip_char_tokeniser_t const tokens("abc", ':');
@@ -213,7 +213,7 @@ static void TEST_char_skip_blanks(void)
     }
 }
 
-static void TEST_char_preserve_blanks(void)
+static void TEST_char_AND_PRESERVE_BLANKS()
 {
     {
         keep_char_tokeniser_t const tokens("a,b", ',');
@@ -266,7 +266,7 @@ static void TEST_char_preserve_blanks(void)
     }
 }
 
-static void TEST_documented_examples(void)
+static void TEST_DOCUMENTED_EXAMPLES()
 {
     {
         skip_char_tokeniser_t const tokens(":abc::def:ghi:jkl::::::::::", ':');
@@ -310,7 +310,7 @@ static void TEST_documented_examples(void)
     }
 }
 
-static void TEST_string_delimiter_skip_blanks(void)
+static void TEST_string_AND_skip_blank_tokens()
 {
     string_t const delim("XY");
 
@@ -354,7 +354,7 @@ static void TEST_string_delimiter_skip_blanks(void)
     }
 }
 
-static void TEST_string_delimiter_preserve_blanks(void)
+static void TEST_string_AND_PRESERVE_BLANKS()
 {
     string_t const delim("::");
 
@@ -407,7 +407,7 @@ static void TEST_string_delimiter_preserve_blanks(void)
     }
 }
 
-static void TEST_constructors(void)
+static void TEST_CONSTRUCTORS()
 {
     {
         string_t        source("a:b:c");
@@ -460,7 +460,7 @@ static void TEST_constructors(void)
     }
 }
 
-static void TEST_iterators(void)
+static void TEST_ITERATORS()
 {
     skip_char_tokeniser_t const tokens("a:b:c", ':');
     skip_char_tokeniser_t::const_iterator const begin = tokens.begin();
@@ -508,7 +508,7 @@ static void TEST_iterators(void)
     }
 }
 
-static void TEST_ignore_blanks_alias(void)
+static void TEST_string_tokeniser_ignore_blanks()
 {
     typedef stlsoft::string_tokeniser<
         string_t
@@ -534,7 +534,7 @@ static void TEST_ignore_blanks_alias(void)
     }
 }
 
-static void TEST_value_type_string_view(void)
+static void TEST_string_AND_view()
 {
     typedef stlsoft::basic_simple_string<char>              string_t;
     typedef stlsoft::basic_string_view<char>                view_t;
@@ -581,7 +581,7 @@ static void TEST_value_type_string_view(void)
     TEST_CHAR_EQ('a', first[0]);
 }
 
-static void TEST_wchar_t(void)
+static void TEST_wchar_t()
 {
     typedef stlsoft::string_tokeniser<
         wstring_t
