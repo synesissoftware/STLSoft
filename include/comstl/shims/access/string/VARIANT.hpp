@@ -4,11 +4,11 @@
  * Purpose: Definition of the string access shims for the VARIANT type.
  *
  * Created: 24th May 2002
- * Updated: 20th March 2025
+ * Updated: 12th November 2026
  *
  * Home:    http://stlsoft.org/
  *
- * Copyright (c) 2019-2025, Matthew Wilson and Synesis Information Systems
+ * Copyright (c) 2019-2026, Matthew Wilson and Synesis Information Systems
  * Copyright (c) 2002-2019, Matthew Wilson and Synesis Software
  * All rights reserved.
  *
@@ -54,8 +54,8 @@
 #ifndef STLSOFT_DOCUMENTATION_SKIP_SECTION
 # define COMSTL_VER_COMSTL_SHIMS_ACCESS_STRING_HPP_VARIANT_MAJOR    5
 # define COMSTL_VER_COMSTL_SHIMS_ACCESS_STRING_HPP_VARIANT_MINOR    4
-# define COMSTL_VER_COMSTL_SHIMS_ACCESS_STRING_HPP_VARIANT_REVISION 11
-# define COMSTL_VER_COMSTL_SHIMS_ACCESS_STRING_HPP_VARIANT_EDIT     156
+# define COMSTL_VER_COMSTL_SHIMS_ACCESS_STRING_HPP_VARIANT_REVISION 12
+# define COMSTL_VER_COMSTL_SHIMS_ACCESS_STRING_HPP_VARIANT_EDIT     158
 #endif /* !STLSOFT_DOCUMENTATION_SKIP_SECTION */
 
 
@@ -437,8 +437,7 @@ public:
         return ximpl_comstl_shims_access_string_variant_::string_equal_by_VT(m_bstr, ::SysStringLen(m_bstr), rhs, rhsLen, m_vt);
     }
 
-// Fields
-private:
+private: // fields
     BSTR            m_bstr;
     VARTYPE const   m_vt;
 };
@@ -591,8 +590,7 @@ private:
     }
 #endif /* !STLSOFT_CF_THROW_BAD_ALLOC */
 
-// Fields
-private:
+private: // fields
     BSTR            m_bstr;
     char_type*      m_buffer;
     VARTYPE const   m_vt;
@@ -831,8 +829,7 @@ private:
         return s_empty;
     }
 
-// Fields
-private:
+private: // fields
     BSTR            m_bstr;
     char_type*      m_buffer;
     VARTYPE const   m_vt;
@@ -1424,9 +1421,9 @@ operator <<(
  * inclusion control
  */
 
-#ifdef STLSOFT_CF_PRAGMA_ONCE_SUPPORT
+#ifdef STLSOFT_PPF_pragma_message_SUPPORT
 # pragma once
-#endif /* STLSOFT_CF_PRAGMA_ONCE_SUPPORT */
+#endif /* STLSOFT_PPF_pragma_message_SUPPORT */
 
 #endif /* !COMSTL_INCL_COMSTL_SHIMS_ACCESS_STRING_HPP_VARIANT */
 

@@ -10,11 +10,11 @@
  *          regretably now implemented as independent classes.
  *
  * Created: 15th January 2002
- * Updated: 20th March 2025
+ * Updated: 12th November 2026
  *
  * Home:    http://stlsoft.org/
  *
- * Copyright (c) 2019-2025, Matthew Wilson and Synesis Information Systems
+ * Copyright (c) 2019-2026, Matthew Wilson and Synesis Information Systems
  * Copyright (c) 2002-2019, Matthew Wilson and Synesis Software
  * All rights reserved.
  *
@@ -60,8 +60,8 @@
 #ifndef STLSOFT_DOCUMENTATION_SKIP_SECTION
 # define WINSTL_VER_WINSTL_FILESYSTEM_HPP_FINDVOLUME_SEQUENCE_MAJOR     4
 # define WINSTL_VER_WINSTL_FILESYSTEM_HPP_FINDVOLUME_SEQUENCE_MINOR     4
-# define WINSTL_VER_WINSTL_FILESYSTEM_HPP_FINDVOLUME_SEQUENCE_REVISION  1
-# define WINSTL_VER_WINSTL_FILESYSTEM_HPP_FINDVOLUME_SEQUENCE_EDIT      143
+# define WINSTL_VER_WINSTL_FILESYSTEM_HPP_FINDVOLUME_SEQUENCE_REVISION  2
+# define WINSTL_VER_WINSTL_FILESYSTEM_HPP_FINDVOLUME_SEQUENCE_EDIT      145
 #endif /* !STLSOFT_DOCUMENTATION_SKIP_SECTION */
 
 
@@ -330,22 +330,21 @@ public:
     ,   V
     >                                                       class_type;
 
-/// \name Utility classes
+/// \name Utility Classes
 /// @{
 private:
 #ifndef STLSOFT_DOCUMENTATION_SKIP_SECTION
     struct shared_handle
     {
-    public:
+    public: // types
         typedef shared_handle                                   class_type;
 
-    // Members
-    public:
+    public: // fields
         HANDLE      hSrch;
     private:
         ss_sint32_t cRefs;
 
-    public:
+    public: // construction
         ss_explicit_k shared_handle(HANDLE h)
             : hSrch(h)
             , cRefs(1)
@@ -926,9 +925,9 @@ using ::winstl::is_empty;
  * inclusion control
  */
 
-#ifdef STLSOFT_CF_PRAGMA_ONCE_SUPPORT
+#ifdef STLSOFT_PPF_pragma_message_SUPPORT
 # pragma once
-#endif /* STLSOFT_CF_PRAGMA_ONCE_SUPPORT */
+#endif /* STLSOFT_PPF_pragma_message_SUPPORT */
 
 #endif /* !WINSTL_INCL_WINSTL_FILESYSTEM_HPP_FINDVOLUME_SEQUENCE */
 

@@ -1,12 +1,12 @@
 /* /////////////////////////////////////////////////////////////////////////
- * File:        stlsoft/meta/add_qualifier.hpp
+ * File:    stlsoft/meta/add_qualifier.hpp
  *
- * Purpose:     Adds a const or volatile qualifier to a type.
+ * Purpose: Adds a const or volatile qualifier to a type.
  *
- * Created:     30th December 2005
- * Updated:     29th July 2026
+ * Created: 30th December 2005
+ * Updated: 11th November 2026
  *
- * Home:        http://stlsoft.org/
+ * Home:    http://stlsoft.org/
  *
  * Copyright (c) 2019-2026, Matthew Wilson and Synesis Information Systems
  * Copyright (c) 2005-2019, Matthew Wilson and Synesis Software
@@ -55,8 +55,8 @@
 #ifndef STLSOFT_DOCUMENTATION_SKIP_SECTION
 # define STLSOFT_VER_STLSOFT_META_HPP_ADD_QUALIFIER_MAJOR       1
 # define STLSOFT_VER_STLSOFT_META_HPP_ADD_QUALIFIER_MINOR       1
-# define STLSOFT_VER_STLSOFT_META_HPP_ADD_QUALIFIER_REVISION    5
-# define STLSOFT_VER_STLSOFT_META_HPP_ADD_QUALIFIER_EDIT        24
+# define STLSOFT_VER_STLSOFT_META_HPP_ADD_QUALIFIER_REVISION    6
+# define STLSOFT_VER_STLSOFT_META_HPP_ADD_QUALIFIER_EDIT        26
 #endif /* !STLSOFT_DOCUMENTATION_SKIP_SECTION */
 
 
@@ -185,9 +185,9 @@ struct add_volatile_ref<void>
  * inclusion control
  */
 
-#ifdef STLSOFT_CF_PRAGMA_ONCE_SUPPORT
+#ifdef STLSOFT_PPF_pragma_message_SUPPORT
 # pragma once
-#endif /* STLSOFT_CF_PRAGMA_ONCE_SUPPORT */
+#endif /* STLSOFT_PPF_pragma_message_SUPPORT */
 
 #endif /* !STLSOFT_INCL_STLSOFT_META_HPP_ADD_QUALIFIER */
 

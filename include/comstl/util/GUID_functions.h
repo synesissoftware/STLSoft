@@ -4,11 +4,11 @@
  * Purpose: GUID helper functions.
  *
  * Created: 12th May 2010
- * Updated: 24th December 2024
+ * Updated: 13th November 2026
  *
  * Home:    http://stlsoft.org/
  *
- * Copyright (c) 2019-2024, Matthew Wilson and Synesis Information Systems
+ * Copyright (c) 2019-2026, Matthew Wilson and Synesis Information Systems
  * Copyright (c) 2010-2019, Matthew Wilson and Synesis Software
  * All rights reserved.
  *
@@ -52,9 +52,9 @@
 
 #ifndef STLSOFT_DOCUMENTATION_SKIP_SECTION
 # define COMSTL_VER_COMSTL_UTIL_H_GUID_FUNCTIONS_MAJOR      1
-# define COMSTL_VER_COMSTL_UTIL_H_GUID_FUNCTIONS_MINOR      4
-# define COMSTL_VER_COMSTL_UTIL_H_GUID_FUNCTIONS_REVISION   8
-# define COMSTL_VER_COMSTL_UTIL_H_GUID_FUNCTIONS_EDIT       30
+# define COMSTL_VER_COMSTL_UTIL_H_GUID_FUNCTIONS_MINOR      5
+# define COMSTL_VER_COMSTL_UTIL_H_GUID_FUNCTIONS_REVISION   1
+# define COMSTL_VER_COMSTL_UTIL_H_GUID_FUNCTIONS_EDIT       32
 #endif /* !STLSOFT_DOCUMENTATION_SKIP_SECTION */
 
 
@@ -506,7 +506,7 @@ GUID_compare(
 #   pragma message(__FILE__ "(" STLSOFT_STRINGIZE(__LINE__) "): Should make comstl_exception abstract, and throw here a comparison_exception instead")
 #  endif
 # endif
-            STLSOFT_THROW_X(comstl_exception("comparison failed", succeeded));
+            STLSOFT_THROW_X(comstl_exception("failed to compare two GUIDs", succeeded));
         }
         else
         {
@@ -668,9 +668,9 @@ GUID_to_string(
  * inclusion control
  */
 
-#ifdef STLSOFT_CF_PRAGMA_ONCE_SUPPORT
+#ifdef STLSOFT_PPF_pragma_message_SUPPORT
 # pragma once
-#endif /* STLSOFT_CF_PRAGMA_ONCE_SUPPORT */
+#endif /* STLSOFT_PPF_pragma_message_SUPPORT */
 
 #endif /* !COMSTL_INCL_COMSTL_UTIL_H_GUID_FUNCTIONS */
 

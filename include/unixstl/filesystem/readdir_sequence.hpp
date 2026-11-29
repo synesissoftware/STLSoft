@@ -4,11 +4,11 @@
  * Purpose: readdir_sequence class.
  *
  * Created: 15th January 2002
- * Updated: 16th October 2026
+ * Updated: 12th November 2026
  *
  * Home:    http://stlsoft.org/
  *
- * Copyright (c) 2019-2025, Matthew Wilson and Synesis Information Systems
+ * Copyright (c) 2019-2026, Matthew Wilson and Synesis Information Systems
  * Copyright (c) 2002-2019, Matthew Wilson and Synesis Software
  * All rights reserved.
  *
@@ -53,8 +53,8 @@
 #ifndef STLSOFT_DOCUMENTATION_SKIP_SECTION
 # define UNIXSTL_VER_UNIXSTL_FILESYSTEM_HPP_READDIR_SEQUENCE_MAJOR      5
 # define UNIXSTL_VER_UNIXSTL_FILESYSTEM_HPP_READDIR_SEQUENCE_MINOR      6
-# define UNIXSTL_VER_UNIXSTL_FILESYSTEM_HPP_READDIR_SEQUENCE_REVISION   2
-# define UNIXSTL_VER_UNIXSTL_FILESYSTEM_HPP_READDIR_SEQUENCE_EDIT       179
+# define UNIXSTL_VER_UNIXSTL_FILESYSTEM_HPP_READDIR_SEQUENCE_REVISION   3
+# define UNIXSTL_VER_UNIXSTL_FILESYSTEM_HPP_READDIR_SEQUENCE_EDIT       181
 #endif /* !STLSOFT_DOCUMENTATION_SKIP_SECTION */
 
 
@@ -159,7 +159,7 @@ namespace unixstl_project
 class readdir_sequence_exception
     : public unixstl_exception
 {
-/// \name Types
+/// \name Member Types
 /// @{
 public:
     /// The parent class type
@@ -358,7 +358,7 @@ private:
     }
 /// @}
 
-/// \name Members
+/// \name Fields
 /// @{
 private:
     const flags_type    m_flags;
@@ -382,7 +382,7 @@ class readdir_sequence::const_iterator
         ,   readdir_sequence::value_type    // By-Value Temporary reference
         >
 {
-/// \name Members
+/// \name Fields
 /// @{
 private:
     typedef readdir_sequence::string_type                   string_type;
@@ -441,7 +441,7 @@ public:
     bool equal(class_type const& rhs) const;
 /// @}
 
-/// \name Members
+/// \name Fields
 /// @{
 private:
     struct shared_handle;
@@ -464,7 +464,7 @@ public:
     typedef DIR*            handle_type;
 /// @}
 
-/// \name Members
+/// \name Fields
 /// @{
 public:
     handle_type m_dir;
@@ -1057,9 +1057,9 @@ readdir_sequence::const_iterator::equal(
  * inclusion control
  */
 
-#ifdef STLSOFT_CF_PRAGMA_ONCE_SUPPORT
+#ifdef STLSOFT_PPF_pragma_message_SUPPORT
 # pragma once
-#endif /* STLSOFT_CF_PRAGMA_ONCE_SUPPORT */
+#endif /* STLSOFT_PPF_pragma_message_SUPPORT */
 
 #endif /* !UNIXSTL_INCL_UNIXSTL_FILESYSTEM_HPP_READDIR_SEQUENCE */
 

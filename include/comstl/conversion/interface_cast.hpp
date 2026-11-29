@@ -4,11 +4,11 @@
  * Purpose: Safe interface casting functions.
  *
  * Created: 25th June 2002
- * Updated: 20th March 2025
+ * Updated: 12th November 2026
  *
  * Home:    http://stlsoft.org/
  *
- * Copyright (c) 2019-2025, Matthew Wilson and Synesis Information Systems
+ * Copyright (c) 2019-2026, Matthew Wilson and Synesis Information Systems
  * Copyright (c) 2002-2019, Matthew Wilson and Synesis Software
  * All rights reserved.
  *
@@ -63,8 +63,8 @@
 #ifndef STLSOFT_DOCUMENTATION_SKIP_SECTION
 # define COMSTL_VER_COMSTL_CONVERSION_HPP_INTERFACE_CAST_MAJOR      5
 # define COMSTL_VER_COMSTL_CONVERSION_HPP_INTERFACE_CAST_MINOR      4
-# define COMSTL_VER_COMSTL_CONVERSION_HPP_INTERFACE_CAST_REVISION   1
-# define COMSTL_VER_COMSTL_CONVERSION_HPP_INTERFACE_CAST_EDIT       145
+# define COMSTL_VER_COMSTL_CONVERSION_HPP_INTERFACE_CAST_REVISION   2
+# define COMSTL_VER_COMSTL_CONVERSION_HPP_INTERFACE_CAST_EDIT       147
 #endif /* !STLSOFT_DOCUMENTATION_SKIP_SECTION */
 
 
@@ -434,7 +434,7 @@ protected:
     }
 /// @}
 
-/// \name Members
+/// \name Fields
 /// @{
 private:
     interface_pointer_type const    m_pi;
@@ -469,7 +469,7 @@ template<   ss_typename_param_k I
 class interface_cast_noaddref
     : protected interface_cast_base<I, noaddref_release<I>, X>
 {
-private: // Member Types
+private: // types
     typedef interface_cast_base<I, noaddref_release<I>, X>  parent_class_type;
 public:
     /// The current specialisation of the type
@@ -486,7 +486,7 @@ public:
     typedef interface_pointer_type                          protected_interface_pointer_type;
 # endif /* STLSOFT_CF_TEMPLATE_PARTIAL_SPECIALISATION_SUPPORT */
 
-public: // Construction
+public: // construction
     /// Constructor that attempts the speculative cast
 # ifdef STLSOFT_CF_MEMBER_TEMPLATE_CTOR_SUPPORT
     template <ss_typename_param_k J>
@@ -558,7 +558,7 @@ template<   ss_typename_param_k I
 class interface_cast_addref
     : protected interface_cast_base<I, addref_release<I>, X>
 {
-private: // Member Types
+private: // types
     typedef interface_cast_base<
         I
     ,   addref_release<I>
@@ -571,7 +571,7 @@ public:
     typedef ss_typename_type_k parent_class_type::interface_pointer_type
                                                             interface_pointer_type;
 
-public: // Construction
+public: // construction
     /// Constructor that attempts the speculative cast
 #ifdef STLSOFT_CF_MEMBER_TEMPLATE_CTOR_SUPPORT
     template <ss_typename_param_k J>
@@ -626,7 +626,7 @@ template<   ss_typename_param_k I
 class interface_cast_tester
     : protected interface_cast_base<I, noaddref_release<I>, ignore_interface_cast_exception>
 {
-private: // Member Types
+private: // types
     typedef interface_cast_base<
         I
     ,   noaddref_release<I>
@@ -647,7 +647,7 @@ public:
     typedef interface_pointer_type                          protected_interface_pointer_type;
 #endif /* STLSOFT_CF_TEMPLATE_PARTIAL_SPECIALISATION_SUPPORT */
 
-public: // Construction
+public: // construction
     /// Constructor that attempts the speculative cast
 #ifdef STLSOFT_CF_MEMBER_TEMPLATE_CTOR_SUPPORT
     template <ss_typename_param_k J>
@@ -1135,9 +1135,9 @@ using ::comstl::is_empty;
  * inclusion control
  */
 
-#ifdef STLSOFT_CF_PRAGMA_ONCE_SUPPORT
+#ifdef STLSOFT_PPF_pragma_message_SUPPORT
 # pragma once
-#endif /* STLSOFT_CF_PRAGMA_ONCE_SUPPORT */
+#endif /* STLSOFT_PPF_pragma_message_SUPPORT */
 
 #endif /* !COMSTL_INCL_COMSTL_CONVERSION_HPP_INTERFACE_CAST */
 

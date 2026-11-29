@@ -1,14 +1,14 @@
 /* /////////////////////////////////////////////////////////////////////////
- * File:        platformstl/filesystem/squeeze_functions.hpp (formerly platformstl/filesystem/path_functions.hpp)
+ * File:    platformstl/filesystem/squeeze_functions.hpp (formerly platformstl/filesystem/path_functions.hpp)
  *
- * Purpose:     Path squeeze functions
+ * Purpose: Path squeeze functions
  *
- * Created:     12th June 2006
- * Updated:     20th March 2025
+ * Created: 12th June 2006
+ * Updated: 11th November 2026
  *
- * Home:        http://stlsoft.org/
+ * Home:    http://stlsoft.org/
  *
- * Copyright (c) 2019-2025, Matthew Wilson and Synesis Information Systems
+ * Copyright (c) 2019-2026, Matthew Wilson and Synesis Information Systems
  * Copyright (c) 2005-2019, Matthew Wilson and Synesis Software
  * All rights reserved.
  *
@@ -54,8 +54,8 @@
 #ifndef STLSOFT_DOCUMENTATION_SKIP_SECTION
 # define PLATFORMSTL_VER_PLATFORMSTL_FILESYSTEM_HPP_SQUEEZE_FUNCTIONS_MAJOR     2
 # define PLATFORMSTL_VER_PLATFORMSTL_FILESYSTEM_HPP_SQUEEZE_FUNCTIONS_MINOR     0
-# define PLATFORMSTL_VER_PLATFORMSTL_FILESYSTEM_HPP_SQUEEZE_FUNCTIONS_REVISION  1
-# define PLATFORMSTL_VER_PLATFORMSTL_FILESYSTEM_HPP_SQUEEZE_FUNCTIONS_EDIT      22
+# define PLATFORMSTL_VER_PLATFORMSTL_FILESYSTEM_HPP_SQUEEZE_FUNCTIONS_REVISION  2
+# define PLATFORMSTL_VER_PLATFORMSTL_FILESYSTEM_HPP_SQUEEZE_FUNCTIONS_EDIT      24
 #endif /* !STLSOFT_DOCUMENTATION_SKIP_SECTION */
 
 
@@ -146,9 +146,9 @@ path_squeeze(
  * inclusion control
  */
 
-#ifdef STLSOFT_CF_PRAGMA_ONCE_SUPPORT
+#ifdef STLSOFT_PPF_pragma_message_SUPPORT
 # pragma once
-#endif /* STLSOFT_CF_PRAGMA_ONCE_SUPPORT */
+#endif /* STLSOFT_PPF_pragma_message_SUPPORT */
 
 /* ////////////////////////////////////////////////////////////////////// */
 

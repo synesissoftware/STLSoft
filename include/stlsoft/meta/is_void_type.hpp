@@ -1,14 +1,14 @@
 /* /////////////////////////////////////////////////////////////////////////
- * File:        stlsoft/meta/is_void_type.hpp (originally MTBase.h, ::SynesisStl)
+ * File:    stlsoft/meta/is_void_type.hpp (originally MTBase.h, ::SynesisStl)
  *
- * Purpose:     is_void_type meta class.
+ * Purpose: is_void_type meta class.
  *
- * Created:     19th November 1998
- * Updated:     20th March 2025
+ * Created: 19th November 1998
+ * Updated: 11th November 2026
  *
- * Home:        http://stlsoft.org/
+ * Home:    http://stlsoft.org/
  *
- * Copyright (c) 2019-2025, Matthew Wilson and Synesis Information Systems
+ * Copyright (c) 2019-2026, Matthew Wilson and Synesis Information Systems
  * Copyright (c) 2005-2019, Matthew Wilson and Synesis Software
  * All rights reserved.
  *
@@ -54,8 +54,8 @@
 #ifndef STLSOFT_DOCUMENTATION_SKIP_SECTION
 # define STLSOFT_VER_STLSOFT_META_HPP_IS_VOID_TYPE_MAJOR    2
 # define STLSOFT_VER_STLSOFT_META_HPP_IS_VOID_TYPE_MINOR    1
-# define STLSOFT_VER_STLSOFT_META_HPP_IS_VOID_TYPE_REVISION 2
-# define STLSOFT_VER_STLSOFT_META_HPP_IS_VOID_TYPE_EDIT     21
+# define STLSOFT_VER_STLSOFT_META_HPP_IS_VOID_TYPE_REVISION 3
+# define STLSOFT_VER_STLSOFT_META_HPP_IS_VOID_TYPE_EDIT     23
 #endif /* !STLSOFT_DOCUMENTATION_SKIP_SECTION */
 
 
@@ -127,9 +127,9 @@ STLSOFT_GEN_TRAIT_SPECIALISATION_WITH_TYPE(is_void_type, ss_template_void_k, 1, 
  * inclusion control
  */
 
-#ifdef STLSOFT_CF_PRAGMA_ONCE_SUPPORT
+#ifdef STLSOFT_PPF_pragma_message_SUPPORT
 # pragma once
-#endif /* STLSOFT_CF_PRAGMA_ONCE_SUPPORT */
+#endif /* STLSOFT_PPF_pragma_message_SUPPORT */
 
 #endif /* !STLSOFT_INCL_STLSOFT_META_HPP_IS_VOID_TYPE */
 

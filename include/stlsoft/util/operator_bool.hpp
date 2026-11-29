@@ -1,12 +1,12 @@
 /* /////////////////////////////////////////////////////////////////////////
- * File:        stlsoft/util/operator_bool.hpp
+ * File:    stlsoft/util/operator_bool.hpp
  *
- * Purpose:     A robust and portable operator bool generator class.
+ * Purpose: A robust and portable operator bool generator class.
  *
- * Created:     5th November 2003
- * Updated:     29th July 2026
+ * Created: 5th November 2003
+ * Updated: 11th November 2026
  *
- * Home:        http://stlsoft.org/
+ * Home:    http://stlsoft.org/
  *
  * Copyright (c) 2019-2026, Matthew Wilson and Synesis Information Systems
  * Copyright (c) 2003-2019, Matthew Wilson and Synesis Software
@@ -52,10 +52,10 @@
 #define STLSOFT_INCL_STLSOFT_UTIL_HPP_OPERATOR_BOOL
 
 #ifndef STLSOFT_DOCUMENTATION_SKIP_SECTION
-# define STLSOFT_VER_STLSOFT_UTIL_HPP_OPERATOR_BOOL_MAJOR    4
-# define STLSOFT_VER_STLSOFT_UTIL_HPP_OPERATOR_BOOL_MINOR    0
-# define STLSOFT_VER_STLSOFT_UTIL_HPP_OPERATOR_BOOL_REVISION 6
-# define STLSOFT_VER_STLSOFT_UTIL_HPP_OPERATOR_BOOL_EDIT     52
+# define STLSOFT_VER_STLSOFT_UTIL_HPP_OPERATOR_BOOL_MAJOR       4
+# define STLSOFT_VER_STLSOFT_UTIL_HPP_OPERATOR_BOOL_MINOR       0
+# define STLSOFT_VER_STLSOFT_UTIL_HPP_OPERATOR_BOOL_REVISION    7
+# define STLSOFT_VER_STLSOFT_UTIL_HPP_OPERATOR_BOOL_EDIT        55
 #endif /* !STLSOFT_DOCUMENTATION_SKIP_SECTION */
 
 
@@ -209,9 +209,9 @@ private:
  * inclusion control
  */
 
-#ifdef STLSOFT_CF_PRAGMA_ONCE_SUPPORT
+#ifdef STLSOFT_PPF_pragma_message_SUPPORT
 # pragma once
-#endif /* STLSOFT_CF_PRAGMA_ONCE_SUPPORT */
+#endif /* STLSOFT_PPF_pragma_message_SUPPORT */
 
 #endif /* !STLSOFT_INCL_STLSOFT_UTIL_HPP_OPERATOR_BOOL */
 

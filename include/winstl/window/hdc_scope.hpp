@@ -4,7 +4,7 @@
  * Purpose: GDI scope class.
  *
  * Created: 20th October 1994
- * Updated: 29th July 2026
+ * Updated: 12th November 2026
  *
  * Home:    http://stlsoft.org/
  *
@@ -51,10 +51,10 @@
 #define WINSTL_INCL_WINSTL_WINDOW_HPP_HDC_SCOPE
 
 #ifndef STLSOFT_DOCUMENTATION_SKIP_SECTION
-# define WINSTL_VER_WINSTL_WINDOW_HPP_HDC_SCOPE_MAJOR      3
-# define WINSTL_VER_WINSTL_WINDOW_HPP_HDC_SCOPE_MINOR      0
-# define WINSTL_VER_WINSTL_WINDOW_HPP_HDC_SCOPE_REVISION   8
-# define WINSTL_VER_WINSTL_WINDOW_HPP_HDC_SCOPE_EDIT       62
+# define WINSTL_VER_WINSTL_WINDOW_HPP_HDC_SCOPE_MAJOR       3
+# define WINSTL_VER_WINSTL_WINDOW_HPP_HDC_SCOPE_MINOR       0
+# define WINSTL_VER_WINSTL_WINDOW_HPP_HDC_SCOPE_REVISION    9
+# define WINSTL_VER_WINSTL_WINDOW_HPP_HDC_SCOPE_EDIT        64
 #endif /* !STLSOFT_DOCUMENTATION_SKIP_SECTION */
 
 
@@ -100,7 +100,7 @@ namespace winstl_project
  */
 class HDC_scope
 {
-/// \name Types
+/// \name Member Types
 /// @{
 public:
     typedef HDC_scope   class_type;
@@ -158,7 +158,7 @@ public:
     }
 /// @}
 
-/// \name Members
+/// \name Fields
 /// @{
 private:
     HDC     m_hdc;
@@ -186,9 +186,9 @@ private:
  * inclusion control
  */
 
-#ifdef STLSOFT_CF_PRAGMA_ONCE_SUPPORT
+#ifdef STLSOFT_PPF_pragma_message_SUPPORT
 # pragma once
-#endif /* STLSOFT_CF_PRAGMA_ONCE_SUPPORT */
+#endif /* STLSOFT_PPF_pragma_message_SUPPORT */
 
 #endif /* !WINSTL_INCL_WINSTL_WINDOW_HPP_HDC_SCOPE */
 

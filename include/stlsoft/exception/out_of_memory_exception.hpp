@@ -4,11 +4,11 @@
  * Purpose: Definition of the stlsoft::out_of_memory_exception class.
  *
  * Created: 13th May 2010
- * Updated: 20th March 2025
+ * Updated: 13th November 2026
  *
  * Home:    http://stlsoft.org/
  *
- * Copyright (c) 2019-2025, Matthew Wilson and Synesis Information Systems
+ * Copyright (c) 2019-2026, Matthew Wilson and Synesis Information Systems
  * Copyright (c) 2010-2019, Matthew Wilson and Synesis Software
  * All rights reserved.
  *
@@ -54,8 +54,8 @@
 #ifndef STLSOFT_DOCUMENTATION_SKIP_SECTION
 # define STLSOFT_VER_STLSOFT_EXCEPTION_HPP_OUT_OF_MEMORY_EXCEPTION_MAJOR    2
 # define STLSOFT_VER_STLSOFT_EXCEPTION_HPP_OUT_OF_MEMORY_EXCEPTION_MINOR    0
-# define STLSOFT_VER_STLSOFT_EXCEPTION_HPP_OUT_OF_MEMORY_EXCEPTION_REVISION 8
-# define STLSOFT_VER_STLSOFT_EXCEPTION_HPP_OUT_OF_MEMORY_EXCEPTION_EDIT     27
+# define STLSOFT_VER_STLSOFT_EXCEPTION_HPP_OUT_OF_MEMORY_EXCEPTION_REVISION 9
+# define STLSOFT_VER_STLSOFT_EXCEPTION_HPP_OUT_OF_MEMORY_EXCEPTION_EDIT     30
 #endif /* !STLSOFT_DOCUMENTATION_SKIP_SECTION */
 
 
@@ -130,7 +130,7 @@ class out_of_memory_exception
     , public library_identifier_provider
     , public status_code_provider<int>
 {
-public: // Member Types
+public: // types
     /// The parent class type
     typedef stlsoft_out_of_memory_exception_parent_t        parent_class_type;
     /// The class type
@@ -144,7 +144,7 @@ public:
     typedef STLSoftLibraryIdentifier_t                      LibraryIdentifier_t;
 #endif /* STLSOFT_NO_NAMESPACE */
 
-public: // Construction
+public: // construction
     out_of_memory_exception()
         : parent_class_type()
         , project_identifier_provider()
@@ -194,7 +194,7 @@ public: // Construction
 private:
     void operator =(class_type const&) STLSOFT_COPY_ASSIGNMENT_PROSCRIBED;
 
-public: // Overrides
+public: // overrides
     /* virtual */ project_identifier_type
     project_identifier() const ss_override_k
     {
@@ -239,9 +239,9 @@ private:
  * inclusion control
  */
 
-#ifdef STLSOFT_CF_PRAGMA_ONCE_SUPPORT
+#ifdef STLSOFT_PPF_pragma_message_SUPPORT
 # pragma once
-#endif /* STLSOFT_CF_PRAGMA_ONCE_SUPPORT */
+#endif /* STLSOFT_PPF_pragma_message_SUPPORT */
 
 #endif /* !STLSOFT_INCL_STLSOFT_EXCEPTION_HPP_OUT_OF_MEMORY_EXCEPTION */
 

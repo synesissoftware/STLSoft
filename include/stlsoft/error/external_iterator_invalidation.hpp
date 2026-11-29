@@ -1,12 +1,12 @@
 /* /////////////////////////////////////////////////////////////////////////
- * File:        stlsoft/error/external_iterator_invalidation.hpp
+ * File:    stlsoft/error/external_iterator_invalidation.hpp
  *
- * Purpose:     An exception thrown when an active end iterator is exhausted.
+ * Purpose: An exception thrown when an active end iterator is exhausted.
  *
- * Created:     13th January 2006
- * Updated:     29th July 2026
+ * Created: 13th January 2006
+ * Updated: 13th November 2026
  *
- * Home:        http://stlsoft.org/
+ * Home:    http://stlsoft.org/
  *
  * Copyright (c) 2019-2026, Matthew Wilson and Synesis Information Systems
  * Copyright (c) 2007-2019, Matthew Wilson and Synesis Software
@@ -54,14 +54,9 @@
 #ifndef STLSOFT_DOCUMENTATION_SKIP_SECTION
 # define STLSOFT_VER_STLSOFT_ERROR_HPP_EXTERNAL_ITERATOR_INVALIDATION_MAJOR     2
 # define STLSOFT_VER_STLSOFT_ERROR_HPP_EXTERNAL_ITERATOR_INVALIDATION_MINOR     0
-# define STLSOFT_VER_STLSOFT_ERROR_HPP_EXTERNAL_ITERATOR_INVALIDATION_REVISION  5
-# define STLSOFT_VER_STLSOFT_ERROR_HPP_EXTERNAL_ITERATOR_INVALIDATION_EDIT      23
+# define STLSOFT_VER_STLSOFT_ERROR_HPP_EXTERNAL_ITERATOR_INVALIDATION_REVISION  6
+# define STLSOFT_VER_STLSOFT_ERROR_HPP_EXTERNAL_ITERATOR_INVALIDATION_EDIT      25
 #endif /* !STLSOFT_DOCUMENTATION_SKIP_SECTION */
-
-
-/* /////////////////////////////////////////////////////////////////////////
- * Auto-generation and compatibility
- */
 
 
 /* /////////////////////////////////////////////////////////////////////////
@@ -94,7 +89,7 @@ namespace stlsoft
  * classes
  */
 
-/** An exception thrown when an active end iterator is exhausted
+/** An exception thrown when an active end iterator is exhausted.
  *
  * \ingroup group__library__Exception
  */
@@ -104,8 +99,8 @@ class external_iterator_invalidation
 /// \name Member Types
 /// @{
 public:
-    typedef iteration_interruption          parent_class_type;
-    typedef external_iterator_invalidation  class_type;
+    typedef iteration_interruption                          parent_class_type;
+    typedef external_iterator_invalidation                  class_type;
 /// @}
 
 /// \name Construction
@@ -134,6 +129,7 @@ private:
 /// @}
 };
 
+
 /* /////////////////////////////////////////////////////////////////////////
  * namespace
  */
@@ -147,9 +143,9 @@ private:
  * inclusion control
  */
 
-#ifdef STLSOFT_CF_PRAGMA_ONCE_SUPPORT
+#ifdef STLSOFT_PPF_pragma_message_SUPPORT
 # pragma once
-#endif /* STLSOFT_CF_PRAGMA_ONCE_SUPPORT */
+#endif /* STLSOFT_PPF_pragma_message_SUPPORT */
 
 #endif /* !STLSOFT_INCL_STLSOFT_ERROR_HPP_EXTERNAL_ITERATOR_INVALIDATION */
 

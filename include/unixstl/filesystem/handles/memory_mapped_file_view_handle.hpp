@@ -5,11 +5,11 @@
  *          memory mapped file view handles.
  *
  * Created: 1st January 2017
- * Updated: 20th March 2025
+ * Updated: 14th November 2026
  *
  * Home:    http://stlsoft.org/
  *
- * Copyright (c) 2019-2025, Matthew Wilson and Synesis Information Systems
+ * Copyright (c) 2019-2026, Matthew Wilson and Synesis Information Systems
  * Copyright (c) 2017-2019, Matthew Wilson and Synesis Software
  * All rights reserved.
  *
@@ -54,8 +54,8 @@
 #ifndef STLSOFT_DOCUMENTATION_SKIP_SECTION
 # define UNIXSTL_VER_UNIXSTL_FILESYSTEM_HANDLES_HPP_MEMORY_MAPPED_FILE_VIEW_HANDLE_MAJOR    1
 # define UNIXSTL_VER_UNIXSTL_FILESYSTEM_HANDLES_HPP_MEMORY_MAPPED_FILE_VIEW_HANDLE_MINOR    0
-# define UNIXSTL_VER_UNIXSTL_FILESYSTEM_HANDLES_HPP_MEMORY_MAPPED_FILE_VIEW_HANDLE_REVISION 9
-# define UNIXSTL_VER_UNIXSTL_FILESYSTEM_HANDLES_HPP_MEMORY_MAPPED_FILE_VIEW_HANDLE_EDIT     19
+# define UNIXSTL_VER_UNIXSTL_FILESYSTEM_HANDLES_HPP_MEMORY_MAPPED_FILE_VIEW_HANDLE_REVISION 10
+# define UNIXSTL_VER_UNIXSTL_FILESYSTEM_HANDLES_HPP_MEMORY_MAPPED_FILE_VIEW_HANDLE_EDIT     22
 #endif /* !STLSOFT_DOCUMENTATION_SKIP_SECTION */
 
 
@@ -151,7 +151,7 @@ private:
 template <ss_typename_param_k R>
 struct memory_mapped_file_view_handle
 {
-public: // Member Types
+public: // types
     /// The handle type
     typedef memory_mapped_file_view_state_t                 handle_type;
     /// The reference count policy type
@@ -171,8 +171,7 @@ public: // Member Types
     typedef HRW_Handle_type                                 Handle;
     typedef HRW_Ref_type                                    Ref;
 
-public: // Construction
-
+public: // construction
     /// Creates an instance of the ref from the underlying state types.
     static Ref create(handle_type h)
     {
@@ -201,7 +200,7 @@ private:
 private:
     class_type& operator =(class_type const &);
 
-public: // Reference-counting Operations
+public: // refcounting
     /// Adds/increment the reference
     memory_mapped_file_view_handle* AddRef()
     {
@@ -223,7 +222,7 @@ public: // Reference-counting Operations
         }
     }
 
-public: // Member Variables
+public: // fields
     /// The handle value
     handle_type     handle;
 private:
@@ -282,9 +281,9 @@ get_memory_mapped_file_view_handle(
  * inclusion control
  */
 
-#ifdef STLSOFT_CF_PRAGMA_ONCE_SUPPORT
+#ifdef STLSOFT_PPF_pragma_message_SUPPORT
 # pragma once
-#endif /* STLSOFT_CF_PRAGMA_ONCE_SUPPORT */
+#endif /* STLSOFT_PPF_pragma_message_SUPPORT */
 
 #endif /* !UNIXSTL_INCL_UNIXSTL_FILESYSTEM_HANDLES_HPP_MEMORY_MAPPED_FILE_VIEW_HANDLE */
 

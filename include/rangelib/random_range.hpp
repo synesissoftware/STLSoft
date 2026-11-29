@@ -4,11 +4,11 @@
  * Purpose: Random number range class.
  *
  * Created: 31st May 2004
- * Updated: 20th March 2025
+ * Updated: 12th November 2026
  *
  * Home:    http://stlsoft.org/
  *
- * Copyright (c) 2019-2025, Matthew Wilson and Synesis Information Systems
+ * Copyright (c) 2019-2026, Matthew Wilson and Synesis Information Systems
  * Copyright (c) 2004-2019, Matthew Wilson and Synesis Software
  * All rights reserved.
  *
@@ -47,10 +47,10 @@
 #define RANGELIB_INCL_RANGELIB_HPP_RANDOM_RANGE
 
 #ifndef STLSOFT_DOCUMENTATION_SKIP_SECTION
-# define RANGELIB_VER_RANGELIB_HPP_RANDOM_RANGE_MAJOR      2
-# define RANGELIB_VER_RANGELIB_HPP_RANDOM_RANGE_MINOR      2
-# define RANGELIB_VER_RANGELIB_HPP_RANDOM_RANGE_REVISION   10
-# define RANGELIB_VER_RANGELIB_HPP_RANDOM_RANGE_EDIT       46
+# define RANGELIB_VER_RANGELIB_HPP_RANDOM_RANGE_MAJOR       2
+# define RANGELIB_VER_RANGELIB_HPP_RANDOM_RANGE_MINOR       2
+# define RANGELIB_VER_RANGELIB_HPP_RANDOM_RANGE_REVISION    11
+# define RANGELIB_VER_RANGELIB_HPP_RANDOM_RANGE_EDIT        48
 #endif /* !STLSOFT_DOCUMENTATION_SKIP_SECTION */
 
 
@@ -132,7 +132,7 @@ namespace rangelib_project
 class random_range
     : public notional_range_tag
 {
-/// \name Types
+/// \name Member Types
 /// @{
 public:
     typedef int                 value_type;
@@ -282,9 +282,9 @@ private:
  * inclusion control
  */
 
-#ifdef STLSOFT_CF_PRAGMA_ONCE_SUPPORT
+#ifdef STLSOFT_PPF_pragma_message_SUPPORT
 # pragma once
-#endif /* STLSOFT_CF_PRAGMA_ONCE_SUPPORT */
+#endif /* STLSOFT_PPF_pragma_message_SUPPORT */
 
 #endif /* !RANGELIB_INCL_RANGELIB_HPP_RANDOM_RANGE */
 

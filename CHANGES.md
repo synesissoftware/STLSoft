@@ -1,7 +1,7 @@
 # STLSoft - CHANGES <!-- omit in toc -->
 
 
-## 1.12.0-alpha3 - 15th November 2026
+## 1.12.0-alpha3 - 19th December 2026
 
 * additions:
   * **platformstl** — `platformstl/filesystem/path_classify_functions.h`: intersecting path-classify façade (portable kinds / flags / predicates; host-only inputs → `platformstl_C_PathType_Invalid`);
@@ -22,14 +22,61 @@
   * **winstl** — **1.13.0** (**_WINSTL_VER_1_13_0**), with **STLSoft 1.11.2**;
 
 
-## 1.12.0-alpha2 - 15th November 2026
+## 1.12.0-alpha2 - 15th December 2026
 
 
-## 1.12.0-alpha1 - 10th November 2026
+## 1.12.0-alpha1 - 13th December 2026
+
+
+## 1.11.9 - 3rd December 2026
+
+
+## 1.11.9 - 14th November 2026
+
+* behaviour:
+  * exception messages across **acestl**, **atlstl**, **comstl**, **inetstl**, **mfcstl**, **platformstl**, **rangelib**, **stlsoft**, **unixstl**, and **winstl** use the house forms: `"failed to <verb> <object>"` for runtime conditions, and a bare lowercase noun phrase (e.g. `"index out of range"`) for programmer errors. The `"Cannot …"` / `"Could not …"` / `"Failed to …"` and class-prefix qualifier forms are gone. Notable cases: **unixstl** mutex `"failed to set initialise PTHREADS mutex"` is now grammatical; **winstl** `process_module_sequence` (`"failed to enumerate process modules"`) is distinct from `pid_sequence` (`"failed to enumerate processes"`); **comstl** `variant_type_exception` no longer carries a fixed `"VARIANT type exception"` constructor message (it forwards the `HRESULT` and gains a reason-taking overload);
+* layout:
+  * wholesale canonicalisation of header-block indents, including the version-number lines;
+* documentation:
+  * **strategy/DOXYGEN_GROUPS.md** defines the Full Group Form (FGF) and Simplified Group Form (SGF) of member groups in aggregate types;
+  * **.dev/bin/convert-doxy-groups.rb** converts between FGF and SGF (`--to-sgf` / `--to-fgf`, with `expansive` and `line-preserving` modes) and validates SGF group names (`--validate`, with optional `--fix`), with `--allow-sgf-triple-exemptions` for unmapped labels written as `/// Title`, and is the **Doxyfile** `INPUT_FILTER` so that Doxygen processes FGF while the source is written in SGF;
+  * **.dev/config/doc/group-section-mappings.PSV** maps FGF titles to a canonical SGF name and any SGF aliases;
+  * the 1.10 Doxygen `\defgroup` catalogues are restored under **doc/src/** as `*.cxx` (**concepts**, **libraries**, **pages**, **patterns**, **principles**, **projects**, **publishing**). **Doxyfile** `FILE_PATTERNS` includes `*.cxx`. Library group ids are canonical (`group__library__FileSystem`, `group__library__Error`, `group__library__Exception`, `group__library__Iterator`, `group__library__Security`, `group__library__ToolHelp`). `\example` paths point at current **examples/** programs. An `UNC` alias keeps Windows long-path fragments from being read as commands. `\param` names match signatures;
+  * programmer-error exception types carry a Doxygen note distinguishing them from a valid runtime condition (`rangelib::empty_range_exception`, `comstl::variant_type_exception`, `winstl::invalid_calling_convention_exception`, and the `wait_failed_logic_exception` derivatives in **include/winstl/synch/exceptions.hpp**);
+  * aggregate-type documentation section labels are sentence case;
+  * **strategy/EXCEPTION_MESSAGES.md** surveys the messages, with links into the headers;
+* testing:
+  * **.dev/test/unit/test_convert_doxy_groups.rb** covers **convert-doxy-groups.rb**;
+* version:
+  * **_STLSOFT_VER** is **1.11.9** (**_STLSOFT_VER_1_11_9** = `0x010B09FF`); **test.unit.versions** asserts it. No subproject composite version changed;
+
+
+## 1.11.8 - 10th November 2026
+
+* refactoring:
+  * **include/stlsoft/api/internal/ctype.h** — shared ASCII case-fold helpers `stlsoft_C_strnicmp_fold_char_m_()` / `stlsoft_C_strnistrn_fold_char_m_()` and `stlsoft_C_strnicmp_fold_char_w_()` / `stlsoft_C_strnistrn_fold_char_w_()`; **include/stlsoft/string/c_string/strnicmp.h** and **include/stlsoft/string/c_string/strnistrn.h** call them;
+  * `#pragma once` is gated on `STLSOFT_PPF_pragma_once_SUPPORT` (the obsolete `STLSOFT_CF_PRAGMA_ONCE_SUPPORT` guard is gone);
+  * **include/stlsoft/api/internal/stdio.h** — `STLSOFT_API_INTERNAL_stdio_vsnprintf()` and `STLSOFT_API_INTERNAL_stdio_vsnwprintf()`, with `STLSOFT_vsnprintf_SUPPORT` / `STLSOFT_vsnwprintf_SUPPORT` (Visual C++ `_vsnprintf_s` / `_vsnwprintf_s` with `_TRUNCATE` from `_MSC_VER` 1400, otherwise `_vsnprintf` / `_vsnwprintf`; other compilers `vsnprintf`). **include/stlsoft/util/string/vsnprintf.h** calls those internal functions; the public **snprintf.h** / **vsnprintf.h** headers stay;
+* documentation:
+  * documentation tweak for `comstl_C_BSTR_compare()` and `BSTR_compare()`;
+* testing:
+  * **test.scratch.versions.format** uses **woad** colours, as **test.scratch.versions.iostreams** does;
+  * **test.unit.stlsoft.util.string.snprintf** and **test.unit.stlsoft.util.string.vsnprintf** (C and C++) cover truncation and the `vsnprintf` entry points;
+* compatibility:
+  * subproject root headers require **STLSoft** 1.11.8 (**ACESTL**, **ATLSTL**, **COMSTL**, **InetSTL**, **MFCSTL**, **PlatformSTL**, **RangeLib**, **UNIXSTL**, **WinSTL**, **WTLSTL**);
+* version:
+  * **_STLSOFT_VER** is **1.11.8** (**_STLSOFT_VER_1_11_8** = `0x010B08FF`); **test.unit.versions** asserts it. No subproject composite version changed;
 
 
 ## 1.11.7 - 8th November 2026
 
+* fixes and refactoring:
+  * path classification (defect fixes from **path-classify**; new functionality withheld for a later release):
+    * **WinSTL** — a complete UNC root without a trailing separator (e.g. `"\\\\server\share"`) now classifies as `UncRooted` (was `UncIncomplete`); `"\\?\"` / `"\\?\UNC\"` long-path prefixes hardened (non-UNC, non-drive forms classify as `Invalid`); the `"\\.\"` device namespace classifies as `Invalid`; UNC server/share parsing rewritten; invalid-character rules now applied to the UNC root;
+    * **STLSoft / UnixSTL / WinSTL** — Windows drive letters are recognised as ASCII `A`–`Z` / `a`–`z` only, replacing locale-dependent `isalpha()` / `iswalpha()`;
+    * **UnixSTL** — Windows invalid-character rules and backslash-as-separator now apply only under `_WIN32` (incl. **UNIXem**); on native UNIX, `\` is an ordinary name character and only NUL is invalid;
+    * **STLSoft** — path-classification results now populate `numDotsDirectoryParts` (exact `"."` / `".."` directory parts; entry excluded);
+    * documentation — coarse traits string predicates vs `path_classify` completeness documented (**unixstl/filesystem/filesystem_traits.hpp**, **unixstl/filesystem/path_classify_functions.h**);
 * boilerplate:
   * consistent descriptive namespace comment separators;
 * testing:
@@ -46,12 +93,6 @@
   * Test infrastructure scripts under **`test/scripts/`** (`scaffold_missing_tests.py`, `generate_*_tests.py`, `fix_failed_tests.py`, …);
   * **`test.unit.versions`** — aligned with **1.11.1-rc6** (**`_STLSOFT_VER_1_11_1_RC6`**);
   * new suites **test.unit.unixstl.filesystem.path_classify** and **test.unit.winstl.filesystem.path_classify**; R9/R10 cases added to both **`filesystem_traits`** unit suites;
-* path classification (defect fixes from **path-classify**; new functionality withheld for a later release):
-  * **WinSTL** — a complete UNC root without a trailing separator (e.g. `"\\\\server\share"`) now classifies as `UncRooted` (was `UncIncomplete`); `"\\?\"` / `"\\?\UNC\"` long-path prefixes hardened (non-UNC, non-drive forms classify as `Invalid`); the `"\\.\"` device namespace classifies as `Invalid`; UNC server/share parsing rewritten; invalid-character rules now applied to the UNC root;
-  * **STLSoft / UnixSTL / WinSTL** — Windows drive letters are recognised as ASCII `A`–`Z` / `a`–`z` only, replacing locale-dependent `isalpha()` / `iswalpha()`;
-  * **UnixSTL** — Windows invalid-character rules and backslash-as-separator now apply only under `_WIN32` (incl. **UNIXem**); on native UNIX, `\` is an ordinary name character and only NUL is invalid;
-  * **STLSoft** — path-classification results now populate `numDotsDirectoryParts` (exact `"."` / `".."` directory parts; entry excluded);
-  * documentation — coarse traits string predicates vs `path_classify` completeness documented (**unixstl/filesystem/filesystem_traits.hpp**, **unixstl/filesystem/path_classify_functions.h**);
 * version:
   * **_STLSOFT_VER** is **1.11.7** (**_STLSOFT_VER_1_11_7** = `0x010B07FF`); **test.unit.versions** asserts it. No subproject composite version changed;
 

@@ -4,7 +4,7 @@
  * Purpose: stopwatch class based on std::chrono::high_resolution_clock.
  *
  * Created: 17th March 2024
- * Updated: 15th October 2026
+ * Updated: 13th November 2026
  *
  * Home:    http://stlsoft.org/
  *
@@ -46,7 +46,7 @@
 /** \file stlsoft/diagnostics/std_chrono_hrc_stopwatch.hpp
  *
  * \brief [C++] Definition of the
- *  \link stlsoft::stopwatch stopwatch\endlink class
+ *  \link stlsoft::std_chrono_hrc_stopwatch std_chrono_hrc_stopwatch\endlink class
  *   (\ref group__library__Diagnostic "Diagnostic" Library).
  */
 
@@ -56,8 +56,8 @@
 #ifndef STLSOFT_DOCUMENTATION_SKIP_SECTION
 # define STLSOFT_VER_STLSOFT_DIAGNOSTICS_HPP_STD_CHRONO_HRC_STOPWATCH_MAJOR     1
 # define STLSOFT_VER_STLSOFT_DIAGNOSTICS_HPP_STD_CHRONO_HRC_STOPWATCH_MINOR     1
-# define STLSOFT_VER_STLSOFT_DIAGNOSTICS_HPP_STD_CHRONO_HRC_STOPWATCH_REVISION  1
-# define STLSOFT_VER_STLSOFT_DIAGNOSTICS_HPP_STD_CHRONO_HRC_STOPWATCH_EDIT      6
+# define STLSOFT_VER_STLSOFT_DIAGNOSTICS_HPP_STD_CHRONO_HRC_STOPWATCH_REVISION  3
+# define STLSOFT_VER_STLSOFT_DIAGNOSTICS_HPP_STD_CHRONO_HRC_STOPWATCH_EDIT      10
 #endif /* !STLSOFT_DOCUMENTATION_SKIP_SECTION */
 
 
@@ -123,7 +123,7 @@ public: // construction
     {}
 #endif /* !STLSOFT_DOCUMENTATION_SKIP_SECTION */
 
-public: // Operations
+public: // operations
     /// Starts measurement
     ///
     /// Begins the measurement period
@@ -209,7 +209,6 @@ private: // fields
     epoch_type      m_pause;
     /// Stores the (cumulate) pause time (in nanoseconds)
     interval_type   m_paused_ns;
-/// @}
 };
 
 /* /////////////////////////////////////////////////////////////////////////
@@ -457,9 +456,9 @@ std_chrono_hrc_stopwatch::stop_get_nanoseconds_and_restart()
  * inclusion control
  */
 
-#ifdef STLSOFT_CF_PRAGMA_ONCE_SUPPORT
+#ifdef STLSOFT_PPF_pragma_message_SUPPORT
 # pragma once
-#endif /* STLSOFT_CF_PRAGMA_ONCE_SUPPORT */
+#endif /* STLSOFT_PPF_pragma_message_SUPPORT */
 
 #endif /* !STLSOFT_INCL_STLSOFT_DIAGNOSTICS_HPP_STD_CHRONO_HRC_STOPWATCH */
 

@@ -4,11 +4,11 @@
  * Purpose: OOM Histogram utilities.
  *
  * Created: 14th May 2013
- * Updated: 20th March 2025
+ * Updated: 13th November 2026
  *
  * Home:    http://stlsoft.org/
  *
- * Copyright (c) 2019-2025, Matthew Wilson and Synesis Information Systems
+ * Copyright (c) 2019-2026, Matthew Wilson and Synesis Information Systems
  * Copyright (c) 2013-2019, Matthew Wilson and Synesis Software
  * All rights reserved.
  *
@@ -53,8 +53,8 @@
 #ifndef STLSOFT_DOCUMENTATION_SKIP_SECTION
 # define STLSOFT_VER_STLSOFT_DIAGNOSTICS_HPP_GRAM_UTILS_MAJOR       2
 # define STLSOFT_VER_STLSOFT_DIAGNOSTICS_HPP_GRAM_UTILS_MINOR       0
-# define STLSOFT_VER_STLSOFT_DIAGNOSTICS_HPP_GRAM_UTILS_REVISION    1
-# define STLSOFT_VER_STLSOFT_DIAGNOSTICS_HPP_GRAM_UTILS_EDIT        18
+# define STLSOFT_VER_STLSOFT_DIAGNOSTICS_HPP_GRAM_UTILS_REVISION    3
+# define STLSOFT_VER_STLSOFT_DIAGNOSTICS_HPP_GRAM_UTILS_EDIT        20
 #endif /* !STLSOFT_DOCUMENTATION_SKIP_SECTION */
 
 
@@ -240,6 +240,7 @@ gram_doom_to_char(
  * \param cch_range The number of characters represented by \c range;
  * \param range The range of characters to represent orders-of-magnitude 0,
  *  1, 2, ..., for example "abcd" representing 1s, 10s, 100s, 1000s
+ * \param ar Pointer to a 12-character array that receives the strip
  *
  * \see stlsoft::doomgram
  */
@@ -306,9 +307,9 @@ gram_to_strip(
  * inclusion control
  */
 
-#ifdef STLSOFT_CF_PRAGMA_ONCE_SUPPORT
+#ifdef STLSOFT_PPF_pragma_message_SUPPORT
 # pragma once
-#endif /* STLSOFT_CF_PRAGMA_ONCE_SUPPORT */
+#endif /* STLSOFT_PPF_pragma_message_SUPPORT */
 
 #endif /* !STLSOFT_INCL_STLSOFT_DIAGNOSTICS_HPP_GRAM_UTILS */
 

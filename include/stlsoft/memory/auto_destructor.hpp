@@ -5,11 +5,11 @@
  *          classes.
  *
  * Created: 1st November 1994
- * Updated: 20th March 2025
+ * Updated: 12th November 2026
  *
  * Home:    http://stlsoft.org/
  *
- * Copyright (c) 2019-2025, Matthew Wilson and Synesis Information Systems
+ * Copyright (c) 2019-2026, Matthew Wilson and Synesis Information Systems
  * Copyright (c) 1994-2019, Matthew Wilson and Synesis Software
  * All rights reserved.
  *
@@ -55,8 +55,8 @@
 #ifndef STLSOFT_DOCUMENTATION_SKIP_SECTION
 # define STLSOFT_VER_STLSOFT_MEMORY_HPP_AUTO_DESTRUCTOR_MAJOR       5
 # define STLSOFT_VER_STLSOFT_MEMORY_HPP_AUTO_DESTRUCTOR_MINOR       3
-# define STLSOFT_VER_STLSOFT_MEMORY_HPP_AUTO_DESTRUCTOR_REVISION    1
-# define STLSOFT_VER_STLSOFT_MEMORY_HPP_AUTO_DESTRUCTOR_EDIT        95
+# define STLSOFT_VER_STLSOFT_MEMORY_HPP_AUTO_DESTRUCTOR_REVISION    2
+# define STLSOFT_VER_STLSOFT_MEMORY_HPP_AUTO_DESTRUCTOR_EDIT        97
 #endif /* !STLSOFT_DOCUMENTATION_SKIP_SECTION */
 
 
@@ -201,7 +201,7 @@ struct move_proxy
 template <ss_typename_param_k T>
 class auto_destructor
 {
-/// \name Types
+/// \name Member Types
 /// @{
 public:
     /// The value type
@@ -286,7 +286,7 @@ public:
     }
 /// @}
 
-/// \name Members
+/// \name Fields
 /// @{
 private:
     value_type* m_value;
@@ -318,7 +318,7 @@ private:
 template <ss_typename_param_k T>
 class auto_array_destructor
 {
-/// \name Types
+/// \name Member Types
 /// @{
 public:
     /// The value type
@@ -431,7 +431,7 @@ public:
     }
 /// @}
 
-/// \name Members
+/// \name Fields
 /// @{
 private:
     value_type* m_value;
@@ -452,7 +452,7 @@ private:
 template <ss_typename_param_k T>
 class return_value_destructor
 {
-/// \name Types
+/// \name Member Types
 /// @{
 public:
     /// The value type
@@ -533,7 +533,7 @@ private:
     }
 /// @}
 
-/// \name Members
+/// \name Fields
 /// @{
 private:
     value_type* m_value;
@@ -553,7 +553,7 @@ private:
 template <ss_typename_param_k T>
 class return_value_array_destructor
 {
-/// \name Types
+/// \name Member Types
 /// @{
 public:
     /// The value type
@@ -636,7 +636,7 @@ private:
     }
 /// @}
 
-/// \name Members
+/// \name Fields
 /// @{
 private:
     value_type* m_value;
@@ -716,9 +716,9 @@ get_ptr(return_value_array_destructor<T> const& ad) STLSOFT_NOEXCEPT
  * inclusion control
  */
 
-#ifdef STLSOFT_CF_PRAGMA_ONCE_SUPPORT
+#ifdef STLSOFT_PPF_pragma_message_SUPPORT
 # pragma once
-#endif /* STLSOFT_CF_PRAGMA_ONCE_SUPPORT */
+#endif /* STLSOFT_PPF_pragma_message_SUPPORT */
 
 #endif /* !STLSOFT_INCL_STLSOFT_MEMORY_HPP_AUTO_DESTRUCTOR */
 

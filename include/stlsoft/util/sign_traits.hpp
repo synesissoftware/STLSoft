@@ -1,12 +1,12 @@
 /* /////////////////////////////////////////////////////////////////////////
- * File:        stlsoft/util/sign_traits.hpp
+ * File:    stlsoft/util/sign_traits.hpp
  *
- * Purpose:     sign_traits classes.
+ * Purpose: sign_traits classes.
  *
- * Created:     16th January 2002
- * Updated:     29th July 2026
+ * Created: 16th January 2002
+ * Updated: 11th November 2026
  *
- * Home:        http://stlsoft.org/
+ * Home:    http://stlsoft.org/
  *
  * Copyright (c) 2019-2026, Matthew Wilson and Synesis Information Systems
  * Copyright (c) 2002-2019, Matthew Wilson and Synesis Software
@@ -51,10 +51,10 @@
 #define STLSOFT_INCL_STLSOFT_UTIL_HPP_SIGN_TRAITS
 
 #ifndef STLSOFT_DOCUMENTATION_SKIP_SECTION
-# define STLSOFT_VER_STLSOFT_UTIL_HPP_SIGN_TRAITS_MAJOR      4
-# define STLSOFT_VER_STLSOFT_UTIL_HPP_SIGN_TRAITS_MINOR      1
-# define STLSOFT_VER_STLSOFT_UTIL_HPP_SIGN_TRAITS_REVISION   7
-# define STLSOFT_VER_STLSOFT_UTIL_HPP_SIGN_TRAITS_EDIT       62
+# define STLSOFT_VER_STLSOFT_UTIL_HPP_SIGN_TRAITS_MAJOR     4
+# define STLSOFT_VER_STLSOFT_UTIL_HPP_SIGN_TRAITS_MINOR     1
+# define STLSOFT_VER_STLSOFT_UTIL_HPP_SIGN_TRAITS_REVISION  8
+# define STLSOFT_VER_STLSOFT_UTIL_HPP_SIGN_TRAITS_EDIT      65
 #endif /* !STLSOFT_DOCUMENTATION_SKIP_SECTION */
 
 
@@ -370,9 +370,9 @@ struct sign_traits<unsigned long>
  * inclusion control
  */
 
-#ifdef STLSOFT_CF_PRAGMA_ONCE_SUPPORT
+#ifdef STLSOFT_PPF_pragma_message_SUPPORT
 # pragma once
-#endif /* STLSOFT_CF_PRAGMA_ONCE_SUPPORT */
+#endif /* STLSOFT_PPF_pragma_message_SUPPORT */
 
 #endif /* !STLSOFT_INCL_STLSOFT_UTIL_HPP_SIGN_TRAITS */
 
