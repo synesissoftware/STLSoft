@@ -1,13 +1,13 @@
 /* /////////////////////////////////////////////////////////////////////////
- * File:        winstl/system/system_version.hpp
+ * File:    winstl/system/system_version.hpp
  *
- * Purpose:     Contains the system_version class, which provides
- *              information about the host system version.
+ * Purpose: Contains the system_version class, which provides
+ *          information about the host system version.
  *
- * Created:     10th February 2002
- * Updated:     29th July 2026
+ * Created: 10th February 2002
+ * Updated: 12th November 2026
  *
- * Home:        http://stlsoft.org/
+ * Home:    http://stlsoft.org/
  *
  * Copyright (c) 2019-2026, Matthew Wilson and Synesis Information Systems
  * Copyright (c) 2002-2019, Matthew Wilson and Synesis Software
@@ -55,8 +55,8 @@
 #ifndef STLSOFT_DOCUMENTATION_SKIP_SECTION
 # define WINSTL_VER_WINSTL_SYSTEM_HPP_SYSTEM_VERSION_MAJOR      4
 # define WINSTL_VER_WINSTL_SYSTEM_HPP_SYSTEM_VERSION_MINOR      0
-# define WINSTL_VER_WINSTL_SYSTEM_HPP_SYSTEM_VERSION_REVISION   12
-# define WINSTL_VER_WINSTL_SYSTEM_HPP_SYSTEM_VERSION_EDIT       77
+# define WINSTL_VER_WINSTL_SYSTEM_HPP_SYSTEM_VERSION_REVISION   13
+# define WINSTL_VER_WINSTL_SYSTEM_HPP_SYSTEM_VERSION_EDIT       79
 #endif /* !STLSOFT_DOCUMENTATION_SKIP_SECTION */
 
 
@@ -111,11 +111,11 @@ namespace winstl_project
  */
 class system_version
 {
-public: // Member Types
+public: // types
     /// This type
     typedef system_version class_type;
 
-public: // Accessors
+public: // accessors
 
 public: // Accessors:Operating System Type
 
@@ -140,7 +140,7 @@ public: // Accessors:Operating System Version
     /// Returns the operating system build number
     static ws_uint32_t build_number();
 
-public: // Accessors
+public: // accessors
     /// Provides a non-mutable (const) reference to the \c OSVERSIONINFO instance
     static OSVERSIONINFO const& get_versioninfo();
 
@@ -277,9 +277,9 @@ system_version::get_versioninfo()
  * inclusion control
  */
 
-#ifdef STLSOFT_CF_PRAGMA_ONCE_SUPPORT
+#ifdef STLSOFT_PPF_pragma_message_SUPPORT
 # pragma once
-#endif /* STLSOFT_CF_PRAGMA_ONCE_SUPPORT */
+#endif /* STLSOFT_PPF_pragma_message_SUPPORT */
 
 #endif /* !WINSTL_INCL_WINSTL_SYSTEM_HPP_SYSTEM_VERSION */
 

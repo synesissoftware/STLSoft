@@ -4,11 +4,11 @@
  * Purpose: Initialiser classes for the STLSoft libraries.
  *
  * Created: 17th February 1997
- * Updated: 21st March 2025
+ * Updated: 12th November 2026
  *
  * Home:    http://stlsoft.org/
  *
- * Copyright (c) 2019-2025, Matthew Wilson and Synesis Information Systems
+ * Copyright (c) 2019-2026, Matthew Wilson and Synesis Information Systems
  * Copyright (c) 1997-2019, Matthew Wilson and Synesis Software
  * All rights reserved.
  *
@@ -55,8 +55,8 @@
 #ifndef STLSOFT_DOCUMENTATION_SKIP_SECTION
 # define STLSOFT_VER_STLSOFT_UTIL_HPP_STATIC_INITIALISERS_MAJOR     4
 # define STLSOFT_VER_STLSOFT_UTIL_HPP_STATIC_INITIALISERS_MINOR     0
-# define STLSOFT_VER_STLSOFT_UTIL_HPP_STATIC_INITIALISERS_REVISION  8
-# define STLSOFT_VER_STLSOFT_UTIL_HPP_STATIC_INITIALISERS_EDIT      233
+# define STLSOFT_VER_STLSOFT_UTIL_HPP_STATIC_INITIALISERS_REVISION  9
+# define STLSOFT_VER_STLSOFT_UTIL_HPP_STATIC_INITIALISERS_EDIT      235
 #endif /* !STLSOFT_DOCUMENTATION_SKIP_SECTION */
 
 
@@ -117,7 +117,7 @@ class static_initialiser
 public:
     typedef static_initialiser                              class_type;
 
-/// \name Constructors
+/// \name Construction
 /// @{
 public:
 #ifdef STLSOFT_CF_MEMBER_TEMPLATE_CTOR_SUPPORT
@@ -166,7 +166,7 @@ class api_constructor
 public: // types
     typedef api_constructor                                 class_type;
 
-/// \name Constructors
+/// \name Construction
 /// @{
 public:
     api_constructor(void (*pfnInit)(), void (*pfnUninit)())
@@ -189,7 +189,7 @@ private:
     void operator =(class_type const&) STLSOFT_COPY_ASSIGNMENT_PROSCRIBED;
 /// @}
 
-/// \name Members
+/// \name Fields
 /// @{
 private:
     void (*m_pfnUninit)(void);
@@ -222,18 +222,16 @@ template <ss_typename_param_k T>
 class class_constructor
     : protected api_constructor
 {
-public: // types
-    typedef class_constructor                               class_type;
-
-/// \name Member types
+/// \name Member Types
 /// @{
 public:
+    typedef class_constructor                               class_type;
+
     typedef void (*class_init_fn_t)();
     typedef void (*class_uninit_fn_t)();
-
 /// @}
 
-/// \name Constructors
+/// \name Construction
 /// @{
 public:
     ss_explicit_k class_constructor()
@@ -281,9 +279,9 @@ private:
  * inclusion control
  */
 
-#ifdef STLSOFT_CF_PRAGMA_ONCE_SUPPORT
+#ifdef STLSOFT_PPF_pragma_message_SUPPORT
 # pragma once
-#endif /* STLSOFT_CF_PRAGMA_ONCE_SUPPORT */
+#endif /* STLSOFT_PPF_pragma_message_SUPPORT */
 
 #endif /* !STLSOFT_INCL_STLSOFT_UTIL_HPP_STATIC_INITIALISERS */
 

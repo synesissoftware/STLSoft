@@ -4,7 +4,7 @@
  * Purpose: Clipboard scoping and facade class.
  *
  * Created: 26th May 2005
- * Updated: 20th March 2025
+ * Updated: 13th November 2026
  *
  * Thanks:  To Martin Moene for reporting the problem with the data type in
  *          set_data_or_deallocate_and_throw_(), and for calling for
@@ -12,7 +12,7 @@
  *
  * Home:    http://stlsoft.org/
  *
- * Copyright (c) 2019-2025, Matthew Wilson and Synesis Information Systems
+ * Copyright (c) 2019-2026, Matthew Wilson and Synesis Information Systems
  * Copyright (c) 2005-2019, Matthew Wilson and Synesis Software
  * All rights reserved.
  *
@@ -56,9 +56,9 @@
 
 #ifndef STLSOFT_DOCUMENTATION_SKIP_SECTION
 # define WINSTL_VER_WINSTL_CLIPBOARD_HPP_CLIPBOARD_SCOPE_MAJOR      2
-# define WINSTL_VER_WINSTL_CLIPBOARD_HPP_CLIPBOARD_SCOPE_MINOR      1
-# define WINSTL_VER_WINSTL_CLIPBOARD_HPP_CLIPBOARD_SCOPE_REVISION   4
-# define WINSTL_VER_WINSTL_CLIPBOARD_HPP_CLIPBOARD_SCOPE_EDIT       60
+# define WINSTL_VER_WINSTL_CLIPBOARD_HPP_CLIPBOARD_SCOPE_MINOR      2
+# define WINSTL_VER_WINSTL_CLIPBOARD_HPP_CLIPBOARD_SCOPE_REVISION   1
+# define WINSTL_VER_WINSTL_CLIPBOARD_HPP_CLIPBOARD_SCOPE_EDIT       63
 #endif /* !STLSOFT_DOCUMENTATION_SKIP_SECTION */
 
 
@@ -202,7 +202,7 @@ class clipboard_scope
     : private global_allocator<void>
 #endif /* compiler */
 {
-/// \name Types
+/// \name Member Types
 /// @{
 private:
     typedef global_allocator<void>  parent_class_type;
@@ -338,7 +338,7 @@ public:
 #endif
 /// @}
 
-/// \name Members
+/// \name Fields
 /// @{
 private:
     template<
@@ -378,7 +378,7 @@ private:
     }
 /// @}
 
-/// \name Members
+/// \name Fields
 /// @{
 private:
     clipboard_scope(class_type const&);
@@ -400,7 +400,7 @@ inline clipboard_scope::clipboard_scope(HWND hwndOwner /* = NULL */) stlsoft_thr
 {
     if (!::OpenClipboard(hwndOwner))
     {
-        STLSOFT_THROW_X(clipboard_scope_exception("Cannot open clipboard", WINSTL_API_EXTERNAL_ErrorHandling_GetLastError()));
+        STLSOFT_THROW_X(clipboard_scope_exception("failed to open clipboard", WINSTL_API_EXTERNAL_ErrorHandling_GetLastError()));
     }
 }
 
@@ -420,7 +420,7 @@ inline void clipboard_scope::clear() stlsoft_throw_1(clipboard_scope_exception)
 {
     if (!::EmptyClipboard())
     {
-        STLSOFT_THROW_X(clipboard_scope_exception("Cannot empty clipboard", WINSTL_API_EXTERNAL_ErrorHandling_GetLastError()));
+        STLSOFT_THROW_X(clipboard_scope_exception("failed to empty clipboard", WINSTL_API_EXTERNAL_ErrorHandling_GetLastError()));
     }
 }
 
@@ -431,7 +431,7 @@ inline HWND clipboard_scope::owner() const
     if (NULL == hwnd &&
         ERROR_SUCCESS != WINSTL_API_EXTERNAL_ErrorHandling_GetLastError())
     {
-        STLSOFT_THROW_X(clipboard_scope_exception("Cannot get clipboard owner", WINSTL_API_EXTERNAL_ErrorHandling_GetLastError()));
+        STLSOFT_THROW_X(clipboard_scope_exception("failed to get clipboard owner", WINSTL_API_EXTERNAL_ErrorHandling_GetLastError()));
     }
 
     return hwnd;
@@ -446,7 +446,7 @@ inline void clipboard_scope::set_data(UINT fmt, HANDLE hData) stlsoft_throw_1(cl
 {
     if (NULL == ::SetClipboardData(fmt, hData))
     {
-        STLSOFT_THROW_X(clipboard_scope_exception("Cannot set clipboard data", WINSTL_API_EXTERNAL_ErrorHandling_GetLastError()));
+        STLSOFT_THROW_X(clipboard_scope_exception("failed to set clipboard data", WINSTL_API_EXTERNAL_ErrorHandling_GetLastError()));
     }
 }
 
@@ -547,7 +547,7 @@ inline HANDLE clipboard_scope::get_data(UINT fmt) const stlsoft_throw_1(clipboar
     if (NULL == hData &&
         ERROR_SUCCESS != WINSTL_API_EXTERNAL_ErrorHandling_GetLastError())
     {
-        STLSOFT_THROW_X(clipboard_scope_exception("Cannot get clipboard data", WINSTL_API_EXTERNAL_ErrorHandling_GetLastError()));
+        STLSOFT_THROW_X(clipboard_scope_exception("failed to get clipboard data", WINSTL_API_EXTERNAL_ErrorHandling_GetLastError()));
     }
 
     return hData;
@@ -628,9 +628,9 @@ inline void clipboard_scope::get_data(HPALETTE& hPal) const stlsoft_throw_1(clip
  * inclusion control
  */
 
-#ifdef STLSOFT_CF_PRAGMA_ONCE_SUPPORT
+#ifdef STLSOFT_PPF_pragma_message_SUPPORT
 # pragma once
-#endif /* STLSOFT_CF_PRAGMA_ONCE_SUPPORT */
+#endif /* STLSOFT_PPF_pragma_message_SUPPORT */
 
 #endif /* !WINSTL_INCL_WINSTL_CLIPBOARD_HPP_CLIPBOARD_SCOPE */
 

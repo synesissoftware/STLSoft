@@ -5,14 +5,14 @@
  *          types; special implementation for Borland.
  *
  * Created: 1st November 1994
- * Updated: 20th March 2025
+ * Updated: 12th November 2026
  *
  * Thanks:  Maciej Kaniewski, for requesting Borland compatibility (in order
  *          to use FastFormat and Pantheios)
  *
  * Home:    http://stlsoft.org/
  *
- * Copyright (c) 2019-2025, Matthew Wilson and Synesis Information Systems
+ * Copyright (c) 2019-2026, Matthew Wilson and Synesis Information Systems
  * Copyright (c) 1994-2019, Matthew Wilson and Synesis Software
  * All rights reserved.
  *
@@ -60,8 +60,8 @@
 #ifndef STLSOFT_DOCUMENTATION_SKIP_SECTION
 # define STLSOFT_VER_STLSOFT_SMARTPTR_SCOPED_HANDLE_HPP_SCOPED_HANDLE_BORLAND_MAJOR     6
 # define STLSOFT_VER_STLSOFT_SMARTPTR_SCOPED_HANDLE_HPP_SCOPED_HANDLE_BORLAND_MINOR     3
-# define STLSOFT_VER_STLSOFT_SMARTPTR_SCOPED_HANDLE_HPP_SCOPED_HANDLE_BORLAND_REVISION  3
-# define STLSOFT_VER_STLSOFT_SMARTPTR_SCOPED_HANDLE_HPP_SCOPED_HANDLE_BORLAND_EDIT      691
+# define STLSOFT_VER_STLSOFT_SMARTPTR_SCOPED_HANDLE_HPP_SCOPED_HANDLE_BORLAND_REVISION  4
+# define STLSOFT_VER_STLSOFT_SMARTPTR_SCOPED_HANDLE_HPP_SCOPED_HANDLE_BORLAND_EDIT      693
 #endif /* !STLSOFT_DOCUMENTATION_SKIP_SECTION */
 
 
@@ -1074,14 +1074,15 @@ struct scoped_handle_borland_impl_
 template <ss_typename_param_k H>
 class scoped_handle
 {
-public:
+public: // types
     typedef H                                               resource_type;
     typedef H                                               handle_type;
     typedef scoped_handle<H>                                class_type;
 private:
     typedef scoped_handle_borland_impl_::function_type<H>   function_type;
 
-public: // NOTE: These constants have to be public for the Borland compiler
+public: // constants
+    // NOTE: These constants have to be public for the Borland compiler
     enum
     {
             cdecl_function_type_v_size  =   sizeof(scoped_handle_borland_impl_::cdecl_function_type_v<H>)
@@ -1458,9 +1459,9 @@ is_null(
  * inclusion control
  */
 
-#ifdef STLSOFT_CF_PRAGMA_ONCE_SUPPORT
+#ifdef STLSOFT_PPF_pragma_message_SUPPORT
 # pragma once
-#endif /* STLSOFT_CF_PRAGMA_ONCE_SUPPORT */
+#endif /* STLSOFT_PPF_pragma_message_SUPPORT */
 
 /* ////////////////////////////////////////////////////////////////////// */
 

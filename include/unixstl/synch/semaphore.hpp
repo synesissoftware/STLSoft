@@ -4,11 +4,11 @@
  * Purpose: Semaphore class, based on POSIX semaphore object.
  *
  * Created: 30th May 2006
- * Updated: 20th March 2025
+ * Updated: 13th November 2026
  *
  * Home:    http://stlsoft.org/
  *
- * Copyright (c) 2019-2025, Matthew Wilson and Synesis Information Systems
+ * Copyright (c) 2019-2026, Matthew Wilson and Synesis Information Systems
  * Copyright (c) 2006-2019, Matthew Wilson and Synesis Software
  * All rights reserved.
  *
@@ -52,9 +52,9 @@
 
 #ifndef STLSOFT_DOCUMENTATION_SKIP_SECTION
 # define UNIXSTL_VER_UNIXSTL_SYNCH_HPP_SEMAPHORE_MAJOR      1
-# define UNIXSTL_VER_UNIXSTL_SYNCH_HPP_SEMAPHORE_MINOR      3
-# define UNIXSTL_VER_UNIXSTL_SYNCH_HPP_SEMAPHORE_REVISION   4
-# define UNIXSTL_VER_UNIXSTL_SYNCH_HPP_SEMAPHORE_EDIT       47
+# define UNIXSTL_VER_UNIXSTL_SYNCH_HPP_SEMAPHORE_MINOR      4
+# define UNIXSTL_VER_UNIXSTL_SYNCH_HPP_SEMAPHORE_REVISION   1
+# define UNIXSTL_VER_UNIXSTL_SYNCH_HPP_SEMAPHORE_EDIT       50
 #endif /* !STLSOFT_DOCUMENTATION_SKIP_SECTION */
 
 
@@ -138,7 +138,7 @@ class semaphore
                                             >
     , public STLSOFT_NS_QUAL(synchronisable_object_tag)
 {
-/// \name Types
+/// \name Member Types
 /// @{
 public:
     /// This type
@@ -218,7 +218,7 @@ public:
 #ifdef STLSOFT_CF_EXCEPTION_SUPPORT
             int const e = errno;
 
-            STLSOFT_THROW_X(synchronisation_exception("semaphore wait failed", e));
+            STLSOFT_THROW_X(synchronisation_exception("failed to wait for semaphore", e));
 #endif /* STLSOFT_CF_EXCEPTION_SUPPORT */
         }
     }
@@ -236,7 +236,7 @@ public:
             if (EAGAIN != e)
             {
 #ifdef STLSOFT_CF_EXCEPTION_SUPPORT
-                STLSOFT_THROW_X(synchronisation_exception("semaphore wait failed", e));
+                STLSOFT_THROW_X(synchronisation_exception("failed to wait for semaphore", e));
 #endif /* STLSOFT_CF_EXCEPTION_SUPPORT */
             }
 
@@ -258,7 +258,7 @@ public:
 #ifdef STLSOFT_CF_EXCEPTION_SUPPORT
             int const e = errno;
 
-            STLSOFT_THROW_X(synchronisation_exception("semaphore release failed", e));
+            STLSOFT_THROW_X(synchronisation_exception("failed to release semaphore", e));
 #endif /* STLSOFT_CF_EXCEPTION_SUPPORT */
         }
     }
@@ -415,9 +415,9 @@ public:
  * inclusion control
  */
 
-#ifdef STLSOFT_CF_PRAGMA_ONCE_SUPPORT
+#ifdef STLSOFT_PPF_pragma_message_SUPPORT
 # pragma once
-#endif /* STLSOFT_CF_PRAGMA_ONCE_SUPPORT */
+#endif /* STLSOFT_PPF_pragma_message_SUPPORT */
 
 #endif /* !UNIXSTL_INCL_UNIXSTL_SYNCH_HPP_SEMAPHORE */
 

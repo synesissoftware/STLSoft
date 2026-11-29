@@ -1,13 +1,13 @@
 /* /////////////////////////////////////////////////////////////////////////
- * File:        winstl/system/home_directory.hpp
+ * File:    winstl/system/home_directory.hpp
  *
- * Purpose:     Simple class that gets, and makes accessible, the user's
- *              home directory.
+ * Purpose: Simple class that gets, and makes accessible, the user's
+ *          home directory.
  *
- * Created:     29th January 2013
- * Updated:     29th July 2026
+ * Created: 29th January 2013
+ * Updated: 11th November 2026
  *
- * Home:        http://stlsoft.org/
+ * Home:    http://stlsoft.org/
  *
  * Copyright (c) 2019-2026, Matthew Wilson and Synesis Information Systems
  * Copyright (c) 2013-2019, Matthew Wilson and Synesis Software
@@ -55,8 +55,8 @@
 #ifndef STLSOFT_DOCUMENTATION_SKIP_SECTION
 # define WINSTL_VER_WINSTL_SYSTEM_HPP_HOME_DIRECTORY_MAJOR      1
 # define WINSTL_VER_WINSTL_SYSTEM_HPP_HOME_DIRECTORY_MINOR      1
-# define WINSTL_VER_WINSTL_SYSTEM_HPP_HOME_DIRECTORY_REVISION   1
-# define WINSTL_VER_WINSTL_SYSTEM_HPP_HOME_DIRECTORY_EDIT       15
+# define WINSTL_VER_WINSTL_SYSTEM_HPP_HOME_DIRECTORY_REVISION   2
+# define WINSTL_VER_WINSTL_SYSTEM_HPP_HOME_DIRECTORY_EDIT       17
 #endif /* !STLSOFT_DOCUMENTATION_SKIP_SECTION */
 
 
@@ -224,9 +224,9 @@ typedef STLSOFT_NS_QUAL(special_string_instance_0)<
  * inclusion control
  */
 
-#ifdef STLSOFT_CF_PRAGMA_ONCE_SUPPORT
+#ifdef STLSOFT_PPF_pragma_message_SUPPORT
 # pragma once
-#endif /* STLSOFT_CF_PRAGMA_ONCE_SUPPORT */
+#endif /* STLSOFT_PPF_pragma_message_SUPPORT */
 
 #endif /* !WINSTL_INCL_WINSTL_SYSTEM_HPP_HOME_DIRECTORY */
 

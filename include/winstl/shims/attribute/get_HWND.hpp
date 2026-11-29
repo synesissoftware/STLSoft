@@ -1,12 +1,12 @@
 /* /////////////////////////////////////////////////////////////////////////
- * File:        winstl/shims/attribute/get_HWND.hpp
+ * File:    winstl/shims/attribute/get_HWND.hpp
  *
- * Purpose:     Contains access shims for windows.
+ * Purpose: Contains access shims for windows.
  *
- * Created:     7th October 2002
- * Updated:     29th July 2026
+ * Created: 7th October 2002
+ * Updated: 11th November 2026
  *
- * Home:        http://stlsoft.org/
+ * Home:    http://stlsoft.org/
  *
  * Copyright (c) 2019-2026, Matthew Wilson and Synesis Information Systems
  * Copyright (c) 2002-2019, Matthew Wilson and Synesis Software
@@ -52,10 +52,10 @@
 #define WINSTL_INCL_SHIMS_ATTRIBUTE_HPP_GET_HWND
 
 #ifndef STLSOFT_DOCUMENTATION_SKIP_SECTION
-# define WINSTL_VER_SHIMS_ATTRIBUTE_HPP_GET_HWND_MAJOR     4
-# define WINSTL_VER_SHIMS_ATTRIBUTE_HPP_GET_HWND_MINOR     1
-# define WINSTL_VER_SHIMS_ATTRIBUTE_HPP_GET_HWND_REVISION  5
-# define WINSTL_VER_SHIMS_ATTRIBUTE_HPP_GET_HWND_EDIT      61
+# define WINSTL_VER_SHIMS_ATTRIBUTE_HPP_GET_HWND_MAJOR      4
+# define WINSTL_VER_SHIMS_ATTRIBUTE_HPP_GET_HWND_MINOR      1
+# define WINSTL_VER_SHIMS_ATTRIBUTE_HPP_GET_HWND_REVISION   6
+# define WINSTL_VER_SHIMS_ATTRIBUTE_HPP_GET_HWND_EDIT       64
 #endif /* !STLSOFT_DOCUMENTATION_SKIP_SECTION */
 
 
@@ -146,9 +146,9 @@ inline HWND get_hwnd(W const& h)
  * inclusion control
  */
 
-#ifdef STLSOFT_CF_PRAGMA_ONCE_SUPPORT
+#ifdef STLSOFT_PPF_pragma_message_SUPPORT
 # pragma once
-#endif /* STLSOFT_CF_PRAGMA_ONCE_SUPPORT */
+#endif /* STLSOFT_PPF_pragma_message_SUPPORT */
 
 #endif /* !WINSTL_INCL_SHIMS_ATTRIBUTE_HPP_GET_HWND */
 

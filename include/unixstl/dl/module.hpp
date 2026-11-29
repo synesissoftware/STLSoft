@@ -4,11 +4,11 @@
  * Purpose: Contains the module class.
  *
  * Created: 30th October 1997
- * Updated: 20th March 2025
+ * Updated: 13th November 2026
  *
  * Home:    http://stlsoft.org/
  *
- * Copyright (c) 2019-2025, Matthew Wilson and Synesis Information Systems
+ * Copyright (c) 2019-2026, Matthew Wilson and Synesis Information Systems
  * Copyright (c) 1997-2019, Matthew Wilson and Synesis Software
  * All rights reserved.
  *
@@ -52,9 +52,9 @@
 
 #ifndef STLSOFT_DOCUMENTATION_SKIP_SECTION
 # define UNIXSTL_VER_UNIXSTL_DL_HPP_MODULE_MAJOR    7
-# define UNIXSTL_VER_UNIXSTL_DL_HPP_MODULE_MINOR    0
+# define UNIXSTL_VER_UNIXSTL_DL_HPP_MODULE_MINOR    1
 # define UNIXSTL_VER_UNIXSTL_DL_HPP_MODULE_REVISION 1
-# define UNIXSTL_VER_UNIXSTL_DL_HPP_MODULE_EDIT     244
+# define UNIXSTL_VER_UNIXSTL_DL_HPP_MODULE_EDIT     247
 #endif /* !STLSOFT_DOCUMENTATION_SKIP_SECTION */
 
 
@@ -216,7 +216,7 @@ private:
     void operator =(class_type const&) STLSOFT_COPY_ASSIGNMENT_PROSCRIBED;
 /// @}
 
-/// \name Static operations
+/// \name Static Operations
 /// @{
 public:
     /// Loads the named module, returning its handle, which the
@@ -286,7 +286,7 @@ public:
     module_handle_type detach();
 /// @}
 
-/// \name Lookup Operations
+/// \name Lookup
 /// @{
 public:
     /// Looks up the named symbol.
@@ -331,17 +331,17 @@ private:
 # if 0
 # elif defined(UNIXSTL_OS_IS_MACOSX)
 
-            STLSOFT_THROW_X(unixstl_exception("Cannot load module", errno));
+            STLSOFT_THROW_X(unixstl_exception("failed to load module", errno));
 # else
 
-            STLSOFT_THROW_X(unixstl_exception("Cannot load module", ::dlerror()));
+            STLSOFT_THROW_X(unixstl_exception("failed to load module", ::dlerror()));
 # endif
 #endif /* STLSOFT_CF_EXCEPTION_SUPPORT */
         }
     }
 /// @}
 
-/// \name Member Variables
+/// \name Fields
 /// @{
 private:
     module_handle_type  m_hmodule;
@@ -512,9 +512,9 @@ dl_module::get() const
  * inclusion control
  */
 
-#ifdef STLSOFT_CF_PRAGMA_ONCE_SUPPORT
+#ifdef STLSOFT_PPF_pragma_message_SUPPORT
 # pragma once
-#endif /* STLSOFT_CF_PRAGMA_ONCE_SUPPORT */
+#endif /* STLSOFT_PPF_pragma_message_SUPPORT */
 
 #endif /* !UNIXSTL_INCL_UNIXSTL_DL_HPP_MODULE */
 

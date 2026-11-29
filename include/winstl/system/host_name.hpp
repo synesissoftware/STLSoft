@@ -1,13 +1,13 @@
 /* /////////////////////////////////////////////////////////////////////////
- * File:        winstl/system/host_name.hpp
+ * File:    winstl/system/host_name.hpp
  *
- * Purpose:     Preposterously simple class that gets, and makes accessible,
- *              the host name.
+ * Purpose: Preposterously simple class that gets, and makes accessible,
+ *          the host name.
  *
- * Created:     5th November 2014
- * Updated:     29th July 2026
+ * Created: 5th November 2014
+ * Updated: 11th November 2026
  *
- * Home:        http://stlsoft.org/
+ * Home:    http://stlsoft.org/
  *
  * Copyright (c) 2019-2026, Matthew Wilson and Synesis Information Systems
  * Copyright (c) 2014-2019, Matthew Wilson and Synesis Software
@@ -55,8 +55,8 @@
 #ifndef STLSOFT_DOCUMENTATION_SKIP_SECTION
 # define WINSTL_VER_WINSTL_SYSTEM_HPP_HOST_NAME_MAJOR       1
 # define WINSTL_VER_WINSTL_SYSTEM_HPP_HOST_NAME_MINOR       1
-# define WINSTL_VER_WINSTL_SYSTEM_HPP_HOST_NAME_REVISION    1
-# define WINSTL_VER_WINSTL_SYSTEM_HPP_HOST_NAME_EDIT        17
+# define WINSTL_VER_WINSTL_SYSTEM_HPP_HOST_NAME_REVISION    2
+# define WINSTL_VER_WINSTL_SYSTEM_HPP_HOST_NAME_EDIT        19
 #endif /* !STLSOFT_DOCUMENTATION_SKIP_SECTION */
 
 
@@ -206,9 +206,9 @@ typedef STLSOFT_NS_QUAL(special_string_instance_0)<hostname_policy<TCHAR> >     
  * inclusion control
  */
 
-#ifdef STLSOFT_CF_PRAGMA_ONCE_SUPPORT
+#ifdef STLSOFT_PPF_pragma_message_SUPPORT
 # pragma once
-#endif /* STLSOFT_CF_PRAGMA_ONCE_SUPPORT */
+#endif /* STLSOFT_PPF_pragma_message_SUPPORT */
 
 #endif /* !WINSTL_INCL_WINSTL_SYSTEM_HPP_HOST_NAME */
 

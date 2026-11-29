@@ -4,7 +4,7 @@
  * Purpose: Definition of stlsoft_C_strnicmp() and stlsoft_C_wcsnicmp()
  *
  * Created: 25th November 2020
- * Updated: 27th October 2026
+ * Updated: 13th November 2026
  *
  * Home:    http://stlsoft.org/
  *
@@ -53,8 +53,8 @@
 #ifndef STLSOFT_DOCUMENTATION_SKIP_SECTION
 # define STLSOFT_VER_STLSOFT_STRING_C_STRING_H_STRNICMP_MAJOR       1
 # define STLSOFT_VER_STLSOFT_STRING_C_STRING_H_STRNICMP_MINOR       0
-# define STLSOFT_VER_STLSOFT_STRING_C_STRING_H_STRNICMP_REVISION    3
-# define STLSOFT_VER_STLSOFT_STRING_C_STRING_H_STRNICMP_EDIT        6
+# define STLSOFT_VER_STLSOFT_STRING_C_STRING_H_STRNICMP_REVISION    5
+# define STLSOFT_VER_STLSOFT_STRING_C_STRING_H_STRNICMP_EDIT        8
 #endif /* !STLSOFT_DOCUMENTATION_SKIP_SECTION */
 
 
@@ -74,67 +74,24 @@
 # include <wctype.h>
 #endif /* !STLSOFT_INCL_H_WCTYPE */
 
-
-/* /////////////////////////////////////////////////////////////////////////
- * helpers
- */
-
-#ifndef STLSOFT_DOCUMENTATION_SKIP_SECTION
-
-/* ASCII letters fold by 32. Every other byte is returned unchanged. */
-/* Duplicate of stlsoft_C_strnistrn_fold_char_m_(). */
-STLSOFT_INLINE
-int
-stlsoft_C_strnicmp_fold_char_m_(
-    unsigned char ch
-)
-{
-    if ('a' <= ch &&
-        ch <= 'z')
-    {
-        ch = (unsigned char)(ch - ('a' - 'A'));
-    }
-
-    return (int)ch;
-}
-
-/* ASCII letters fold by 32. Units outside 0-127 use towupper. */
-/* Duplicate of stlsoft_C_strnistrn_fold_char_w_(). */
-STLSOFT_INLINE
-int
-stlsoft_C_strnicmp_fold_char_w_(
-    wchar_t ch
-)
-{
-    if (L'a' <= ch &&
-        ch <= L'z')
-    {
-        return (int)ch - (L'a' - L'A');
-    }
-
-    if ((unsigned long)ch <= 127ul)
-    {
-        return (int)ch;
-    }
-
-    return (int)STLSOFT_NS_GLOBAL(towupper)(ch);
-}
-#endif /* !STLSOFT_DOCUMENTATION_SKIP_SECTION */
+#ifndef STLSOFT_INCL_STLSOFT_API_internal_h_ctype
+# include <stlsoft/api/internal/ctype.h>
+#endif /* !STLSOFT_INCL_STLSOFT_API_internal_h_ctype */
 
 
 /* /////////////////////////////////////////////////////////////////////////
  * API functions
  */
 
-/** Finds a specific-length (slice of a) string within a specific-length
- * (slice of a) string, comparing case-insensitively
+/** Compares up to \c n characters of two C-style strings,
+ * case-insensitively
  *
- * \param s1 Pointer to the string in which to search
- * \param n1 Length of the string in which to search
- * \param s2 Pointer to the string to find
- * \param n2 Length of the string to find
- *
- * \retval nullptr The string [s2, s2 + n2) is not found in [s1, s1 + n1)
+ * \param s1 Pointer to the first string
+ * \param s2 Pointer to the second string
+ * \param n Maximum number of characters to compare
+ */
+/* DOXYGEN_PARAM_EYECATCHER: brief/retval previously described a find-style
+ * API (n1/n2/nullptr); confirm compare semantics and return contract
  */
 STLSOFT_INLINE
 int
@@ -151,8 +108,8 @@ stlsoft_C_strnicmp(
 
         if (c1 != c2)
         {
-            int const d = stlsoft_C_strnicmp_fold_char_m_(c1) -
-                            stlsoft_C_strnicmp_fold_char_m_(c2);
+            int const d = STLSOFT_API_INTERNAL_ctype_ASCII_fold_char_toupper_m(c1) -
+                            STLSOFT_API_INTERNAL_ctype_ASCII_fold_char_toupper_m(c2);
 
             if (0 != d)
             {
@@ -168,15 +125,15 @@ stlsoft_C_strnicmp(
     return 0;
 }
 
-/** Finds a specific-length (slice of a) string within a specific-length
- * (slice of a) string, comparing case-insensitively
+/** Compares up to \c n characters of two wide C-style strings,
+ * case-insensitively
  *
- * \param s1 Pointer to the string in which to search
- * \param n1 Length of the string in which to search
- * \param s2 Pointer to the string to find
- * \param n2 Length of the string to find
- *
- * \retval nullptr The string [s2, s2 + n2) is not found in [s1, s1 + n1)
+ * \param s1 Pointer to the first string
+ * \param s2 Pointer to the second string
+ * \param n Maximum number of characters to compare
+ */
+/* DOXYGEN_PARAM_EYECATCHER: brief/retval previously described a find-style
+ * API (n1/n2/nullptr); confirm compare semantics and return contract
  */
 STLSOFT_INLINE
 int
@@ -193,8 +150,8 @@ stlsoft_C_wcsnicmp(
 
         if (c1 != c2)
         {
-            int const d = stlsoft_C_strnicmp_fold_char_w_(c1) -
-                            stlsoft_C_strnicmp_fold_char_w_(c2);
+            int const d = STLSOFT_API_INTERNAL_ctype_ASCII_fold_char_toupper_w(c1) -
+                            STLSOFT_API_INTERNAL_ctype_ASCII_fold_char_toupper_w(c2);
 
             if (0 != d)
             {
@@ -273,9 +230,9 @@ wcsnicmp(
  * inclusion control
  */
 
-#ifdef STLSOFT_CF_PRAGMA_ONCE_SUPPORT
+#ifdef STLSOFT_PPF_pragma_message_SUPPORT
 # pragma once
-#endif /* STLSOFT_CF_PRAGMA_ONCE_SUPPORT */
+#endif /* STLSOFT_PPF_pragma_message_SUPPORT */
 
 #endif /* !STLSOFT_INCL_STLSOFT_STRING_C_STRING_H_STRNICMP */
 

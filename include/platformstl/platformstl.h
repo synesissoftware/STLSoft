@@ -5,7 +5,7 @@
  *          platform discriminations, and definitions of types.
  *
  * Created: 20th March 2005
- * Updated: 26th October 2026
+ * Updated: 10th November 2026
  *
  * Home:    http://stlsoft.org/
  *
@@ -49,8 +49,8 @@
 #ifndef STLSOFT_DOCUMENTATION_SKIP_SECTION
 # define PLATFORMSTL_VER_PLATFORMSTL_H_PLATFORMSTL_MAJOR    1
 # define PLATFORMSTL_VER_PLATFORMSTL_H_PLATFORMSTL_MINOR    15
-# define PLATFORMSTL_VER_PLATFORMSTL_H_PLATFORMSTL_REVISION 10
-# define PLATFORMSTL_VER_PLATFORMSTL_H_PLATFORMSTL_EDIT     68
+# define PLATFORMSTL_VER_PLATFORMSTL_H_PLATFORMSTL_REVISION 12
+# define PLATFORMSTL_VER_PLATFORMSTL_H_PLATFORMSTL_EDIT     70
 #endif /* !STLSOFT_DOCUMENTATION_SKIP_SECTION */
 
 /** \file platformstl/platformstl.h
@@ -142,7 +142,7 @@
 # define _PLATFORMSTL_VER_1_9_1_B02     0x01090182  /*!< Version 1.9.1-beta2 (with STLSoft 1.10.1-beta16) */
 # define _PLATFORMSTL_VER_1_9_1_B03     0x01090183  /*!< Version 1.9.1-beta3 (with STLSoft 1.10.1-beta23) */
 # define _PLATFORMSTL_VER_1_9_1_B04     0x01090184  /*!< Version 1.9.1-beta4 (with STLSoft 1.10.1-beta26) */
-# define _PLATFORMSTL_VER_1_9_2         0x010902FF  /*!< Version 1.9.2 (with STLSoft 1.10.5) */
+# define _PLATFORMSTL_VER_1_9_2         0x010902ff  /*!< Version 1.9.2 (with STLSoft 1.10.5) */
 # define _PLATFORMSTL_VER_1_9_3         0x010903FF  /*!< Version 1.9.3 (with STLSoft 1.11.1-alpha8) */
 # define _PLATFORMSTL_VER_1_10_0_A01    0x010A0041  /*!< Version 1.10.0-alpha1 (with STLSoft 1.11.1-alpha15) */
 # define _PLATFORMSTL_VER_1_10_0_B01    0x010A0081  /*!< Version 1.10.0-beta1 (with STLSoft 1.11.1-rc3) */
@@ -555,9 +555,9 @@ namespace platformstl = ::stlsoft::platformstl_project;
  * inclusion control
  */
 
-#ifdef STLSOFT_CF_PRAGMA_ONCE_SUPPORT
+#ifdef STLSOFT_PPF_pragma_message_SUPPORT
 # pragma once
-#endif /* STLSOFT_CF_PRAGMA_ONCE_SUPPORT */
+#endif /* STLSOFT_PPF_pragma_message_SUPPORT */
 
 #endif /* !PLATFORMSTL_INCL_PLATFORMSTL_H_PLATFORMSTL */
 

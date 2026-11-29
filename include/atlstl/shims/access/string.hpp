@@ -1,14 +1,14 @@
 /* /////////////////////////////////////////////////////////////////////////
- * File:        atlstl/shims/access/string.hpp
+ * File:    atlstl/shims/access/string.hpp
  *
- * Purpose:     Contains classes and functions for dealing with OLE/COM strings.
+ * Purpose: Contains classes and functions for dealing with OLE/COM strings.
  *
- * Created:     27th May 2002
- * Updated:     11th March 2024
+ * Created: 27th May 2002
+ * Updated: 11th November 2026
  *
- * Home:        http://stlsoft.org/
+ * Home:    http://stlsoft.org/
  *
- * Copyright (c) 2019-2024, Matthew Wilson and Synesis Information Systems
+ * Copyright (c) 2019-2026, Matthew Wilson and Synesis Information Systems
  * Copyright (c) 2002-2019, Matthew Wilson and Synesis Software
  * All rights reserved.
  *
@@ -52,10 +52,10 @@
 #define ATLSTL_INCL_ATLSTL_SHIMS_ACCESS_HPP_STRING
 
 #ifndef STLSOFT_DOCUMENTATION_SKIP_SECTION
-# define ATLSTL_VER_ATLSTL_SHIMS_ACCESS_HPP_STRING_MAJOR      4
-# define ATLSTL_VER_ATLSTL_SHIMS_ACCESS_HPP_STRING_MINOR      0
-# define ATLSTL_VER_ATLSTL_SHIMS_ACCESS_HPP_STRING_REVISION   4
-# define ATLSTL_VER_ATLSTL_SHIMS_ACCESS_HPP_STRING_EDIT       105
+# define ATLSTL_VER_ATLSTL_SHIMS_ACCESS_HPP_STRING_MAJOR    4
+# define ATLSTL_VER_ATLSTL_SHIMS_ACCESS_HPP_STRING_MINOR    0
+# define ATLSTL_VER_ATLSTL_SHIMS_ACCESS_HPP_STRING_REVISION 5
+# define ATLSTL_VER_ATLSTL_SHIMS_ACCESS_HPP_STRING_EDIT     108
 #endif /* !STLSOFT_DOCUMENTATION_SKIP_SECTION */
 
 
@@ -84,9 +84,9 @@
  * inclusion control
  */
 
-#ifdef STLSOFT_CF_PRAGMA_ONCE_SUPPORT
+#ifdef STLSOFT_PPF_pragma_message_SUPPORT
 # pragma once
-#endif /* STLSOFT_CF_PRAGMA_ONCE_SUPPORT */
+#endif /* STLSOFT_PPF_pragma_message_SUPPORT */
 
 #endif /* !ATLSTL_INCL_ATLSTL_SHIMS_ACCESS_HPP_STRING */
 

@@ -4,11 +4,11 @@
  * Purpose: Invocation of functions in dynamic libraries.
  *
  * Created: sometime in 1998
- * Updated: 22nd August 2025
+ * Updated: 12th November 2026
  *
  * Home:    http://stlsoft.org/
  *
- * Copyright (c) 2019-2025, Matthew Wilson and Synesis Information Systems
+ * Copyright (c) 2019-2026, Matthew Wilson and Synesis Information Systems
  * Copyright (c) 1998-2019, Matthew Wilson and Synesis Software
  * All rights reserved.
  *
@@ -53,8 +53,8 @@
 #ifndef STLSOFT_DOCUMENTATION_SKIP_SECTION
 # define WINSTL_VER_WINSTL_DL_HPP_DL_CALL_MAJOR     2
 # define WINSTL_VER_WINSTL_DL_HPP_DL_CALL_MINOR     8
-# define WINSTL_VER_WINSTL_DL_HPP_DL_CALL_REVISION  11
-# define WINSTL_VER_WINSTL_DL_HPP_DL_CALL_EDIT      79
+# define WINSTL_VER_WINSTL_DL_HPP_DL_CALL_REVISION  12
+# define WINSTL_VER_WINSTL_DL_HPP_DL_CALL_EDIT      81
 #endif /* !STLSOFT_DOCUMENTATION_SKIP_SECTION */
 
 
@@ -179,7 +179,7 @@ namespace winstl_project
 class missing_entry_point_exception
     : public winstl_exception
 {
-/// \name Types
+/// \name Member Types
 /// @{
 public:
     /// The parent class type
@@ -239,12 +239,15 @@ private:
 
 /** Indicates an invalid calling convention specifier.
  *
+ * \note This exception type represents a Programmer Error (as opposed to a
+ *   valid Runtime Condition).
+ *
  * \ingroup group__library__DL
  */
 class invalid_calling_convention_exception
     : public winstl_exception
 {
-/// \name Types
+/// \name Member Types
 /// @{
 public:
     /// The parent class type
@@ -303,7 +306,7 @@ private:
     }
 /// @}
 
-/// \name Members
+/// \name Fields
 /// @{
 private:
     string_type const   m_ccs;
@@ -550,7 +553,7 @@ public:
     {};
 /// @}
 
-/// \name Implementation functions
+/// \name Implementation
 /// @{
 public:
     template <ss_typename_param_k T_function>
@@ -6008,9 +6011,9 @@ inline R dl_call(L const& library, FD const& fd, A0 a0, A1 a1, A2 a2, A3 a3, A4 
  * inclusion control
  */
 
-#ifdef STLSOFT_CF_PRAGMA_ONCE_SUPPORT
+#ifdef STLSOFT_PPF_pragma_message_SUPPORT
 # pragma once
-#endif /* STLSOFT_CF_PRAGMA_ONCE_SUPPORT */
+#endif /* STLSOFT_PPF_pragma_message_SUPPORT */
 
 /* ////////////////////////////////////////////////////////////////////// */
 

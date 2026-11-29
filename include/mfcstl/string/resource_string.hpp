@@ -1,12 +1,12 @@
 /* /////////////////////////////////////////////////////////////////////////
- * File:        mfcstl/string/resource_string.hpp (originally MWResStr.h: ::SynesisWin)
+ * File:    mfcstl/string/resource_string.hpp (originally MWResStr.h: ::SynesisWin)
  *
- * Purpose:     resource_string class.
+ * Purpose: resource_string class.
  *
- * Created:     1st November 1994
- * Updated:     29th July 2026
+ * Created: 1st November 1994
+ * Updated: 11th November 2026
  *
- * Home:        http://stlsoft.org/
+ * Home:    http://stlsoft.org/
  *
  * Copyright (c) 2019-2026, Matthew Wilson and Synesis Information Systems
  * Copyright (c) 1994-2019, Matthew Wilson and Synesis Software
@@ -51,10 +51,10 @@
 #define MFCSTL_INCL_MFCSTL_STRING_HPP_RESOURCE_STRING
 
 #ifndef STLSOFT_DOCUMENTATION_SKIP_SECTION
-# define MFCSTL_VER_MFCSTL_STRING_HPP_RESOURCE_STRING_MAJOR      4
-# define MFCSTL_VER_MFCSTL_STRING_HPP_RESOURCE_STRING_MINOR      0
-# define MFCSTL_VER_MFCSTL_STRING_HPP_RESOURCE_STRING_REVISION   8
-# define MFCSTL_VER_MFCSTL_STRING_HPP_RESOURCE_STRING_EDIT       97
+# define MFCSTL_VER_MFCSTL_STRING_HPP_RESOURCE_STRING_MAJOR     4
+# define MFCSTL_VER_MFCSTL_STRING_HPP_RESOURCE_STRING_MINOR     0
+# define MFCSTL_VER_MFCSTL_STRING_HPP_RESOURCE_STRING_REVISION  9
+# define MFCSTL_VER_MFCSTL_STRING_HPP_RESOURCE_STRING_EDIT      100
 #endif /* !STLSOFT_DOCUMENTATION_SKIP_SECTION */
 
 
@@ -443,9 +443,9 @@ using ::mfcstl::c_str_len;
  * inclusion control
  */
 
-#ifdef STLSOFT_CF_PRAGMA_ONCE_SUPPORT
+#ifdef STLSOFT_PPF_pragma_message_SUPPORT
 # pragma once
-#endif /* STLSOFT_CF_PRAGMA_ONCE_SUPPORT */
+#endif /* STLSOFT_PPF_pragma_message_SUPPORT */
 
 #endif /* !MFCSTL_INCL_MFCSTL_STRING_HPP_RESOURCE_STRING */
 

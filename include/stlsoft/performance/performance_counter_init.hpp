@@ -1,12 +1,12 @@
 /* /////////////////////////////////////////////////////////////////////////
- * File:        stlsoft/performance/performance_counter_init.hpp
+ * File:    stlsoft/performance/performance_counter_init.hpp
  *
- * Purpose:     Performance counter initialising class.
+ * Purpose: Performance counter initialising class.
  *
- * Created:     30th July 2002
- * Updated:     29th July 2026
+ * Created: 30th July 2002
+ * Updated: 12th November 2026
  *
- * Home:        http://stlsoft.org/
+ * Home:    http://stlsoft.org/
  *
  * Copyright (c) 2019-2026, Matthew Wilson and Synesis Information Systems
  * Copyright (c) 2002-2019, Matthew Wilson and Synesis Software
@@ -54,8 +54,8 @@
 #ifndef STLSOFT_DOCUMENTATION_SKIP_SECTION
 # define STLSOFT_VER_STLSOFT_HPP_PERFORMANCE_COUNTER_INIT_MAJOR     5
 # define STLSOFT_VER_STLSOFT_HPP_PERFORMANCE_COUNTER_INIT_MINOR     0
-# define STLSOFT_VER_STLSOFT_HPP_PERFORMANCE_COUNTER_INIT_REVISION  1
-# define STLSOFT_VER_STLSOFT_HPP_PERFORMANCE_COUNTER_INIT_EDIT      49
+# define STLSOFT_VER_STLSOFT_HPP_PERFORMANCE_COUNTER_INIT_REVISION  2
+# define STLSOFT_VER_STLSOFT_HPP_PERFORMANCE_COUNTER_INIT_EDIT      51
 #endif /* !STLSOFT_DOCUMENTATION_SKIP_SECTION */
 
 
@@ -101,15 +101,17 @@ template <ss_typename_param_k C>
 class performance_counter_initialiser
     : public stopwatch_initialiser<C>
 {
-public: // Types
+public: // types
     /// The counter type
-    typedef ss_typename_type_k stopwatch_initialiser<C>::stopwatch_type     counter_type;
+    typedef ss_typename_type_k stopwatch_initialiser<
+        C
+    >::stopwatch_type                                       counter_type;
     /// The class type
-    typedef performance_counter_initialiser<C>                              class_type;
+    typedef performance_counter_initialiser<C>              class_type;
     /// The interval type
-    typedef ss_typename_type_k counter_type::interval_type                  interval_type;
+    typedef ss_typename_type_k counter_type::interval_type  interval_type;
 
-public: // Construction
+public: // construction
     /// Initialises the counter by calling start() and stop() on it.
     performance_counter_initialiser()
     {
@@ -129,9 +131,9 @@ public: // Construction
  * inclusion control
  */
 
-#ifdef STLSOFT_CF_PRAGMA_ONCE_SUPPORT
+#ifdef STLSOFT_PPF_pragma_message_SUPPORT
 # pragma once
-#endif /* STLSOFT_CF_PRAGMA_ONCE_SUPPORT */
+#endif /* STLSOFT_PPF_pragma_message_SUPPORT */
 
 /* ////////////////////////////////////////////////////////////////////// */
 

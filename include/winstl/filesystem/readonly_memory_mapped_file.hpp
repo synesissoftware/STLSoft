@@ -4,11 +4,11 @@
  * Purpose: Windows readonly (shareable) memory mapped file.
  *
  * Created: 30th August 2010
- * Updated: 20th March 2025
+ * Updated: 13th November 2026
  *
  * Home:    http://stlsoft.org/
  *
- * Copyright (c) 2019-2025, Matthew Wilson and Synesis Information Systems
+ * Copyright (c) 2019-2026, Matthew Wilson and Synesis Information Systems
  * Copyright (c) 2010-2019, Matthew Wilson and Synesis Software
  * All rights reserved.
  *
@@ -52,9 +52,9 @@
 
 #ifndef STLSOFT_DOCUMENTATION_SKIP_SECTION
 # define WINSTL_VER_WINSTL_FILESYSTEM_HPP_READONLY_MEMORY_MAPPED_FILE_MAJOR     2
-# define WINSTL_VER_WINSTL_FILESYSTEM_HPP_READONLY_MEMORY_MAPPED_FILE_MINOR     0
-# define WINSTL_VER_WINSTL_FILESYSTEM_HPP_READONLY_MEMORY_MAPPED_FILE_REVISION  5
-# define WINSTL_VER_WINSTL_FILESYSTEM_HPP_READONLY_MEMORY_MAPPED_FILE_EDIT      23
+# define WINSTL_VER_WINSTL_FILESYSTEM_HPP_READONLY_MEMORY_MAPPED_FILE_MINOR     1
+# define WINSTL_VER_WINSTL_FILESYSTEM_HPP_READONLY_MEMORY_MAPPED_FILE_REVISION  1
+# define WINSTL_VER_WINSTL_FILESYSTEM_HPP_READONLY_MEMORY_MAPPED_FILE_EDIT      26
 #endif /* !STLSOFT_DOCUMENTATION_SKIP_SECTION */
 
 
@@ -143,7 +143,7 @@ namespace winstl_project
 template <ss_typename_param_k R>
 class readonly_memory_mapped_file_base
 {
-private: // Member Types
+private: // types
     typedef R                                               refcount_policy_type_;
 public:
     /// This type
@@ -187,7 +187,7 @@ public:
     typedef HRW_Ref_type                                    Ref;
     typedef HRW_Wrapper_type                                Wrapper;
 
-public: // Construction
+public: // construction
     /// Maps an entire file into memory
     ///
     /// \param fileName The name of the file to map into memory
@@ -292,7 +292,7 @@ public:
         m_ref.swap(rhs.m_ref);
     }
 
-public: // Accessors
+public: // accessors
     /// Non-mutating (const) pointer to the start of the mapped region
     void const* memory() const STLSOFT_NOEXCEPT
     {
@@ -305,7 +305,7 @@ public: // Accessors
         return m_ref->handle.size;
     }
 
-private: // Implementation
+private: // implementation
     static
     void
     throw_(
@@ -324,11 +324,11 @@ private: // Implementation
 
         if (0 == fnl)
         {
-            xsc.append("could not map file");
+            xsc.append("failed to map file");
         }
         else
         {
-            xsc.append("could not map file '");
+            xsc.append("failed to map file '");
             xsc.append(fileName, fnl);
             xsc.append('\'');
         }
@@ -452,7 +452,7 @@ private: // Implementation
         }
     }
 
-private: // Members
+private: // fields
     HRW_Ref_type    m_ref;
 };
 
@@ -507,9 +507,9 @@ get_memory_mapped_file_view_handle(
  * inclusion control
  */
 
-#ifdef STLSOFT_CF_PRAGMA_ONCE_SUPPORT
+#ifdef STLSOFT_PPF_pragma_message_SUPPORT
 # pragma once
-#endif /* STLSOFT_CF_PRAGMA_ONCE_SUPPORT */
+#endif /* STLSOFT_PPF_pragma_message_SUPPORT */
 
 #endif /* !WINSTL_INCL_WINSTL_FILESYSTEM_HPP_READONLY_MEMORY_MAPPED_FILE */
 

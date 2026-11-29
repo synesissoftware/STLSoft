@@ -4,11 +4,11 @@
  * Purpose: Intra-process mutex, based on PTHREADS pthread_mutex_t.
  *
  * Created: 17th December 1996
- * Updated: 20th March 2025
+ * Updated: 13th November 2026
  *
  * Home:    http://stlsoft.org/
  *
- * Copyright (c) 2019-2025, Matthew Wilson and Synesis Information Systems
+ * Copyright (c) 2019-2026, Matthew Wilson and Synesis Information Systems
  * Copyright (c) 1996-2019, Matthew Wilson and Synesis Software
  * All rights reserved.
  *
@@ -52,9 +52,9 @@
 
 #ifndef STLSOFT_DOCUMENTATION_SKIP_SECTION
 # define UNIXSTL_VER_UNIXSTL_SYNCH_HPP_THREAD_MUTEX_MAJOR       4
-# define UNIXSTL_VER_UNIXSTL_SYNCH_HPP_THREAD_MUTEX_MINOR       3
-# define UNIXSTL_VER_UNIXSTL_SYNCH_HPP_THREAD_MUTEX_REVISION    12
-# define UNIXSTL_VER_UNIXSTL_SYNCH_HPP_THREAD_MUTEX_EDIT        73
+# define UNIXSTL_VER_UNIXSTL_SYNCH_HPP_THREAD_MUTEX_MINOR       4
+# define UNIXSTL_VER_UNIXSTL_SYNCH_HPP_THREAD_MUTEX_REVISION    1
+# define UNIXSTL_VER_UNIXSTL_SYNCH_HPP_THREAD_MUTEX_EDIT        76
 #endif /* !STLSOFT_DOCUMENTATION_SKIP_SECTION */
 
 
@@ -186,7 +186,7 @@ public:
 #ifdef STLSOFT_CF_EXCEPTION_SUPPORT
         if (0 != m_error)
         {
-            STLSOFT_THROW_X(synchronisation_exception("Mutex lock failed", m_error));
+            STLSOFT_THROW_X(synchronisation_exception("failed to lock mutex", m_error));
         }
 #endif /* STLSOFT_CF_EXCEPTION_SUPPORT */
     }
@@ -212,7 +212,7 @@ public:
 #ifdef STLSOFT_CF_EXCEPTION_SUPPORT
             if (EBUSY != m_error)
             {
-                STLSOFT_THROW_X(synchronisation_exception("Mutex try-lock failed", m_error));
+                STLSOFT_THROW_X(synchronisation_exception("failed to lock mutex", m_error));
             }
 #endif /* STLSOFT_CF_EXCEPTION_SUPPORT */
 
@@ -232,7 +232,7 @@ public:
 #ifdef STLSOFT_CF_EXCEPTION_SUPPORT
         if (0 != m_error)
         {
-            STLSOFT_THROW_X(synchronisation_exception("Mutex unlock failed", m_error));
+            STLSOFT_THROW_X(synchronisation_exception("failed to unlock mutex", m_error));
         }
 #endif /* STLSOFT_CF_EXCEPTION_SUPPORT */
     }
@@ -286,7 +286,7 @@ private:
 #ifdef STLSOFT_CF_EXCEPTION_SUPPORT
                 else
                 {
-                    STLSOFT_THROW_X(synchronisation_exception("failed to set initialise PTHREADS mutex", res));
+                    STLSOFT_THROW_X(synchronisation_exception("failed to initialise PTHREADS mutex", res));
                 }
 #endif /* STLSOFT_CF_EXCEPTION_SUPPORT */
             }
@@ -308,7 +308,7 @@ private:
     }
 /// @}
 
-/// \name Members
+/// \name Fields
 /// @{
 private:
     pthread_mutex_t         m_mx_;          // The mutex used when created and owned by the instance
@@ -419,9 +419,9 @@ public:
  * inclusion control
  */
 
-#ifdef STLSOFT_CF_PRAGMA_ONCE_SUPPORT
+#ifdef STLSOFT_PPF_pragma_message_SUPPORT
 # pragma once
-#endif /* STLSOFT_CF_PRAGMA_ONCE_SUPPORT */
+#endif /* STLSOFT_PPF_pragma_message_SUPPORT */
 
 #endif /* !UNIXSTL_INCL_UNIXSTL_SYNCH_HPP_THREAD_MUTEX */
 

@@ -1,12 +1,12 @@
 /* /////////////////////////////////////////////////////////////////////////
- * File:        stlsoft/meta/n_types.hpp (originally MTBase.h, ::SynesisStl)
+ * File:    stlsoft/meta/n_types.hpp (originally MTBase.h, ::SynesisStl)
  *
- * Purpose:     Basic support meta types.
+ * Purpose: Basic support meta types.
  *
- * Created:     19th November 1998
- * Updated:     29th July 2026
+ * Created: 19th November 1998
+ * Updated: 11th November 2026
  *
- * Home:        http://stlsoft.org/
+ * Home:    http://stlsoft.org/
  *
  * Copyright (c) 2019-2026, Matthew Wilson and Synesis Information Systems
  * Copyright (c) 1998-2019, Matthew Wilson and Synesis Software
@@ -53,8 +53,8 @@
 #ifndef STLSOFT_DOCUMENTATION_SKIP_SECTION
 # define STLSOFT_VER_STLSOFT_META_HPP_N_TYPES_MAJOR     4
 # define STLSOFT_VER_STLSOFT_META_HPP_N_TYPES_MINOR     2
-# define STLSOFT_VER_STLSOFT_META_HPP_N_TYPES_REVISION  8
-# define STLSOFT_VER_STLSOFT_META_HPP_N_TYPES_EDIT      133
+# define STLSOFT_VER_STLSOFT_META_HPP_N_TYPES_REVISION  9
+# define STLSOFT_VER_STLSOFT_META_HPP_N_TYPES_EDIT      135
 #endif /* !STLSOFT_DOCUMENTATION_SKIP_SECTION */
 
 
@@ -165,9 +165,9 @@ struct size_type
  * inclusion control
  */
 
-#ifdef STLSOFT_CF_PRAGMA_ONCE_SUPPORT
+#ifdef STLSOFT_PPF_pragma_message_SUPPORT
 # pragma once
-#endif /* STLSOFT_CF_PRAGMA_ONCE_SUPPORT */
+#endif /* STLSOFT_PPF_pragma_message_SUPPORT */
 
 #endif /* !STLSOFT_INCL_STLSOFT_META_HPP_N_TYPES */
 

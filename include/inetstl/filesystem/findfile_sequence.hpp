@@ -5,11 +5,11 @@
  *          and Unicode specialisations thereof.
  *
  * Created: 30th April 1999
- * Updated: 20th March 2025
+ * Updated: 13th November 2026
  *
  * Home:    http://stlsoft.org/
  *
- * Copyright (c) 2019-2025, Matthew Wilson and Synesis Information Systems
+ * Copyright (c) 2019-2026, Matthew Wilson and Synesis Information Systems
  * Copyright (c) 1999-2019, Matthew Wilson and Synesis Software
  * All rights reserved.
  *
@@ -54,9 +54,9 @@
 
 #ifndef STLSOFT_DOCUMENTATION_SKIP_SECTION
 # define INETSTL_VER_INETSTL_FILESYSTEM_HPP_FINDFILE_SEQUENCE_MAJOR     3
-# define INETSTL_VER_INETSTL_FILESYSTEM_HPP_FINDFILE_SEQUENCE_MINOR     0
-# define INETSTL_VER_INETSTL_FILESYSTEM_HPP_FINDFILE_SEQUENCE_REVISION  28
-# define INETSTL_VER_INETSTL_FILESYSTEM_HPP_FINDFILE_SEQUENCE_EDIT      173
+# define INETSTL_VER_INETSTL_FILESYSTEM_HPP_FINDFILE_SEQUENCE_MINOR     1
+# define INETSTL_VER_INETSTL_FILESYSTEM_HPP_FINDFILE_SEQUENCE_REVISION  1
+# define INETSTL_VER_INETSTL_FILESYSTEM_HPP_FINDFILE_SEQUENCE_EDIT      176
 #endif /* !STLSOFT_DOCUMENTATION_SKIP_SECTION */
 
 
@@ -295,7 +295,7 @@ public:
     static size_type    max_size();
 /// @}
 
-/// \name Members
+/// \name Fields
 /// @{
 private:
     friend class basic_findfile_sequence_value_type<C, T, X>;
@@ -476,7 +476,7 @@ public:
     is_bool_t               equal(class_type const& rhs) const;
 // @}
 
-/// \name Members
+/// \name Fields
 /// @{
 private:
     friend class basic_findfile_sequence_const_input_iterator<C, T, X, class_type>;
@@ -533,7 +533,7 @@ private:
     typedef ss_typename_type_k sequence_type::string_type               string_type;
 /// @}
 
-/// \name Utility classes
+/// \name Utility Classes
 /// @{
 private:
 #ifndef STLSOFT_DOCUMENTATION_SKIP_SECTION
@@ -546,7 +546,7 @@ private:
         typedef HINTERNET           handle_type;
     /// @}
 
-    /// \name Members
+    /// \name Fields
     /// @{
     public:
         handle_type     hSrch;
@@ -646,7 +646,7 @@ private:
     static HINTERNET    find_first_file_(HINTERNET hconn, char_type const* spec, flags_type flags, find_data_type *findData);
 /// @}
 
-/// \name Members
+/// \name Fields
 /// @{
 private:
     friend class basic_findfile_sequence<C, T, X>;
@@ -892,11 +892,11 @@ basic_findfile_sequence<C, T, X>::find_first_file_(
 
         if (ERROR_FTP_TRANSFER_IN_PROGRESS == dwErr)
         {
-            exception_policy_type()("Already enumerating using current connection", dwErr);
+            exception_policy_type()("already enumerating using current connection", dwErr);
         }
         else
         {
-            exception_policy_type()("Search failed", dwErr);
+            exception_policy_type()("search failed", dwErr);
         }
     }
 
@@ -1547,9 +1547,9 @@ using ::inetstl::c_str_ptr_null_w;
  * inclusion control
  */
 
-#ifdef STLSOFT_CF_PRAGMA_ONCE_SUPPORT
+#ifdef STLSOFT_PPF_pragma_message_SUPPORT
 # pragma once
-#endif /* STLSOFT_CF_PRAGMA_ONCE_SUPPORT */
+#endif /* STLSOFT_PPF_pragma_message_SUPPORT */
 
 #endif /* !INETSTL_INCL_INETSTL_FILESYSTEM_HPP_FINDFILE_SEQUENCE */
 
