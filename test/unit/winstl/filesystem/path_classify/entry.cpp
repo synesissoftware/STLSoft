@@ -353,8 +353,17 @@ static void TEST_matrix_WINDOWS_LONG_PATH()
     CLASSIFY_EXPECT_KIND_("\\\\?\\unc\\h\\s", 0, winstl_C_PathType_UncRooted, 1, 1);
     CLASSIFY_EXPECT_KIND_("\\\\?\\Unc\\h\\s", 0, winstl_C_PathType_UncRooted, 1, 1);
 
-    /* Incomplete extended UNC. */
+    /* Incomplete extended UNC (prefix complete; host/share missing). */
+    CLASSIFY_EXPECT_KIND_("\\\\?\\UNC\\", 0, winstl_C_PathType_UncIncomplete, 0, 0);
+    CLASSIFY_EXPECT_KIND_W_(L"\\\\?\\UNC\\", 0, winstl_C_PathType_UncIncomplete, 0, 0);
     CLASSIFY_EXPECT_KIND_("\\\\?\\UNC\\h", 0, winstl_C_PathType_UncIncomplete, 0, 0);
+    CLASSIFY_EXPECT_KIND_W_(L"\\\\?\\UNC\\h", 0, winstl_C_PathType_UncIncomplete, 0, 0);
+
+    /* "\\?\UNC" lacks the trailing '\\' that opens the UNC long-path
+     * dialect — remainder is the token "UNC", same class as "\\?\foo".
+     */
+    CLASSIFY_EXPECT_KIND_("\\\\?\\UNC", 0, winstl_C_PathType_Invalid, 0, 0);
+    CLASSIFY_EXPECT_KIND_W_(L"\\\\?\\UNC", 0, winstl_C_PathType_Invalid, 0, 0);
 
     /* Unknown \\?\ namespace must not become UncRooted (R11). */
     CLASSIFY_EXPECT_KIND_("\\\\?\\foo\\bar", 0, winstl_C_PathType_Invalid, 0, 0);
