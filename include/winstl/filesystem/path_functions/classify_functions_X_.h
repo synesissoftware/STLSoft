@@ -5,7 +5,7 @@
  *          (R11 long-path "\\?\" / "\\?\UNC\"; R12 device "\\.\").
  *
  * Created: 28th November 2020
- * Updated: 8th November 2026
+ * Updated: 30th November 2026
  *
  * Home:    http://stlsoft.org/
  *
@@ -372,7 +372,27 @@ winstl_C_path_classify_root_X_(
                  * - \\?\UNC\v\h\       (12)
                  */
 
-                if (cch0 >= 5)
+                if (cch0 < 5)
+                {
+                    /* Too short for a complete UNC root, so classify
+                     * by structure rather than by length:
+                     *
+                     * - "\\"           invalid (no host at all);
+                     * - "\\?\", "\\.\" namespace prefix only: invalid;
+                     * - otherwise ("\\a", "\\ab", "\\a\", "\\\")
+                     *   incomplete UNC, as for "\\svr".
+                     */
+                    if (2 == cch0 ||
+                        (4 == cch0 &&
+                            '\\' == s0[3] &&
+                            ('?' == s0[2] || '.' == s0[2])))
+                    {
+                        return winstl_C_PathType_Invalid;
+                    }
+
+                    return winstl_C_PathType_UncIncomplete;
+                }
+                else
                 {
                     char_t const*   server  =   ss_nullptr_k;
                     char_t const*   share   =   ss_nullptr_k;
@@ -491,10 +511,6 @@ maybe_regular_UNC:
 
                         return winstl_C_PathType_UncRooted;
                     }
-                }
-                else
-                {
-                    return winstl_C_PathType_Invalid;
                 }
             }
             else

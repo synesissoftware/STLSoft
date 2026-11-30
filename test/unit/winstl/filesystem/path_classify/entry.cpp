@@ -6,7 +6,7 @@
  *          R10 ASCII drive letters; R11 long-path; R12 device namespaces).
  *
  * Created: 20th October 2026
- * Updated: 8th November 2026
+ * Updated: 30th November 2026
  *
  * ////////////////////////////////////////////////////////////////////// */
 
@@ -302,8 +302,31 @@ static void TEST_matrix_WINDOWS_UNC()
     /* Invalid character in UNC share. */
     CLASSIFY_EXPECT_KIND_("\\\\svr\\sha?re", 0, winstl_C_PathType_InvalidChars, 0, 0);
 
-    /* W-unc-only: too short for UNC parse → Invalid. */
+    /* W-unc-only: no host at all → Invalid. */
     CLASSIFY_EXPECT_KIND_("\\\\", 0, winstl_C_PathType_Invalid, 0, 0);
+    CLASSIFY_EXPECT_KIND_W_(L"\\\\", 0, winstl_C_PathType_Invalid, 0, 0);
+
+    /* W-unc-short: host of 1-2 chars is incomplete, by structure not
+     * length (cf. "\\\\svr").
+     */
+    CLASSIFY_EXPECT_KIND_("\\\\a", 0, winstl_C_PathType_UncIncomplete, 0, 0);
+    CLASSIFY_EXPECT_KIND_W_(L"\\\\a", 0, winstl_C_PathType_UncIncomplete, 0, 0);
+    CLASSIFY_EXPECT_KIND_("\\\\ab", 0, winstl_C_PathType_UncIncomplete, 0, 0);
+    CLASSIFY_EXPECT_KIND_W_(L"\\\\ab", 0, winstl_C_PathType_UncIncomplete, 0, 0);
+    CLASSIFY_EXPECT_KIND_("\\\\a\\", 0, winstl_C_PathType_UncIncomplete, 0, 0);
+    CLASSIFY_EXPECT_KIND_W_(L"\\\\a\\", 0, winstl_C_PathType_UncIncomplete, 0, 0);
+    CLASSIFY_EXPECT_KIND_("\\\\\\", 0, winstl_C_PathType_UncIncomplete, 0, 0);
+    CLASSIFY_EXPECT_KIND_W_(L"\\\\\\", 0, winstl_C_PathType_UncIncomplete, 0, 0);
+
+    /* Shortest complete root. */
+    CLASSIFY_EXPECT_KIND_("\\\\a\\b", 0, winstl_C_PathType_UncRooted, 1, 1);
+    CLASSIFY_EXPECT_KIND_W_(L"\\\\a\\b", 0, winstl_C_PathType_UncRooted, 1, 1);
+
+    /* Namespace prefix alone remains Invalid. */
+    CLASSIFY_EXPECT_KIND_("\\\\?\\", 0, winstl_C_PathType_Invalid, 0, 0);
+    CLASSIFY_EXPECT_KIND_W_(L"\\\\?\\", 0, winstl_C_PathType_Invalid, 0, 0);
+    CLASSIFY_EXPECT_KIND_("\\\\.\\", 0, winstl_C_PathType_Invalid, 0, 0);
+    CLASSIFY_EXPECT_KIND_W_(L"\\\\.\\", 0, winstl_C_PathType_Invalid, 0, 0);
 }
 
 static void TEST_matrix_WINDOWS_LONG_PATH()
