@@ -332,8 +332,17 @@ static void TEST_matrix_WINDOWS_UNC()
 static void TEST_matrix_WINDOWS_LONG_PATH()
 {
     /* L-q-drive: extended drive via \\?\ (R11). */
+    CLASSIFY_EXPECT_KIND_("\\\\?\\C:\\", 0, winstl_C_PathType_DriveLetterRooted, 1, 1);
     CLASSIFY_EXPECT_KIND_("\\\\?\\C:\\a", 0, winstl_C_PathType_DriveLetterRooted, 1, 1);
     CLASSIFY_EXPECT_KIND_W_(L"\\\\?\\C:\\a", 0, winstl_C_PathType_DriveLetterRooted, 1, 1);
+
+    /* L-q-drive-bare / L-q-drive-rel: "\\?\" disables normalisation, so
+     * drive-relative forms are not valid long paths → Invalid.
+     */
+    CLASSIFY_EXPECT_KIND_("\\\\?\\C:", 0, winstl_C_PathType_Invalid, 0, 0);
+    CLASSIFY_EXPECT_KIND_W_(L"\\\\?\\C:", 0, winstl_C_PathType_Invalid, 0, 0);
+    CLASSIFY_EXPECT_KIND_("\\\\?\\C:foo", 0, winstl_C_PathType_Invalid, 0, 0);
+    CLASSIFY_EXPECT_KIND_W_(L"\\\\?\\C:foo", 0, winstl_C_PathType_Invalid, 0, 0);
 
     /* L-q-unc: extended UNC; no trailing sep required (R11 / R8). */
     CLASSIFY_EXPECT_KIND_("\\\\?\\UNC\\h\\s", 0, winstl_C_PathType_UncRooted, 1, 1);

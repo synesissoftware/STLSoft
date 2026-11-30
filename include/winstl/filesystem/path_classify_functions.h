@@ -4,7 +4,7 @@
  * Purpose: Path classification functions
  *
  * Created: 28th November 2020
- * Updated: 13th November 2026
+ * Updated: 30th November 2026
  *
  * Home:    http://stlsoft.org/
  *
@@ -44,6 +44,13 @@
  *
  * \brief [C, C++] Path classification functions
  *   (\ref group__library__FileSystem "File System" Library).
+ *
+ * \note Under the Win32 long-path prefix <code>"\\?\"</code>, only
+ *   drive-rooted forms <code>"\\?\X:\…"</code> and extended UNC
+ *   <code>"\\?\UNC\…"</code> are accepted. Drive-relative forms such as
+ *   <code>"\\?\C:"</code> and <code>"\\?\C:foo"</code> classify as
+ *   \c Invalid, because <code>"\\?\"</code> disables the path
+ *   normalisation those forms require.
  */
 
 #ifndef WINSTL_INCL_WINSTL_FILESYSTEM_H_PATH_CLASSIFY_FUNCTIONS
@@ -52,8 +59,8 @@
 #ifndef STLSOFT_DOCUMENTATION_SKIP_SECTION
 # define WINSTL_VER_WINSTL_FILESYSTEM_H_PATH_CLASSIFY_FUNCTIONS_MAJOR       1
 # define WINSTL_VER_WINSTL_FILESYSTEM_H_PATH_CLASSIFY_FUNCTIONS_MINOR       3
-# define WINSTL_VER_WINSTL_FILESYSTEM_H_PATH_CLASSIFY_FUNCTIONS_REVISION    13
-# define WINSTL_VER_WINSTL_FILESYSTEM_H_PATH_CLASSIFY_FUNCTIONS_EDIT        23
+# define WINSTL_VER_WINSTL_FILESYSTEM_H_PATH_CLASSIFY_FUNCTIONS_REVISION    14
+# define WINSTL_VER_WINSTL_FILESYSTEM_H_PATH_CLASSIFY_FUNCTIONS_EDIT        24
 #endif /* !STLSOFT_DOCUMENTATION_SKIP_SECTION */
 
 

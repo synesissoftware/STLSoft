@@ -3,6 +3,8 @@
  *
  * Purpose: Path classification functions char-X implementation
  *          (R11 long-path "\\?\" / "\\?\UNC\"; R12 device "\\.\").
+ *          Under "\\?\", only drive-rooted "\\?\X:\…" and "\\?\UNC\…"
+ *          are accepted; "\\?\X:" / "\\?\X:foo" are Invalid.
  *
  * Created: 28th November 2020
  * Updated: 30th November 2026
@@ -403,7 +405,8 @@ winstl_C_path_classify_root_X_(
                         /*
                          * Long-path / device namespaces (order matters):
                          * 1. "\\?\UNC\" → extended UNC (R11);
-                         * 2. "\\?\" → strip; drive only, else Invalid (R11);
+                         * 2. "\\?\" → strip; drive-rooted "X:\…" only,
+                         *    else Invalid (R11; bare "X:" / "X:foo" Invalid);
                          * 3. "\\.\" → device namespace, unsupported → Invalid (R12);
                          * 4. else → regular UNC / invalid.
                          */
@@ -423,7 +426,12 @@ winstl_C_path_classify_root_X_(
                         else
                         if ('?' == s0[2])
                         {
-                            /* "\\?\" but not "\\?\UNC\" — drive or unsupported. */
+                            /* "\\?\" but not "\\?\UNC\". Extended paths must
+                             * be absolute: only "\\?\X:\…" (drive-rooted) or
+                             * "\\?\UNC\…" are accepted. Bare "\\?\X:" /
+                             * "\\?\X:foo" are Invalid — "\\?\" disables the
+                             * normalisation that drive-relative forms need.
+                             */
                             *pIsLongPathPrefixed = 1;
 
                             s0      +=  4;
@@ -529,6 +537,14 @@ try_detect_drive:
             if (2 == cch0)
             {
 drive_letter_relative:
+                /* Under "\\?\", drive-relative is not a valid long-path
+                 * form — require "\\?\X:\…" (separator after the colon).
+                 */
+                if (0 != *pIsLongPathPrefixed)
+                {
+                    return winstl_C_PathType_Invalid;
+                }
+
                 *ppS1   =   s0 + 2;
                 *pCch1  =   cch0 - 2;
 
@@ -553,7 +569,7 @@ drive_letter_relative:
         else
         if (0 != *pIsLongPathPrefixed)
         {
-            /* "\\?\…" that is not "\\?\UNC\…" and not "\\?\X:…" */
+            /* "\\?\…" that is not "\\?\UNC\…" and not "\\?\X:\…". */
             return winstl_C_PathType_Invalid;
         }
         else
