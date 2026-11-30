@@ -4,7 +4,7 @@
  * Purpose: Unit-tests for `winstl_C_path_classify` (Remediation-4 matrix
  *          rows: portable core, dots/parts, flags, Windows host-only;
  *          R10 ASCII drive letters; R11 long-path; R12 device namespaces;
- *          result-slice locks for sealed kinds).
+ *          result-slice locks for sealed kinds; wchar dots/parts parity).
  *
  * Created: 20th October 2026
  * Updated: 30th November 2026
@@ -63,6 +63,7 @@ namespace {
     static void TEST_numDotsDirectoryParts_NON_EXACT_DOT_NAMES();
     static void TEST_numDotsDirectoryParts_BACKSLASH_SEPARATORS();
     static void TEST_numDotsDirectoryParts_DRIVE_ROOTED();
+    static void TEST_numDotsDirectoryParts_wchar();
 } // anonymous namespace
 
 
@@ -97,6 +98,7 @@ int main(int argc, char* argv[])
         XTESTS_RUN_CASE(TEST_numDotsDirectoryParts_NON_EXACT_DOT_NAMES);
         XTESTS_RUN_CASE(TEST_numDotsDirectoryParts_BACKSLASH_SEPARATORS);
         XTESTS_RUN_CASE(TEST_numDotsDirectoryParts_DRIVE_ROOTED);
+        XTESTS_RUN_CASE(TEST_numDotsDirectoryParts_wchar);
 
         XTESTS_PRINT_RESULTS();
 
@@ -180,6 +182,22 @@ int main(int argc, char* argv[])
         char const* const                           path_   =   (path);         \
         size_t const                                cch_    =                   \
             (ss_nullptr_k == path_) ? 0u : strlen(path_);                       \
+        winstl_C_path_classification_t const        pc_     =                   \
+            winstl_C_path_classify(path_, cch_, 0, &results_);                  \
+                                                                                \
+        TEST_INT_GE(int(winstl_C_PathType_Empty), int(pc_));                    \
+        TEST_INT_EQ((expected_dots), results_.numDotsDirectoryParts);           \
+        TEST_INT_EQ((expected_parts), results_.numDirectoryParts);              \
+    } while (0)
+
+#define CLASSIFY_EXPECT_DOTS_W_(path, expected_dots, expected_parts)            \
+                                                                                \
+    do                                                                          \
+    {                                                                           \
+        winstl_C_path_classification_results_w_t    results_;                   \
+        wchar_t const* const                        path_   =   (path);         \
+        size_t const                                cch_    =                   \
+            (ss_nullptr_k == path_) ? 0u : wcslen(path_);                       \
         winstl_C_path_classification_t const        pc_     =                   \
             winstl_C_path_classify(path_, cch_, 0, &results_);                  \
                                                                                 \
@@ -772,6 +790,44 @@ static void TEST_numDotsDirectoryParts_DRIVE_ROOTED()
     CLASSIFY_EXPECT_DOTS_("C:\\a\\.\\b", 1u, 3u);
     CLASSIFY_EXPECT_DOTS_("C:/a/./b", 1u, 3u);
     CLASSIFY_EXPECT_DOTS_("C:a\\.\\b", 1u, 2u);
+}
+
+/* Finding 9: wchar parity for matrix section B (same rows as char suite). */
+static void TEST_numDotsDirectoryParts_wchar()
+{
+    CLASSIFY_EXPECT_DOTS_W_(L"", 0u, 0u);
+    CLASSIFY_EXPECT_DOTS_W_(L"file.txt", 0u, 0u);
+    CLASSIFY_EXPECT_DOTS_W_(L"a/b/c", 0u, 2u);
+
+    CLASSIFY_EXPECT_DOTS_W_(L".", 0u, 0u);
+    CLASSIFY_EXPECT_DOTS_W_(L"..", 0u, 0u);
+    CLASSIFY_EXPECT_DOTS_W_(L"foo/.", 0u, 1u);
+    CLASSIFY_EXPECT_DOTS_W_(L"foo/..", 0u, 1u);
+
+    CLASSIFY_EXPECT_DOTS_W_(L"./file", 1u, 1u);
+    CLASSIFY_EXPECT_DOTS_W_(L"../file", 1u, 1u);
+    CLASSIFY_EXPECT_DOTS_W_(L"a/./", 1u, 2u);
+    CLASSIFY_EXPECT_DOTS_W_(L"a/../", 1u, 2u);
+
+    CLASSIFY_EXPECT_DOTS_W_(L"a/./b", 1u, 2u);
+    CLASSIFY_EXPECT_DOTS_W_(L"a/../b", 1u, 2u);
+    CLASSIFY_EXPECT_DOTS_W_(L"a/./../b", 2u, 3u);
+    CLASSIFY_EXPECT_DOTS_W_(L"./.././file", 3u, 3u);
+
+    CLASSIFY_EXPECT_DOTS_W_(L".hidden/file", 0u, 1u);
+    CLASSIFY_EXPECT_DOTS_W_(L".../file", 0u, 1u);
+    CLASSIFY_EXPECT_DOTS_W_(L"a/.b/c", 0u, 2u);
+    CLASSIFY_EXPECT_DOTS_W_(L"a/..b/c", 0u, 2u);
+
+    CLASSIFY_EXPECT_DOTS_W_(L"a\\.\\b", 1u, 2u);
+    CLASSIFY_EXPECT_DOTS_W_(L"a\\..\\b", 1u, 2u);
+    CLASSIFY_EXPECT_DOTS_W_(L".\\..\\.\\file", 3u, 3u);
+    CLASSIFY_EXPECT_DOTS_W_(L"foo\\.", 0u, 1u);
+
+    CLASSIFY_EXPECT_DOTS_W_(L"C:\\a\\b", 0u, 2u);
+    CLASSIFY_EXPECT_DOTS_W_(L"C:\\a\\.\\b", 1u, 3u);
+    CLASSIFY_EXPECT_DOTS_W_(L"C:/a/./b", 1u, 3u);
+    CLASSIFY_EXPECT_DOTS_W_(L"C:a\\.\\b", 1u, 2u);
 }
 
 } // anonymous namespace
