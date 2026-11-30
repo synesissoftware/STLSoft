@@ -296,11 +296,41 @@ static void TEST_matrix_WINDOWS_UNC()
     /* Empty host (extra slash after UNC prefix). */
     CLASSIFY_EXPECT_KIND_("\\\\\\share", 0, winstl_C_PathType_UncIncomplete, 0, 0);
 
-    /* Invalid character in UNC host. */
+    /* Invalid character in UNC host / share (default). */
     CLASSIFY_EXPECT_KIND_("\\\\sv|r\\share", 0, winstl_C_PathType_InvalidChars, 0, 0);
-
-    /* Invalid character in UNC share. */
     CLASSIFY_EXPECT_KIND_("\\\\svr\\sha?re", 0, winstl_C_PathType_InvalidChars, 0, 0);
+
+    /* Same paths with IGNOREINVALIDCHARS: UNC root check is skipped →
+     * UncRooted (flag applies to host+share as well as the remainder).
+     */
+    CLASSIFY_EXPECT_KIND_(
+        "\\\\sv|r\\share"
+    ,   WINSTL_PATH_CLASSIFY_F_IGNOREINVALIDCHARS
+    ,   winstl_C_PathType_UncRooted
+    ,   1
+    ,   1
+    );
+    CLASSIFY_EXPECT_KIND_W_(
+        L"\\\\sv|r\\share"
+    ,   WINSTL_PATH_CLASSIFY_F_IGNOREINVALIDCHARS
+    ,   winstl_C_PathType_UncRooted
+    ,   1
+    ,   1
+    );
+    CLASSIFY_EXPECT_KIND_(
+        "\\\\svr\\sha?re"
+    ,   WINSTL_PATH_CLASSIFY_F_IGNOREINVALIDCHARS
+    ,   winstl_C_PathType_UncRooted
+    ,   1
+    ,   1
+    );
+    CLASSIFY_EXPECT_KIND_W_(
+        L"\\\\svr\\sha?re"
+    ,   WINSTL_PATH_CLASSIFY_F_IGNOREINVALIDCHARS
+    ,   winstl_C_PathType_UncRooted
+    ,   1
+    ,   1
+    );
 
     /* W-unc-only: no host at all → Invalid. */
     CLASSIFY_EXPECT_KIND_("\\\\", 0, winstl_C_PathType_Invalid, 0, 0);

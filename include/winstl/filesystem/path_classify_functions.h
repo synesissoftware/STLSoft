@@ -59,8 +59,8 @@
 #ifndef STLSOFT_DOCUMENTATION_SKIP_SECTION
 # define WINSTL_VER_WINSTL_FILESYSTEM_H_PATH_CLASSIFY_FUNCTIONS_MAJOR       1
 # define WINSTL_VER_WINSTL_FILESYSTEM_H_PATH_CLASSIFY_FUNCTIONS_MINOR       3
-# define WINSTL_VER_WINSTL_FILESYSTEM_H_PATH_CLASSIFY_FUNCTIONS_REVISION    14
-# define WINSTL_VER_WINSTL_FILESYSTEM_H_PATH_CLASSIFY_FUNCTIONS_EDIT        24
+# define WINSTL_VER_WINSTL_FILESYSTEM_H_PATH_CLASSIFY_FUNCTIONS_REVISION    15
+# define WINSTL_VER_WINSTL_FILESYSTEM_H_PATH_CLASSIFY_FUNCTIONS_EDIT        25
 #endif /* !STLSOFT_DOCUMENTATION_SKIP_SECTION */
 
 
@@ -164,6 +164,12 @@ typedef struct winstl_C_path_classification_results_w_t     winstl_C_path_classi
 #define WINSTL_PATH_CLASSIFY_F_NONE                         (0)
 
 #define WINSTL_PATH_CLASSIFY_F_IGNORESLASHRUNS              (0x00000001)
+/** When set, characters that would otherwise yield \c InvalidChars are
+ * accepted in the path remainder <em>and</em> in a complete UNC root
+ * (host + share). Without this flag, e.g. <code>"\\\\sv|r\\share"</code>
+ * and <code>"\\\\svr\\sha?re"</code> classify as \c InvalidChars; with it
+ * they classify as \c UncRooted.
+ */
 #define WINSTL_PATH_CLASSIFY_F_IGNOREINVALIDCHARS           (0x00000002)
 #define WINSTL_PATH_CLASSIFY_F_RECOGNISETILDEHOME           (0x00000004)
 #define WINSTL_PATH_CLASSIFY_F_IGNOREINVALIDCHARSINLONGPATH (0x00000008)

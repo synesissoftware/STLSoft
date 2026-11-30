@@ -483,7 +483,10 @@ maybe_regular_UNC:
                     if (ss_nullptr_k != server &&
                         ss_nullptr_k != share)
                     {
-                        /* Invalid characters in the UNC root (host + share). */
+                        /* Invalid characters in the UNC root (host + share).
+                         * Skipped when IGNOREINVALIDCHARS is set — same flag
+                         * as the remainder invalid-char pass below.
+                         */
                         if (0 == (WINSTL_PATH_CLASSIFY_F_IGNOREINVALIDCHARS & parseFlags))
                         {
                             char_t const* const rootEnd =
