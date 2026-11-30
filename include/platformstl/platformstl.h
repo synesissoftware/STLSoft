@@ -142,7 +142,7 @@
 # define _PLATFORMSTL_VER_1_9_1_B02     0x01090182  /*!< Version 1.9.1-beta2 (with STLSoft 1.10.1-beta16) */
 # define _PLATFORMSTL_VER_1_9_1_B03     0x01090183  /*!< Version 1.9.1-beta3 (with STLSoft 1.10.1-beta23) */
 # define _PLATFORMSTL_VER_1_9_1_B04     0x01090184  /*!< Version 1.9.1-beta4 (with STLSoft 1.10.1-beta26) */
-# define _PLATFORMSTL_VER_1_9_2         0x010902ff  /*!< Version 1.9.2 (with STLSoft 1.10.5) */
+# define _PLATFORMSTL_VER_1_9_2         0x010902FF  /*!< Version 1.9.2 (with STLSoft 1.10.5) */
 # define _PLATFORMSTL_VER_1_9_3         0x010903FF  /*!< Version 1.9.3 (with STLSoft 1.11.1-alpha8) */
 # define _PLATFORMSTL_VER_1_10_0_A01    0x010A0041  /*!< Version 1.10.0-alpha1 (with STLSoft 1.11.1-alpha15) */
 # define _PLATFORMSTL_VER_1_10_0_B01    0x010A0081  /*!< Version 1.10.0-beta1 (with STLSoft 1.11.1-rc3) */
