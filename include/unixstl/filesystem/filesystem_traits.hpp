@@ -60,8 +60,8 @@
 #ifndef STLSOFT_DOCUMENTATION_SKIP_SECTION
 # define UNIXSTL_VER_UNIXSTL_FILESYSTEM_HPP_FILESYSTEM_TRAITS_MAJOR     5
 # define UNIXSTL_VER_UNIXSTL_FILESYSTEM_HPP_FILESYSTEM_TRAITS_MINOR     1
-# define UNIXSTL_VER_UNIXSTL_FILESYSTEM_HPP_FILESYSTEM_TRAITS_REVISION  2
-# define UNIXSTL_VER_UNIXSTL_FILESYSTEM_HPP_FILESYSTEM_TRAITS_EDIT      204
+# define UNIXSTL_VER_UNIXSTL_FILESYSTEM_HPP_FILESYSTEM_TRAITS_REVISION  3
+# define UNIXSTL_VER_UNIXSTL_FILESYSTEM_HPP_FILESYSTEM_TRAITS_EDIT      205
 #endif /* !STLSOFT_DOCUMENTATION_SKIP_SECTION */
 
 
@@ -1463,7 +1463,7 @@ public: // path classification and analysis
     {
         UNIXSTL_ASSERT(NULL != path);
 
-        return is_path_rooted_coarse_(path, str_len(path));
+        return path_is_rooted_coarse_(path, str_len(path));
     }
 
     STLSOFT_DEPRECATED_("is_path_rooted is deprecated; use path_is_rooted for complete classification semantics")
@@ -1472,7 +1472,7 @@ public: // path classification and analysis
     ,   size_t              len
     )
     {
-        return is_path_rooted_coarse_(path, len);
+        return path_is_rooted_coarse_(path, len);
     }
 
     STLSOFT_DEPRECATED_("is_path_absolute is deprecated; use path_is_absolute for complete classification semantics")
@@ -1480,7 +1480,7 @@ public: // path classification and analysis
     {
         UNIXSTL_ASSERT(NULL != path);
 
-        return is_path_absolute_coarse_(path, str_len(path));
+        return path_is_absolute_coarse_(path, str_len(path));
     }
 
     STLSOFT_DEPRECATED_("is_path_absolute is deprecated; use path_is_absolute for complete classification semantics")
@@ -1489,7 +1489,7 @@ public: // path classification and analysis
     ,   size_t              len
     )
     {
-        return is_path_absolute_coarse_(path, len);
+        return path_is_absolute_coarse_(path, len);
     }
 
     STLSOFT_DEPRECATED_("is_path_UNC is deprecated; use path_is_UNC (always false on UNIXSTL)")
@@ -1497,7 +1497,7 @@ public: // path classification and analysis
     {
         UNIXSTL_ASSERT(NULL != path);
 
-        return is_path_UNC_coarse_(path, str_len(path));
+        return path_is_UNC_coarse_(path, str_len(path));
     }
 
     STLSOFT_DEPRECATED_("is_path_UNC is deprecated; use path_is_UNC (always false on UNIXSTL)")
@@ -1506,7 +1506,7 @@ public: // path classification and analysis
     ,   size_t              len
     )
     {
-        return is_path_UNC_coarse_(path, len);
+        return path_is_UNC_coarse_(path, len);
     }
 
     /* Complete string predicates. */
@@ -1565,7 +1565,7 @@ public: // path classification and analysis
 private:
     static
     bool_type
-    is_path_UNC_coarse_(
+    path_is_UNC_coarse_(
         char_type const*    path
     ,   size_t              len
     )
@@ -1584,7 +1584,7 @@ private:
 
     static
     bool_type
-    is_path_absolute_coarse_(
+    path_is_absolute_coarse_(
         char_type const*    path
     ,   size_t              len
     )
@@ -1595,7 +1595,7 @@ private:
         }
 #ifdef _WIN32
 
-        if (is_path_UNC_coarse_(path, len))
+        if (path_is_UNC_coarse_(path, len))
         {
             return true;
         }
@@ -1611,13 +1611,13 @@ private:
         return false;
 #else /* ? _WIN32 */
 
-        return is_path_rooted_coarse_(path, len);
+        return path_is_rooted_coarse_(path, len);
 #endif /* _WIN32 */
     }
 
     static
     bool_type
-    is_path_rooted_coarse_(
+    path_is_rooted_coarse_(
         char_type const*    path
     ,   size_t              len
     )
@@ -1863,8 +1863,8 @@ private:
         }
 #ifdef _WIN32
 
-        if (!is_path_absolute_coarse_(fileName, len) &&
-            is_path_rooted_coarse_(fileName, len))
+        if (!path_is_absolute_coarse_(fileName, len) &&
+            path_is_rooted_coarse_(fileName, len))
         {
             buffer_type_    cwd(1);
             size_type const n1  =   get_current_directory(cwd);
@@ -1889,10 +1889,10 @@ private:
         // which case we'll just copy it into the buffer
 #ifdef _WIN32
 
-        if (is_path_absolute_coarse_(fileName, len))
+        if (path_is_absolute_coarse_(fileName, len))
 #else /* ? _WIN32 */
 
-        if (is_path_rooted_coarse_(fileName, len))
+        if (path_is_rooted_coarse_(fileName, len))
 #endif /* _WIN32 */
         {
             // Given path is absolute, so simply copy into buffer
@@ -3271,7 +3271,7 @@ public: // path classification and analysis
     {
         UNIXSTL_ASSERT(NULL != path);
 
-        return is_path_rooted_coarse_(path, str_len(path));
+        return path_is_rooted_coarse_(path, str_len(path));
     }
 
     STLSOFT_DEPRECATED_("is_path_rooted is deprecated; use path_is_rooted for complete classification semantics")
@@ -3280,7 +3280,7 @@ public: // path classification and analysis
     ,   size_t              len
     )
     {
-        return is_path_rooted_coarse_(path, len);
+        return path_is_rooted_coarse_(path, len);
     }
 
     STLSOFT_DEPRECATED_("is_path_absolute is deprecated; use path_is_absolute for complete classification semantics")
@@ -3288,7 +3288,7 @@ public: // path classification and analysis
     {
         UNIXSTL_ASSERT(NULL != path);
 
-        return is_path_absolute_coarse_(path, str_len(path));
+        return path_is_absolute_coarse_(path, str_len(path));
     }
 
     STLSOFT_DEPRECATED_("is_path_absolute is deprecated; use path_is_absolute for complete classification semantics")
@@ -3297,7 +3297,7 @@ public: // path classification and analysis
     ,   size_t              len
     )
     {
-        return is_path_absolute_coarse_(path, len);
+        return path_is_absolute_coarse_(path, len);
     }
 
     STLSOFT_DEPRECATED_("is_path_UNC is deprecated; use path_is_UNC (always false on UNIXSTL)")
@@ -3305,7 +3305,7 @@ public: // path classification and analysis
     {
         UNIXSTL_ASSERT(NULL != path);
 
-        return is_path_UNC_coarse_(path, str_len(path));
+        return path_is_UNC_coarse_(path, str_len(path));
     }
 
     STLSOFT_DEPRECATED_("is_path_UNC is deprecated; use path_is_UNC (always false on UNIXSTL)")
@@ -3314,7 +3314,7 @@ public: // path classification and analysis
     ,   size_t              len
     )
     {
-        return is_path_UNC_coarse_(path, len);
+        return path_is_UNC_coarse_(path, len);
     }
 
     /* Complete string predicates. */
@@ -3370,7 +3370,7 @@ public: // path classification and analysis
 private:
     static
     bool_type
-    is_path_UNC_coarse_(
+    path_is_UNC_coarse_(
         char_type const*    path
     ,   size_t              len
     )
@@ -3389,7 +3389,7 @@ private:
 
     static
     bool_type
-    is_path_absolute_coarse_(
+    path_is_absolute_coarse_(
         char_type const*    path
     ,   size_t              len
     )
@@ -3400,7 +3400,7 @@ private:
         }
 #ifdef _WIN32
 
-        if (is_path_UNC_coarse_(path, len))
+        if (path_is_UNC_coarse_(path, len))
         {
             return true;
         }
@@ -3416,13 +3416,13 @@ private:
         return false;
 #else /* ? _WIN32 */
 
-        return is_path_rooted_coarse_(path, len);
+        return path_is_rooted_coarse_(path, len);
 #endif /* _WIN32 */
     }
 
     static
     bool_type
-    is_path_rooted_coarse_(
+    path_is_rooted_coarse_(
         char_type const*    path
     ,   size_t              len
     )

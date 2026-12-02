@@ -55,8 +55,8 @@
 #ifndef STLSOFT_DOCUMENTATION_SKIP_SECTION
 # define WINSTL_VER_WINSTL_FILESYSTEM_HPP_FILESYSTEM_TRAITS_MAJOR       4
 # define WINSTL_VER_WINSTL_FILESYSTEM_HPP_FILESYSTEM_TRAITS_MINOR       22
-# define WINSTL_VER_WINSTL_FILESYSTEM_HPP_FILESYSTEM_TRAITS_REVISION    17
-# define WINSTL_VER_WINSTL_FILESYSTEM_HPP_FILESYSTEM_TRAITS_EDIT        204
+# define WINSTL_VER_WINSTL_FILESYSTEM_HPP_FILESYSTEM_TRAITS_REVISION    18
+# define WINSTL_VER_WINSTL_FILESYSTEM_HPP_FILESYSTEM_TRAITS_EDIT        205
 #endif /* !STLSOFT_DOCUMENTATION_SKIP_SECTION */
 
 
@@ -1468,7 +1468,7 @@ public: // path classification and analysis
     {
         WINSTL_ASSERT(NULL != path);
 
-        return is_path_rooted_coarse_(path, str_len(path));
+        return path_is_rooted_coarse_(path, str_len(path));
     }
 
     STLSOFT_DEPRECATED_("is_path_rooted is deprecated; use path_is_rooted for complete classification semantics")
@@ -1477,7 +1477,7 @@ public: // path classification and analysis
     ,   size_t              len
     )
     {
-        return is_path_rooted_coarse_(path, len);
+        return path_is_rooted_coarse_(path, len);
     }
 
     STLSOFT_DEPRECATED_("is_path_absolute is deprecated; use path_is_absolute for complete classification semantics")
@@ -1485,7 +1485,7 @@ public: // path classification and analysis
     {
         WINSTL_ASSERT(NULL != path);
 
-        return is_path_absolute_coarse_(path, str_len(path));
+        return path_is_absolute_coarse_(path, str_len(path));
     }
 
     STLSOFT_DEPRECATED_("is_path_absolute is deprecated; use path_is_absolute for complete classification semantics")
@@ -1494,7 +1494,7 @@ public: // path classification and analysis
     ,   size_t              len
     )
     {
-        return is_path_absolute_coarse_(path, len);
+        return path_is_absolute_coarse_(path, len);
     }
 
     STLSOFT_DEPRECATED_("is_path_UNC is deprecated; use path_is_UNC for complete classification semantics")
@@ -1659,7 +1659,7 @@ private:
 
     static
     bool_type
-    is_path_absolute_coarse_(
+    path_is_absolute_coarse_(
         char_type const*    path
     ,   size_t              len
     )
@@ -1670,13 +1670,13 @@ private:
 
     static
     bool_type
-    is_path_rooted_coarse_(
+    path_is_rooted_coarse_(
         char_type const*    path
     ,   size_t              len
     )
     {
         return (0 != len && is_path_name_separator(path[0]))
-            || is_path_absolute_coarse_(path, len);
+            || path_is_absolute_coarse_(path, len);
     }
 
     // Determines whether the given path is a properly-formed drive:
@@ -2481,14 +2481,14 @@ public:
         size_type const len         =   class_type::str_len(path);
         bool_type       bTryEndTest =   false;
 
-        if (is_path_absolute_coarse_(path, len))
+        if (path_is_absolute_coarse_(path, len))
         {
             if (len > 4)
             {
                 bTryEndTest = true;
             }
         }
-        else if (is_path_rooted_coarse_(path, len))
+        else if (path_is_rooted_coarse_(path, len))
         {
             if (len > 3)
             {
@@ -2718,7 +2718,7 @@ private:
 
             requiredLen += str_len(fileName);
 
-            if (!is_path_rooted_coarse_(fileName, str_len(fileName)))
+            if (!path_is_rooted_coarse_(fileName, str_len(fileName)))
             {
                 size_type cwdLen = WINSTL_API_EXTERNAL_FileManagement_GetCurrentDirectoryA(0, NULL);
 
@@ -3273,7 +3273,7 @@ public: // path classification and analysis
     {
         WINSTL_ASSERT(NULL != path);
 
-        return is_path_rooted_coarse_(path, str_len(path));
+        return path_is_rooted_coarse_(path, str_len(path));
     }
 
     STLSOFT_DEPRECATED_("is_path_rooted is deprecated; use path_is_rooted for complete classification semantics")
@@ -3282,7 +3282,7 @@ public: // path classification and analysis
     ,   size_t              len
     )
     {
-        return is_path_rooted_coarse_(path, len);
+        return path_is_rooted_coarse_(path, len);
     }
 
     STLSOFT_DEPRECATED_("is_path_absolute is deprecated; use path_is_absolute for complete classification semantics")
@@ -3290,7 +3290,7 @@ public: // path classification and analysis
     {
         WINSTL_ASSERT(NULL != path);
 
-        return is_path_absolute_coarse_(path, str_len(path));
+        return path_is_absolute_coarse_(path, str_len(path));
     }
 
     STLSOFT_DEPRECATED_("is_path_absolute is deprecated; use path_is_absolute for complete classification semantics")
@@ -3299,7 +3299,7 @@ public: // path classification and analysis
     ,   size_t              len
     )
     {
-        return is_path_absolute_coarse_(path, len);
+        return path_is_absolute_coarse_(path, len);
     }
 
     STLSOFT_DEPRECATED_("is_path_UNC is deprecated; use path_is_UNC for complete classification semantics")
@@ -3463,7 +3463,7 @@ private:
 
     static
     bool_type
-    is_path_absolute_coarse_(
+    path_is_absolute_coarse_(
         char_type const*    path
     ,   size_t              len
     )
@@ -3474,13 +3474,13 @@ private:
 
     static
     bool_type
-    is_path_rooted_coarse_(
+    path_is_rooted_coarse_(
         char_type const*    path
     ,   size_t              len
     )
     {
         return (0 != len && is_path_name_separator(path[0]))
-            || is_path_absolute_coarse_(path, len);
+            || path_is_absolute_coarse_(path, len);
     }
 
     // Determines whether the given path is a properly-formed drive:
@@ -4038,14 +4038,14 @@ public:
         size_type const len         =   class_type::str_len(path);
         bool_type       bTryEndTest =   false;
 
-        if (is_path_absolute_coarse_(path, len))
+        if (path_is_absolute_coarse_(path, len))
         {
             if (len > 4)
             {
                 bTryEndTest = true;
             }
         }
-        else if (is_path_rooted_coarse_(path, len))
+        else if (path_is_rooted_coarse_(path, len))
         {
             if (len > 3)
             {
@@ -4270,7 +4270,7 @@ private:
 
             requiredLen += str_len(fileName);
 
-            if (!is_path_rooted_coarse_(fileName, str_len(fileName)))
+            if (!path_is_rooted_coarse_(fileName, str_len(fileName)))
             {
                 size_type cwdLen = WINSTL_API_EXTERNAL_FileManagement_GetCurrentDirectoryA(0, NULL);
 
