@@ -218,7 +218,7 @@ Frozen intersecting rules (summary):
 
 * **Host-only inputs** (Windows drive / UNC / long-path / device forms)
   classify as `platformstl_C_PathType_Invalid` on the portable façade —
-  use **WinSTL** for those lattices;
+  use **WinSTL** for those classification forms;
 * **`path_is_absolute` (portable)** is host-sensitive: slash-rooted is
   absolute on Unix, **not** absolute on Windows;
 * **`path_is_rooted` (portable)** is leading separator **or** absolute
@@ -237,7 +237,7 @@ Do **not** reintroduce a private root-length helper. Prefer:
 
 * **Native Unix (`!_WIN32`):** O(1) slash-root span
   (`is_path_name_separator(path[0]) ? 1 : 0`) for `pop` / `..` —
-  classify is unnecessary for that lattice;
+  classify is unnecessary for that form;
 * **`_WIN32` / UNIXem:** full `path_classify` for `basic_path::pop`
   (WinSTL-shaped), and `path_classify_root` → `root.len` when only the
   root span is required (e.g. `get_full_path_name` resolving `..`);
@@ -267,6 +267,5 @@ Do **not** reintroduce a private root-length helper. Prefer:
 * Path classification:
   `platformstl/filesystem/path_classify_functions.h` (intersecting façade);
 * [FAQ.md](./FAQ.md), [INSTALL.md](./INSTALL.md), [EXAMPLES.md](./EXAMPLES.md);
-
 
 <!-- ########################### end of file ########################### -->

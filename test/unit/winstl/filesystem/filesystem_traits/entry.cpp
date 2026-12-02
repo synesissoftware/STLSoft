@@ -5,7 +5,7 @@
  *          classify UNC coarseness; Finding 10 string vs pc agreement).
  *
  * Created: 31st December 2008
- * Updated: 30th November 2026
+ * Updated: 3rd December 2026
  *
  * ////////////////////////////////////////////////////////////////////// */
 
@@ -1748,7 +1748,9 @@ static void TEST_path_is_UNC_2()
     }
 }
 
-/* R9 revised: is_path_* = coarse (deprecated); path_is_* = complete lattice. */
+/* R9 revised: is_path_* = coarse (deprecated); path_is_* = complete
+ * classification.
+ */
 static void TEST_traits_vs_classify_UNC_coarseness()
 {
     filesystem_traits_m_t::path_classification_results_type results;
@@ -2161,7 +2163,6 @@ static void TEST_str_fs_compare()
 
 
 #include <stlsoft/internal/warnings/pop/suppress_deprecation_.h>
-
 
 /* ///////////////////////////// end of file //////////////////////////// */
 

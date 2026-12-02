@@ -55,8 +55,8 @@
 #ifndef STLSOFT_DOCUMENTATION_SKIP_SECTION
 # define WINSTL_VER_WINSTL_FILESYSTEM_HPP_FILESYSTEM_TRAITS_MAJOR       4
 # define WINSTL_VER_WINSTL_FILESYSTEM_HPP_FILESYSTEM_TRAITS_MINOR       22
-# define WINSTL_VER_WINSTL_FILESYSTEM_HPP_FILESYSTEM_TRAITS_REVISION    16
-# define WINSTL_VER_WINSTL_FILESYSTEM_HPP_FILESYSTEM_TRAITS_EDIT        203
+# define WINSTL_VER_WINSTL_FILESYSTEM_HPP_FILESYSTEM_TRAITS_REVISION    17
+# define WINSTL_VER_WINSTL_FILESYSTEM_HPP_FILESYSTEM_TRAITS_EDIT        204
 #endif /* !STLSOFT_DOCUMENTATION_SKIP_SECTION */
 
 
@@ -486,9 +486,9 @@ public:
         path_classification_t               pc
     );
 
-    /// Whether a classification result is absolute in the WinSTL lattice
-    /// sense (drive-rooted, UNC-rooted, or home-rooted — not merely
-    /// slash-rooted). Distinct from the coarse string predicate
+    /// Whether a classification result is absolute under WinSTL path
+    /// classification (drive-rooted, UNC-rooted, or home-rooted — not
+    /// merely slash-rooted). Distinct from the coarse string predicate
     /// \c is_path_absolute / \c path_is_absolute, which treats any
     /// <code>\\\\</code> prefix as absolute (see those members).
     static
@@ -562,7 +562,8 @@ public:
     /// [DEPRECATED] Coarse: leading path-name separator, or
     /// \c is_path_absolute.
     ///
-    /// \deprecated Use \c path_is_rooted for complete (lattice) semantics.
+    /// \deprecated Use \c path_is_rooted for complete classification
+    ///   semantics.
     static bool_type    is_path_rooted(char_type const* path);
 #ifndef STLSOFT_DOCUMENTATION_SKIP_SECTION
     static bool_type    is_path_rooted(
@@ -586,7 +587,8 @@ public:
     /// ≥ 2) or <code>X:</code> + separator. Does not validate UNC
     /// host/share completeness.
     ///
-    /// \deprecated Use \c path_is_absolute for complete (lattice) semantics.
+    /// \deprecated Use \c path_is_absolute for complete classification
+    ///   semantics.
     static bool_type    is_path_absolute(char_type const* path);
 #ifndef STLSOFT_DOCUMENTATION_SKIP_SECTION
     static bool_type    is_path_absolute(
@@ -594,7 +596,7 @@ public:
     ,   size_t              len
     );
 #endif /* !STLSOFT_DOCUMENTATION_SKIP_SECTION */
-    /// Complete string predicate: absolute in the classify lattice
+    /// Complete string predicate: absolute under path classification
     /// (drive-rooted, UNC-rooted, or home-rooted — not merely
     /// slash-rooted). Drive-absolute forms use a fast check;
     /// <code>\\\\</code>-prefixed paths use \c path_classify_root.
@@ -607,7 +609,8 @@ public:
 #endif /* !STLSOFT_DOCUMENTATION_SKIP_SECTION */
     /// [DEPRECATED] Coarse UNC: begins with <code>\\\\</code> (length ≥ 2).
     ///
-    /// \deprecated Use \c path_is_UNC for complete (\c UncRooted) semantics.
+    /// \deprecated Use \c path_is_UNC for complete classification
+    ///   semantics.
     static bool_type    is_path_UNC(char_type const* path);
 #ifndef STLSOFT_DOCUMENTATION_SKIP_SECTION
     static bool_type    is_path_UNC(
@@ -615,8 +618,9 @@ public:
     ,   size_t              len
     );
 #endif /* !STLSOFT_DOCUMENTATION_SKIP_SECTION */
-    /// Complete string predicate: classify kind is \c UncRooted. Fast-rejects
-    /// non-<code>\\\\</code> prefixes; otherwise uses \c path_classify_root.
+    /// Complete string predicate: classify kind is \c UncRooted.
+    /// Fast-rejects non-<code>\\\\</code> prefixes; otherwise uses
+    /// \c path_classify_root.
     static bool_type    path_is_UNC(char_type const* path);
 #ifndef STLSOFT_DOCUMENTATION_SKIP_SECTION
     static bool_type    path_is_UNC(
@@ -1459,7 +1463,7 @@ public: // path classification and analysis
 
     /* Deprecated coarse string predicates (legacy orthography). */
 
-    STLSOFT_DEPRECATED_("is_path_rooted is deprecated; use path_is_rooted for complete (lattice) semantics")
+    STLSOFT_DEPRECATED_("is_path_rooted is deprecated; use path_is_rooted for complete classification semantics")
     static bool_type is_path_rooted(char_type const* path)
     {
         WINSTL_ASSERT(NULL != path);
@@ -1467,7 +1471,7 @@ public: // path classification and analysis
         return is_path_rooted_coarse_(path, str_len(path));
     }
 
-    STLSOFT_DEPRECATED_("is_path_rooted is deprecated; use path_is_rooted for complete (lattice) semantics")
+    STLSOFT_DEPRECATED_("is_path_rooted is deprecated; use path_is_rooted for complete classification semantics")
     static bool_type is_path_rooted(
         char_type const*    path
     ,   size_t              len
@@ -1476,7 +1480,7 @@ public: // path classification and analysis
         return is_path_rooted_coarse_(path, len);
     }
 
-    STLSOFT_DEPRECATED_("is_path_absolute is deprecated; use path_is_absolute for complete (lattice) semantics")
+    STLSOFT_DEPRECATED_("is_path_absolute is deprecated; use path_is_absolute for complete classification semantics")
     static bool_type is_path_absolute(char_type const* path)
     {
         WINSTL_ASSERT(NULL != path);
@@ -1484,7 +1488,7 @@ public: // path classification and analysis
         return is_path_absolute_coarse_(path, str_len(path));
     }
 
-    STLSOFT_DEPRECATED_("is_path_absolute is deprecated; use path_is_absolute for complete (lattice) semantics")
+    STLSOFT_DEPRECATED_("is_path_absolute is deprecated; use path_is_absolute for complete classification semantics")
     static bool_type is_path_absolute(
         char_type const*    path
     ,   size_t              len
@@ -1493,7 +1497,7 @@ public: // path classification and analysis
         return is_path_absolute_coarse_(path, len);
     }
 
-    STLSOFT_DEPRECATED_("is_path_UNC is deprecated; use path_is_UNC for complete (UncRooted) semantics")
+    STLSOFT_DEPRECATED_("is_path_UNC is deprecated; use path_is_UNC for complete classification semantics")
     static bool_type is_path_UNC(char_type const* path)
     {
         WINSTL_ASSERT(NULL != path);
@@ -1501,7 +1505,7 @@ public: // path classification and analysis
         return path_has_unc_prefix_(path, str_len(path));
     }
 
-    STLSOFT_DEPRECATED_("is_path_UNC is deprecated; use path_is_UNC for complete (UncRooted) semantics")
+    STLSOFT_DEPRECATED_("is_path_UNC is deprecated; use path_is_UNC for complete classification semantics")
     static bool_type is_path_UNC(
         char_type const*    path
     ,   size_t              len
@@ -1510,7 +1514,7 @@ public: // path classification and analysis
         return path_has_unc_prefix_(path, len);
     }
 
-    /* Complete string predicates (lattice; classify only when needed). */
+    /* Complete string predicates (complete classification; classify only when needed). */
 
     static bool_type path_is_rooted(char_type const* path)
     {
@@ -3264,7 +3268,7 @@ public: // path classification and analysis
 
     /* Deprecated coarse string predicates (legacy orthography). */
 
-    STLSOFT_DEPRECATED_("is_path_rooted is deprecated; use path_is_rooted for complete (lattice) semantics")
+    STLSOFT_DEPRECATED_("is_path_rooted is deprecated; use path_is_rooted for complete classification semantics")
     static bool_type is_path_rooted(char_type const* path)
     {
         WINSTL_ASSERT(NULL != path);
@@ -3272,7 +3276,7 @@ public: // path classification and analysis
         return is_path_rooted_coarse_(path, str_len(path));
     }
 
-    STLSOFT_DEPRECATED_("is_path_rooted is deprecated; use path_is_rooted for complete (lattice) semantics")
+    STLSOFT_DEPRECATED_("is_path_rooted is deprecated; use path_is_rooted for complete classification semantics")
     static bool_type is_path_rooted(
         char_type const*    path
     ,   size_t              len
@@ -3281,7 +3285,7 @@ public: // path classification and analysis
         return is_path_rooted_coarse_(path, len);
     }
 
-    STLSOFT_DEPRECATED_("is_path_absolute is deprecated; use path_is_absolute for complete (lattice) semantics")
+    STLSOFT_DEPRECATED_("is_path_absolute is deprecated; use path_is_absolute for complete classification semantics")
     static bool_type is_path_absolute(char_type const* path)
     {
         WINSTL_ASSERT(NULL != path);
@@ -3289,7 +3293,7 @@ public: // path classification and analysis
         return is_path_absolute_coarse_(path, str_len(path));
     }
 
-    STLSOFT_DEPRECATED_("is_path_absolute is deprecated; use path_is_absolute for complete (lattice) semantics")
+    STLSOFT_DEPRECATED_("is_path_absolute is deprecated; use path_is_absolute for complete classification semantics")
     static bool_type is_path_absolute(
         char_type const*    path
     ,   size_t              len
@@ -3298,7 +3302,7 @@ public: // path classification and analysis
         return is_path_absolute_coarse_(path, len);
     }
 
-    STLSOFT_DEPRECATED_("is_path_UNC is deprecated; use path_is_UNC for complete (UncRooted) semantics")
+    STLSOFT_DEPRECATED_("is_path_UNC is deprecated; use path_is_UNC for complete classification semantics")
     static bool_type is_path_UNC(char_type const* path)
     {
         WINSTL_ASSERT(NULL != path);
@@ -3306,7 +3310,7 @@ public: // path classification and analysis
         return path_has_unc_prefix_(path, str_len(path));
     }
 
-    STLSOFT_DEPRECATED_("is_path_UNC is deprecated; use path_is_UNC for complete (UncRooted) semantics")
+    STLSOFT_DEPRECATED_("is_path_UNC is deprecated; use path_is_UNC for complete classification semantics")
     static bool_type is_path_UNC(
         char_type const*    path
     ,   size_t              len
@@ -3315,7 +3319,7 @@ public: // path classification and analysis
         return path_has_unc_prefix_(path, len);
     }
 
-    /* Complete string predicates (lattice; classify only when needed). */
+    /* Complete string predicates (complete classification; classify only when needed). */
 
     static bool_type path_is_rooted(char_type const* path)
     {

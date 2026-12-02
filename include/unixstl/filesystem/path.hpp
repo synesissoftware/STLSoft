@@ -4,7 +4,7 @@
  * Purpose: Simple class that represents a path.
  *
  * Created: 1st May 1993
- * Updated: 13th November 2026
+ * Updated: 3rd December 2026
  *
  * Thanks:  Pablo Aguilar for reporting defect in push_ext() (which doesn't
  *          work for wide-string builds).
@@ -56,8 +56,8 @@
 #ifndef STLSOFT_DOCUMENTATION_SKIP_SECTION
 # define UNIXSTL_VER_UNIXSTL_FILESYSTEM_HPP_PATH_MAJOR      7
 # define UNIXSTL_VER_UNIXSTL_FILESYSTEM_HPP_PATH_MINOR      2
-# define UNIXSTL_VER_UNIXSTL_FILESYSTEM_HPP_PATH_REVISION   3
-# define UNIXSTL_VER_UNIXSTL_FILESYSTEM_HPP_PATH_EDIT       288
+# define UNIXSTL_VER_UNIXSTL_FILESYSTEM_HPP_PATH_REVISION   4
+# define UNIXSTL_VER_UNIXSTL_FILESYSTEM_HPP_PATH_EDIT       289
 #endif /* !STLSOFT_DOCUMENTATION_SKIP_SECTION */
 
 
@@ -1550,7 +1550,7 @@ basic_path<C, T, A>::pop(
 #ifdef _WIN32
 
     // UNIXem / Windows-shaped paths: classify (WinSTL pop), not a cheap
-    // slash-root length — drive / UNC roots need the lattice.
+    // slash-root length — drive / UNC roots need path classification.
     typedef ss_typename_type_k traits_type::path_classification_type            classification_t_;
     typedef ss_typename_type_k traits_type::path_classification_results_type    results_t_;
 

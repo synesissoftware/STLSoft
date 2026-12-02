@@ -5,7 +5,7 @@
  *          Unicode specialisations thereof.
  *
  * Created: 15th November 2002
- * Updated: 13th November 2026
+ * Updated: 3rd December 2026
  *
  * Thanks:  To Sergey Nikulov, for spotting a preprocessor typo that broke
  *          GCC -pedantic; to Michal Makowski and Zar Eindl for reporting
@@ -60,8 +60,8 @@
 #ifndef STLSOFT_DOCUMENTATION_SKIP_SECTION
 # define UNIXSTL_VER_UNIXSTL_FILESYSTEM_HPP_FILESYSTEM_TRAITS_MAJOR     5
 # define UNIXSTL_VER_UNIXSTL_FILESYSTEM_HPP_FILESYSTEM_TRAITS_MINOR     1
-# define UNIXSTL_VER_UNIXSTL_FILESYSTEM_HPP_FILESYSTEM_TRAITS_REVISION  1
-# define UNIXSTL_VER_UNIXSTL_FILESYSTEM_HPP_FILESYSTEM_TRAITS_EDIT      203
+# define UNIXSTL_VER_UNIXSTL_FILESYSTEM_HPP_FILESYSTEM_TRAITS_REVISION  2
+# define UNIXSTL_VER_UNIXSTL_FILESYSTEM_HPP_FILESYSTEM_TRAITS_EDIT      204
 #endif /* !STLSOFT_DOCUMENTATION_SKIP_SECTION */
 
 
@@ -591,7 +591,8 @@ public:
 
     /// [DEPRECATED] Coarse rooted string predicate (legacy orthography).
     ///
-    /// \deprecated Use \c path_is_rooted for complete (lattice) semantics.
+    /// \deprecated Use \c path_is_rooted for complete classification
+    ///   semantics.
     static bool_type    is_path_rooted(char_type const* path);
 #ifndef STLSOFT_DOCUMENTATION_SKIP_SECTION
     static bool_type    is_path_rooted(
@@ -599,7 +600,7 @@ public:
     ,   size_t              len
     );
 #endif /* !STLSOFT_DOCUMENTATION_SKIP_SECTION */
-    /// Complete string predicate: rooted in the UNIXSTL classify lattice.
+    /// Complete string predicate: rooted under UNIXSTL path classification.
     static bool_type    path_is_rooted(char_type const* path);
 #ifndef STLSOFT_DOCUMENTATION_SKIP_SECTION
     static bool_type    path_is_rooted(
@@ -612,7 +613,8 @@ public:
     /// Native Unix: leading <code>/</code>. Win-hosted: UNC prefix or
     /// <code>X:</code> + separator (may over-accept incomplete UNC).
     ///
-    /// \deprecated Use \c path_is_absolute for complete (lattice) semantics.
+    /// \deprecated Use \c path_is_absolute for complete classification
+    ///   semantics.
     static bool_type    is_path_absolute(char_type const* path);
 #ifndef STLSOFT_DOCUMENTATION_SKIP_SECTION
     static bool_type    is_path_absolute(
@@ -620,9 +622,9 @@ public:
     ,   size_t              len
     );
 #endif /* !STLSOFT_DOCUMENTATION_SKIP_SECTION */
-    /// Complete string predicate: absolute ≡ rooted on the UNIXSTL lattice
-    /// (native Unix: leading <code>/</code>; Win-hosted: classify when
-    /// <code>\\\\</code>-prefixed).
+    /// Complete string predicate: absolute ≡ rooted under UNIXSTL path
+    /// classification (native Unix: leading <code>/</code>; Win-hosted:
+    /// classify when <code>\\\\</code>-prefixed).
     static bool_type    path_is_absolute(char_type const* path);
 #ifndef STLSOFT_DOCUMENTATION_SKIP_SECTION
     static bool_type    path_is_absolute(
@@ -1456,7 +1458,7 @@ public: // path classification and analysis
 
     /* Deprecated coarse string predicates. */
 
-    STLSOFT_DEPRECATED_("is_path_rooted is deprecated; use path_is_rooted for complete (lattice) semantics")
+    STLSOFT_DEPRECATED_("is_path_rooted is deprecated; use path_is_rooted for complete classification semantics")
     static bool_type is_path_rooted(char_type const* path)
     {
         UNIXSTL_ASSERT(NULL != path);
@@ -1464,7 +1466,7 @@ public: // path classification and analysis
         return is_path_rooted_coarse_(path, str_len(path));
     }
 
-    STLSOFT_DEPRECATED_("is_path_rooted is deprecated; use path_is_rooted for complete (lattice) semantics")
+    STLSOFT_DEPRECATED_("is_path_rooted is deprecated; use path_is_rooted for complete classification semantics")
     static bool_type is_path_rooted(
         char_type const*    path
     ,   size_t              len
@@ -1473,7 +1475,7 @@ public: // path classification and analysis
         return is_path_rooted_coarse_(path, len);
     }
 
-    STLSOFT_DEPRECATED_("is_path_absolute is deprecated; use path_is_absolute for complete (lattice) semantics")
+    STLSOFT_DEPRECATED_("is_path_absolute is deprecated; use path_is_absolute for complete classification semantics")
     static bool_type is_path_absolute(char_type const* path)
     {
         UNIXSTL_ASSERT(NULL != path);
@@ -1481,7 +1483,7 @@ public: // path classification and analysis
         return is_path_absolute_coarse_(path, str_len(path));
     }
 
-    STLSOFT_DEPRECATED_("is_path_absolute is deprecated; use path_is_absolute for complete (lattice) semantics")
+    STLSOFT_DEPRECATED_("is_path_absolute is deprecated; use path_is_absolute for complete classification semantics")
     static bool_type is_path_absolute(
         char_type const*    path
     ,   size_t              len
@@ -1521,7 +1523,7 @@ public: // path classification and analysis
     ,   size_t              len
     )
     {
-        /* UNIXSTL lattice (flags 0): SlashRooted ⇔ leading path-name
+        /* UNIXSTL classification (flags 0): SlashRooted ⇔ leading path-name
          * separator. No classify call required.
          */
         return 0 != len && is_path_name_separator(path[0]);
@@ -3264,7 +3266,7 @@ public: // path classification and analysis
 
     /* Deprecated coarse string predicates. */
 
-    STLSOFT_DEPRECATED_("is_path_rooted is deprecated; use path_is_rooted for complete (lattice) semantics")
+    STLSOFT_DEPRECATED_("is_path_rooted is deprecated; use path_is_rooted for complete classification semantics")
     static bool_type is_path_rooted(char_type const* path)
     {
         UNIXSTL_ASSERT(NULL != path);
@@ -3272,7 +3274,7 @@ public: // path classification and analysis
         return is_path_rooted_coarse_(path, str_len(path));
     }
 
-    STLSOFT_DEPRECATED_("is_path_rooted is deprecated; use path_is_rooted for complete (lattice) semantics")
+    STLSOFT_DEPRECATED_("is_path_rooted is deprecated; use path_is_rooted for complete classification semantics")
     static bool_type is_path_rooted(
         char_type const*    path
     ,   size_t              len
@@ -3281,7 +3283,7 @@ public: // path classification and analysis
         return is_path_rooted_coarse_(path, len);
     }
 
-    STLSOFT_DEPRECATED_("is_path_absolute is deprecated; use path_is_absolute for complete (lattice) semantics")
+    STLSOFT_DEPRECATED_("is_path_absolute is deprecated; use path_is_absolute for complete classification semantics")
     static bool_type is_path_absolute(char_type const* path)
     {
         UNIXSTL_ASSERT(NULL != path);
@@ -3289,7 +3291,7 @@ public: // path classification and analysis
         return is_path_absolute_coarse_(path, str_len(path));
     }
 
-    STLSOFT_DEPRECATED_("is_path_absolute is deprecated; use path_is_absolute for complete (lattice) semantics")
+    STLSOFT_DEPRECATED_("is_path_absolute is deprecated; use path_is_absolute for complete classification semantics")
     static bool_type is_path_absolute(
         char_type const*    path
     ,   size_t              len

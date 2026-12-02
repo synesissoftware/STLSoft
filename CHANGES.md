@@ -5,8 +5,8 @@
 
 * additions:
   * **platformstl** — `platformstl/filesystem/path_classify_functions.h`: intersecting path-classify façade (portable kinds / flags / predicates; host-only inputs → `platformstl_C_PathType_Invalid`);
-  * **unixstl** — `path_classify_root` and `path_is_absolute` / related helpers aligned with the complete lattice; UNIXem `\` as slash-rooted where applicable;
-  * **unixstl** / **winstl** `filesystem_traits` — dual predicates: deprecated coarse `is_path_*` (historical orthography) and lattice-complete `path_is_*`;
+  * **unixstl** — `path_classify_root` and `path_is_absolute` / related helpers aligned with complete classification semantics; UNIXem `\` as slash-rooted where applicable;
+  * **unixstl** / **winstl** `filesystem_traits` — dual predicates: deprecated coarse `is_path_*` (historical orthography) and complete-classification `path_is_*`;
 * fixes:
   * **unixstl** — removed defective `filesystem_traits::get_root_len_` (and its **1.11.2** `#error` tripwire); under `_WIN32`/UNIXem, `basic_path::pop` mirrors WinSTL via `path_classify` and `get_full_path_name` `..` uses `path_classify_root` → `root.len`; on native Unix both keep the cheap slash-root (0/1) path (R24);
 * docs:
@@ -3920,6 +3920,5 @@
 * winstl::process_module_sequence now supports reverse iteration;
 * stlsoft::string_tokeniser::const_iterator declared as forward iterator;
 * winstl/find_file_sequence.hpp - fix for bug when zero-length sub-path matched;
-
 
 <!-- ########################### end of file ########################### -->
