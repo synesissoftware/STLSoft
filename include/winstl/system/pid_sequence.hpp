@@ -96,8 +96,10 @@
 #ifndef STLSOFT_INCL_STLSOFT_COLLECTIONS_UTIL_HPP_COLLECTIONS
 # include <stlsoft/collections/util/collections.hpp>
 #endif /* !STLSOFT_INCL_STLSOFT_COLLECTIONS_UTIL_HPP_COLLECTIONS */
-#if !defined(_PSAPI_H_) && \
+#if !defined(_PSAPI_H_) &&\
     !defined(_PSAPI_H)
+ // If PSAPI is not included, we will assume that it is not linked either,
+ // and instead will use dynamic loading.
 # ifndef WINSTL_INCL_WINSTL_DL_HPP_DL_CALL
 #  include <winstl/dl/dl_call.hpp>
 # endif /* !WINSTL_INCL_WINSTL_DL_HPP_DL_CALL */
@@ -113,7 +115,7 @@
  */
 
 #ifndef WINSTL_NO_NAMESPACE
-# if defined(STLSOFT_NO_NAMESPACE) || \
+# if defined(STLSOFT_NO_NAMESPACE) ||\
      defined(STLSOFT_DOCUMENTATION_SKIP_SECTION)
 /* There is no stlsoft namespace, so must define ::winstl */
 namespace winstl
@@ -313,14 +315,16 @@ inline
 pid_sequence::pid_sequence(ws_uint32_t flags)
     : m_pids(buffer_type_::internal_size())
 {
-    DWORD   cbReturned;
+    DWORD cbReturned;
 
     for (;;)
     {
-#if defined(_PSAPI_H_) || \
+#if defined(_PSAPI_H_) ||\
     defined(_PSAPI_H)
+
         if (!::EnumProcesses(&m_pids[0], sizeof(value_type) * m_pids.size(), &cbReturned))
 #else /* ? psapi */
+
         if (!dl_call<BOOL>( "PSAPI.DLL"
                         ,   WINSTL_DL_CALL_WINx_STDCALL_LITERAL("EnumProcesses")
                         ,   &m_pids[0]
@@ -488,7 +492,7 @@ pid_sequence::size() const STLSOFT_NOEXCEPT
  */
 
 #ifndef WINSTL_NO_NAMESPACE
-# if defined(STLSOFT_NO_NAMESPACE) || \
+# if defined(STLSOFT_NO_NAMESPACE) ||\
      defined(STLSOFT_DOCUMENTATION_SKIP_SECTION)
 } // namespace winstl
 # else
