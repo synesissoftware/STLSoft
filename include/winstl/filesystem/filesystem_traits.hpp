@@ -5,7 +5,7 @@
  *          Unicode specialisations thereof.
  *
  * Created: 15th November 2002
- * Updated: 13th November 2026
+ * Updated: 3rd December 2026
  *
  * Home:    http://stlsoft.org/
  *
@@ -55,8 +55,8 @@
 #ifndef STLSOFT_DOCUMENTATION_SKIP_SECTION
 # define WINSTL_VER_WINSTL_FILESYSTEM_HPP_FILESYSTEM_TRAITS_MAJOR       4
 # define WINSTL_VER_WINSTL_FILESYSTEM_HPP_FILESYSTEM_TRAITS_MINOR       22
-# define WINSTL_VER_WINSTL_FILESYSTEM_HPP_FILESYSTEM_TRAITS_REVISION    15
-# define WINSTL_VER_WINSTL_FILESYSTEM_HPP_FILESYSTEM_TRAITS_EDIT        202
+# define WINSTL_VER_WINSTL_FILESYSTEM_HPP_FILESYSTEM_TRAITS_REVISION    16
+# define WINSTL_VER_WINSTL_FILESYSTEM_HPP_FILESYSTEM_TRAITS_EDIT        203
 #endif /* !STLSOFT_DOCUMENTATION_SKIP_SECTION */
 
 
@@ -1579,7 +1579,7 @@ public: // path classification and analysis
     {
         WINSTL_ASSERT(NULL != path);
 
-        return path_is_UNC_(path);
+        return path_is_UNC(path, str_len(path));
     }
 
     static bool_type path_is_UNC(
@@ -3383,7 +3383,7 @@ public: // path classification and analysis
     {
         WINSTL_ASSERT(NULL != path);
 
-        return path_is_UNC_(path);
+        return path_is_UNC(path, str_len(path));
     }
 
     static bool_type path_is_UNC(
