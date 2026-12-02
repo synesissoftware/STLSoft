@@ -4,7 +4,7 @@
  * Purpose: Path classification functions
  *
  * Created: 28th November 2020
- * Updated: 30th November 2026
+ * Updated: 3rd December 2026
  *
  * Home:    http://stlsoft.org/
  *
@@ -45,12 +45,23 @@
  * \brief [C, C++] Path classification functions
  *   (\ref group__library__FileSystem "File System" Library).
  *
+ * Fine Windows path classification (drive / UNC / long-path / device
+ * forms). For portable intersecting behaviour see
+ * \c platformstl/filesystem/path_classify_functions.h and
+ * <strong>CONCEPTS.md</strong> (Path classification). Coarse vs complete
+ * traits predicates live on \c winstl::filesystem_traits
+ * (\c is_path_* deprecated orthography; \c path_is_* complete
+ * classification).
+ *
  * \note Under the Win32 long-path prefix <code>"\\?\"</code>, only
  *   drive-rooted forms <code>"\\?\X:\…"</code> and extended UNC
  *   <code>"\\?\UNC\…"</code> are accepted. Drive-relative forms such as
  *   <code>"\\?\C:"</code> and <code>"\\?\C:foo"</code> classify as
  *   \c Invalid, because <code>"\\?\"</code> disables the path
  *   normalisation those forms require.
+ *
+ * \see CONCEPTS.md
+ * \see platformstl/filesystem/path_classify_functions.h
  */
 
 #ifndef WINSTL_INCL_WINSTL_FILESYSTEM_H_PATH_CLASSIFY_FUNCTIONS
@@ -59,8 +70,8 @@
 #ifndef STLSOFT_DOCUMENTATION_SKIP_SECTION
 # define WINSTL_VER_WINSTL_FILESYSTEM_H_PATH_CLASSIFY_FUNCTIONS_MAJOR       1
 # define WINSTL_VER_WINSTL_FILESYSTEM_H_PATH_CLASSIFY_FUNCTIONS_MINOR       3
-# define WINSTL_VER_WINSTL_FILESYSTEM_H_PATH_CLASSIFY_FUNCTIONS_REVISION    15
-# define WINSTL_VER_WINSTL_FILESYSTEM_H_PATH_CLASSIFY_FUNCTIONS_EDIT        25
+# define WINSTL_VER_WINSTL_FILESYSTEM_H_PATH_CLASSIFY_FUNCTIONS_REVISION    16
+# define WINSTL_VER_WINSTL_FILESYSTEM_H_PATH_CLASSIFY_FUNCTIONS_EDIT        26
 #endif /* !STLSOFT_DOCUMENTATION_SKIP_SECTION */
 
 
@@ -370,7 +381,7 @@ winstl_C_path_is_rooted(
     }
 }
 
-/** Absolute in the classification lattice: drive-rooted, UNC-rooted, or
+/** Absolute under path classification: drive-rooted, UNC-rooted, or
  * home-rooted — not merely slash-rooted, and not \c UncIncomplete.
  *
  * Distinct from the coarse string predicates
