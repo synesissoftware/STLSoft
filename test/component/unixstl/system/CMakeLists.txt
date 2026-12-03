@@ -5,8 +5,8 @@ add_subdirectory(directory_functions)
 add_subdirectory(directory_functions.C)
 add_subdirectory(home_directory)
 
-# unixstl::pid_sequence is Linux/macOS only. Under USE_UNIXEM the
-# header #errors on Windows; skip the component test for this cell.
+# unixstl::pid_sequence is Linux/macOS only. Under USE_UNIXEM the header
+# #errors on Windows; skip the component test for this cell.
 
 if(NOT USE_UNIXEM)
 
