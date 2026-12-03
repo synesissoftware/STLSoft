@@ -65,26 +65,42 @@ namespace {
 static void test_unix_exception_policy_throws()
 {
 #ifdef STLSOFT_CF_EXCEPTION_SUPPORT
-    try
+    /* Do not place statements after the throwing call inside the try:
+     * STLSOFT_THROW_X is noreturn on MSVC, so a following TEST_FAIL is
+     * C4702 (unreachable) under /WX.
+     */
     {
-        unixstl::unix_exception_policy()(ENOENT);
+        bool threw = false;
 
-        TEST_FAIL("expected exception");
-    }
-    catch (unixstl::unixstl_exception const& x)
-    {
-        TEST_INT_EQ(ENOENT, x.status_code());
+        try
+        {
+            unixstl::unix_exception_policy()(ENOENT);
+        }
+        catch (unixstl::unixstl_exception const& x)
+        {
+            threw = true;
+
+            TEST_INT_EQ(ENOENT, x.status_code());
+        }
+
+        TEST_BOOLEAN_TRUE(threw);
     }
 
-    try
     {
-        unixstl::unix_exception_policy()("reason", EACCES);
+        bool threw = false;
 
-        TEST_FAIL("expected exception");
-    }
-    catch (unixstl::unixstl_exception const& x)
-    {
-        TEST_INT_EQ(EACCES, x.status_code());
+        try
+        {
+            unixstl::unix_exception_policy()("reason", EACCES);
+        }
+        catch (unixstl::unixstl_exception const& x)
+        {
+            threw = true;
+
+            TEST_INT_EQ(EACCES, x.status_code());
+        }
+
+        TEST_BOOLEAN_TRUE(threw);
     }
 #endif
 }
