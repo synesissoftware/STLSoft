@@ -4,7 +4,7 @@
  * Purpose: Unit-tests for UnixSTL `unixstl/exception/throw_policies.hpp`.
  *
  * Created: 9th August 2026
- * Updated: 7th November 2026
+ * Updated: 3rd December 2026
  * Note:    Auto-generated on 9th August 2026 (test initiative); regenerate via test/scripts/ rather than hand-editing layout.
  *
  * ////////////////////////////////////////////////////////////////////// */
@@ -68,6 +68,7 @@ static void test_unix_exception_policy_throws()
     try
     {
         unixstl::unix_exception_policy()(ENOENT);
+
         TEST_FAIL("expected exception");
     }
     catch (unixstl::unixstl_exception const& x)
@@ -78,6 +79,7 @@ static void test_unix_exception_policy_throws()
     try
     {
         unixstl::unix_exception_policy()("reason", EACCES);
+
         TEST_FAIL("expected exception");
     }
     catch (unixstl::unixstl_exception const& x)
