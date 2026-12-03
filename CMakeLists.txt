@@ -315,6 +315,29 @@ if((USE_UNIXEM) AND (WIN32))
 		# PThreads4W: vcpkg package name is `pthreads`; CMake package is
 		# PThreads4W. Force-select PThreads for UNIXSTL feature detection
 		# (see unixstl/synch/util/features.h - Emulating UNIX on Win32).
+		#
+		# vcpkg's PThreads4WConfig.cmake only searches
+		# ${_VCPKG_INSTALLED_DIR}/${VCPKG_TARGET_TRIPLET}/... (NO_DEFAULT_PATH).
+		# Those variables are normally set by the vcpkg toolchain; when the
+		# installed tree is supplied via PTHREADS4W_ROOT / CMAKE_PREFIX_PATH
+		# alone, derive them so find_library/find_path succeed.
+		if(NOT DEFINED _VCPKG_INSTALLED_DIR)
+
+			if(DEFINED ENV{PTHREADS4W_ROOT} AND NOT "$ENV{PTHREADS4W_ROOT}" STREQUAL "")
+
+				file(TO_CMAKE_PATH "$ENV{PTHREADS4W_ROOT}" _PTHREADS4W_ROOT_NORM)
+			elseif(DEFINED PTHREADS4W_ROOT AND NOT "${PTHREADS4W_ROOT}" STREQUAL "")
+
+				file(TO_CMAKE_PATH "${PTHREADS4W_ROOT}" _PTHREADS4W_ROOT_NORM)
+			endif()
+
+			if(DEFINED _PTHREADS4W_ROOT_NORM)
+
+				get_filename_component(_VCPKG_INSTALLED_DIR "${_PTHREADS4W_ROOT_NORM}" DIRECTORY)
+				get_filename_component(VCPKG_TARGET_TRIPLET "${_PTHREADS4W_ROOT_NORM}" NAME)
+			endif()
+		endif()
+
 		find_package(PThreads4W REQUIRED)
 
 		# Config packages may not export *_FOUND into this scope; the link

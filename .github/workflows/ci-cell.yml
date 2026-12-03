@@ -163,6 +163,10 @@ jobs:
           & "$root\bootstrap-vcpkg.bat" -disableMetrics
           & "$root\vcpkg.exe" install pthreads:x64-windows
           $installed = Join-Path $root 'installed\x64-windows'
+          # PTHREADS4W_ROOT is the triplet install tree (…/installed/x64-windows).
+          # CMake derives vcpkg's _VCPKG_INSTALLED_DIR + VCPKG_TARGET_TRIPLET
+          # from it so PThreads4WConfig.cmake's NO_DEFAULT_PATH finds work.
+          "VCPKG_ROOT=$root" | Out-File -FilePath $env:GITHUB_ENV -Append -Encoding utf8
           "PTHREADS4W_ROOT=$installed" | Out-File -FilePath $env:GITHUB_ENV -Append -Encoding utf8
           Add-Content -Path $env:GITHUB_PATH -Value (Join-Path $installed 'bin')
 
@@ -198,9 +202,11 @@ jobs:
           fi
           # String (not array): empty "${arr[@]}" trips `set -u` on macOS bash.
           UNIXEM_FLAG=""
+          PTHREADS4W_FLAG=""
           PREFIX_PATH="${{ env.SIS_DEPS }}"
           if [ "${{ inputs.with-unixem }}" = "true" ]; then
             UNIXEM_FLAG="-DUSE_UNIXEM:BOOL=ON"
+            PTHREADS4W_FLAG="-DPTHREADS4W_ROOT=${{ env.PTHREADS4W_ROOT }}"
             PREFIX_PATH="${PREFIX_PATH};${{ env.PTHREADS4W_ROOT }}"
           fi
           if [ "${{ inputs.c-compiler }}" = "cl" ]; then
@@ -210,7 +216,8 @@ jobs:
               -DCMAKE_PREFIX_PATH="${PREFIX_PATH}" \
               $SUITE_FLAGS \
               $ACE_FLAG \
-              $UNIXEM_FLAG
+              $UNIXEM_FLAG \
+              $PTHREADS4W_FLAG
           elif [ "${{ inputs.c-compiler }}" = "mingw" ]; then
             export PATH="/mingw64/bin:$PATH"
             cmake -B build -G "MinGW Makefiles" \
@@ -220,7 +227,8 @@ jobs:
               -DCMAKE_PREFIX_PATH="${PREFIX_PATH}" \
               $SUITE_FLAGS \
               $ACE_FLAG \
-              $UNIXEM_FLAG
+              $UNIXEM_FLAG \
+              $PTHREADS4W_FLAG
           else
             cmake -B build -S . \
               -DCMAKE_BUILD_TYPE="${{ inputs.build-type }}" \
@@ -229,7 +237,8 @@ jobs:
               -DCMAKE_PREFIX_PATH="${PREFIX_PATH}" \
               $SUITE_FLAGS \
               $ACE_FLAG \
-              $UNIXEM_FLAG
+              $UNIXEM_FLAG \
+              $PTHREADS4W_FLAG
           fi
 
       - name: Verify ACE discovered
