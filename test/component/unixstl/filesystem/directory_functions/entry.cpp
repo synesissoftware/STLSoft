@@ -87,7 +87,8 @@ static void test_create_directory_recurse()
 
     TEST_BOOLEAN_TRUE(unixstl::create_directory_recurse(sub.c_str()));
 
-    struct stat st;
+    struct stat st = {};
+
     TEST_INT_EQ(0, ::stat(sub.c_str(), &st));
     /* S_IFDIR & S_IFMT: MSVC/UNIXem do not provide S_ISDIR. */
     TEST_BOOLEAN_TRUE(S_IFDIR == (st.st_mode & S_IFMT));
