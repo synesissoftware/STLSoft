@@ -132,7 +132,7 @@ The enumerator-comma fix, the CMake program-name generator, the secure-CRT worke
 * [ ] All precondition enforcements => \pre;
 * [ ] All \pre => precondition enforcements;
 * [ ] Terminology:
-  * [ ] "file-system" => "filesystem";
+  * [x] ~~~"file-system" => "filesystem"~~~ - ✅;
   * [ ] . . .;
 * [ ] `cbegin()` / `cend()` / `crbegin()` / `crend()` wherever missing;
 

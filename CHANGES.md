@@ -3708,8 +3708,8 @@
 * stlsoft::special_string_instance, which supports the "Special String Instance" pattern (see online docs for expl);
 * unixstl::current_directory, winstl::current_directory, winstl::absolute_path, winstl::module_directory, winstl::module_filename, winstl::system_directory, winstl::windows_directory, are no longer separate classes, but rather specialisations (with different policies, as appropriate) of stlsoft::special_string_instance;
 * stlsoft::is_same_type now works correctly in all circumstances with Borland, thanks to some work by Pablo Aguilar;
-* unixstl::system_traits (unixstl/system/system_traits.hpp), containing non file-system related elements previously in unixstl::filesystem_traits;
-* winstl::system_traits (winstl/system/system_traits.hpp), containing non file-system related elements previously in winstl::filesystem_traits;
+* unixstl::system_traits (unixstl/system/system_traits.hpp), containing non filesystem related elements previously in unixstl::filesystem_traits;
+* winstl::system_traits (winstl/system/system_traits.hpp), containing non filesystem related elements previously in winstl::filesystem_traits;
 * unixstl::filesystem_traits (unixstl/filesystem/filesystem_traits.hpp) now derives from unixstl::system_traits;
 * winstl::filesystem_traits (winstl/filesystem/filesystem_traits.hpp) now derives from winstl::system_traits;
 * lots and lots more directory re-arrangements, and addition of "better" documentation (to be seen currently at http://stlsoft.org/doc-1.9);
