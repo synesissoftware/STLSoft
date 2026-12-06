@@ -91,7 +91,7 @@ static void TEST_STREAM_INSERTION()
 
     stm << stlsoft::c_str_ptr_a(hwnd);
 
-    TEST_MS_EQ(stlsoft::c_str_ptr_a(hwnd).data(), stm.str().c_str());
+    TEST_MS_EQ(static_cast<char const*>(stlsoft::c_str_ptr_a(hwnd)), stm.str().c_str());
 }
 } // anonymous namespace
 

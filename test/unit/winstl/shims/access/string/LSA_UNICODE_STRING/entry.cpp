@@ -18,6 +18,11 @@
  * test component header file include(s)
  */
 
+/* The component header requires <ntsecapi.h> to have been included
+ * already.
+ */
+#include <windows.h>
+#include <ntsecapi.h>
 #include <winstl/shims/access/string/LSA_UNICODE_STRING.hpp>
 
 /* /////////////////////////////////////
@@ -29,10 +34,6 @@
 
 /* STLSoft header files */
 #include <stlsoft/stlsoft.h>
-
-/* Windows header files */
-#include <windows.h>
-#include <ntsecapi.h>
 
 /* Standard C++ header files */
 #include <sstream>
