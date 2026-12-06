@@ -4,7 +4,7 @@
  * Purpose: Path classification functions
  *
  * Created: 21st December 2020
- * Updated: 30th November 2026
+ * Updated: 3rd December 2026
  *
  * Home:    http://stlsoft.org/
  *
@@ -50,7 +50,8 @@
  * \c platformstl/filesystem/path_classify_functions.h and
  * <strong>CONCEPTS.md</strong> (Path classification). Coarse vs complete
  * traits predicates live on \c unixstl::filesystem_traits
- * (\c is_path_* deprecated orthography; \c path_is_* lattice-complete).
+ * (\c is_path_* deprecated orthography; \c path_is_* complete
+ * classification).
  *
  * \see CONCEPTS.md
  * \see platformstl/filesystem/path_classify_functions.h
@@ -62,8 +63,8 @@
 #ifndef STLSOFT_DOCUMENTATION_SKIP_SECTION
 # define UNIXSTL_VER_UNIXSTL_FILESYSTEM_H_PATH_CLASSIFY_FUNCTIONS_MAJOR     1
 # define UNIXSTL_VER_UNIXSTL_FILESYSTEM_H_PATH_CLASSIFY_FUNCTIONS_MINOR     1
-# define UNIXSTL_VER_UNIXSTL_FILESYSTEM_H_PATH_CLASSIFY_FUNCTIONS_REVISION  1
-# define UNIXSTL_VER_UNIXSTL_FILESYSTEM_H_PATH_CLASSIFY_FUNCTIONS_EDIT      17
+# define UNIXSTL_VER_UNIXSTL_FILESYSTEM_H_PATH_CLASSIFY_FUNCTIONS_REVISION  3
+# define UNIXSTL_VER_UNIXSTL_FILESYSTEM_H_PATH_CLASSIFY_FUNCTIONS_EDIT      19
 #endif /* !STLSOFT_DOCUMENTATION_SKIP_SECTION */
 
 
@@ -213,14 +214,14 @@ unixstl_C_path_classify_m(
     );
 }
 
-/** Absolute in the UNIXSTL classification lattice: slash-rooted or
+/** Absolute under UNIXSTL path classification: slash-rooted or
  * home-rooted. On native Unix this is identical to
  * \c unixstl_C_path_is_rooted (absolute ≡ rooted).
  *
  * Distinct from the coarse string predicate
  * \c filesystem_traits<>::is_path_absolute / \c path_is_absolute, which
  * under <code>_WIN32</code> uses Windows-shaped rules (UNC prefix or
- * drive+separator) rather than this lattice.
+ * drive+separator) rather than this classification.
  */
 STLSOFT_INLINE
 unixstl_C_path_classification_t
@@ -263,14 +264,14 @@ unixstl_C_path_is_rooted(
     }
 }
 
-/** Absolute in the UNIXSTL classification lattice: slash-rooted or
+/** Absolute under UNIXSTL path classification: slash-rooted or
  * home-rooted. On native Unix this is identical to
  * \c unixstl_C_path_is_rooted (absolute ≡ rooted).
  *
  * Distinct from the coarse string predicate
  * \c filesystem_traits<>::is_path_absolute / \c path_is_absolute, which
  * under <code>_WIN32</code> uses Windows-shaped rules (UNC prefix or
- * drive+separator) rather than this lattice.
+ * drive+separator) rather than this classification.
  */
 STLSOFT_INLINE
 STLSOFT_NS_QUAL(ss_truthy_t)

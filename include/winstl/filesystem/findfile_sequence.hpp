@@ -1861,7 +1861,7 @@ basic_findfile_sequence_const_input_iterator<C, T, V>::operator ++()
                     buffer_type_    search(n1 + 1); // Buffer in which to prepare the search-spec for FindFirstFile()
                     size_type       cch;            // Used to make the strrchr operations faster
 
-                    if (traits_type::is_path_rooted(m_pattern0))
+                    if (traits_type::path_is_rooted(m_pattern0))
                     {
                         cch = 0;
                     }
@@ -1888,7 +1888,7 @@ basic_findfile_sequence_const_input_iterator<C, T, V>::operator ++()
                     char_type const* slash  =   traits_type::str_rchr(&search[0] + cch, '/');
                     char_type const* bslash =   traits_type::str_rchr(&search[0] + cch, '\\');
 
-                    WINSTL_ASSERT(!traits_type::is_path_rooted(m_pattern0) || ((NULL != slash) || (NULL != bslash)));
+                    WINSTL_ASSERT(!traits_type::path_is_rooted(m_pattern0) || ((NULL != slash) || (NULL != bslash)));
 
                     if (NULL != slash ||
                         NULL != bslash)

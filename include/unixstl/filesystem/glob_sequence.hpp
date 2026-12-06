@@ -1076,7 +1076,7 @@ glob_sequence::init_glob_(
     }
     else
     {
-        if (traits_type::is_path_rooted(pattern))
+        if (traits_type::path_is_rooted(pattern))
         {
             directory = NULL;
         }
@@ -1161,7 +1161,7 @@ glob_sequence::init_glob_2_(
         '\0' != directory[0])
     {
         if (absolutePath == (m_flags & absolutePath) &&
-            !traits_type::is_path_rooted(directory))
+            !traits_type::path_is_rooted(directory))
         {
             us_bool_t const isPatternDirWild = (NULL != traits_type::str_pbrk(directory, s_wildChars));
 
