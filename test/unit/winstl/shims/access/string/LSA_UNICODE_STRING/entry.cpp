@@ -95,7 +95,7 @@ static void TEST_STREAM_INSERTION()
     LSA_UNICODE_STRING  us;
 
     us.Length = 4;
-    us.MaximumLength = 4;
+    us.MaximumLength = static_cast<USHORT>(sizeof(text));
     us.Buffer = text;
 
     std::wostringstream stm;
