@@ -4,7 +4,7 @@
  * Purpose: Converts a standard rerror code (errno) to a printable string.
  *
  * Created: 18th July 2006
- * Updated: 15th November 2026
+ * Updated: 6th December 2026
  *
  * Home:    http://stlsoft.org/
  *
@@ -55,7 +55,7 @@
 # define STLSOFT_VER_STLSOFT_ERROR_HPP_ERROR_DESC_MAJOR     1
 # define STLSOFT_VER_STLSOFT_ERROR_HPP_ERROR_DESC_MINOR     5
 # define STLSOFT_VER_STLSOFT_ERROR_HPP_ERROR_DESC_REVISION  1
-# define STLSOFT_VER_STLSOFT_ERROR_HPP_ERROR_DESC_EDIT      62
+# define STLSOFT_VER_STLSOFT_ERROR_HPP_ERROR_DESC_EDIT      63
 #endif /* !STLSOFT_DOCUMENTATION_SKIP_SECTION */
 
 
@@ -765,13 +765,13 @@ template<
 inline
 S&
 operator <<(
-    S&                                          s
+    S&                                          stm
 ,   STLSOFT_NS_QUAL(basic_error_desc)<C> const& e
 )
 {
-    s << e.get_description();
+    stm << e.get_description();
 
-    return s;
+    return stm;
 }
 #endif /* !STLSOFT_CF_TEMPLATE_SHIMS_NOT_SUPPORTED */
 

@@ -4,7 +4,7 @@
  * Purpose: Method-based properties.
  *
  * Created: 6th October 2003
- * Updated: 12th November 2026
+ * Updated: 6th December 2026
  *
  * Home:    http://stlsoft.org/
  *
@@ -71,7 +71,7 @@
 # define STLSOFT_VER_STLSOFT_PROPERTIES_HPP_METHOD_PROPERTIES_MAJOR     4
 # define STLSOFT_VER_STLSOFT_PROPERTIES_HPP_METHOD_PROPERTIES_MINOR     0
 # define STLSOFT_VER_STLSOFT_PROPERTIES_HPP_METHOD_PROPERTIES_REVISION  9
-# define STLSOFT_VER_STLSOFT_PROPERTIES_HPP_METHOD_PROPERTIES_EDIT      77
+# define STLSOFT_VER_STLSOFT_PROPERTIES_HPP_METHOD_PROPERTIES_EDIT      78
 #endif /* !STLSOFT_DOCUMENTATION_SKIP_SECTION */
 
 
@@ -1382,16 +1382,20 @@ template<   ss_typename_param_k V
 #endif /* STLSOFT_CF_MEM_FUNC_AS_TEMPLATE_PARAM_SUPPORT */
         ,   ss_typename_param_k S
         >
-inline S& operator <<(  S& s
+inline
+S&
+operator <<(
+    S&  stm
 #ifdef STLSOFT_CF_MEM_FUNC_AS_TEMPLATE_PARAM_SUPPORT
-                    ,   method_property_getset<V, RG, RS, C, PFnOff, PFnGet, PFnSet> const& prop)
+,   method_property_getset<V, RG, RS, C, PFnOff, PFnGet, PFnSet> const& prop
 #else /* ? STLSOFT_CF_MEM_FUNC_AS_TEMPLATE_PARAM_SUPPORT */
-                    ,   method_property_getset<V, RG, RS, C, PFnOff> const&                 prop)
+,   method_property_getset<V, RG, RS, C, PFnOff> const&                 prop
 #endif /* STLSOFT_CF_MEM_FUNC_AS_TEMPLATE_PARAM_SUPPORT */
+)
 {
-    s << static_cast<RG>(prop);
+    stm << static_cast<RG>(prop);
 
-    return s;
+    return stm;
 }
 
 // method_property_get
@@ -1405,16 +1409,20 @@ template<   ss_typename_param_k V
 #endif /* STLSOFT_CF_MEM_FUNC_AS_TEMPLATE_PARAM_SUPPORT */
         ,   ss_typename_param_k S
         >
-inline S& operator <<(  S& s
+inline
+S&
+operator <<(
+    S&  stm
 #ifdef STLSOFT_CF_MEM_FUNC_AS_TEMPLATE_PARAM_SUPPORT
-                    ,   method_property_get<V, R, C, PFnOff, PFnGet> const& prop)
+,   method_property_get<V, R, C, PFnOff, PFnGet> const& prop
 #else /* ? STLSOFT_CF_MEM_FUNC_AS_TEMPLATE_PARAM_SUPPORT */
-                    ,   method_property_get<V, R, C, PFnOff> const&         prop)
+,   method_property_get<V, R, C, PFnOff> const&         prop
 #endif /* STLSOFT_CF_MEM_FUNC_AS_TEMPLATE_PARAM_SUPPORT */
+)
 {
-    s << static_cast<R>(prop);
+    stm << static_cast<R>(prop);
 
-    return s;
+    return stm;
 }
 
 // method_property_getset_external
@@ -1429,16 +1437,20 @@ template<   ss_typename_param_k RG
 #endif /* STLSOFT_CF_MEM_FUNC_AS_TEMPLATE_PARAM_SUPPORT */
         ,   ss_typename_param_k S
         >
-inline S& operator <<(  S& s
+inline
+S&
+operator <<(
+    S&  stm
 #ifdef STLSOFT_CF_MEM_FUNC_AS_TEMPLATE_PARAM_SUPPORT
-                    ,   method_property_getset_external<RG, RS, C, PFnOff, PFnGet, PFnSet> const&   prop)
+,   method_property_getset_external<RG, RS, C, PFnOff, PFnGet, PFnSet> const&   prop
 #else /* ? STLSOFT_CF_MEM_FUNC_AS_TEMPLATE_PARAM_SUPPORT */
-                    ,   method_property_getset_external<RG, RS, C, PFnOff> const&                   prop)
+,   method_property_getset_external<RG, RS, C, PFnOff> const&                   prop
 #endif /* STLSOFT_CF_MEM_FUNC_AS_TEMPLATE_PARAM_SUPPORT */
+)
 {
-    s << static_cast<RG>(prop);
+    stm << static_cast<RG>(prop);
 
-    return s;
+    return stm;
 }
 
 // method_property_get_external
@@ -1451,16 +1463,20 @@ template<   ss_typename_param_k R
 #endif /* STLSOFT_CF_MEM_FUNC_AS_TEMPLATE_PARAM_SUPPORT */
         ,   ss_typename_param_k S
         >
-inline S& operator <<(  S& s
+inline
+S&
+operator <<(
+    S&  stm
 #ifdef STLSOFT_CF_MEM_FUNC_AS_TEMPLATE_PARAM_SUPPORT
-                    ,   method_property_get_external<R, C, PFnOff, PFnGet> const&   prop)
+,   method_property_get_external<R, C, PFnOff, PFnGet> const&   prop
 #else /* ? STLSOFT_CF_MEM_FUNC_AS_TEMPLATE_PARAM_SUPPORT */
-                    ,   method_property_get_external<R, C, PFnOff> const&           prop)
+,   method_property_get_external<R, C, PFnOff> const&           prop
 #endif /* STLSOFT_CF_MEM_FUNC_AS_TEMPLATE_PARAM_SUPPORT */
+)
 {
-    s << static_cast<R>(prop);
+    stm << static_cast<R>(prop);
 
-    return s;
+    return stm;
 }
 
 /* /////////////////////////////////////////////////////////////////////////

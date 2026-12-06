@@ -4,7 +4,7 @@
  * Purpose: Field-based properties.
  *
  * Created: 6th October 2003
- * Updated: 13th November 2026
+ * Updated: 6th December 2026
  *
  * Home:    http://stlsoft.org/
  *
@@ -63,7 +63,7 @@
 # define STLSOFT_VER_STLSOFT_PROPERTIES_HPP_FIELD_PROPERTIES_MAJOR      4
 # define STLSOFT_VER_STLSOFT_PROPERTIES_HPP_FIELD_PROPERTIES_MINOR      0
 # define STLSOFT_VER_STLSOFT_PROPERTIES_HPP_FIELD_PROPERTIES_REVISION   12
-# define STLSOFT_VER_STLSOFT_PROPERTIES_HPP_FIELD_PROPERTIES_EDIT       54
+# define STLSOFT_VER_STLSOFT_PROPERTIES_HPP_FIELD_PROPERTIES_EDIT       55
 #endif /* !STLSOFT_DOCUMENTATION_SKIP_SECTION */
 
 
@@ -378,31 +378,41 @@ public:
 
 // field_property_get
 
-template<   ss_typename_param_k V
-        ,   ss_typename_param_k R
-        ,   ss_typename_param_k C
-        ,   ss_typename_param_k S
-        >
-inline S& operator <<(  S& s
-                    ,   field_property_get<V, R, C> const&  prop)
+template<
+    ss_typename_param_k V
+,   ss_typename_param_k R
+,   ss_typename_param_k C
+,   ss_typename_param_k S
+>
+inline
+S&
+operator <<(
+    S&                                      stm
+,   field_property_get<V, R, C> const&      prop
+)
 {
-    s << static_cast<R>(prop);
+    stm << static_cast<R>(prop);
 
-    return s;
+    return stm;
 }
 
 // field_property_get_external
 
-template<   ss_typename_param_k V
-        ,   ss_typename_param_k R
-        ,   ss_typename_param_k S
-        >
-inline S& operator <<(  S& s
-                    ,   field_property_get_external<V, R> const& prop)
+template<
+    ss_typename_param_k V
+,   ss_typename_param_k R
+,   ss_typename_param_k S
+>
+inline
+S&
+operator <<(
+    S&                                          stm
+,   field_property_get_external<V, R> const&    prop
+)
 {
-    s << static_cast<R>(prop);
+    stm << static_cast<R>(prop);
 
-    return s;
+    return stm;
 }
 
 

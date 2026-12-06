@@ -4,7 +4,7 @@
  * Purpose: Contains the basic_shim_string template class.
  *
  * Created: 9th July 2004
- * Updated: 12th November 2026
+ * Updated: 6th December 2026
  *
  * Thanks:  Dimitri Kaparis, for spotting a typo in the string access shims.
  *
@@ -57,7 +57,7 @@
 # define STLSOFT_VER_STLSOFT_STRING_HPP_SHIM_STRING_MAJOR       3
 # define STLSOFT_VER_STLSOFT_STRING_HPP_SHIM_STRING_MINOR       7
 # define STLSOFT_VER_STLSOFT_STRING_HPP_SHIM_STRING_REVISION    5
-# define STLSOFT_VER_STLSOFT_STRING_HPP_SHIM_STRING_EDIT        78
+# define STLSOFT_VER_STLSOFT_STRING_HPP_SHIM_STRING_EDIT        79
 #endif /* !STLSOFT_DOCUMENTATION_SKIP_SECTION */
 
 
@@ -851,15 +851,15 @@ template <
 inline
 std::basic_ostream<C>&
 operator <<(
-    std::basic_ostream<C>&                              s
+    std::basic_ostream<C>&                              stm
 ,   stlsoft::basic_shim_string<C, N, U, A, T> const&    ss
 )
 {
     STLSOFT_COVER_MARK_LINE();
 
-    s << ss.data();
+    stm << ss.data();
 
-    return s;
+    return stm;
 }
 # endif /* compiler */
 #endif /* STLSOFT_NO_NAMESPACE */

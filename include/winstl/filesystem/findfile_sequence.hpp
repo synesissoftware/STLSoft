@@ -18,7 +18,7 @@
  *          ownership issues described in the article.
  *
  * Created: 15th January 2002
- * Updated: 13th November 2026
+ * Updated: 6th December 2026
  *
  * Thanks:  To Nevin Liber for pressing upon me the need to lead by example
  *          when writing books about good design/implementation; to Florin L
@@ -73,7 +73,7 @@
 # define WINSTL_VER_WINSTL_FILESYSTEM_HPP_FINDFILE_SEQUENCE_MAJOR       4
 # define WINSTL_VER_WINSTL_FILESYSTEM_HPP_FINDFILE_SEQUENCE_MINOR       13
 # define WINSTL_VER_WINSTL_FILESYSTEM_HPP_FINDFILE_SEQUENCE_REVISION    1
-# define WINSTL_VER_WINSTL_FILESYSTEM_HPP_FINDFILE_SEQUENCE_EDIT        280
+# define WINSTL_VER_WINSTL_FILESYSTEM_HPP_FINDFILE_SEQUENCE_EDIT        281
 #endif /* !STLSOFT_DOCUMENTATION_SKIP_SECTION */
 
 
@@ -842,13 +842,13 @@ template <ss_typename_param_k S, ss_typename_param_k C, ss_typename_param_k T>
 inline
 S&
 operator <<(
-    S&                                              s
+    S&                                              stm
 ,   basic_findfile_sequence_value_type<C, T> const& value
 )
 {
-    s << value.get_path();
+    stm << value.get_path();
 
-    return s;
+    return stm;
 }
 
 
