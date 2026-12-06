@@ -4,7 +4,7 @@
  * Purpose: Component-tests for UnixSTL `unixstl/filesystem/current_directory_scope.hpp`.
  *
  * Created: 9th August 2026
- * Updated: 14th November 2026
+ * Updated: 3rd December 2026
  * Note:    Auto-generated on 9th August 2026 (test initiative); regenerate via test/scripts/ rather than hand-editing layout.
  *
  * ////////////////////////////////////////////////////////////////////// */
@@ -24,6 +24,10 @@
 #include <string>
 #include <unistd.h>
 #include <stdlib.h>
+
+#if !defined(PATH_MAX)
+# define PATH_MAX                                           (4096)
+#endif
 
 
 /* /////////////////////////////////////////////////////////////////////////

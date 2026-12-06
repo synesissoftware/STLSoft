@@ -4,7 +4,7 @@
  * Purpose: Component-tests for UnixSTL `unixstl/filesystem/handles/memory_mapped_file_view_handle.hpp`.
  *
  * Created: 9th August 2026
- * Updated: 14th November 2026
+ * Updated: 3rd December 2026
  * Note:    Auto-generated on 9th August 2026 (test initiative); regenerate via test/scripts/ rather than hand-editing layout.
  *
  * ////////////////////////////////////////////////////////////////////// */
@@ -90,9 +90,10 @@ static void TEST_VIEW_HANDLE_CREATE_AND_DESTROY()
     XTESTS_REQUIRE(TEST(-1 != fd));
 
     char const data[] = "view-handle";
-    XTESTS_REQUIRE(TEST((ssize_t)sizeof(data) == ::write(fd, data, sizeof(data))));
+    XTESTS_REQUIRE(TEST(static_cast<int>(sizeof(data)) == static_cast<int>(::write(fd, data, sizeof(data)))));
 
-    void* p = ::mmap(NULL, sizeof(data), PROT_READ, MAP_SHARED, fd, 0);
+    /* MAP_PRIVATE: UNIXem omits MAP_SHARED; matches library mmap use. */
+    void* p = ::mmap(NULL, sizeof(data), PROT_READ, MAP_PRIVATE, fd, 0);
     XTESTS_REQUIRE(TEST(MAP_FAILED != p));
 
     {

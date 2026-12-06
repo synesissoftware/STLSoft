@@ -4,7 +4,7 @@
  * Purpose: Component-tests for UnixSTL `unixstl/filesystem/pipe.hpp`.
  *
  * Created: 9th August 2026
- * Updated: 14th November 2026
+ * Updated: 3rd December 2026
  * Note:    Auto-generated on 9th August 2026 (test initiative); regenerate via test/scripts/ rather than hand-editing layout.
  *
  * ////////////////////////////////////////////////////////////////////// */
@@ -20,6 +20,7 @@
 #include <xtests/terse-api.h>
 #include <stlsoft/stlsoft.h>
 #include <stdlib.h>
+#include <unistd.h>
 
 
 /* /////////////////////////////////////////////////////////////////////////
@@ -67,14 +68,14 @@ static void TEST_ANONYMOUS_PIPE_READ_WRITE()
     unixstl::pipe pipe;
 
     char const msg[] = "pipe-data";
-    ssize_t const written = ::write(pipe.write_handle(), msg, sizeof(msg));
+    int const written = static_cast<int>(::write(pipe.write_handle(), msg, sizeof(msg)));
 
-    TEST_INT_EQ((ssize_t)sizeof(msg), written);
+    TEST_INT_EQ(static_cast<int>(sizeof(msg)), written);
 
     char buf[32] = { 0 };
-    ssize_t const readn = ::read(pipe.read_handle(), buf, sizeof(buf));
+    int const readn = static_cast<int>(::read(pipe.read_handle(), buf, sizeof(buf)));
 
-    TEST_INT_EQ((ssize_t)sizeof(msg), readn);
+    TEST_INT_EQ(static_cast<int>(sizeof(msg)), readn);
     TEST_MS_EQ(msg, buf);
 }
 } // anonymous namespace

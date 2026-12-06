@@ -4,7 +4,7 @@
  * Purpose: Component-tests for UnixSTL `unixstl/system/directory_functions.h`.
  *
  * Created: 9th August 2026
- * Updated: 14th November 2026
+ * Updated: 3rd December 2026
  * Note:    Auto-generated on 9th August 2026 (test initiative); regenerate via test/scripts/ rather than hand-editing layout.
  *
  * ////////////////////////////////////////////////////////////////////// */
@@ -20,6 +20,10 @@
 #include <xtests/terse-api.h>
 #include <stlsoft/stlsoft.h>
 #include <stdlib.h>
+
+#if !defined(PATH_MAX)
+# define PATH_MAX                                           (4096)
+#endif
 
 
 /* /////////////////////////////////////////////////////////////////////////

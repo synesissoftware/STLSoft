@@ -4,7 +4,7 @@
  * Purpose: Component-tests for UnixSTL `unixstl/filesystem/directory_functions.hpp`.
  *
  * Created: 9th August 2026
- * Updated: 14th November 2026
+ * Updated: 3rd December 2026
  * Note:    Auto-generated on 9th August 2026 (test initiative); regenerate via test/scripts/ rather than hand-editing layout.
  *
  * ////////////////////////////////////////////////////////////////////// */
@@ -87,9 +87,11 @@ static void TEST_create_directory_recurse()
 
     TEST_BOOLEAN_TRUE(unixstl::create_directory_recurse(sub.c_str()));
 
-    struct stat st;
+    struct stat st = {};
+
     TEST_INT_EQ(0, ::stat(sub.c_str(), &st));
-    TEST_BOOLEAN_TRUE(S_ISDIR(st.st_mode));
+    /* S_IFDIR & S_IFMT: MSVC/UNIXem do not provide S_ISDIR. */
+    TEST_BOOLEAN_TRUE(S_IFDIR == (st.st_mode & S_IFMT));
 }
 
 static void TEST_remove_directory_recurse()
