@@ -135,6 +135,9 @@ The enumerator-comma fix, the CMake program-name generator, the secure-CRT worke
   * [ ] "file-system" => "filesystem";
   * [ ] . . .;
 * [ ] `cbegin()` / `cend()` / `crbegin()` / `crend()` wherever missing;
+* [ ] Update COMPONENTS-INVENTORY.md and README.md;
+* [ ] `stlsoft::string_tokeniser<>` fixes;
+* [ ] `stlsoft::fast_strftime()` fixes;
 
 
 ### 1.11.11
