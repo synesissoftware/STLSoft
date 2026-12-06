@@ -4,21 +4,37 @@
  * Purpose: Unit-tests for `mfcstl::resource_string`.
  *
  * Created: 9th August 2026
- * Updated: 7th November 2026
+ * Updated: 6th December 2026
  * Note:    Auto-generated on 9th August 2026 (test initiative); regenerate via test/scripts/ rather than hand-editing layout.
  *
  * ////////////////////////////////////////////////////////////////////// */
-
 
 
 /* /////////////////////////////////////////////////////////////////////////
  * includes
  */
 
+/* /////////////////////////////////////
+ * test component header file include(s)
+ */
+
 #include <mfcstl/string/resource_string.hpp>
+
+/* /////////////////////////////////////
+ * general includes
+ */
+
+/* xTests header files */
 #include <xtests/xtests.h>
 #include <xtests/terse-api.h>
+
+/* STLSoft header files */
 #include <stlsoft/stlsoft.h>
+
+/* Standard C++ header files */
+#include <sstream>
+
+/* Standard C header files */
 #include <stdlib.h>
 
 
@@ -31,6 +47,7 @@ namespace {
     static void TEST_construct_from_cstring(void);
     static void TEST_copy_and_assign(void);
     static void TEST_iteration_and_shims(void);
+    static void TEST_STREAM_INSERTION(void);
 } // anonymous namespace
 
 
@@ -50,6 +67,7 @@ int main(int argc, char* argv[])
         XTESTS_RUN_CASE(TEST_construct_from_cstring);
         XTESTS_RUN_CASE(TEST_copy_and_assign);
         XTESTS_RUN_CASE(TEST_iteration_and_shims);
+        XTESTS_RUN_CASE(TEST_STREAM_INSERTION);
 
         XTESTS_PRINT_RESULTS();
 
@@ -98,7 +116,20 @@ static void TEST_iteration_and_shims()
     TEST_MS_EQ(_T("abc"), stlsoft::c_str_ptr(rs));
     TEST_PTR_NE(NULL, stlsoft::c_str_ptr_null(rs));
 }
+
+static void TEST_STREAM_INSERTION()
+{
+    /* resource_string(CString const&) copies that CString into the base.
+     * The constructors that call LoadString take a numeric id.
+     */
+    mfcstl::resource_string const                       rs(CString(_T("abc")));
+    STLSOFT_NS_QUAL_STD(basic_ostringstream)<TCHAR>     stm;
+
+    mfcstl::operator <<(stm, rs);
+
+    TEST_MS_EQ(rs.c_str(), stm.str().c_str());
+}
 } // anonymous namespace
 
-
 /* ///////////////////////////// end of file //////////////////////////// */
+

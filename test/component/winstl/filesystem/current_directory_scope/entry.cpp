@@ -4,20 +4,36 @@
  * Purpose: Component-tests for `filesystem operation`.
  *
  * Created: 9th August 2026
- * Updated: 7th November 2026
+ * Updated: 6th December 2026
  * Note:    Auto-generated on 9th August 2026 (test initiative); regenerate via test/scripts/ rather than hand-editing layout.
  *
  * ////////////////////////////////////////////////////////////////////// */
-
 
 
 /* /////////////////////////////////////////////////////////////////////////
  * includes
  */
 
+/* /////////////////////////////////////
+ * test component header file include(s)
+ */
+
 #include <winstl/filesystem/current_directory_scope.hpp>
+
+/* /////////////////////////////////////
+ * general includes
+ */
+
+/* xTests header files */
 #include <xtests/terse-api.h>
+
+/* STLSoft header files */
 #include <stlsoft/stlsoft.h>
+
+/* Standard C++ header files */
+#include <sstream>
+
+/* Standard C header files */
 #include <stdlib.h>
 
 
@@ -63,10 +79,14 @@ namespace {
 
 static void test_smoke(void)
 {
-    /* Exercises filesystem operation. */
-    TEST_PASSED();
+    winstl::current_directory_scope_a const scope;
+    std::ostringstream                      stm;
+
+    stm << scope;
+
+    TEST_MS_EQ(scope.get_previous(), stm.str().c_str());
 }
 } // anonymous namespace
 
-
 /* ///////////////////////////// end of file //////////////////////////// */
+

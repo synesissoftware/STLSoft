@@ -10,17 +10,32 @@
  * ////////////////////////////////////////////////////////////////////// */
 
 
-
 /* /////////////////////////////////////////////////////////////////////////
  * includes
  */
 
+/* /////////////////////////////////////
+ * test component header file include(s)
+ */
+
 #include <comstl/shims/access/string/VARIANT.hpp>
+
+/* /////////////////////////////////////
+ * general includes
+ */
+
+/* xTests header files */
 #include <xtests/xtests.h>
 #include <xtests/terse-api.h>
+
+/* STLSoft header files */
 #include <stlsoft/stlsoft.h>
 #include <stlsoft/shims/access/string.hpp>
+
+/* Standard C++ header files */
 #include <sstream>
+
+/* Standard C header files */
 #include <stdlib.h>
 
 
@@ -127,5 +142,5 @@ static void TEST_STREAM_INSERTION()
 }
 } // anonymous namespace
 
-
 /* ///////////////////////////// end of file //////////////////////////// */
+

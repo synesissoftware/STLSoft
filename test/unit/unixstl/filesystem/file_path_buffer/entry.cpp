@@ -4,23 +4,37 @@
  * Purpose: Unit-tests for UnixSTL `unixstl/filesystem/file_path_buffer.hpp`.
  *
  * Created: 9th August 2026
- * Updated: 7th November 2026
+ * Updated: 6th December 2026
  * Note:    Auto-generated on 9th August 2026 (test initiative); regenerate via test/scripts/ rather than hand-editing layout.
  *
  * ////////////////////////////////////////////////////////////////////// */
-
 
 
 /* /////////////////////////////////////////////////////////////////////////
  * includes
  */
 
+/* /////////////////////////////////////
+ * test component header file include(s)
+ */
+
 #include <unixstl/filesystem/file_path_buffer.hpp>
+
+/* /////////////////////////////////////
+ * general includes
+ */
+
+/* xTests header files */
 #include <xtests/xtests.h>
 #include <xtests/terse-api.h>
+
+/* STLSoft header files */
 #include <stlsoft/stlsoft.h>
+
+/* Standard C header files */
 #include <stdlib.h>
 #include <string.h>
+
 #include <stlsoft/internal/warnings/push/suppress_deprecation_.h>
 
 
@@ -81,5 +95,5 @@ static void test_file_path_buffer()
 }
 } // anonymous namespace
 
-
 /* ///////////////////////////// end of file //////////////////////////// */
+

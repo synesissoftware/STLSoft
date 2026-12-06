@@ -4,7 +4,7 @@
  * Purpose: Unit-tests for `stlsoft::shared_ptr`.
  *
  * Created: 7th October 2024
- * Updated: 29th October 2026
+ * Updated: 6th December 2026
  *
  * ////////////////////////////////////////////////////////////////////// */
 
@@ -28,6 +28,7 @@
 #include <stlsoft/stlsoft.h>
 
 /* Standard C++ header files */
+#include <sstream>
 #include <string>
 
 /* Standard C header files */
@@ -52,6 +53,7 @@ namespace {
 #endif
     static void test_swap();
     static void test_std_swap();
+    static void TEST_STREAM_INSERTION();
 } // anonymous namespace
 
 
@@ -80,6 +82,7 @@ int main(int argc, char* argv[])
 #endif
         XTESTS_RUN_CASE(test_swap);
         XTESTS_RUN_CASE(test_std_swap);
+        XTESTS_RUN_CASE(TEST_STREAM_INSERTION);
 
         XTESTS_PRINT_RESULTS();
 
@@ -542,6 +545,16 @@ static void test_std_swap()
         TEST_MS_EQ("123", *ptr2);
         TEST_INT_EQ(3u, ptr2->size());
     }
+}
+
+static void TEST_STREAM_INSERTION()
+{
+    stlsoft::shared_ptr<int> const  ptr(new int(123));
+    std::ostringstream              stm;
+
+    stm << ptr;
+
+    TEST_MS_EQ("123", stm.str().c_str());
 }
 } // anonymous namespace
 

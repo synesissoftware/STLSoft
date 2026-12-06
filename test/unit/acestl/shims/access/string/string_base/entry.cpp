@@ -4,7 +4,7 @@
  * Purpose: Unit-tests for string-access-shims for `ACE_String_Base`.
  *
  * Created: 7th August 2026
- * Updated: 29th October 2026
+ * Updated: 6th December 2026
  *
  * ////////////////////////////////////////////////////////////////////// */
 
@@ -35,6 +35,9 @@
 /* ACE header files */
 #include <ace/SString.h>
 
+/* Standard C++ header files */
+#include <sstream>
+
 /* Standard C header files */
 #include <stdlib.h>
 #include <string.h>
@@ -49,6 +52,7 @@ namespace {
     static void TEST_calls_possible();
     static void TEST_empty_string();
     static void TEST_non_empty_string();
+    static void TEST_STREAM_INSERTION();
 } // anonymous namespace
 
 
@@ -68,6 +72,7 @@ int main(int argc, char* argv[])
         XTESTS_RUN_CASE(TEST_calls_possible);
         XTESTS_RUN_CASE(TEST_empty_string);
         XTESTS_RUN_CASE(TEST_non_empty_string);
+        XTESTS_RUN_CASE(TEST_STREAM_INSERTION);
 
         XTESTS_PRINT_RESULTS();
 
@@ -135,7 +140,16 @@ static void TEST_non_empty_string()
     TEST_MS_EQ(expected, stlsoft::c_str_ptr_null_a(s));
 }
 
+static void TEST_STREAM_INSERTION()
+{
+    ACE_CString const   s("ACE STL");
+    std::ostringstream  stm;
+
+    stm << s;
+
+    TEST_MS_EQ("ACE STL", stm.str().c_str());
+}
 } // anonymous namespace
 
-
 /* ///////////////////////////// end of file //////////////////////////// */
+

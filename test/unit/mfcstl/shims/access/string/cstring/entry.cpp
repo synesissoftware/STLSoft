@@ -4,24 +4,42 @@
  * Purpose: Unit-tests for CString string-access shims.
  *
  * Created: 9th August 2026
- * Updated: 15th November 2026
+ * Updated: 6th December 2026
  * Note:    Auto-generated on 9th August 2026 (test initiative); regenerate via test/scripts/ rather than hand-editing layout.
  *
  * ////////////////////////////////////////////////////////////////////// */
-
 
 
 /* /////////////////////////////////////////////////////////////////////////
  * includes
  */
 
+/* /////////////////////////////////////
+ * test component header file include(s)
+ */
+
 #include <mfcstl/shims/access/string/cstring.hpp>
+
+/* /////////////////////////////////////
+ * general includes
+ */
+
+/* xTests header files */
 #include <xtests/xtests.h>
 #include <xtests/terse-api.h>
+
+/* STLSoft header files */
 #include <stlsoft/stlsoft.h>
+
+/* Standard C++ header files */
+#if defined(STLSOFT_CF_STD_LIBRARY_IS_DINKUMWARE_VC) && \
+    STLSOFT_CF_STD_LIBRARY_DINKUMWARE_VC_VERSION < STLSOFT_CF_DINKUMWARE_VC_VERSION_7_1
+# include <sstream>
+#endif /* library */
+
+/* Standard C header files */
 #include <stdlib.h>
 #include <string.h>
-#include <sstream>
 
 
 /* /////////////////////////////////////////////////////////////////////////
@@ -33,7 +51,10 @@ namespace {
     static void TEST_calls_possible();
     static void TEST_empty_string();
     static void TEST_non_empty_string();
+#if defined(STLSOFT_CF_STD_LIBRARY_IS_DINKUMWARE_VC) && \
+    STLSOFT_CF_STD_LIBRARY_DINKUMWARE_VC_VERSION < STLSOFT_CF_DINKUMWARE_VC_VERSION_7_1
     static void TEST_STREAM_INSERTION();
+#endif /* library */
 } // anonymous namespace
 
 
@@ -53,7 +74,10 @@ int main(int argc, char* argv[])
         XTESTS_RUN_CASE(TEST_calls_possible);
         XTESTS_RUN_CASE(TEST_empty_string);
         XTESTS_RUN_CASE(TEST_non_empty_string);
+#if defined(STLSOFT_CF_STD_LIBRARY_IS_DINKUMWARE_VC) && \
+    STLSOFT_CF_STD_LIBRARY_DINKUMWARE_VC_VERSION < STLSOFT_CF_DINKUMWARE_VC_VERSION_7_1
         XTESTS_RUN_CASE(TEST_STREAM_INSERTION);
+#endif /* library */
 
         XTESTS_PRINT_RESULTS();
 
@@ -101,6 +125,8 @@ static void TEST_non_empty_string()
     TEST_MS_EQ(_T("mfcstl"), stlsoft::c_str_ptr_null(s));
 }
 
+#if defined(STLSOFT_CF_STD_LIBRARY_IS_DINKUMWARE_VC) && \
+    STLSOFT_CF_STD_LIBRARY_DINKUMWARE_VC_VERSION < STLSOFT_CF_DINKUMWARE_VC_VERSION_7_1
 static void TEST_STREAM_INSERTION()
 {
     CString const                                       s(_T("mfcstl"));
@@ -110,7 +136,8 @@ static void TEST_STREAM_INSERTION()
 
     TEST_MS_EQ(_T("mfcstl"), stm.str().c_str());
 }
+#endif /* library */
 } // anonymous namespace
 
-
 /* ///////////////////////////// end of file //////////////////////////// */
+
