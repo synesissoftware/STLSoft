@@ -79,7 +79,7 @@ namespace {
 
 static void test_smoke(void)
 {
-    winstl::current_directory_scope_a const scope;
+    winstl::current_directory_scope_a const scope(".");
     std::ostringstream                      stm;
 
     stm << scope;
