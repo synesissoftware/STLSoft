@@ -444,17 +444,11 @@ environment_variable_traits::get_variable(environment_variable_traits::char_type
     STLSOFT_ASSERT(NULL != name);
     STLSOFT_MESSAGE_ASSERT("Name may not contain '='", NULL == ::strchr(name, '='));
 
-# if _STLSOFT_VER < 0x01100000
-
-#  include <stlsoft/internal/warnings/push/suppress_deprecation_.h>
-# endif
+# include <stlsoft/internal/warnings/push/suppress_deprecation_.h>
 
     return const_cast<char_type const*>(::getenv(name));
 
-# if _STLSOFT_VER < 0x01100000
-
-#  include <stlsoft/internal/warnings/pop/suppress_deprecation_.h>
-# endif
+# include <stlsoft/internal/warnings/pop/suppress_deprecation_.h>
 }
 
 # ifdef PLATFORMSTL_ENVVAR_SET_SUPPORTED
