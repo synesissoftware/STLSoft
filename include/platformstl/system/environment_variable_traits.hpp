@@ -4,7 +4,7 @@
  * Purpose: Definition of the environment_variable_traits class.
  *
  * Created: 9th December 2005
- * Updated: 9th November 2026
+ * Updated: 3rd December 2026
  *
  * Home:    http://stlsoft.org/
  *
@@ -55,8 +55,8 @@
 #ifndef STLSOFT_DOCUMENTATION_SKIP_SECTION
 # define PLATFORMSTL_VER_PLATFORMSTL_SYSTEM_HPP_ENVIRONMENT_VARIABLE_TRAITS_MAJOR       2
 # define PLATFORMSTL_VER_PLATFORMSTL_SYSTEM_HPP_ENVIRONMENT_VARIABLE_TRAITS_MINOR       2
-# define PLATFORMSTL_VER_PLATFORMSTL_SYSTEM_HPP_ENVIRONMENT_VARIABLE_TRAITS_REVISION    16
-# define PLATFORMSTL_VER_PLATFORMSTL_SYSTEM_HPP_ENVIRONMENT_VARIABLE_TRAITS_EDIT        48
+# define PLATFORMSTL_VER_PLATFORMSTL_SYSTEM_HPP_ENVIRONMENT_VARIABLE_TRAITS_REVISION    17
+# define PLATFORMSTL_VER_PLATFORMSTL_SYSTEM_HPP_ENVIRONMENT_VARIABLE_TRAITS_EDIT        49
 #endif /* !STLSOFT_DOCUMENTATION_SKIP_SECTION */
 
 
@@ -175,8 +175,10 @@
 
 #elif defined(PLATFORMSTL_OS_IS_UNIX)
 
-/* Native UNIX owns `environ`. UNIXem / Windows-hosted UNIX (_WIN32) uses
- * UCRT `_environ` / `__p__environ` — declaring `environ` here causes C4273.
+/* Under USE_UNIXEM, PLATFORMSTL_OS_IS_UNIX is set while the CRT is still
+ * the Windows UCRT: `environ` is a macro to `__p__environ`, so a bare
+ * `extern "C" char **environ` triggers MSVC C4273 (inconsistent dll
+ * linkage). Declare the POSIX `environ` only on native UNIX hosts.
  */
 # if !defined(_WIN32)
 

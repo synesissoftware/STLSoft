@@ -142,7 +142,7 @@ jobs:
     secrets: inherit
 
   # Visual C++ with UNIXem: synthesises UNIX so UNIXSTL examples/tests run
-  # on Windows (covers _WIN32 / UNIXem paths in path-classify and peers).
+  # on Windows (covers _WIN32 / UNIXem paths).
   cell-unixem:
     name: CI UNIXem (${{ matrix.id }})
     strategy:
