@@ -40,6 +40,7 @@ function(define_automated_test_program program_name entry_point_source_name)
 
 	target_link_libraries(${program_name}
 		$<$<BOOL:${cstring_FOUND}>:cstring::core>
+		$<$<BOOL:${PThreads4W_FOUND}>:PThreads4W::PThreads4W>
 		$<$<BOOL:${shwild_FOUND}>:shwild::core>
 		$<$<BOOL:${UNIXem_FOUND}>:UNIXem::UNIXem>
 		$<$<BOOL:${xTests_FOUND}>:xTests::core>
@@ -121,8 +122,9 @@ function(define_example_program program_name entry_point_source_name)
 	)
 
 	target_link_libraries(${program_name}
-		$<$<BOOL:${shwild_FOUND}>:shwild::core>
 		$<$<BOOL:${cstring_FOUND}>:cstring::core>
+		$<$<BOOL:${PThreads4W_FOUND}>:PThreads4W::PThreads4W>
+		$<$<BOOL:${shwild_FOUND}>:shwild::core>
 		$<$<BOOL:${UNIXem_FOUND}>:UNIXem::UNIXem>
 	)
 
