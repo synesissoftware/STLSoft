@@ -5,7 +5,7 @@
  *          Unicode specialisations thereof.
  *
  * Created: 15th November 2002
- * Updated: 13th November 2026
+ * Updated: 7th December 2026
  *
  * Thanks:  To Sergey Nikulov, for spotting a preprocessor typo that broke
  *          GCC -pedantic; to Michal Makowski and Zar Eindl for reporting
@@ -61,7 +61,7 @@
 # define UNIXSTL_VER_UNIXSTL_FILESYSTEM_HPP_FILESYSTEM_TRAITS_MAJOR     5
 # define UNIXSTL_VER_UNIXSTL_FILESYSTEM_HPP_FILESYSTEM_TRAITS_MINOR     0
 # define UNIXSTL_VER_UNIXSTL_FILESYSTEM_HPP_FILESYSTEM_TRAITS_REVISION  7
-# define UNIXSTL_VER_UNIXSTL_FILESYSTEM_HPP_FILESYSTEM_TRAITS_EDIT      202
+# define UNIXSTL_VER_UNIXSTL_FILESYSTEM_HPP_FILESYSTEM_TRAITS_EDIT      203
 #endif /* !STLSOFT_DOCUMENTATION_SKIP_SECTION */
 
 
@@ -199,12 +199,12 @@ namespace unixstl_project
 
 #ifdef STLSOFT_DOCUMENTATION_SKIP_SECTION
 
-/** Traits class for file-system operations
+/** Traits class for filesystem operations
  *
  * \ingroup group__library__FileSystem
  *
- * filesystem_traits is a traits class for determining the correct file-system
- * structures and functions for a given character type.
+ * filesystem_traits is a traits class for determining the correct
+ * filesystem structures and functions for a given character type.
  *
  * \param C The character type (e.g. \c char, \c wchar_t)
  */
@@ -656,7 +656,7 @@ public:
     ///
     /// \note On UNIX it is '*'
     static char_type const* pattern_all();
-    /// The maximum length of a path on the file-system
+    /// The maximum length of a path on the filesystem.
     ///
     /// \note Because not all systems support fixed maximum path lengths, the value of this function is notionally dynamic
     static size_type    path_max();
@@ -750,16 +750,16 @@ public:
 public:
     // opendir/readdir API
 
-    /// Initiate a file-system search
+    /// Initiate a filesystem search.
     static DIR*                 open_dir(char_type const* dir);
-    /// Read an entry from the file-system search
+    /// Read an entry from the filesystem search.
     static struct dirent const* read_dir(DIR* h);
-    /// Resets the file-system search to the first entry, such that the
-    ///   next call to read_dir() returns the first entry
+    /// Resets the filesystem search to the first entry, such that the next
+    /// call to read_dir() returns the first entry.
     ///
     /// \pre nullptr != h
     static void                 rewind_dir(DIR* h);
-    /// Closes the handle of the file-system search
+    /// Closes the handle of the filesystem search.
     static void                 close_dir(DIR* h);
 /// @}
 
