@@ -1,6 +1,24 @@
 # STLSoft - CHANGES <!-- omit in toc -->
 
 
+## 1.11.10 - 8th December 2026
+
+* build:
+  * CI job **cell-unixem** (`windows-cl-unixem`, Visual C++ only) builds and runs the full suite with `USE_UNIXEM`, so **UNIXSTL** is exercised under synthesised UNIX on Windows. **.github/workflows/ci-cell.yml** installs **UNIXem** into the shared SIS deps prefix, installs **PThreads4W** (`pthreads:x64-windows` via vcpkg), passes `-DUSE_UNIXEM:BOOL=ON` and `-DPTHREADS4W_ROOT`, and fails the job if `USE_UNIXEM` is not on or `PThreads4W_DIR` is missing. A non-`cl` **UNIXem** request exits 1;
+  * **CMakeLists.txt** — on Windows, `USE_UNIXEM` `find_package`s **PThreads4W** without the vcpkg toolchain file: `_VCPKG_INSTALLED_DIR` and `VCPKG_TARGET_TRIPLET` are derived from `PTHREADS4W_ROOT` so `PThreads4WConfig.cmake`'s `NO_DEFAULT_PATH` search succeeds. The build defines `HAS_PThreads4W`, `HAS_PTHREADS4W`, and `UNIXSTL_FORCE_PTHREADS`. **cmake/TargetMacros.cmake** links `PThreads4W::PThreads4W` into test and example programs. The **unixstl** synch component tests (`process_mutex`, `thread_mutex`, `tss_index`) apply GCC `-pthread` when `UNIX` is set;
+  * **unixstl::pid_sequence** is Linux/macOS only. Under `USE_UNIXEM`, `PLATFORMSTL_OS_IS_UNIX` would select that header on Windows and it `#error`s. **examples/by_library/system/CMakeLists.txt**, **test/component/unixstl/system/CMakeLists.txt**, and **test/unit/platformstl/system/CMakeLists.txt** drop `# SIS:AUTO_GENERATED` and add the `pid_sequence` subdirectory only when `NOT USE_UNIXEM`;
+* fixes:
+  * **include/unixstl/filesystem/pipe.hpp** — a failed `::pipe()` sets both handles to `-1` before the exception policy runs, so a noreturn policy is not followed by unreachable assignments;
+  * **include/platformstl/system/environment_variable_traits.hpp** — the POSIX `extern "C" char **environ` is declared on native UNIX hosts. Under **UNIXem**, `PLATFORMSTL_OS_IS_UNIX` is set while the CRT is still the Windows UCRT, where `environ` is a macro for `__p__environ`; the bare declaration is MSVC C4273 (inconsistent dll linkage);
+* testing:
+  * **test.unit.unixstl.exception.throw_policies** — `unix_exception_policy` throws are caught inside the `try`, and `TEST_BOOLEAN_TRUE` runs after it, so a noreturn `STLSOFT_THROW_X` is not followed by `TEST_FAIL` (MSVC C4702 under `/WX`);
+  * UNIXSTL component tests tolerate **UNIXem** gaps: `PATH_MAX` falls back to 4096 in **test/component/unixstl/filesystem/current_directory_scope/entry.cpp** and **test/component/unixstl/system/directory_functions/entry.cpp**; **test/component/unixstl/filesystem/directory_functions/entry.cpp** zero-initialises `stat` and tests `S_IFDIR == (st.st_mode & S_IFMT)` (`S_ISDIR` is absent under MSVC/**UNIXem**; the zero-init keeps MSVC C4701 off under `/WX`); **test/component/unixstl/filesystem/memory_map_functions/entry.cpp** and **test/component/unixstl/filesystem/handles/memory_mapped_file_view_handle/entry.cpp** map with `MAP_PRIVATE` (`MAP_SHARED` is absent) and compare `write()` as `int` (`ssize_t` is absent); **test/component/unixstl/filesystem/pipe/entry.cpp** does the same for `read()` / `write()`; **test/component/unixstl/system/console_functions/entry.cpp** narrows `get_console_width()` to `int` so the `~0` "no width" sentinel is `-1` (C4267);
+* documentation:
+  * **include/unixstl/synch/process_mutex.hpp** — member and shim documentation is sentence-cased and reflowed (comment and layout only);
+* version:
+  * **_STLSOFT_VER** is **1.11.10** (**_STLSOFT_VER_1_11_10** = `0x010B0AFF`); **test.unit.versions** asserts it. No subproject composite version changed;
+
+
 ## 1.11.9 - 14th November 2026
 
 * behaviour:

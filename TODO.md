@@ -127,6 +127,7 @@ The enumerator-comma fix, the CMake program-name generator, the secure-CRT worke
 
 ### 1.11.10
 
+* [x] ~~~Windows MSVC **UNIXem** CI (`USE_UNIXEM` + **PThreads4W**); `unixstl::pipe` invalidates handles before the exception policy; POSIX `environ` declared on native UNIX hosts; `pid_sequence` skipped under `USE_UNIXEM`~~~ - ✅;
 * [ ] Correct/ensure (and write coding guidelines for) test-function naming;
 * [ ] Review the relationship between **include/\*stl\*/error** and **include/\*stl\*/diagnostics**, and retain or consolidate only distinct responsibilities;
 * [ ] All precondition enforcements => \pre;
@@ -135,6 +136,9 @@ The enumerator-comma fix, the CMake program-name generator, the secure-CRT worke
   * [ ] "file-system" => "filesystem";
   * [ ] . . .;
 * [ ] `cbegin()` / `cend()` / `crbegin()` / `crend()` wherever missing;
+* [ ] Update COMPONENTS-INVENTORY.md and README.md;
+* [ ] `stlsoft::string_tokeniser<>` fixes;
+* [ ] `stlsoft::fast_strftime()` fixes;
 
 
 ### 1.11.11
