@@ -4,7 +4,7 @@
  * Purpose: Localisation functions for Windows time structures.
  *
  * Created: 9th October 2014
- * Updated: 11th November 2026
+ * Updated: 7th December 2026
  *
  * Home:    http://stlsoft.org/
  *
@@ -53,8 +53,8 @@
 #ifndef STLSOFT_DOCUMENTATION_SKIP_SECTION
 # define WINSTL_VER_WINSTL_TIME_H_LOCALISATION_FUNCTIONS_MAJOR      2
 # define WINSTL_VER_WINSTL_TIME_H_LOCALISATION_FUNCTIONS_MINOR      0
-# define WINSTL_VER_WINSTL_TIME_H_LOCALISATION_FUNCTIONS_REVISION   3
-# define WINSTL_VER_WINSTL_TIME_H_LOCALISATION_FUNCTIONS_EDIT       17
+# define WINSTL_VER_WINSTL_TIME_H_LOCALISATION_FUNCTIONS_REVISION   4
+# define WINSTL_VER_WINSTL_TIME_H_LOCALISATION_FUNCTIONS_EDIT       18
 #endif /* !STLSOFT_DOCUMENTATION_SKIP_SECTION */
 
 
@@ -365,7 +365,7 @@ localise_UTC_time_to_local_time(
  *
  * \return The local time
  *
- * \pre nullptr != utcTime
+ * \pre nullptr != localTime
  *
  * \exception winstl::conversion_error Thrown if the conversion cannot be
  *   performed

@@ -55,8 +55,8 @@
 #ifndef STLSOFT_DOCUMENTATION_SKIP_SECTION
 # define STLSOFT_VER_STLSOFT_CONVERSION_INTEGER_TO_STRING_HPP_INTEGER_TO_HEXADECIMAL_STRING_MAJOR       5
 # define STLSOFT_VER_STLSOFT_CONVERSION_INTEGER_TO_STRING_HPP_INTEGER_TO_HEXADECIMAL_STRING_MINOR       0
-# define STLSOFT_VER_STLSOFT_CONVERSION_INTEGER_TO_STRING_HPP_INTEGER_TO_HEXADECIMAL_STRING_REVISION    23
-# define STLSOFT_VER_STLSOFT_CONVERSION_INTEGER_TO_STRING_HPP_INTEGER_TO_HEXADECIMAL_STRING_EDIT        106
+# define STLSOFT_VER_STLSOFT_CONVERSION_INTEGER_TO_STRING_HPP_INTEGER_TO_HEXADECIMAL_STRING_REVISION    24
+# define STLSOFT_VER_STLSOFT_CONVERSION_INTEGER_TO_STRING_HPP_INTEGER_TO_HEXADECIMAL_STRING_EDIT        107
 #endif /* !STLSOFT_DOCUMENTATION_SKIP_SECTION */
 
 
@@ -661,6 +661,10 @@ integer_to_hexadecimal_string(
 {
     STLSOFT_MESSAGE_STATIC_ASSERT(0 != stlsoft::is_integral_type<I>::value, "value must be an integral type");
 
+    STLSOFT_ASSERT(ss_nullptr_k != buf);
+    STLSOFT_ASSERT(cchBuf > integral_format_width_limits<I>::maxHexadecimalWidth);
+    STLSOFT_ASSERT(ss_nullptr_k != numWritten);
+
     typedef ss_typename_type_k is_signed_type<I>::type signed_yesno_t;
 
     STLSOFT_COVER_MARK_LINE();
@@ -691,6 +695,9 @@ integer_to_hexadecimal_string(
 )
 {
     STLSOFT_MESSAGE_STATIC_ASSERT(0 != stlsoft::is_integral_type<I>::value, "value must be an integral type");
+
+    STLSOFT_ASSERT(ss_nullptr_k != buf);
+    STLSOFT_ASSERT(cchBuf > integral_format_width_limits<I>::maxHexadecimalWidth);
 
     typedef ss_typename_type_k is_signed_type<I>::type signed_yesno_t;
 

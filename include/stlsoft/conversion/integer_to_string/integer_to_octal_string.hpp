@@ -55,8 +55,8 @@
 #ifndef STLSOFT_DOCUMENTATION_SKIP_SECTION
 # define STLSOFT_VER_STLSOFT_CONVERSION_INTEGER_TO_STRING_HPP_INTEGER_TO_OCTAL_STRING_MAJOR     5
 # define STLSOFT_VER_STLSOFT_CONVERSION_INTEGER_TO_STRING_HPP_INTEGER_TO_OCTAL_STRING_MINOR     0
-# define STLSOFT_VER_STLSOFT_CONVERSION_INTEGER_TO_STRING_HPP_INTEGER_TO_OCTAL_STRING_REVISION  24
-# define STLSOFT_VER_STLSOFT_CONVERSION_INTEGER_TO_STRING_HPP_INTEGER_TO_OCTAL_STRING_EDIT      107
+# define STLSOFT_VER_STLSOFT_CONVERSION_INTEGER_TO_STRING_HPP_INTEGER_TO_OCTAL_STRING_REVISION  25
+# define STLSOFT_VER_STLSOFT_CONVERSION_INTEGER_TO_STRING_HPP_INTEGER_TO_OCTAL_STRING_EDIT      108
 #endif /* !STLSOFT_DOCUMENTATION_SKIP_SECTION */
 
 
@@ -645,6 +645,10 @@ integer_to_octal_string(
 
     STLSOFT_STATIC_ASSERT(0 != stlsoft::is_integral_type<I>::value);
 
+    STLSOFT_ASSERT(ss_nullptr_k != buf);
+    STLSOFT_ASSERT(cchBuf > integral_format_width_limits<I>::maxOctalWidth);
+    STLSOFT_ASSERT(ss_nullptr_k != numWritten);
+
     typedef ss_typename_type_k is_signed_type<I>::type signed_yesno_t;
 
     STLSOFT_COVER_MARK_LINE();
@@ -675,6 +679,9 @@ integer_to_octal_string(
 )
 {
     STLSOFT_MESSAGE_STATIC_ASSERT(0 != stlsoft::is_integral_type<I>::value, "value must be an integral type");
+
+    STLSOFT_ASSERT(ss_nullptr_k != buf);
+    STLSOFT_ASSERT(cchBuf > integral_format_width_limits<I>::maxOctalWidth);
 
     typedef ss_typename_type_k is_signed_type<I>::type signed_yesno_t;
 
@@ -707,8 +714,8 @@ integer_to_octal_string(
 
     typedef integral_format_width_limits<I> width_traits_t;
 
-    STLSOFT_MESSAGE_STATIC_ASSERT(V_dimension >= 1 + width_traits_t::maxDecimalWidth, "array is of insufficient size for the longest expressable value of the integral type");
-    STLSOFT_SUPPRESS_UNUSED(width_traits_t::maxDecimalWidth);
+    STLSOFT_MESSAGE_STATIC_ASSERT(V_dimension >= 1 + width_traits_t::maxOctalWidth, "array is of insufficient size for the longest expressable value of the integral type");
+    STLSOFT_SUPPRESS_UNUSED(width_traits_t::maxOctalWidth);
 
     STLSOFT_COVER_MARK_LINE();
 
