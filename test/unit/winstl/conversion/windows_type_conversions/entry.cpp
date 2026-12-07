@@ -4,7 +4,7 @@
  * Purpose: Unit-tests for `conversion/windows_type_conversions`.
  *
  * Created: 9th August 2026
- * Updated: 14th November 2026
+ * Updated: 8th December 2026
  * Note:    Auto-generated on 9th August 2026 (test initiative); regenerate via test/scripts/ rather than hand-editing layout.
  *
  * ////////////////////////////////////////////////////////////////////// */
@@ -29,7 +29,7 @@
 
 namespace {
 
-    static void TEST__WPARAM2HWND()
+    static void TEST__WPARAM2HWND();
 } // anonymous namespace
 
 
@@ -69,6 +69,5 @@ static void TEST__WPARAM2HWND()
     TEST_PTR_EQ(reinterpret_cast<HWND>(42), hwnd);
 }
 } // anonymous namespace
-
 
 /* ///////////////////////////// end of file //////////////////////////// */
