@@ -56,7 +56,7 @@
 # define PLATFORMSTL_VER_PLATFORMSTL_SYSTEM_HPP_ENVIRONMENT_VARIABLE_TRAITS_MAJOR       2
 # define PLATFORMSTL_VER_PLATFORMSTL_SYSTEM_HPP_ENVIRONMENT_VARIABLE_TRAITS_MINOR       2
 # define PLATFORMSTL_VER_PLATFORMSTL_SYSTEM_HPP_ENVIRONMENT_VARIABLE_TRAITS_REVISION    17
-# define PLATFORMSTL_VER_PLATFORMSTL_SYSTEM_HPP_ENVIRONMENT_VARIABLE_TRAITS_EDIT        49
+# define PLATFORMSTL_VER_PLATFORMSTL_SYSTEM_HPP_ENVIRONMENT_VARIABLE_TRAITS_EDIT        50
 #endif /* !STLSOFT_DOCUMENTATION_SKIP_SECTION */
 
 
@@ -354,7 +354,10 @@ public: // operations
     /// Returns a pointer to the value of the given variable, or \c nullptr
     /// if the variable does not exist
     ///
-    /// \param name The name of the variable whose value will be retrieved
+    /// \param name The name of the variable whose value will be retrieved;
+    ///
+    /// \pre NULL != name
+    /// \pre NULL == ::strchr(name, '=')
     static
     char_type const*
     get_variable(char_type const* name) STLSOFT_NOEXCEPT;
@@ -363,8 +366,12 @@ public: // operations
 
     /// Creates or updates the given variable to the given value
     ///
-    /// \param name The name of the variable to create or update
-    /// \param value The new value of the variable
+    /// \param name The name of the variable to create or update;
+    /// \param value The new value of the variable;
+    ///
+    /// \pre NULL != name
+    /// \pre NULL != value
+    /// \pre NULL == ::strchr(name, '=')
     ///
     /// \return A status code indicating success
     /// \retval 0 The operation completed successfully
@@ -380,7 +387,10 @@ public: // operations
 
     /// Removed the given variable
     ///
-    /// \param name The name of the variable to remove
+    /// \param name The name of the variable to remove;
+    ///
+    /// \pre NULL != name
+    /// \pre NULL == ::strchr(name, '=')
     ///
     /// \note Erasing a variable that does not exist is a succesful operation
     ///
@@ -399,6 +409,8 @@ private: // implementation
     static
     int
     call_putenv_(char_type const* str) STLSOFT_NOEXCEPT;
+    /// \pre NULL != name
+    /// \pre NULL == ::strchr(name, '=')
     static
     int
     call_putenv_(

@@ -5,7 +5,7 @@
  *          octal representation.
  *
  * Created: 7th April 2002
- * Updated: 9th November 2026
+ * Updated: 7th December 2026
  *
  * Home:    http://stlsoft.org/
  *
@@ -56,7 +56,7 @@
 # define STLSOFT_VER_STLSOFT_CONVERSION_INTEGER_TO_STRING_HPP_INTEGER_TO_OCTAL_STRING_MAJOR     5
 # define STLSOFT_VER_STLSOFT_CONVERSION_INTEGER_TO_STRING_HPP_INTEGER_TO_OCTAL_STRING_MINOR     0
 # define STLSOFT_VER_STLSOFT_CONVERSION_INTEGER_TO_STRING_HPP_INTEGER_TO_OCTAL_STRING_REVISION  24
-# define STLSOFT_VER_STLSOFT_CONVERSION_INTEGER_TO_STRING_HPP_INTEGER_TO_OCTAL_STRING_EDIT      104
+# define STLSOFT_VER_STLSOFT_CONVERSION_INTEGER_TO_STRING_HPP_INTEGER_TO_OCTAL_STRING_EDIT      107
 #endif /* !STLSOFT_DOCUMENTATION_SKIP_SECTION */
 
 
@@ -250,7 +250,18 @@ unsigned_integer_to_octal_string(
     }
 }
 
-/* secondary conversion function (unsigned) that calculates numWritten */
+/** Converts an unsigned integer and records the characters written.
+ *
+ * \param buf Buffer that receives the conversion;
+ * \param cchBuf Capacity of \c buf, in characters;
+ * \param i The value to convert;
+ * \param numWritten Receives the number of characters written. Must not
+ *   be null;
+ *
+ * \return Pointer to the converted form within \c buf.
+ *
+ * \pre ss_nullptr_k != numWritten
+ */
 template<
     ss_typename_param_k I
 ,   ss_typename_param_k C
@@ -478,7 +489,18 @@ signed_integer_to_octal_string(
     }
 }
 
-/* secondary conversion function (signed) that calculates numWritten */
+/** Converts a signed integer and records the characters written.
+ *
+ * \param buf Buffer that receives the conversion;
+ * \param cchBuf Capacity of \c buf, in characters;
+ * \param i The value to convert;
+ * \param numWritten Receives the number of characters written. Must not
+ *   be null;
+ *
+ * \return Pointer to the converted form within \c buf.
+ *
+ * \pre ss_nullptr_k != numWritten
+ */
 template<
     ss_typename_param_k I
 ,   ss_typename_param_k C

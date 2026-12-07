@@ -4,7 +4,7 @@
  * Purpose: String to integer conversions.
  *
  * Created: 18th November 2008
- * Updated: 13th November 2026
+ * Updated: 7th December 2026
  *
  * Thanks:  Chris Oldwood for righteous criticism of one of my hastily-
  *          written articles, which led to the creation of the
@@ -59,7 +59,7 @@
 # define STLSOFT_VER_STLSOFT_CONVERSION_HPP_STRING_TO_INTEGER_MAJOR     3
 # define STLSOFT_VER_STLSOFT_CONVERSION_HPP_STRING_TO_INTEGER_MINOR     0
 # define STLSOFT_VER_STLSOFT_CONVERSION_HPP_STRING_TO_INTEGER_REVISION  5
-# define STLSOFT_VER_STLSOFT_CONVERSION_HPP_STRING_TO_INTEGER_EDIT      80
+# define STLSOFT_VER_STLSOFT_CONVERSION_HPP_STRING_TO_INTEGER_EDIT      84
 #endif /* !STLSOFT_DOCUMENTATION_SKIP_SECTION */
 
 
@@ -136,6 +136,16 @@ namespace
 
 struct ximpl_string_to_integer_util_
 {
+    /** Converts a digit string, writing the end pointer.
+     *
+     * \param s The digit string;
+     * \param endptr Receives the first unconsumed character. Must not
+     *   be null;
+     *
+     * \return The converted value.
+     *
+     * \pre NULL != endptr
+     */
     template<
         ss_typename_param_k I
     ,   ss_typename_param_k C
@@ -180,6 +190,18 @@ struct ximpl_string_to_integer_util_
         return result;
     }
 
+    /** Converts a hexadecimal string of known length.
+     *
+     * \param s The digit string;
+     * \param len The number of characters. Must not be zero;
+     * \param endptr Receives the first unconsumed character. Must not
+     *   be null;
+     * \param result Receives the converted value;
+     *
+     * \return true when a value is converted.
+     *
+     * \pre NULL != endptr
+     */
     template<
         ss_typename_param_k I
     ,   ss_typename_param_k C
@@ -263,6 +285,19 @@ calc:
         return true;
     }
 
+    /** Converts a digit string of known length.
+     *
+     * \param s The digit string;
+     * \param len The number of characters. Must not be zero;
+     * \param endptr Receives the first unconsumed character. Must not
+     *   be null;
+     * \param result Receives the converted value;
+     * \param fail_value Value used when conversion fails;
+     *
+     * \return true when a value is converted.
+     *
+     * \pre NULL != endptr
+     */
     template<
         ss_typename_param_k I
     ,   ss_typename_param_k C

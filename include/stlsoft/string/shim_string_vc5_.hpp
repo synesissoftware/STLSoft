@@ -4,7 +4,7 @@
  * Purpose: Contains the basic_shim_string template class for VC++ 5.
  *
  * Created: 16th October 2006
- * Updated: 20th March 2025
+ * Updated: 7th December 2026
  *
  * Home:    http://stlsoft.org/
  *
@@ -58,7 +58,7 @@
 # define STLSOFT_VER_STLSOFT_STRING_HPP_SHIM_STRING_VC5__MAJOR      1
 # define STLSOFT_VER_STLSOFT_STRING_HPP_SHIM_STRING_VC5_MINOR       1
 # define STLSOFT_VER_STLSOFT_STRING_HPP_SHIM_STRING_VC5_REVISION    7
-# define STLSOFT_VER_STLSOFT_STRING_HPP_SHIM_STRING_VC5_EDIT        28
+# define STLSOFT_VER_STLSOFT_STRING_HPP_SHIM_STRING_VC5_EDIT        29
 #endif /* !STLSOFT_DOCUMENTATION_SKIP_SECTION */
 
 
@@ -229,6 +229,12 @@ public:
         m_buffer[m_buffer.size() - 1] = '\0';
     }
 
+    /** Truncates the string to \c n characters.
+     *
+     * \param n The length to keep;
+     *
+     * \pre n <= size()
+     */
     void truncate(size_type n)
     {
         STLSOFT_MESSAGE_ASSERT("shim_string truncation size must be <= current size", n <= size());

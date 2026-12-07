@@ -5,7 +5,7 @@
  *          fixed_array_4d template classes.
  *
  * Created: 4th August 1998
- * Updated: 13th November 2026
+ * Updated: 7th December 2026
  *
  * Thanks:  Neal Becker for suggesting the uninitialised mode, requesting
  *          the function call operator, and for requesting the
@@ -64,7 +64,7 @@
 # define STLSOFT_VER_STLSOFT_CONTAINERS_HPP_FIXED_ARRAY_MAJOR       4
 # define STLSOFT_VER_STLSOFT_CONTAINERS_HPP_FIXED_ARRAY_MINOR       10
 # define STLSOFT_VER_STLSOFT_CONTAINERS_HPP_FIXED_ARRAY_REVISION    1
-# define STLSOFT_VER_STLSOFT_CONTAINERS_HPP_FIXED_ARRAY_EDIT        214
+# define STLSOFT_VER_STLSOFT_CONTAINERS_HPP_FIXED_ARRAY_EDIT        215
 #endif /* !STLSOFT_DOCUMENTATION_SKIP_SECTION */
 
 
@@ -871,6 +871,12 @@ inline ss_typename_type_ret_k fixed_array_1d<T, A, P, R>::index_type fixed_array
     return i0;
 }
 
+/** Rejects an index outside the array.
+ *
+ * \param i0 Index to check;
+ *
+ * \pre i0 < m_d0
+ */
 template <ss_typename_param_k T, ss_typename_param_k A, ss_typename_param_k P, ss_bool_t R>
 inline void fixed_array_1d<T, A, P, R>::range_check_(ss_typename_type_k fixed_array_1d<T, A, P, R>::index_type i0) const stlsoft_throw_1(STLSOFT_NS_QUAL_STD(out_of_range) )
 {
@@ -1209,6 +1215,13 @@ inline ss_typename_type_ret_k fixed_array_2d<T, A, P, R>::index_type fixed_array
     return (i0 * m_d1) + i1;
 }
 
+/** Rejects an index outside the array.
+ *
+ * \param i0 Index to check;
+ * \param i1 Index to check;
+ *
+ * \pre i0 < m_d0 && i1 < m_d1
+ */
 template <ss_typename_param_k T, ss_typename_param_k A, ss_typename_param_k P, ss_bool_t R>
 inline void fixed_array_2d<T, A, P, R>::range_check_(ss_typename_type_k fixed_array_2d<T, A, P, R>::index_type i0, ss_typename_type_k fixed_array_2d<T, A, P, R>::index_type i1) const stlsoft_throw_1(STLSOFT_NS_QUAL_STD(out_of_range) )
 {
@@ -1229,6 +1242,12 @@ inline ss_typename_type_k fixed_array_2d<T, A, P, R>::allocator_type& fixed_arra
     return *this;
 }
 
+/** Rejects an index outside the array.
+ *
+ * \param i0 Index to check;
+ *
+ * \pre i0 < m_d0
+ */
 template <ss_typename_param_k T, ss_typename_param_k A, ss_typename_param_k P, ss_bool_t R>
 inline void fixed_array_2d<T, A, P, R>::range_check_(ss_typename_type_k fixed_array_2d<T, A, P, R>::index_type i0) const stlsoft_throw_1(STLSOFT_NS_QUAL_STD(out_of_range) )
 {
@@ -1606,6 +1625,14 @@ inline ss_typename_type_ret_k fixed_array_3d<T, A, P, R>::index_type fixed_array
     return ((i0 * m_d1) + i1) * m_d2 + i2;
 }
 
+/** Rejects an index outside the array.
+ *
+ * \param i0 Index to check;
+ * \param i1 Index to check;
+ * \param i2 Index to check;
+ *
+ * \pre i0 < m_d0 && i1 < m_d1 && i2 < m_d2
+ */
 template <ss_typename_param_k T, ss_typename_param_k A, ss_typename_param_k P, ss_bool_t R>
 inline void fixed_array_3d<T, A, P, R>::range_check_(ss_typename_type_k fixed_array_3d<T, A, P, R>::index_type i0, ss_typename_type_k fixed_array_3d<T, A, P, R>::index_type i1, ss_typename_type_k fixed_array_3d<T, A, P, R>::index_type i2) const stlsoft_throw_1(STLSOFT_NS_QUAL_STD(out_of_range) )
 {
@@ -1627,6 +1654,12 @@ inline ss_typename_type_k fixed_array_3d<T, A, P, R>::allocator_type& fixed_arra
     return *this;
 }
 
+/** Rejects an index outside the array.
+ *
+ * \param i0 Index to check;
+ *
+ * \pre i0 < m_d0
+ */
 template <ss_typename_param_k T, ss_typename_param_k A, ss_typename_param_k P, ss_bool_t R>
 inline void fixed_array_3d<T, A, P, R>::range_check_(ss_typename_type_k fixed_array_3d<T, A, P, R>::index_type i0) const stlsoft_throw_1(STLSOFT_NS_QUAL_STD(out_of_range) )
 {
@@ -2008,6 +2041,15 @@ inline ss_typename_type_ret_k fixed_array_4d<T, A, P, R>::index_type fixed_array
     return (((i0 * m_d1) + i1) * m_d2 + i2) * m_d3 + i3;
 }
 
+/** Rejects an index outside the array.
+ *
+ * \param i0 Index to check;
+ * \param i1 Index to check;
+ * \param i2 Index to check;
+ * \param i3 Index to check;
+ *
+ * \pre i0 < m_d0 && i1 < m_d1 && i2 < m_d2 && i3 < m_d3
+ */
 template <ss_typename_param_k T, ss_typename_param_k A, ss_typename_param_k P, ss_bool_t R>
 inline void fixed_array_4d<T, A, P, R>::range_check_(ss_typename_param_k fixed_array_4d<T, A, P, R>::index_type i0, ss_typename_param_k fixed_array_4d<T, A, P, R>::index_type i1, ss_typename_param_k fixed_array_4d<T, A, P, R>::index_type i2, ss_typename_param_k fixed_array_4d<T, A, P, R>::index_type i3) const stlsoft_throw_1(STLSOFT_NS_QUAL_STD(out_of_range) )
 {
@@ -2030,6 +2072,12 @@ inline ss_typename_type_k fixed_array_4d<T, A, P, R>::allocator_type& fixed_arra
     return *this;
 }
 
+/** Rejects an index outside the array.
+ *
+ * \param i0 Index to check;
+ *
+ * \pre i0 < m_d0
+ */
 template <ss_typename_param_k T, ss_typename_param_k A, ss_typename_param_k P, ss_bool_t R>
 inline void fixed_array_4d<T, A, P, R>::range_check_(ss_typename_param_k fixed_array_4d<T, A, P, R>::index_type i0) const stlsoft_throw_1(STLSOFT_NS_QUAL_STD(out_of_range) )
 {

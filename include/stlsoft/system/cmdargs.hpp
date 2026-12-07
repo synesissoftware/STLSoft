@@ -4,7 +4,7 @@
  * Purpose: Command-line sequences class.
  *
  * Created: 25th June 2005
- * Updated: 9th November 2026
+ * Updated: 7th December 2026
  *
  * Home:    http://stlsoft.org/
  *
@@ -54,7 +54,7 @@
 # define STLSOFT_VER_STLSOFT_SYSTEM_HPP_CMDARGS_MAJOR       3
 # define STLSOFT_VER_STLSOFT_SYSTEM_HPP_CMDARGS_MINOR       2
 # define STLSOFT_VER_STLSOFT_SYSTEM_HPP_CMDARGS_REVISION    3
-# define STLSOFT_VER_STLSOFT_SYSTEM_HPP_CMDARGS_EDIT        58
+# define STLSOFT_VER_STLSOFT_SYSTEM_HPP_CMDARGS_EDIT        61
 #endif /* !STLSOFT_DOCUMENTATION_SKIP_SECTION */
 
 
@@ -517,6 +517,15 @@ cmdargs::empty() const
     return 0 == size();
 }
 
+/** Finds a value argument by name.
+ *
+ * \param valueName The name to find. Must not be null;
+ *
+ * \return An iterator to the value, or the end iterator when it is
+ *   absent.
+ *
+ * \pre NULL != valueName
+ */
 inline
 cmdargs::values_type::const_iterator
 cmdargs::has_value_(char const* valueName) const
@@ -536,6 +545,16 @@ cmdargs::has_value_(char const* valueName) const
     return b;
 }
 
+/** Finds an option argument by name.
+ *
+ * \param optionName The name to find. Must not be null;
+ * \param type The option type to match;
+ *
+ * \return An iterator to the option, or the end iterator when it is
+ *   absent.
+ *
+ * \pre NULL != optionName
+ */
 inline
 cmdargs::options_type::const_iterator
 cmdargs::has_option_(

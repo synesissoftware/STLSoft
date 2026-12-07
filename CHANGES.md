@@ -19,6 +19,7 @@
   * **strategy/COMPONENTS-INVENTORY.md** — the **inetstl/filesystem/functionals.hpp** row says "Filesystem functionals";
   * The **1.9.1-beta12** bullets for `unixstl::system_traits` and `winstl::system_traits` now say "non filesystem related";
   * **include/unixstl/synch/process_mutex.hpp** — member and shim documentation is sentence-cased and reflowed (comment and layout only);
+  * Input-parameter precondition checks now have a matching Doxygen `\pre` (comment only; no new asserts). Covered: null and non-empty pointers, subscript and `range_check_` indexes, and ordering relationships (stopwatch epochs, string positions, iterator ranges, case-table indexes) across **comstl**, **inetstl**, **platformstl**, **rangelib**, **stlsoft**, **unixstl**, and **winstl**. Object-state checks (`empty()`, `is_valid()`, member nullness) are not recorded as input-parameter `\pre`. Enforcing existing `\pre` clauses that have no check remains open;
 * version:
   * **_STLSOFT_VER** is **1.11.10** (**_STLSOFT_VER_1_11_10** = `0x010B0AFF`); **test.unit.versions** asserts it. No subproject composite version changed;
 
