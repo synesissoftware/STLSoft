@@ -58,7 +58,7 @@
 # define STLSOFT_VER_STLSOFT_MEMORY_HPP_AUTO_BUFFER_MAJOR       5
 # define STLSOFT_VER_STLSOFT_MEMORY_HPP_AUTO_BUFFER_MINOR       9
 # define STLSOFT_VER_STLSOFT_MEMORY_HPP_AUTO_BUFFER_REVISION    2
-# define STLSOFT_VER_STLSOFT_MEMORY_HPP_AUTO_BUFFER_EDIT        239
+# define STLSOFT_VER_STLSOFT_MEMORY_HPP_AUTO_BUFFER_EDIT        241
 #endif /* !STLSOFT_DOCUMENTATION_SKIP_SECTION */
 
 
@@ -1402,7 +1402,14 @@ public: // operators
         return m_buffer;
     }
 #else /* ? _STLSOFT_AUTO_BUFFER_ALLOW_NON_CONST_CONVERSION_OPERATOR */
-    /// Subscript operator
+    /** Returns the element at \c index.
+     *
+     * \param index Index into the buffer;
+     *
+     * \return The element at \c index.
+     *
+     * \pre index <= m_cItems
+     */
     reference operator [](size_type index)
     {
         STLSOFT_MESSAGE_ASSERT("Index is out of bounds", index <= m_cItems);
@@ -1412,7 +1419,14 @@ public: // operators
         return m_buffer[index];
     }
 
-    /// Subscript operator
+    /** Returns the element at \c index.
+     *
+     * \param index Index into the buffer;
+     *
+     * \return The element at \c index.
+     *
+     * \pre index <= m_cItems
+     */
     const_reference operator [](size_type index) const
     {
         STLSOFT_MESSAGE_ASSERT("Index is out of bounds", index <= m_cItems);

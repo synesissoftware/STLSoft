@@ -54,7 +54,7 @@
 # define STLSOFT_VER_STLSOFT_FILESYSTEM_HPP_PATH_BUFFER_MAJOR       1
 # define STLSOFT_VER_STLSOFT_FILESYSTEM_HPP_PATH_BUFFER_MINOR       3
 # define STLSOFT_VER_STLSOFT_FILESYSTEM_HPP_PATH_BUFFER_REVISION    6
-# define STLSOFT_VER_STLSOFT_FILESYSTEM_HPP_PATH_BUFFER_EDIT        17
+# define STLSOFT_VER_STLSOFT_FILESYSTEM_HPP_PATH_BUFFER_EDIT        19
 #endif /* !STLSOFT_DOCUMENTATION_SKIP_SECTION */
 
 
@@ -451,6 +451,14 @@ public: // accessors
         return static_cast<size_type>(-1) / sizeof(char_type);
     }
 
+    /** Returns the character at \c index.
+     *
+     * \param index Index into the buffer;
+     *
+     * \return The character at \c index.
+     *
+     * \pre index < m_buffer.size()
+     */
     reference
     operator [](size_type index) STLSOFT_NOEXCEPT
     {
@@ -459,6 +467,14 @@ public: // accessors
         return m_buffer[index];
     }
 
+    /** Returns the character at \c index.
+     *
+     * \param index Index into the buffer;
+     *
+     * \return The character at \c index.
+     *
+     * \pre index < m_buffer.size()
+     */
     const_reference
     operator [](size_type index) const STLSOFT_NOEXCEPT
     {

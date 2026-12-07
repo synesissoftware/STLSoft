@@ -4,7 +4,7 @@
  * Purpose: basic_string_view class.
  *
  * Created: 16th October 2004
- * Updated: 12th November 2026
+ * Updated: 7th December 2026
  *
  * Thanks:  Bjorn Karlsson and Scott Patterson for discussions on various
  *          naming and design issues. Thanks also to Pablo Aguilar for
@@ -59,7 +59,7 @@
 # define STLSOFT_VER_STLSOFT_STRING_HPP_STRING_VIEW_MAJOR       4
 # define STLSOFT_VER_STLSOFT_STRING_HPP_STRING_VIEW_MINOR       0
 # define STLSOFT_VER_STLSOFT_STRING_HPP_STRING_VIEW_REVISION    4
-# define STLSOFT_VER_STLSOFT_STRING_HPP_STRING_VIEW_EDIT        126
+# define STLSOFT_VER_STLSOFT_STRING_HPP_STRING_VIEW_EDIT        127
 #endif /* !STLSOFT_DOCUMENTATION_SKIP_SECTION */
 
 
@@ -1659,6 +1659,14 @@ inline ss_typename_type_ret_k basic_string_view<C, T, A>::reference basic_string
 }
 #endif /* 0 */
 
+/** Returns the element at \c index.
+ *
+ * \param index Index into the string;
+ *
+ * \return The element at \c index.
+ *
+ * \pre index <= size()
+ */
 template<
     ss_typename_param_k C
 ,   ss_typename_param_k T

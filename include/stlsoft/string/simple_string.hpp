@@ -55,7 +55,7 @@
 # define STLSOFT_VER_STLSOFT_STRING_HPP_SIMPLE_STRING_MAJOR     5
 # define STLSOFT_VER_STLSOFT_STRING_HPP_SIMPLE_STRING_MINOR     1
 # define STLSOFT_VER_STLSOFT_STRING_HPP_SIMPLE_STRING_REVISION  1
-# define STLSOFT_VER_STLSOFT_STRING_HPP_SIMPLE_STRING_EDIT      294
+# define STLSOFT_VER_STLSOFT_STRING_HPP_SIMPLE_STRING_EDIT      296
 #endif /* !STLSOFT_DOCUMENTATION_SKIP_SECTION */
 
 
@@ -3039,6 +3039,14 @@ basic_simple_string<C, T, A>::ends_with(ss_typename_type_k basic_simple_string<C
 }
 
 // Accessors
+/** Returns the element at \c index.
+ *
+ * \param index Index into the string;
+ *
+ * \return The element at \c index.
+ *
+ * \pre index < size()
+ */
 template <
     ss_typename_param_k C
 ,   ss_typename_param_k T
@@ -3055,6 +3063,14 @@ basic_simple_string<C, T, A>::operator [](ss_typename_type_k basic_simple_string
     return char_pointer_from_member_pointer_(m_buffer)[index];
 }
 
+/** Returns the element at \c index.
+ *
+ * \param index Index into the string;
+ *
+ * \return The element at \c index.
+ *
+ * \pre index < size() + 1
+ */
 template <
     ss_typename_param_k C
 ,   ss_typename_param_k T
