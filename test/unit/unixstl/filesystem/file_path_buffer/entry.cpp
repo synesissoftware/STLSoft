@@ -44,7 +44,7 @@
 
 namespace {
 
-    static void test_file_path_buffer(void);
+    static void TEST_FILE_PATH_BUFFER();
 } // anonymous namespace
 
 
@@ -61,7 +61,7 @@ int main(int argc, char* argv[])
 
     if (XTESTS_START_RUNNER(__FILE__, verbosity))
     {
-        XTESTS_RUN_CASE(test_file_path_buffer);
+        XTESTS_RUN_CASE(TEST_FILE_PATH_BUFFER);
 
         XTESTS_PRINT_RESULTS();
 
@@ -78,7 +78,7 @@ int main(int argc, char* argv[])
 
 namespace {
 
-static void test_file_path_buffer()
+static void TEST_FILE_PATH_BUFFER()
 {
 #if defined(__GNUC__)
 # pragma GCC diagnostic push

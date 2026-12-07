@@ -4,7 +4,7 @@
  * Purpose: Contains the basic_shim_string template class for VC++ 5.
  *
  * Created: 16th October 2006
- * Updated: 15th November 2026
+ * Updated: 7th December 2026
  *
  * Home:    http://stlsoft.org/
  *
@@ -229,6 +229,12 @@ public:
         m_buffer[m_buffer.size() - 1] = '\0';
     }
 
+    /** Truncates the string to \c n characters.
+     *
+     * \param n The length to keep;
+     *
+     * \pre n <= size()
+     */
     void truncate(size_type n)
     {
         STLSOFT_MESSAGE_ASSERT("shim_string truncation size must be <= current size", n <= size());

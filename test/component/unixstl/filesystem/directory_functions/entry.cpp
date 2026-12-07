@@ -31,8 +31,8 @@
 
 namespace {
 
-    static void test_create_directory_recurse(void);
-    static void test_remove_directory_recurse(void);
+    static void TEST_create_directory_recurse();
+    static void TEST_remove_directory_recurse();
 } // anonymous namespace
 
 
@@ -49,8 +49,8 @@ int main(int argc, char* argv[])
 
     if (XTESTS_START_RUNNER(__FILE__, verbosity))
     {
-        XTESTS_RUN_CASE(test_create_directory_recurse);
-        XTESTS_RUN_CASE(test_remove_directory_recurse);
+        XTESTS_RUN_CASE(TEST_create_directory_recurse);
+        XTESTS_RUN_CASE(TEST_remove_directory_recurse);
 
         XTESTS_PRINT_RESULTS();
 
@@ -78,7 +78,7 @@ using xtests::cpp::util::temp_directory;
 
 namespace {
 
-static void test_create_directory_recurse()
+static void TEST_create_directory_recurse()
 {
     temp_directory td(temp_directory::EmptyOnOpen | temp_directory::RemoveOnClose);
 
@@ -94,7 +94,7 @@ static void test_create_directory_recurse()
     TEST_BOOLEAN_TRUE(S_IFDIR == (st.st_mode & S_IFMT));
 }
 
-static void test_remove_directory_recurse()
+static void TEST_remove_directory_recurse()
 {
     temp_directory td(temp_directory::EmptyOnOpen | temp_directory::RemoveOnClose);
 

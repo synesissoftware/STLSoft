@@ -45,8 +45,8 @@
 
 namespace {
 
-    static void test_c_str_ptr_integer_variant();
-    static void test_c_str_ptr_bstr_variant();
+    static void TEST_c_str_ptr_INTEGER_VARIANT();
+    static void TEST_c_str_ptr_BSTR_VARIANT();
     static void TEST_STREAM_INSERTION();
 } // anonymous namespace
 
@@ -66,8 +66,8 @@ int main(int argc, char* argv[])
 
     if (XTESTS_START_RUNNER(__FILE__, verbosity))
     {
-        XTESTS_RUN_CASE(test_c_str_ptr_integer_variant);
-        XTESTS_RUN_CASE(test_c_str_ptr_bstr_variant);
+        XTESTS_RUN_CASE(TEST_c_str_ptr_INTEGER_VARIANT);
+        XTESTS_RUN_CASE(TEST_c_str_ptr_BSTR_VARIANT);
         XTESTS_RUN_CASE(TEST_STREAM_INSERTION);
 
         XTESTS_PRINT_RESULTS();
@@ -85,7 +85,7 @@ int main(int argc, char* argv[])
 
 namespace {
 
-static void test_c_str_ptr_integer_variant()
+static void TEST_c_str_ptr_INTEGER_VARIANT()
 {
     VARIANT v;
 
@@ -99,7 +99,7 @@ static void test_c_str_ptr_integer_variant()
     ::VariantClear(&v);
 }
 
-static void test_c_str_ptr_bstr_variant()
+static void TEST_c_str_ptr_BSTR_VARIANT()
 {
     VARIANT v;
 

@@ -43,8 +43,8 @@
 
 namespace {
 
-    static void TEST_compile_and_link(void);
-    static void TEST_STREAM_INSERTION(void);
+    static void TEST_COMPILE_AND_LINK();
+    static void TEST_STREAM_INSERTION();
 } // anonymous namespace
 
 
@@ -61,7 +61,7 @@ int main(int argc, char* argv[])
 
     if (XTESTS_START_RUNNER(__FILE__, verbosity))
     {
-        XTESTS_RUN_CASE(TEST_compile_and_link);
+        XTESTS_RUN_CASE(TEST_COMPILE_AND_LINK);
         XTESTS_RUN_CASE(TEST_STREAM_INSERTION);
 
         XTESTS_PRINT_RESULTS();
@@ -111,7 +111,7 @@ namespace {
 
 namespace {
 
-static void TEST_compile_and_link(void)
+static void TEST_COMPILE_AND_LINK()
 {
     TEST_PASSED();
 }

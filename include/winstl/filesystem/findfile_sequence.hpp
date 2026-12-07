@@ -18,7 +18,7 @@
  *          ownership issues described in the article.
  *
  * Created: 15th January 2002
- * Updated: 6th December 2026
+ * Updated: 7th December 2026
  *
  * Thanks:  To Nevin Liber for pressing upon me the need to lead by example
  *          when writing books about good design/implementation; to Florin L
@@ -200,7 +200,8 @@ class basic_findfile_sequence_const_input_iterator;
  */
 
 // class basic_findfile_sequence
-/** Presents an STL-like sequence interface over the items on the file-system
+/** Presents an STL-like sequence interface over the items on the
+ * filesystem.
  *
  * \ingroup group__library__FileSystem
  *

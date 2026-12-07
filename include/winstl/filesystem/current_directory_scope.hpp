@@ -4,7 +4,7 @@
  * Purpose: Current working directory scoping class.
  *
  * Created: 12th November 1998
- * Updated: 6th December 2026
+ * Updated: 7th December 2026
  *
  * Home:    http://stlsoft.org/
  *
@@ -132,8 +132,9 @@ namespace winstl_project
  * given in the constructor, and then, if that succeeded, changing back in the
  * destructor.
  *
- * \param C The character type (e.g. \c char, \c wchar_t)
- * \param T The file-system traits. In translators that support default template parameters that defaults to \c filesystem_traits<C>
+ * \param C The character type (e.g. \c char, \c wchar_t);
+ * \param T The filesystem traits. In translators that support default
+ *   template parameters that defaults to \c filesystem_traits<C>;
  */
 
 template<

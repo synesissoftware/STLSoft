@@ -40,7 +40,7 @@
 
 namespace {
 
-    static void test_smoke(void);
+    static void TEST_SMOKE();
 } // anonymous namespace
 
 
@@ -57,7 +57,7 @@ int main(int argc, char* argv[])
 
     if (XTESTS_START_RUNNER(__FILE__, verbosity))
     {
-        XTESTS_RUN_CASE(test_smoke);
+        XTESTS_RUN_CASE(TEST_SMOKE);
 
         XTESTS_PRINT_RESULTS();
 
@@ -74,7 +74,7 @@ int main(int argc, char* argv[])
 
 namespace {
 
-static void test_smoke(void)
+static void TEST_SMOKE()
 {
     /* Exercises filesystem operation. */
     TEST_PASSED();

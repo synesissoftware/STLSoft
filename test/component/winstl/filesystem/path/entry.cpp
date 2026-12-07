@@ -45,7 +45,7 @@
 
 namespace {
 
-    static void test_join(void);
+    static void TEST_JOIN(void);
     static void TEST_STREAM_INSERTION(void);
 } // anonymous namespace
 
@@ -63,7 +63,7 @@ int main(int argc, char* argv[])
 
     if (XTESTS_START_RUNNER(__FILE__, verbosity))
     {
-        XTESTS_RUN_CASE(test_join);
+        XTESTS_RUN_CASE(TEST_JOIN);
         XTESTS_RUN_CASE(TEST_STREAM_INSERTION);
 
         XTESTS_PRINT_RESULTS();
@@ -81,7 +81,7 @@ int main(int argc, char* argv[])
 
 namespace {
 
-static void test_join(void)
+static void TEST_JOIN()
 {
     winstl::path p("C:/temp");
     p.push("file.txt");

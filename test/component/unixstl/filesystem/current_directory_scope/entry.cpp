@@ -54,7 +54,7 @@
 
 namespace {
 
-    static void test_scope_restores_directory(void);
+    static void TEST_SCOPE_RESTORES_DIRECTORY();
 } // anonymous namespace
 
 
@@ -71,7 +71,7 @@ int main(int argc, char* argv[])
 
     if (XTESTS_START_RUNNER(__FILE__, verbosity))
     {
-        XTESTS_RUN_CASE(test_scope_restores_directory);
+        XTESTS_RUN_CASE(TEST_SCOPE_RESTORES_DIRECTORY);
 
         XTESTS_PRINT_RESULTS();
 
@@ -98,7 +98,7 @@ using xtests::cpp::util::temp_directory;
 
 namespace {
 
-static void test_scope_restores_directory()
+static void TEST_SCOPE_RESTORES_DIRECTORY()
 {
     char original[PATH_MAX];
     XTESTS_REQUIRE(TEST(NULL != getcwd(original, sizeof(original))));

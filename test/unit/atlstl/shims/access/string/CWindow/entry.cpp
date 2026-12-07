@@ -49,11 +49,11 @@
 
 namespace {
 
-    static void TEST_calls_possible_with_null_hwnd(void);
-    static void TEST_empty_window_text(void);
-    static void TEST_proxy_equality_operators(void);
-    static void TEST_STREAM_INSERTION(void);
-    static void TEST_NON_NULL_WINDOW(void);
+    static void TEST_CALLS_POSSIBLE_WITH_NULL_HWND();
+    static void TEST_EMPTY_WINDOW_TEXT();
+    static void TEST_PROXY_EQUALITY_OPERATORS();
+    static void TEST_STREAM_INSERTION();
+    static void TEST_NON_NULL_WINDOW();
 } // anonymous namespace
 
 
@@ -70,9 +70,9 @@ int main(int argc, char* argv[])
 
     if (XTESTS_START_RUNNER(__FILE__, verbosity))
     {
-        XTESTS_RUN_CASE(TEST_calls_possible_with_null_hwnd);
-        XTESTS_RUN_CASE(TEST_empty_window_text);
-        XTESTS_RUN_CASE(TEST_proxy_equality_operators);
+        XTESTS_RUN_CASE(TEST_CALLS_POSSIBLE_WITH_NULL_HWND);
+        XTESTS_RUN_CASE(TEST_EMPTY_WINDOW_TEXT);
+        XTESTS_RUN_CASE(TEST_PROXY_EQUALITY_OPERATORS);
         XTESTS_RUN_CASE(TEST_STREAM_INSERTION);
         XTESTS_RUN_CASE(TEST_NON_NULL_WINDOW);
 
@@ -91,7 +91,7 @@ int main(int argc, char* argv[])
 
 namespace {
 
-static void TEST_calls_possible_with_null_hwnd()
+static void TEST_CALLS_POSSIBLE_WITH_NULL_HWND()
 {
     CWindow w;
 
@@ -105,7 +105,7 @@ static void TEST_calls_possible_with_null_hwnd()
     TEST_PASSED();
 }
 
-static void TEST_empty_window_text()
+static void TEST_EMPTY_WINDOW_TEXT()
 {
     CWindow w;
 
@@ -123,7 +123,7 @@ static void TEST_empty_window_text()
 #endif /* UNICODE */
 }
 
-static void TEST_proxy_equality_operators()
+static void TEST_PROXY_EQUALITY_OPERATORS()
 {
     CWindow w;
 

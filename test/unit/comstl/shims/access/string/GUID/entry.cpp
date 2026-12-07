@@ -46,9 +46,9 @@
 
 namespace {
 
-    static void test_c_str_ptr_known_guid(void);
-    static void test_c_str_len(void);
-    static void TEST_STREAM_INSERTION(void);
+    static void TEST_c_str_ptr_KNOWN_GUID();
+    static void TEST_c_str_len();
+    static void TEST_STREAM_INSERTION();
 } // anonymous namespace
 
 
@@ -65,8 +65,8 @@ int main(int argc, char* argv[])
 
     if (XTESTS_START_RUNNER(__FILE__, verbosity))
     {
-        XTESTS_RUN_CASE(test_c_str_ptr_known_guid);
-        XTESTS_RUN_CASE(test_c_str_len);
+        XTESTS_RUN_CASE(TEST_c_str_ptr_KNOWN_GUID);
+        XTESTS_RUN_CASE(TEST_c_str_len);
         XTESTS_RUN_CASE(TEST_STREAM_INSERTION);
 
         XTESTS_PRINT_RESULTS();
@@ -84,7 +84,7 @@ int main(int argc, char* argv[])
 
 namespace {
 
-static void test_c_str_ptr_known_guid(void)
+static void TEST_c_str_ptr_KNOWN_GUID()
 {
     comstl::cs_char_a_t const*  s = stlsoft::c_str_ptr_a(IID_IUnknown);
 
@@ -92,7 +92,7 @@ static void test_c_str_ptr_known_guid(void)
     TEST_INT_NE(0u, strlen(s));
 }
 
-static void test_c_str_len(void)
+static void TEST_c_str_len()
 {
     TEST_INT_EQ(stlsoft::c_str_len_a(IID_IUnknown), stlsoft::c_str_len(IID_IUnknown));
 }

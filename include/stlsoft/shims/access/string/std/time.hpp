@@ -4,7 +4,7 @@
  * Purpose: String shims for standard time structures.
  *
  * Created: 25th July 2005
- * Updated: 9th November 2026
+ * Updated: 7th December 2026
  *
  * Home:    http://stlsoft.org/
  *
@@ -55,7 +55,7 @@
 # define STLSOFT_VER_STLSOFT_SHIMS_ACCESS_STRING_STD_HPP_TIME_MAJOR     3
 # define STLSOFT_VER_STLSOFT_SHIMS_ACCESS_STRING_STD_HPP_TIME_MINOR     1
 # define STLSOFT_VER_STLSOFT_SHIMS_ACCESS_STRING_STD_HPP_TIME_REVISION  1
-# define STLSOFT_VER_STLSOFT_SHIMS_ACCESS_STRING_STD_HPP_TIME_EDIT      43
+# define STLSOFT_VER_STLSOFT_SHIMS_ACCESS_STRING_STD_HPP_TIME_EDIT      46
 #endif /* !STLSOFT_DOCUMENTATION_SKIP_SECTION */
 
 
@@ -145,15 +145,17 @@ c_str_data_a(
     return shim_string_t("(invalid time)");
 }
 
-/* SAS-like conversion function taking time format parameter
+/** SAS-like conversion function taking time format parameter.
  *
  * \ingroup group__concept__Shim__string_access
  *
- * \param t Pointer to time value to be converted
- * \param fmt Custom format string. Must not be \c null
+ * \param t Pointer to time value to be converted;
+ * \param fmt Custom format string. Must not be null;
  *
  * \return None-\c nullptr, non-mutating pointer to a C-style string
- *   of <code>char</code>.
+ *   of \c char.
+ *
+ * \pre NULL != fmt
  */
 inline
 basic_shim_string<ss_char_a_t>
@@ -239,14 +241,16 @@ c_str_len_a(
     }
 }
 
-/* SAS-like conversion function taking time format parameter
+/** SAS-like conversion function taking time format parameter.
  *
  * \ingroup group__concept__Shim__string_access
  *
- * \param t Pointer to time value to be converted
- * \param fmt Custom format string. Must not be \c null
+ * \param t Pointer to time value to be converted;
+ * \param fmt Custom format string. Must not be null;
  *
- * \return Length of the string form of <code>t</code>.
+ * \return Length of the string form of \c t.
+ *
+ * \pre NULL != fmt
  */
 inline
 ss_size_t

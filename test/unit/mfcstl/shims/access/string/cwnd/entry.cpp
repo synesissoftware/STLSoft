@@ -44,10 +44,10 @@
 
 namespace {
 
-    static void TEST_null_hwnd_window(void);
-    static void TEST_c_str_ptr_returns_empty_for_null_hwnd(void);
-    static void TEST_STREAM_INSERTION(void);
-    static void TEST_NON_NULL_WINDOW(void);
+    static void TEST_NULL_HWND_WINDOW();
+    static void TEST_c_str_ptr_RETURNS_EMPTY_FOR_NULL_HWND();
+    static void TEST_STREAM_INSERTION();
+    static void TEST_NON_NULL_WINDOW();
 } // anonymous namespace
 
 
@@ -64,8 +64,8 @@ int main(int argc, char* argv[])
 
     if (XTESTS_START_RUNNER(__FILE__, verbosity))
     {
-        XTESTS_RUN_CASE(TEST_null_hwnd_window);
-        XTESTS_RUN_CASE(TEST_c_str_ptr_returns_empty_for_null_hwnd);
+        XTESTS_RUN_CASE(TEST_NULL_HWND_WINDOW);
+        XTESTS_RUN_CASE(TEST_c_str_ptr_RETURNS_EMPTY_FOR_NULL_HWND);
         XTESTS_RUN_CASE(TEST_STREAM_INSERTION);
         XTESTS_RUN_CASE(TEST_NON_NULL_WINDOW);
 
@@ -84,7 +84,7 @@ int main(int argc, char* argv[])
 
 namespace {
 
-static void TEST_null_hwnd_window()
+static void TEST_NULL_HWND_WINDOW()
 {
     CWnd w;
 
@@ -93,7 +93,7 @@ static void TEST_null_hwnd_window()
     TEST_PTR_EQ(NULL, static_cast<LPCTSTR>(stlsoft::c_str_ptr_null(w)));
 }
 
-static void TEST_c_str_ptr_returns_empty_for_null_hwnd()
+static void TEST_c_str_ptr_RETURNS_EMPTY_FOR_NULL_HWND()
 {
     CWnd w;
 

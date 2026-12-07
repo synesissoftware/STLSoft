@@ -1,6 +1,29 @@
 # STLSoft - CHANGES <!-- omit in toc -->
 
 
+## 1.11.10 - 8th December 2026
+
+* build:
+  * CI job **cell-unixem** (`windows-cl-unixem`, Visual C++ only) builds and runs the full suite with `USE_UNIXEM`, so **UNIXSTL** is exercised under synthesised UNIX on Windows. **.github/workflows/ci-cell.yml** installs **UNIXem** into the shared SIS deps prefix, installs **PThreads4W** (`pthreads:x64-windows` via vcpkg), passes `-DUSE_UNIXEM:BOOL=ON` and `-DPTHREADS4W_ROOT`, and fails the job if `USE_UNIXEM` is not on or `PThreads4W_DIR` is missing. A non-`cl` **UNIXem** request exits 1;
+  * **CMakeLists.txt** — on Windows, `USE_UNIXEM` `find_package`s **PThreads4W** without the vcpkg toolchain file: `_VCPKG_INSTALLED_DIR` and `VCPKG_TARGET_TRIPLET` are derived from `PTHREADS4W_ROOT` so `PThreads4WConfig.cmake`'s `NO_DEFAULT_PATH` search succeeds. The build defines `HAS_PThreads4W`, `HAS_PTHREADS4W`, and `UNIXSTL_FORCE_PTHREADS`. **cmake/TargetMacros.cmake** links `PThreads4W::PThreads4W` into test and example programs. The **unixstl** synch component tests (`process_mutex`, `thread_mutex`, `tss_index`) apply GCC `-pthread` when `UNIX` is set;
+  * **unixstl::pid_sequence** is Linux/macOS only. Under `USE_UNIXEM`, `PLATFORMSTL_OS_IS_UNIX` would select that header on Windows and it `#error`s. **examples/by_library/system/CMakeLists.txt**, **test/component/unixstl/system/CMakeLists.txt**, and **test/unit/platformstl/system/CMakeLists.txt** drop `# SIS:AUTO_GENERATED` and add the `pid_sequence` subdirectory only when `NOT USE_UNIXEM`;
+* fixes:
+  * **include/unixstl/filesystem/pipe.hpp** — a failed `::pipe()` sets both handles to `-1` before the exception policy runs, so a noreturn policy is not followed by unreachable assignments;
+  * **include/platformstl/system/environment_variable_traits.hpp** — the POSIX `extern "C" char **environ` is declared on native UNIX hosts. Under **UNIXem**, `PLATFORMSTL_OS_IS_UNIX` is set while the CRT is still the Windows UCRT, where `environ` is a macro for `__p__environ`; the bare declaration is MSVC C4273 (inconsistent dll linkage);
+* testing:
+  * **test.unit.unixstl.exception.throw_policies** — `unix_exception_policy` throws are caught inside the `try`, and `TEST_BOOLEAN_TRUE` runs after it, so a noreturn `STLSOFT_THROW_X` is not followed by `TEST_FAIL` (MSVC C4702 under `/WX`);
+  * UNIXSTL component tests tolerate **UNIXem** gaps: `PATH_MAX` falls back to 4096 in **test/component/unixstl/filesystem/current_directory_scope/entry.cpp** and **test/component/unixstl/system/directory_functions/entry.cpp**; **test/component/unixstl/filesystem/directory_functions/entry.cpp** zero-initialises `stat` and tests `S_IFDIR == (st.st_mode & S_IFMT)` (`S_ISDIR` is absent under MSVC/**UNIXem**; the zero-init keeps MSVC C4701 off under `/WX`); **test/component/unixstl/filesystem/memory_map_functions/entry.cpp** and **test/component/unixstl/filesystem/handles/memory_mapped_file_view_handle/entry.cpp** map with `MAP_PRIVATE` (`MAP_SHARED` is absent) and compare `write()` as `int` (`ssize_t` is absent); **test/component/unixstl/filesystem/pipe/entry.cpp** does the same for `read()` / `write()`; **test/component/unixstl/system/console_functions/entry.cpp** narrows `get_console_width()` to `int` so the `~0` "no width" sentinel is `-1` (C4267);
+  * canonicalisation of test-case function names;
+* documentation:
+  * Comment and Doxygen prose now spells **filesystem** (the hyphenated **file-system** form is gone). No identifier or behaviour changed. **Updated:** is **7th December 2026**, and each file's EDIT counter advanced: **include/inetstl/filesystem/filesystem_traits.hpp**, **include/inetstl/filesystem/findfile_sequence.hpp**, **include/inetstl/filesystem/functionals.hpp**, **include/inetstl/filesystem/searchspec_sequence.hpp**, **include/platformstl/error/error_desc.hpp**, **include/platformstl/filesystem/file_path_buffer.hpp**, **include/platformstl/filesystem/filesystem_traits.hpp**, **include/platformstl/filesystem/path.hpp**, **include/platformstl/filesystem/path_buffer.hpp**, **include/platformstl/filesystem/readdir_sequence.hpp**, **include/stlsoft/filesystem/io_functions.hpp**, **include/stlsoft/filesystem/searchspec_sequence.hpp**, **include/unixstl/filesystem/current_directory_scope.hpp**, **include/unixstl/filesystem/filesystem_traits.hpp**, **include/unixstl/filesystem/functionals.hpp**, **include/unixstl/filesystem/glob_sequence.hpp**, **include/unixstl/filesystem/path.hpp**, **include/winstl/filesystem/current_directory_scope.hpp**, **include/winstl/filesystem/filesystem_traits.hpp**, **include/winstl/filesystem/findfile_sequence.hpp**, **include/winstl/filesystem/functionals.hpp**, **include/winstl/filesystem/path.hpp**, and **include/winstl/winstl.h**;
+  * **strategy/COMPONENTS-INVENTORY.md** — the **inetstl/filesystem/functionals.hpp** row says "Filesystem functionals";
+  * The **1.9.1-beta12** bullets for `unixstl::system_traits` and `winstl::system_traits` now say "non filesystem related";
+  * **include/unixstl/synch/process_mutex.hpp** — member and shim documentation is sentence-cased and reflowed (comment and layout only);
+  * Input-parameter precondition checks now have a matching Doxygen `\pre` (comment only; no new asserts). Covered: null and non-empty pointers, subscript and `range_check_` indexes, and ordering relationships (stopwatch epochs, string positions, iterator ranges, case-table indexes) across **comstl**, **inetstl**, **platformstl**, **rangelib**, **stlsoft**, **unixstl**, and **winstl**. Object-state checks (`empty()`, `is_valid()`, member nullness) are not recorded as input-parameter `\pre`. Enforcing existing `\pre` clauses that have no check remains open;
+* version:
+  * **_STLSOFT_VER** is **1.11.10** (**_STLSOFT_VER_1_11_10** = `0x010B0AFF`); **test.unit.versions** asserts it. No subproject composite version changed;
+
+
 ## 1.11.9 - 14th November 2026
 
 * behaviour:
@@ -3708,8 +3731,8 @@
 * stlsoft::special_string_instance, which supports the "Special String Instance" pattern (see online docs for expl);
 * unixstl::current_directory, winstl::current_directory, winstl::absolute_path, winstl::module_directory, winstl::module_filename, winstl::system_directory, winstl::windows_directory, are no longer separate classes, but rather specialisations (with different policies, as appropriate) of stlsoft::special_string_instance;
 * stlsoft::is_same_type now works correctly in all circumstances with Borland, thanks to some work by Pablo Aguilar;
-* unixstl::system_traits (unixstl/system/system_traits.hpp), containing non file-system related elements previously in unixstl::filesystem_traits;
-* winstl::system_traits (winstl/system/system_traits.hpp), containing non file-system related elements previously in winstl::filesystem_traits;
+* unixstl::system_traits (unixstl/system/system_traits.hpp), containing non filesystem related elements previously in unixstl::filesystem_traits;
+* winstl::system_traits (winstl/system/system_traits.hpp), containing non filesystem related elements previously in winstl::filesystem_traits;
 * unixstl::filesystem_traits (unixstl/filesystem/filesystem_traits.hpp) now derives from unixstl::system_traits;
 * winstl::filesystem_traits (winstl/filesystem/filesystem_traits.hpp) now derives from winstl::system_traits;
 * lots and lots more directory re-arrangements, and addition of "better" documentation (to be seen currently at http://stlsoft.org/doc-1.9);

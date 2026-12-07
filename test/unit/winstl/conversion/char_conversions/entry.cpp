@@ -46,8 +46,8 @@
 
 namespace {
 
-    static void test_multibyte2wide_roundtrip();
-    static void test_wide2multibyte_roundtrip();
+    static void TEST_MULTIBYTE2WIDE_ROUNDTRIP();
+    static void TEST_WIDE2MULTIBYTE_ROUNDTRIP();
     static void TEST_STREAM_INSERTION();
 } // anonymous namespace
 
@@ -65,8 +65,8 @@ int main(int argc, char* argv[])
 
     if (XTESTS_START_RUNNER(__FILE__, verbosity))
     {
-        XTESTS_RUN_CASE(test_multibyte2wide_roundtrip);
-        XTESTS_RUN_CASE(test_wide2multibyte_roundtrip);
+        XTESTS_RUN_CASE(TEST_MULTIBYTE2WIDE_ROUNDTRIP);
+        XTESTS_RUN_CASE(TEST_WIDE2MULTIBYTE_ROUNDTRIP);
         XTESTS_RUN_CASE(TEST_STREAM_INSERTION);
 
         XTESTS_PRINT_RESULTS();
@@ -84,7 +84,7 @@ int main(int argc, char* argv[])
 
 namespace {
 
-static void test_multibyte2wide_roundtrip()
+static void TEST_MULTIBYTE2WIDE_ROUNDTRIP()
 {
     char const mb[] = "hello";
     winstl::multibyte2wide<64> conv(mb);
@@ -94,7 +94,7 @@ static void test_multibyte2wide_roundtrip()
     TEST_BOOLEAN_TRUE(0 == ::wcscmp(L"hello", stlsoft::c_str_ptr_w(conv)));
 }
 
-static void test_wide2multibyte_roundtrip()
+static void TEST_WIDE2MULTIBYTE_ROUNDTRIP()
 {
     wchar_t const w[] = L"world";
     winstl::wide2multibyte<64> conv(w);
