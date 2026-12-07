@@ -130,7 +130,7 @@ The enumerator-comma fix, the CMake program-name generator, the secure-CRT worke
 * [x] ~~~Collection and Container designation: `environment_map` in the Collection library; `CString` adaptors in the String library; `array_view` brief; `associative_container_veneer` parameter; drop empty `pod_collections`; `unicode_point_map` no longer aliases itself as `collection_type`; **Collection.cxx** lists its members~~~ - ✅;
 * [x] ~~~Windows MSVC **UNIXem** CI (`USE_UNIXEM` + **PThreads4W**); `unixstl::pipe` invalidates handles before the exception policy; POSIX `environ` declared on native UNIX hosts; `pid_sequence` skipped under `USE_UNIXEM`~~~ - ✅;
 * [ ] Correct/ensure (and write coding guidelines for) test-function naming;
-* [ ] All precondition enforcements => `\pre`;
+* [x] ~~~All precondition enforcements => `\pre`~~~ - ✅ (input-parameter checks only: null and non-empty pointers, indexes, and ordering. Object state such as `empty()` / `is_valid()` is not an input-parameter `\pre`. The reverse item stays open);
 * [ ] All `\pre` => precondition enforcements;
 * [ ] Terminology:
   * [x] ~~~"file-system" => "filesystem"~~~ - ✅;
