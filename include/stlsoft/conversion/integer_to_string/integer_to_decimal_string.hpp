@@ -55,8 +55,8 @@
 #ifndef STLSOFT_DOCUMENTATION_SKIP_SECTION
 # define STLSOFT_VER_STLSOFT_CONVERSION_INTEGER_TO_STRING_HPP_INTEGER_TO_DECIMAL_STRING_MAJOR       5
 # define STLSOFT_VER_STLSOFT_CONVERSION_INTEGER_TO_STRING_HPP_INTEGER_TO_DECIMAL_STRING_MINOR       0
-# define STLSOFT_VER_STLSOFT_CONVERSION_INTEGER_TO_STRING_HPP_INTEGER_TO_DECIMAL_STRING_REVISION    21
-# define STLSOFT_VER_STLSOFT_CONVERSION_INTEGER_TO_STRING_HPP_INTEGER_TO_DECIMAL_STRING_EDIT        102
+# define STLSOFT_VER_STLSOFT_CONVERSION_INTEGER_TO_STRING_HPP_INTEGER_TO_DECIMAL_STRING_REVISION    22
+# define STLSOFT_VER_STLSOFT_CONVERSION_INTEGER_TO_STRING_HPP_INTEGER_TO_DECIMAL_STRING_EDIT        103
 #endif /* !STLSOFT_DOCUMENTATION_SKIP_SECTION */
 
 
@@ -656,6 +656,10 @@ integer_to_decimal_string(
 
     STLSOFT_MESSAGE_STATIC_ASSERT(0 != stlsoft::is_integral_type<I>::value, "value must be an integral type");
 
+    STLSOFT_ASSERT(ss_nullptr_k != buf);
+    STLSOFT_ASSERT(cchBuf > integral_format_width_limits<I>::maxDecimalWidth);
+    STLSOFT_ASSERT(ss_nullptr_k != numWritten);
+
     typedef ss_typename_type_k is_signed_type<I>::type  signed_yesno_t;
 
     return STLSOFT_WORKER_NS_QUAL_(ximpl_I2S, integer_to_decimal_string_if_signed_)(signed_yesno_t(), buf, cchBuf, i, numWritten);
@@ -684,6 +688,9 @@ integer_to_decimal_string(
 )
 {
     STLSOFT_MESSAGE_STATIC_ASSERT(0 != stlsoft::is_integral_type<I>::value, "value must be an integral type");
+
+    STLSOFT_ASSERT(ss_nullptr_k != buf);
+    STLSOFT_ASSERT(cchBuf > integral_format_width_limits<I>::maxDecimalWidth);
 
     typedef ss_typename_type_k is_signed_type<I>::type  signed_yesno_t;
 

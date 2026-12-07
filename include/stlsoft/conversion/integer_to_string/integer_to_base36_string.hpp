@@ -54,8 +54,8 @@
 #ifndef STLSOFT_DOCUMENTATION_SKIP_SECTION
 # define STLSOFT_VER_STLSOFT_CONVERSION_INTEGER_TO_STRING_HPP_INTEGER_TO_BASE36_STRING_MAJOR    1
 # define STLSOFT_VER_STLSOFT_CONVERSION_INTEGER_TO_STRING_HPP_INTEGER_TO_BASE36_STRING_MINOR    0
-# define STLSOFT_VER_STLSOFT_CONVERSION_INTEGER_TO_STRING_HPP_INTEGER_TO_BASE36_STRING_REVISION 3
-# define STLSOFT_VER_STLSOFT_CONVERSION_INTEGER_TO_STRING_HPP_INTEGER_TO_BASE36_STRING_EDIT     8
+# define STLSOFT_VER_STLSOFT_CONVERSION_INTEGER_TO_STRING_HPP_INTEGER_TO_BASE36_STRING_REVISION 4
+# define STLSOFT_VER_STLSOFT_CONVERSION_INTEGER_TO_STRING_HPP_INTEGER_TO_BASE36_STRING_EDIT     9
 #endif /* !STLSOFT_DOCUMENTATION_SKIP_SECTION */
 
 
@@ -701,6 +701,10 @@ integer_to_base36_string(
 {
     STLSOFT_MESSAGE_STATIC_ASSERT(0 != stlsoft::is_integral_type<T_integer>::value, "value must be an integral type");
 
+    STLSOFT_ASSERT(ss_nullptr_k != buf);
+    STLSOFT_ASSERT(cchBuf > integral_format_width_limits<T_integer>::maxHexatridecimalWidth);
+    STLSOFT_ASSERT(ss_nullptr_k != numWritten);
+
     typedef ss_typename_type_k is_signed_type<T_integer>::type signed_yesno_t;
 
     STLSOFT_COVER_MARK_LINE();
@@ -735,6 +739,9 @@ integer_to_base36_string(
 )
 {
     STLSOFT_MESSAGE_STATIC_ASSERT(0 != stlsoft::is_integral_type<T_integer>::value, "value must be an integral type");
+
+    STLSOFT_ASSERT(ss_nullptr_k != buf);
+    STLSOFT_ASSERT(cchBuf > integral_format_width_limits<T_integer>::maxHexatridecimalWidth);
 
     typedef ss_typename_type_k is_signed_type<T_integer>::type signed_yesno_t;
 
