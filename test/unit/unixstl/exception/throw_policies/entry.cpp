@@ -28,7 +28,7 @@
 
 namespace {
 
-    static void test_unix_exception_policy_throws(void);
+    static void TEST_unix_exception_policy_THROWS();
 } // anonymous namespace
 
 
@@ -45,7 +45,7 @@ int main(int argc, char* argv[])
 
     if (XTESTS_START_RUNNER(__FILE__, verbosity))
     {
-        XTESTS_RUN_CASE(test_unix_exception_policy_throws);
+        XTESTS_RUN_CASE(TEST_unix_exception_policy_THROWS);
 
         XTESTS_PRINT_RESULTS();
 
@@ -62,7 +62,7 @@ int main(int argc, char* argv[])
 
 namespace {
 
-static void test_unix_exception_policy_throws()
+static void TEST_unix_exception_policy_THROWS()
 {
 #ifdef STLSOFT_CF_EXCEPTION_SUPPORT
     /* Do not place statements after the throwing call inside the try:
