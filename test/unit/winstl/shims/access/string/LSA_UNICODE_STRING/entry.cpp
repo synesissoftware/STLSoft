@@ -4,7 +4,7 @@
  * Purpose: Unit-tests for `shims/access/string/LSA_UNICODE_STRING`.
  *
  * Created: 9th August 2026
- * Updated: 6th December 2026
+ * Updated: 7th December 2026
  * Note:    Auto-generated on 9th August 2026 (test initiative); regenerate via test/scripts/ rather than hand-editing layout.
  *
  * ////////////////////////////////////////////////////////////////////// */
@@ -91,10 +91,13 @@ static void TEST_COMPILE()
 
 static void TEST_STREAM_INSERTION()
 {
-    wchar_t             text[] = L"ab";
+    /* Length is a byte count. Four bytes is L"ab". The array is four
+     * wchar_t so a copy of that many elements stays inside it.
+     */
+    wchar_t             text[4] = { L'a', L'b', L'\0', L'\0' };
     LSA_UNICODE_STRING  us;
 
-    us.Length = 4;
+    us.Length = static_cast<USHORT>(2 * sizeof(text[0]));
     us.MaximumLength = static_cast<USHORT>(sizeof(text));
     us.Buffer = text;
 
