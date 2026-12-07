@@ -18,7 +18,7 @@
  *          ownership issues described in the article.
  *
  * Created: 15th January 2002
- * Updated: 13th November 2026
+ * Updated: 7th December 2026
  *
  * Thanks:  To Nevin Liber for pressing upon me the need to lead by example
  *          when writing books about good design/implementation; to Florin L
@@ -73,7 +73,7 @@
 # define WINSTL_VER_WINSTL_FILESYSTEM_HPP_FINDFILE_SEQUENCE_MAJOR       4
 # define WINSTL_VER_WINSTL_FILESYSTEM_HPP_FINDFILE_SEQUENCE_MINOR       13
 # define WINSTL_VER_WINSTL_FILESYSTEM_HPP_FINDFILE_SEQUENCE_REVISION    1
-# define WINSTL_VER_WINSTL_FILESYSTEM_HPP_FINDFILE_SEQUENCE_EDIT        280
+# define WINSTL_VER_WINSTL_FILESYSTEM_HPP_FINDFILE_SEQUENCE_EDIT        281
 #endif /* !STLSOFT_DOCUMENTATION_SKIP_SECTION */
 
 
@@ -200,7 +200,8 @@ class basic_findfile_sequence_const_input_iterator;
  */
 
 // class basic_findfile_sequence
-/** Presents an STL-like sequence interface over the items on the file-system
+/** Presents an STL-like sequence interface over the items on the
+ * filesystem.
  *
  * \ingroup group__library__FileSystem
  *
