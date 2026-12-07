@@ -59,7 +59,7 @@
 # define STLSOFT_VER_STLSOFT_STRING_HPP_STRING_VIEW_MAJOR       4
 # define STLSOFT_VER_STLSOFT_STRING_HPP_STRING_VIEW_MINOR       0
 # define STLSOFT_VER_STLSOFT_STRING_HPP_STRING_VIEW_REVISION    4
-# define STLSOFT_VER_STLSOFT_STRING_HPP_STRING_VIEW_EDIT        127
+# define STLSOFT_VER_STLSOFT_STRING_HPP_STRING_VIEW_EDIT        129
 #endif /* !STLSOFT_DOCUMENTATION_SKIP_SECTION */
 
 
@@ -1162,6 +1162,13 @@ inline basic_string_view<C, T, A>::basic_string_view(basic_string_view<C, T, A> 
     STLSOFT_ASSERT(is_valid());
 }
 
+/** Constructs a view of \c rhs from \c pos to its end.
+ *
+ * \param rhs The view to slice;
+ * \param pos Start of the slice;
+ *
+ * \pre pos <= rhs.m_length
+ */
 template<
     ss_typename_param_k C
 ,   ss_typename_param_k T
@@ -1540,6 +1547,19 @@ inline ss_sint_t basic_string_view<C, T, A>::compare(ss_typename_type_k basic_st
     return compare_(m_base, lhs_len, rhs, rhs_len);
 }
 
+/** Compares a substring of this view with a substring of \c rhs.
+ *
+ * \param pos Start of the substring in this view;
+ * \param cch Length of the substring in this view;
+ * \param rhs The view to compare;
+ * \param posRhs Start of the substring in \c rhs;
+ * \param cchRhs Length of the substring in \c rhs;
+ *
+ * \return Less than 0, 0, or greater than 0.
+ *
+ * \pre pos <= size()
+ * \pre posRhs <= rhs.size()
+ */
 template<
     ss_typename_param_k C
 ,   ss_typename_param_k T

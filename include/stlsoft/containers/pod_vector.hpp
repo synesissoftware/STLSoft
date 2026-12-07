@@ -60,7 +60,7 @@
 # define STLSOFT_VER_STLSOFT_CONTAINERS_HPP_POD_VECTOR_MAJOR    4
 # define STLSOFT_VER_STLSOFT_CONTAINERS_HPP_POD_VECTOR_MINOR    4
 # define STLSOFT_VER_STLSOFT_CONTAINERS_HPP_POD_VECTOR_REVISION 1
-# define STLSOFT_VER_STLSOFT_CONTAINERS_HPP_POD_VECTOR_EDIT     108
+# define STLSOFT_VER_STLSOFT_CONTAINERS_HPP_POD_VECTOR_EDIT     110
 #endif /* !STLSOFT_DOCUMENTATION_SKIP_SECTION */
 
 
@@ -1281,6 +1281,18 @@ pod_vector<T_value, T_allocator, V_internalSize>::erase(
     return it;
 }
 
+/** Erases the half-open range from \c first to \c last.
+ *
+ * \param first Start of the range;
+ * \param last End of the range;
+ *
+ * \return An iterator to the element now at \c first.
+ *
+ * \pre !(first < begin())
+ * \pre first <= end()
+ * \pre !(last < begin())
+ * \pre !(end() < last)
+ */
 template <
     ss_typename_param_k T_value
 ,   ss_typename_param_k T_allocator

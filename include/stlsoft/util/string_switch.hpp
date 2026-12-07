@@ -54,7 +54,7 @@
 # define STLSOFT_VER_STLSOFT_UTIL_INCL_HPP_STRING_SWITCH_MAJOR      1
 # define STLSOFT_VER_STLSOFT_UTIL_INCL_HPP_STRING_SWITCH_MINOR      3
 # define STLSOFT_VER_STLSOFT_UTIL_INCL_HPP_STRING_SWITCH_REVISION   9
-# define STLSOFT_VER_STLSOFT_UTIL_INCL_HPP_STRING_SWITCH_EDIT       42
+# define STLSOFT_VER_STLSOFT_UTIL_INCL_HPP_STRING_SWITCH_EDIT       43
 #endif /* !STLSOFT_DOCUMENTATION_SKIP_SECTION */
 
 
@@ -131,6 +131,13 @@ namespace ximpl {
         typedef string_case_item_array_t<C, E, N>   class_type;
 
     public:
+        /** Copies \c n case items into the fixed table.
+         *
+         * \param p The source items;
+         * \param n The number of items. Must equal \c N;
+         *
+         * \pre N == n
+         */
         string_case_item_array_t(string_case_item_t<C, E> const* p, ss_size_t n)
             : len(n)
         {
@@ -160,6 +167,14 @@ namespace ximpl {
             return N;
         }
 
+        /** Returns the case at \c i.
+         *
+         * \param i Index into the table;
+         *
+         * \return The case at \c i.
+         *
+         * \pre i < N
+         */
         string_case_item_t<C, E> const& operator [](ss_size_t i) const
         {
             STLSOFT_ASSERT(i < N);

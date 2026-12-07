@@ -5,7 +5,7 @@
  *          character points it contains.
  *
  * Created: 5th November 2024
- * Updated: 15th November 2026
+ * Updated: 7th December 2026
  *
  * Home:    http://stlsoft.org/
  *
@@ -55,7 +55,7 @@
 # define STLSOFT_VER_STLSOFT_CONTAINERS_HPP_UNICODE_POINT_MAP_MAJOR     1
 # define STLSOFT_VER_STLSOFT_CONTAINERS_HPP_UNICODE_POINT_MAP_MINOR     0
 # define STLSOFT_VER_STLSOFT_CONTAINERS_HPP_UNICODE_POINT_MAP_REVISION  6
-# define STLSOFT_VER_STLSOFT_CONTAINERS_HPP_UNICODE_POINT_MAP_EDIT      7
+# define STLSOFT_VER_STLSOFT_CONTAINERS_HPP_UNICODE_POINT_MAP_EDIT      8
 #endif /* !STLSOFT_DOCUMENTATION_SKIP_SECTION */
 
 
@@ -419,6 +419,14 @@ unicode_point_map::const_iterator::operator *() const STLSOFT_NOEXCEPT
     }
 }
 
+/** Compares this iterator with \c rhs.
+ *
+ * \param rhs The iterator to compare;
+ *
+ * \return true when the iterators designate the same position.
+ *
+ * \pre NULL == m_collection || NULL == rhs.m_collection || m_collection == rhs.m_collection
+ */
 inline
 bool
 unicode_point_map::const_iterator::operator ==(class_type const& rhs) const STLSOFT_NOEXCEPT

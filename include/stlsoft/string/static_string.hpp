@@ -57,7 +57,7 @@
 # define STLSOFT_VER_STLSOFT_STRING_HPP_STATIC_STRING_MAJOR     5
 # define STLSOFT_VER_STLSOFT_STRING_HPP_STATIC_STRING_MINOR     6
 # define STLSOFT_VER_STLSOFT_STRING_HPP_STATIC_STRING_REVISION  1
-# define STLSOFT_VER_STLSOFT_STRING_HPP_STATIC_STRING_EDIT      239
+# define STLSOFT_VER_STLSOFT_STRING_HPP_STATIC_STRING_EDIT      241
 #endif /* !STLSOFT_DOCUMENTATION_SKIP_SECTION */
 
 
@@ -1625,6 +1625,16 @@ basic_static_string<C, V_internalSize, T>::assign(
     return *this;
 }
 
+/** Assigns a substring of \c rhs to this string.
+ *
+ * \param rhs The source string;
+ * \param pos Start of the substring in \c rhs;
+ * \param n Maximum number of characters to copy;
+ *
+ * \return A reference to this string.
+ *
+ * \pre pos <= rhs.size()
+ */
 template <
     ss_typename_param_k C
 ,   ss_size_t           V_internalSize
