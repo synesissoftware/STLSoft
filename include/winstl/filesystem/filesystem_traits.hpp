@@ -1230,7 +1230,7 @@ public: // directory end
     ,   size_type*  pLenToDecrease
     )
     {
-        WINSTL_ASSERT(NULL != dir);
+        WINSTL_ASSERT(0 == len || NULL != dir);
 
         size_type dummy;
 
@@ -2921,7 +2921,7 @@ public: // directory end
     ,   size_type*  pLenToDecrease
     )
     {
-        WINSTL_ASSERT(NULL != dir);
+        WINSTL_ASSERT(0 == len || NULL != dir);
 
         size_type dummy;
 

@@ -1211,7 +1211,7 @@ public: // directory end
     ,   size_type*  pLenToDecrease
     )
     {
-        UNIXSTL_ASSERT(NULL != dir);
+        UNIXSTL_ASSERT(0 == len || NULL != dir);
 
         size_type dummy;
 
@@ -3064,7 +3064,7 @@ public: // directory end
     ,   size_type*  pLenToDecrease
     )
     {
-        UNIXSTL_ASSERT(NULL != dir);
+        UNIXSTL_ASSERT(0 == len || NULL != dir);
 
         size_type dummy;
 
