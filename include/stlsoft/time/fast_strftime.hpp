@@ -4,7 +4,7 @@
  * Purpose: Efficient drop-in replacement for strftime().
  *
  * Created: 23rd December 2018
- * Updated: 9th November 2026
+ * Updated: 15th November 2026
  *
  * Home:    http://stlsoft.org/
  *
@@ -55,7 +55,7 @@
 # define STLSOFT_VER_STLSOFT_TIME_HPP_FAST_STRFTIME_MAJOR       1
 # define STLSOFT_VER_STLSOFT_TIME_HPP_FAST_STRFTIME_MINOR       3
 # define STLSOFT_VER_STLSOFT_TIME_HPP_FAST_STRFTIME_REVISION    2
-# define STLSOFT_VER_STLSOFT_TIME_HPP_FAST_STRFTIME_EDIT        19
+# define STLSOFT_VER_STLSOFT_TIME_HPP_FAST_STRFTIME_EDIT        20
 #endif /* !STLSOFT_DOCUMENTATION_SKIP_SECTION */
 
 
@@ -363,6 +363,21 @@ struct fast_strftime_traits_<wchar_t>
 };
 
 
+/** Formats a time into \c dest according to \c fmt.
+ *
+ * \param dest Destination. May be null only when \c cchDest is 0;
+ * \param cchDest Capacity of \c dest, in characters;
+ * \param fmt Format string. Must not be null;
+ * \param tm Broken-down time. Must not be null;
+ * \param info Locale slices used by the format;
+ *
+ * \return The number of characters written, excluding the terminating
+ *   nul.
+ *
+ * \pre 0 == cchDest || NULL != dest
+ * \pre NULL != fmt
+ * \pre NULL != tm
+ */
 template <
     ss_typename_param_k T_char
 ,   ss_typename_param_k T_info

@@ -4,7 +4,7 @@
  * Purpose: basic_simple_string class template.
  *
  * Created: 19th March 1993
- * Updated: 13th November 2026
+ * Updated: 7th December 2026
  *
  * Home:    http://stlsoft.org/
  *
@@ -55,7 +55,7 @@
 # define STLSOFT_VER_STLSOFT_STRING_HPP_SIMPLE_STRING_MAJOR     5
 # define STLSOFT_VER_STLSOFT_STRING_HPP_SIMPLE_STRING_MINOR     1
 # define STLSOFT_VER_STLSOFT_STRING_HPP_SIMPLE_STRING_REVISION  1
-# define STLSOFT_VER_STLSOFT_STRING_HPP_SIMPLE_STRING_EDIT      291
+# define STLSOFT_VER_STLSOFT_STRING_HPP_SIMPLE_STRING_EDIT      294
 #endif /* !STLSOFT_DOCUMENTATION_SKIP_SECTION */
 
 
@@ -1666,6 +1666,14 @@ basic_simple_string<C, T, A>::char_pointer_from_member_pointer_(ss_typename_type
 }
 
 
+/** Obtains the string buffer that contains \c m.
+ *
+ * \param m Member pointer into a string buffer. Must not be null;
+ *
+ * \return The buffer that contains \c m.
+ *
+ * \pre ss_nullptr_k != m
+ */
 template <
     ss_typename_param_k C
 ,   ss_typename_param_k T
@@ -1688,6 +1696,14 @@ basic_simple_string<C, T, A>::string_buffer_from_member_pointer_(ss_typename_typ
 #endif /* STLSOFT_SIMPLE_STRING_NO_PTR_ADJUST */
 }
 
+/** Obtains the string buffer that contains \c m.
+ *
+ * \param m Member pointer into a string buffer. Must not be null;
+ *
+ * \return The buffer that contains \c m.
+ *
+ * \pre ss_nullptr_k != m
+ */
 template <
     ss_typename_param_k C
 ,   ss_typename_param_k T
@@ -2440,6 +2456,18 @@ basic_simple_string<C, T, A>::equal_(
     return true;
 }
 
+/** Compares a substring with a character sequence.
+ *
+ * \param pos Start of the substring within this string;
+ * \param cch Length of the substring;
+ * \param s The character sequence. May be null only when \c cchRhs
+ *   is 0;
+ * \param cchRhs Length of \c s;
+ *
+ * \return true when the sequences compare equal.
+ *
+ * \pre 0 == cchRhs || ss_nullptr_k != s
+ */
 template <
     ss_typename_param_k C
 ,   ss_typename_param_k T

@@ -4,7 +4,7 @@
  * Purpose: Contains the ref_ptr template class.
  *
  * Created: 2nd November 1994
- * Updated: 13th November 2026
+ * Updated: 7th December 2026
  *
  * Home:    http://stlsoft.org/
  *
@@ -55,7 +55,7 @@
 # define STLSOFT_VER_STLSOFT_SMARTPTR_HPP_REF_PTR_MAJOR     5
 # define STLSOFT_VER_STLSOFT_SMARTPTR_HPP_REF_PTR_MINOR     5
 # define STLSOFT_VER_STLSOFT_SMARTPTR_HPP_REF_PTR_REVISION  2
-# define STLSOFT_VER_STLSOFT_SMARTPTR_HPP_REF_PTR_EDIT      521
+# define STLSOFT_VER_STLSOFT_SMARTPTR_HPP_REF_PTR_EDIT      524
 #endif /* !STLSOFT_DOCUMENTATION_SKIP_SECTION */
 
 
@@ -85,16 +85,20 @@ namespace stlsoft
  * helper shims
  */
 
-/** Control shim for adding a reference on a reference-counted
- *    interface (RCI)
+/** Control shim for adding a reference on a reference-counted interface
+ *   (RCI).
  *
  * \ingroup group__library__SmartPointer
  *
+ * \param pi The interface pointer. Must not be null;
+ *
+ * \pre NULL != pi
+ *
  * \note The generic shim expects the RCI to have a method named AddRef(),
- *   which has either no parameters, or has all default parameters
+ *   which has either no parameters, or has all default parameters.
  *
  * \note The behaviour of the ref_ptr is undefined if this method throws an
- *   exception
+ *   exception.
  */
 template <ss_typename_param_k I>
 inline void add_reference(I* pi)
@@ -104,16 +108,20 @@ inline void add_reference(I* pi)
     pi->AddRef();
 }
 
-/** Control shim for releasing a reference on a reference-counted
- *    interface (RCI)
+/** Control shim for releasing a reference on a reference-counted interface
+ *   (RCI).
  *
  * \ingroup group__library__SmartPointer
  *
+ * \param pi The interface pointer. Must not be null;
+ *
+ * \pre NULL != pi
+ *
  * \note The generic shim expects the RCI to have a method named Release(),
- *   which has either no parameters, or has all default parameters
+ *   which has either no parameters, or has all default parameters.
  *
  * \note The behaviour of the ref_ptr is undefined if this method throws an
- *   exception
+ *   exception.
  */
 template <ss_typename_param_k I>
 inline void release_reference(I* pi)
@@ -124,9 +132,13 @@ inline void release_reference(I* pi)
 }
 
 /** Degenerate implementation of instance borrowing, which adds a reference
- * (via the matched add_reference() overload)
+ *   (via the matched add_reference() overload).
  *
  * \ingroup group__library__SmartPointer
+ *
+ * \param pi The interface pointer. Must not be null;
+ *
+ * \pre NULL != pi
  */
 template <ss_typename_param_k I>
 inline void borrow_reference(I* pi)
@@ -137,12 +149,17 @@ inline void borrow_reference(I* pi)
 }
 
 /** Degenerate implementation of instance owning, which DOES NOT add a
- * reference, since the default assumption is that instances are created
- * with an initial reference count of 1
+ *   reference, since the default assumption is that instances are created
+ *   with an initial reference count of 1.
  *
  * \ingroup group__library__SmartPointer
  *
- * \note The assumption of initial reference count of 1 is NOT what ATL does
+ * \param pi The interface pointer. Must not be null;
+ *
+ * \pre NULL != pi
+ *
+ * \note The assumption of initial reference count of 1 is NOT what ATL
+ *   does.
  */
 template <ss_typename_param_k I>
 inline void own_reference(I* pi)

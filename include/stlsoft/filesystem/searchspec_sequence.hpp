@@ -59,7 +59,7 @@
 # define STLSOFT_VER_STLSOFT_FILESYSTEM_HPP_SEARCHSPEC_SEQUENCE_MAJOR       4
 # define STLSOFT_VER_STLSOFT_FILESYSTEM_HPP_SEARCHSPEC_SEQUENCE_MINOR       1
 # define STLSOFT_VER_STLSOFT_FILESYSTEM_HPP_SEARCHSPEC_SEQUENCE_REVISION    12
-# define STLSOFT_VER_STLSOFT_FILESYSTEM_HPP_SEARCHSPEC_SEQUENCE_EDIT        82
+# define STLSOFT_VER_STLSOFT_FILESYSTEM_HPP_SEARCHSPEC_SEQUENCE_EDIT        83
 #endif /* !STLSOFT_DOCUMENTATION_SKIP_SECTION */
 
 
@@ -111,6 +111,13 @@ namespace stlsoft
  * functions
  */
 
+/** Invokes a member and then clears the pointer.
+ *
+ * \param pt Pointer to the object. Must not be null;
+ * \param F Member function to invoke on \c *pt;
+ *
+ * \pre NULL != pt
+ */
 template <ss_typename_param_k T>
 inline void call_set_null(T *&pt, void (T::*F)())
 {

@@ -4,7 +4,7 @@
  * Purpose: Contains the auto_buffer template class.
  *
  * Created: 19th January 2002
- * Updated: 9th November 2026
+ * Updated: 7th December 2026
  *
  * Thanks:  To Magnificent Imbecil for pointing out error in documentation,
  *          and for suggesting swap() optimisation. To Thorsten Ottosen for
@@ -58,7 +58,7 @@
 # define STLSOFT_VER_STLSOFT_MEMORY_HPP_AUTO_BUFFER_MAJOR       5
 # define STLSOFT_VER_STLSOFT_MEMORY_HPP_AUTO_BUFFER_MINOR       9
 # define STLSOFT_VER_STLSOFT_MEMORY_HPP_AUTO_BUFFER_REVISION    2
-# define STLSOFT_VER_STLSOFT_MEMORY_HPP_AUTO_BUFFER_EDIT        237
+# define STLSOFT_VER_STLSOFT_MEMORY_HPP_AUTO_BUFFER_EDIT        239
 #endif /* !STLSOFT_DOCUMENTATION_SKIP_SECTION */
 
 
@@ -582,6 +582,13 @@ private: // implementation
      */
     STLSOFT_NOINLINE
 #endif /* GCC 12+ */
+    /** Returns an external allocation to the allocator.
+     *
+     * \param p The block to deallocate. Must not be null;
+     * \param cItems The number of elements in \c p;
+     *
+     * \pre NULL != p
+     */
     void deallocate_(pointer p, size_type cItems)
     {
         STLSOFT_ASSERT(NULL != p);

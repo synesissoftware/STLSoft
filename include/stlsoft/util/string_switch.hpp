@@ -4,7 +4,7 @@
  * Purpose: String-switch functions.
  *
  * Created: 10th May 2010
- * Updated: 13th November 2026
+ * Updated: 7th December 2026
  *
  * Home:    http://stlsoft.org/
  *
@@ -54,7 +54,7 @@
 # define STLSOFT_VER_STLSOFT_UTIL_INCL_HPP_STRING_SWITCH_MAJOR      1
 # define STLSOFT_VER_STLSOFT_UTIL_INCL_HPP_STRING_SWITCH_MINOR      3
 # define STLSOFT_VER_STLSOFT_UTIL_INCL_HPP_STRING_SWITCH_REVISION   9
-# define STLSOFT_VER_STLSOFT_UTIL_INCL_HPP_STRING_SWITCH_EDIT       39
+# define STLSOFT_VER_STLSOFT_UTIL_INCL_HPP_STRING_SWITCH_EDIT       42
 #endif /* !STLSOFT_DOCUMENTATION_SKIP_SECTION */
 
 
@@ -1234,7 +1234,7 @@ string_switch_(
 #endif /* !STLSOFT_DOCUMENTATION_SKIP_SECTION */
 
 /** Conducts a string-switch over the given string \c s, according to the
- * given cases, putting the matching value into the given \c result.
+ *   given cases, putting the matching value into the given \c result.
  *
  * \param s The string whose value is to be tested;
  * \param result Pointer to the variable to receive the result, if any of
@@ -1245,15 +1245,16 @@ string_switch_(
  *   combined with the result, if any, of the matched cases. This allows
  *   the function to act in a bit-flag combination mode;
  *
- * \retval true <code>*result</code> is assigned to a combination of the
- *   matching case's value and <code>resultBase</code>;
- * \retval false <code>*result</code> is assigned to
- *   <code>resultBase</code>;
+ * \retval true \c *result is assigned to a combination of the matching
+ *   case's value and \c resultBase;
+ * \retval false \c *result is assigned to \c resultBase;
+ *
+ * \pre NULL != stlsoft::c_str_data(s)
  *
  * \warning If this function is used with an enumeration type that does not
- *   have flag-semantics, the use of the value of <code>resultBase</code>
- *   in evaluating the value of the out-parameter <code>result</code>,
- *   regardless of whether match occurs, can lead to confusing results.
+ *   have flag-semantics, the use of the value of \c resultBase in
+ *   evaluating the value of the out-parameter \c result, regardless of
+ *   whether a match occurs, can lead to confusing results.
  */
 template<
     ss_typename_param_k S
@@ -1279,7 +1280,7 @@ string_switch(
 }
 
 /** Conducts a string-switch over the given string \c s, according to the
- * given cases, putting the matching value into the given \c result.
+ *   given cases, putting the matching value into the given \c result.
  *
  * \param s The string whose value is to be tested;
  * \param result Pointer to the variable to receive the result, if any of
@@ -1287,9 +1288,10 @@ string_switch(
  * \param cases The sequence of cases, created via string_cases(), to be
  *   tested against;
  *
- * \retval true <code>*result</code> is assigned to the matching case's
- *   value;
- * \retval false <code>*result</code> is not assigned;
+ * \retval true \c *result is assigned to the matching case's value;
+ * \retval false \c *result is not assigned;
+ *
+ * \pre NULL != stlsoft::c_str_data(s)
  */
 template<
     ss_typename_param_k S
@@ -1314,6 +1316,18 @@ string_switch(
 
 #ifndef STLSOFT_DOCUMENTATION_SKIP_SECTION
 
+/** Selects a result from a fixed table of string cases.
+ *
+ * \param s The string to match. Must not be null;
+ * \param len The number of characters in \c s;
+ * \param result Receives the matched value;
+ * \param cases The case table;
+ * \param resultBase Value returned when no case matches;
+ *
+ * \return true when a case matches.
+ *
+ * \pre NULL != s
+ */
 template<
     ss_typename_param_k C
 ,   ss_typename_param_k R
@@ -1361,6 +1375,17 @@ string_switch_(
     return false;
 }
 
+/** Selects a result from a fixed table of string cases.
+ *
+ * \param s The string to match. Must not be null;
+ * \param len The number of characters in \c s;
+ * \param result Receives the matched value;
+ * \param cases The case table;
+ *
+ * \return true when a case matches.
+ *
+ * \pre NULL != s
+ */
 template<
     ss_typename_param_k C
 ,   ss_typename_param_k R

@@ -5,7 +5,7 @@
  *          representation.
  *
  * Created: 17th February 2024
- * Updated: 9th November 2026
+ * Updated: 7th December 2026
  *
  * Home:    http://stlsoft.org/
  *
@@ -55,7 +55,7 @@
 # define STLSOFT_VER_STLSOFT_CONVERSION_INTEGER_TO_STRING_HPP_INTEGER_TO_BASE32_STRING_MAJOR    1
 # define STLSOFT_VER_STLSOFT_CONVERSION_INTEGER_TO_STRING_HPP_INTEGER_TO_BASE32_STRING_MINOR    0
 # define STLSOFT_VER_STLSOFT_CONVERSION_INTEGER_TO_STRING_HPP_INTEGER_TO_BASE32_STRING_REVISION 3
-# define STLSOFT_VER_STLSOFT_CONVERSION_INTEGER_TO_STRING_HPP_INTEGER_TO_BASE32_STRING_EDIT     5
+# define STLSOFT_VER_STLSOFT_CONVERSION_INTEGER_TO_STRING_HPP_INTEGER_TO_BASE32_STRING_EDIT     8
 #endif /* !STLSOFT_DOCUMENTATION_SKIP_SECTION */
 
 
@@ -288,7 +288,18 @@ unsigned_integer_to_base32_string_3_(
     }
 }
 
-/* secondary conversion function (unsigned) that calculates numWritten */
+/** Converts an unsigned integer and records the characters written.
+ *
+ * \param buf Buffer that receives the conversion;
+ * \param cchBuf Capacity of \c buf, in characters;
+ * \param i The value to convert;
+ * \param numWritten Receives the number of characters written. Must not
+ *   be null;
+ *
+ * \return Pointer to the converted form within \c buf.
+ *
+ * \pre ss_nullptr_k != numWritten
+ */
 template<
     ss_typename_param_k T_integer
 ,   ss_typename_param_k T_character
@@ -518,7 +529,18 @@ signed_integer_to_base32_string_3_(
     }
 }
 
-/* secondary conversion function (signed) that calculates numWritten */
+/** Converts a signed integer and records the characters written.
+ *
+ * \param buf Buffer that receives the conversion;
+ * \param cchBuf Capacity of \c buf, in characters;
+ * \param i The value to convert;
+ * \param numWritten Receives the number of characters written. Must not
+ *   be null;
+ *
+ * \return Pointer to the converted form within \c buf.
+ *
+ * \pre ss_nullptr_k != numWritten
+ */
 template<
     ss_typename_param_k T_integer
 ,   ss_typename_param_k T_character

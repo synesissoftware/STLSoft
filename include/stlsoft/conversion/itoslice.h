@@ -4,7 +4,7 @@
  * Purpose: integer to string slice conversions.
  *
  * Created: 18th December 2016
- * Updated: 11th November 2026
+ * Updated: 7th December 2026
  *
  * Home:    http://stlsoft.org/
  *
@@ -55,7 +55,7 @@
 # define STLSOFT_VER_STLSOFT_CONVERSION_H_ITOSLICE_MAJOR    1
 # define STLSOFT_VER_STLSOFT_CONVERSION_H_ITOSLICE_MINOR    0
 # define STLSOFT_VER_STLSOFT_CONVERSION_H_ITOSLICE_REVISION 3
-# define STLSOFT_VER_STLSOFT_CONVERSION_H_ITOSLICE_EDIT     11
+# define STLSOFT_VER_STLSOFT_CONVERSION_H_ITOSLICE_EDIT     15
 #endif /* !STLSOFT_DOCUMENTATION_SKIP_SECTION */
 
 
@@ -193,6 +193,15 @@ stlsoft_C_lutoslice_a(
 }
 
 
+/** Converts an integer into a 21-character slice.
+ *
+ * \param value The integer to convert;
+ * \param ar Pointer to a 21-character array. Must not be null;
+ *
+ * \return The slice describing the converted characters.
+ *
+ * \pre NULL != ar
+ */
 STLSOFT_INLINE
 stlsoft_C_string_slice_a_t
 stlsoft_C_itoslice21_a(
@@ -205,6 +214,15 @@ stlsoft_C_itoslice21_a(
     return stlsoft_C_itoslice_a(value, &(*ar)[0], 21);
 }
 
+/** Converts an integer into a 21-character slice.
+ *
+ * \param value The integer to convert;
+ * \param ar Pointer to a 21-character array. Must not be null;
+ *
+ * \return The slice describing the converted characters.
+ *
+ * \pre NULL != ar
+ */
 STLSOFT_INLINE
 stlsoft_C_string_slice_a_t
 stlsoft_C_utoslice21_a(
@@ -217,6 +235,15 @@ stlsoft_C_utoslice21_a(
     return stlsoft_C_utoslice_a(value, &(*ar)[0], 21);
 }
 
+/** Converts an integer into a 21-character slice.
+ *
+ * \param value The integer to convert;
+ * \param ar Pointer to a 21-character array. Must not be null;
+ *
+ * \return The slice describing the converted characters.
+ *
+ * \pre NULL != ar
+ */
 STLSOFT_INLINE
 stlsoft_C_string_slice_a_t
 stlsoft_C_ltoslice21_a(
@@ -229,6 +256,15 @@ stlsoft_C_ltoslice21_a(
     return stlsoft_C_ltoslice_a(value, &(*ar)[0], 21);
 }
 
+/** Converts an integer into a 21-character slice.
+ *
+ * \param value The integer to convert;
+ * \param ar Pointer to a 21-character array. Must not be null;
+ *
+ * \return The slice describing the converted characters.
+ *
+ * \pre NULL != ar
+ */
 STLSOFT_INLINE
 stlsoft_C_string_slice_a_t
 stlsoft_C_lutoslice21_a(
