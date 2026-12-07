@@ -53,8 +53,8 @@
 #ifndef STLSOFT_DOCUMENTATION_SKIP_SECTION
 # define STLSOFT_VER_STLSOFT_MEMORY_H_AUTO_BUFFER_MAJOR     2
 # define STLSOFT_VER_STLSOFT_MEMORY_H_AUTO_BUFFER_MINOR     0
-# define STLSOFT_VER_STLSOFT_MEMORY_H_AUTO_BUFFER_REVISION  4
-# define STLSOFT_VER_STLSOFT_MEMORY_H_AUTO_BUFFER_EDIT      26
+# define STLSOFT_VER_STLSOFT_MEMORY_H_AUTO_BUFFER_REVISION  5
+# define STLSOFT_VER_STLSOFT_MEMORY_H_AUTO_BUFFER_EDIT      27
 #endif /* !STLSOFT_DOCUMENTATION_SKIP_SECTION */
 
 
@@ -496,7 +496,6 @@ stlsoft_C_auto_buffer_free_ex(
  *
  * \pre nullptr != psize
  * \pre nullptr != pptr
- * \pre nullptr != pfnAlloc
  *
  * \see STLSOFT_C_AUTO_BUFFER_INITIALISE, stlsoft_C_auto_buffer_initialise_ex
  */
@@ -543,7 +542,6 @@ stlsoft_C_auto_buffer_initialise(
  *
  * \pre nullptr != psize
  * \pre nullptr != pptr
- * \pre nullptr != pfnAlloc
  * \pre *psize is a valid value, arising from a prior initialisation/allocation
  * \pre *pptr is a valid value, arising from a prior initialisation/allocation
  *

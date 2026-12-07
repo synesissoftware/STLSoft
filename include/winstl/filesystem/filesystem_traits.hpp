@@ -55,8 +55,8 @@
 #ifndef STLSOFT_DOCUMENTATION_SKIP_SECTION
 # define WINSTL_VER_WINSTL_FILESYSTEM_HPP_FILESYSTEM_TRAITS_MAJOR       4
 # define WINSTL_VER_WINSTL_FILESYSTEM_HPP_FILESYSTEM_TRAITS_MINOR       22
-# define WINSTL_VER_WINSTL_FILESYSTEM_HPP_FILESYSTEM_TRAITS_REVISION    15
-# define WINSTL_VER_WINSTL_FILESYSTEM_HPP_FILESYSTEM_TRAITS_EDIT        203
+# define WINSTL_VER_WINSTL_FILESYSTEM_HPP_FILESYSTEM_TRAITS_REVISION    16
+# define WINSTL_VER_WINSTL_FILESYSTEM_HPP_FILESYSTEM_TRAITS_EDIT        204
 #endif /* !STLSOFT_DOCUMENTATION_SKIP_SECTION */
 
 
@@ -414,7 +414,6 @@ public:
     /// \return \c dir
     ///
     /// \pre 0 == len || nullptr != dir
-    /// \pre nullptr != pLenToDecrease
     ///
     /// \see \link #path_name_separator path_name_separator() \endlink
     static
@@ -2429,11 +2428,6 @@ public:
 
         return FALSE != WINSTL_API_EXTERNAL_FileManagement_SetFileAttributesA(path, attr);
     }
-
-#if 0
-    /// \pre nullptr != path
-    /// \pre INVALID_FILE_ATTRIBUTES != attr
-#endif
 
     static bool_type is_file(stat_data_type const* stat_data)
     {
