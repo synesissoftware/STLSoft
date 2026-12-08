@@ -131,15 +131,15 @@ The enumerator-comma fix, the CMake program-name generator, the secure-CRT worke
 * [x] ~~~Windows MSVC **UNIXem** CI (`USE_UNIXEM` + **PThreads4W**); `unixstl::pipe` invalidates handles before the exception policy; POSIX `environ` declared on native UNIX hosts; `pid_sequence` skipped under `USE_UNIXEM`~~~ - ✅;
 * [x] ~~~All precondition enforcements => `\pre`~~~ - ✅ (input-parameter checks only: null and non-empty pointers, indexes, and ordering. Object state such as `empty()` / `is_valid()` is not an input-parameter `\pre`);
 * [x] ~~~All `\pre` => precondition enforcements~~~ - ✅ (debug-only asserts on the clauses that had none; clauses that are prose, static, exception-gated, or declared without a definition are not enforceable. `stlsoft_C_auto_buffer_free()` `\pre nullptr != ptr` stays unenforced, as `stlsoft_C_auto_buffer_free_ex()` accepts a null pointer);
-* [ ] Terminology:
-  * [x] ~~~"file-system" => "filesystem"~~~ - ✅;
-  * [ ] . . .;
-* [ ] Update COMPONENTS-INVENTORY.md and README.md;
+* [x] ~~~Terminology: "file-system" => "filesystem"~~~ - ✅;
+* [x] ~~~IOStream tidying: stream-inserter layout and unit coverage; `current_directory_scope::get_previous()` returns `m_previous.data()`; `LSA_UNICODE_STRING::Length` as a byte count; field and method properties deprecated~~~ - ✅;
 
 
 ### 1.11.11
 
 
+* [ ] Terminology (further house-form sweeps);
+* [ ] Update COMPONENTS-INVENTORY.md and README.md;
 * [ ] `cbegin()` / `cend()` / `crbegin()` / `crend()`:
   * [ ] wherever missing;
   * [ ] `basic_environment_block`: `begin()` / `end()` / `cbegin()` / `cend()` over the environment entries (`char_type const*`), excluding the terminating null that `base()` keeps. `value_type` is the character type and must match the entry iterator. Unit tests for an empty block, one entry, and several entries - ⏸️ deferred;
