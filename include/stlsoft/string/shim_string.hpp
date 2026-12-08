@@ -860,15 +860,15 @@ template <
 inline
 std::basic_ostream<C>&
 operator <<(
-    std::basic_ostream<C>&                              s
+    std::basic_ostream<C>&                              stm
 ,   stlsoft::basic_shim_string<C, N, U, A, T> const&    ss
 )
 {
     STLSOFT_COVER_MARK_LINE();
 
-    s << ss.data();
+    stm << ss.data();
 
-    return s;
+    return stm;
 }
 # endif /* compiler */
 #endif /* STLSOFT_NO_NAMESPACE */

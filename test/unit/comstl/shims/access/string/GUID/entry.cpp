@@ -4,22 +4,38 @@
  * Purpose: Unit-tests for GUID string access shims.
  *
  * Created: 9th August 2026
- * Updated: 14th November 2026
+ * Updated: 6th December 2026
  * Note:    Auto-generated on 9th August 2026 (test initiative); regenerate via test/scripts/ rather than hand-editing layout.
  *
  * ////////////////////////////////////////////////////////////////////// */
-
 
 
 /* /////////////////////////////////////////////////////////////////////////
  * includes
  */
 
+/* /////////////////////////////////////
+ * test component header file include(s)
+ */
+
 #include <comstl/shims/access/string/GUID.hpp>
+
+/* /////////////////////////////////////
+ * general includes
+ */
+
+/* xTests header files */
 #include <xtests/xtests.h>
 #include <xtests/terse-api.h>
+
+/* STLSoft header files */
 #include <stlsoft/stlsoft.h>
 #include <stlsoft/shims/access/string.hpp>
+
+/* Standard C++ header files */
+#include <sstream>
+
+/* Standard C header files */
 #include <stdlib.h>
 #include <string.h>
 
@@ -32,6 +48,7 @@ namespace {
 
     static void TEST_c_str_ptr_KNOWN_GUID();
     static void TEST_c_str_len();
+    static void TEST_STREAM_INSERTION();
 } // anonymous namespace
 
 
@@ -50,6 +67,7 @@ int main(int argc, char* argv[])
     {
         XTESTS_RUN_CASE(TEST_c_str_ptr_KNOWN_GUID);
         XTESTS_RUN_CASE(TEST_c_str_len);
+        XTESTS_RUN_CASE(TEST_STREAM_INSERTION);
 
         XTESTS_PRINT_RESULTS();
 
@@ -78,7 +96,16 @@ static void TEST_c_str_len()
 {
     TEST_INT_EQ(stlsoft::c_str_len_a(IID_IUnknown), stlsoft::c_str_len(IID_IUnknown));
 }
+
+static void TEST_STREAM_INSERTION()
+{
+    std::ostringstream stm;
+
+    stm << stlsoft::c_str_ptr_a(IID_IUnknown);
+
+    TEST_MS_EQ(stlsoft::c_str_ptr_a(IID_IUnknown), stm.str().c_str());
+}
 } // anonymous namespace
 
-
 /* ///////////////////////////// end of file //////////////////////////// */
+

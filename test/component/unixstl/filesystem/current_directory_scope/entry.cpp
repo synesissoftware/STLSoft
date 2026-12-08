@@ -4,25 +4,43 @@
  * Purpose: Component-tests for UnixSTL `unixstl/filesystem/current_directory_scope.hpp`.
  *
  * Created: 9th August 2026
- * Updated: 3rd December 2026
+ * Updated: 6th December 2026
  * Note:    Auto-generated on 9th August 2026 (test initiative); regenerate via test/scripts/ rather than hand-editing layout.
  *
  * ////////////////////////////////////////////////////////////////////// */
-
 
 
 /* /////////////////////////////////////////////////////////////////////////
  * includes
  */
 
+/* /////////////////////////////////////
+ * test component header file include(s)
+ */
+
 #include <unixstl/filesystem/current_directory_scope.hpp>
 #include <unixstl/filesystem/path.hpp>
+
+/* /////////////////////////////////////
+ * general includes
+ */
+
+/* xTests header files */
 #include <xtests/xtests.h>
 #include <xtests/terse-api.h>
 #include <xtests/util/temp_directory.hpp>
+
+/* STLSoft header files */
 #include <stlsoft/stlsoft.h>
-#include <string>
+
+/* UNIX header files */
 #include <unistd.h>
+
+/* Standard C++ header files */
+#include <sstream>
+#include <string>
+
+/* Standard C header files */
 #include <stdlib.h>
 
 #if !defined(PATH_MAX)
@@ -94,6 +112,14 @@ static void TEST_SCOPE_RESTORES_DIRECTORY()
         char now[PATH_MAX];
         XTESTS_REQUIRE(TEST(NULL != getcwd(now, sizeof(now))));
 
+        {
+            std::ostringstream stm;
+
+            stm << scope;
+
+            TEST_MS_EQ(scope.get_previous(), stm.str().c_str());
+        }
+
         char resolved_td[PATH_MAX];
         char resolved_now[PATH_MAX];
         XTESTS_REQUIRE(TEST(NULL != realpath(td.c_str(), resolved_td)));
@@ -107,5 +133,5 @@ static void TEST_SCOPE_RESTORES_DIRECTORY()
 }
 } // anonymous namespace
 
-
 /* ///////////////////////////// end of file //////////////////////////// */
+

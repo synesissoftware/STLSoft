@@ -54,8 +54,8 @@
 #ifndef STLSOFT_DOCUMENTATION_SKIP_SECTION
 # define STLSOFT_VER_STLSOFT_SMARTPTR_HPP_REF_PTR_MAJOR     5
 # define STLSOFT_VER_STLSOFT_SMARTPTR_HPP_REF_PTR_MINOR     5
-# define STLSOFT_VER_STLSOFT_SMARTPTR_HPP_REF_PTR_REVISION  2
-# define STLSOFT_VER_STLSOFT_SMARTPTR_HPP_REF_PTR_EDIT      524
+# define STLSOFT_VER_STLSOFT_SMARTPTR_HPP_REF_PTR_REVISION  3
+# define STLSOFT_VER_STLSOFT_SMARTPTR_HPP_REF_PTR_EDIT      525
 #endif /* !STLSOFT_DOCUMENTATION_SKIP_SECTION */
 
 
@@ -699,13 +699,15 @@ template<
 inline
 S&
 operator <<(
-    S&                      s
+    S&                      stm
 ,   ref_ptr<T, I, U> const& p
 )
 {
     STLSOFT_ASSERT(!p.empty());
 
-    return s << *p;
+    stm << *p;
+
+    return stm;
 }
 
 
@@ -753,8 +755,6 @@ namespace std
 #ifdef STLSOFT_PPF_pragma_message_SUPPORT
 # pragma once
 #endif /* STLSOFT_PPF_pragma_message_SUPPORT */
-
-/* ////////////////////////////////////////////////////////////////////// */
 
 #endif /* !STLSOFT_INCL_STLSOFT_SMARTPTR_HPP_REF_PTR */
 

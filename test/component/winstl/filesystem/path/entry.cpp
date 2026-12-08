@@ -4,7 +4,7 @@
  * Purpose: Component-tests for `filesystem/path`.
  *
  * Created: 9th August 2026
- * Updated: 14th November 2026
+ * Updated: 6th December 2026
  * Note:    Auto-generated on 9th August 2026 (test initiative); regenerate via test/scripts/ rather than hand-editing layout.
  *
  * ////////////////////////////////////////////////////////////////////// */
@@ -15,10 +15,27 @@
  * includes
  */
 
+/* /////////////////////////////////////
+ * test component header file include(s)
+ */
+
 #include <winstl/filesystem/path.hpp>
+
+/* /////////////////////////////////////
+ * general includes
+ */
+
+/* xTests header files */
 #include <xtests/terse-api.h>
+
+/* STLSoft header files */
 #include <stlsoft/shims/access/string.hpp>
 #include <stlsoft/stlsoft.h>
+
+/* Standard C++ header files */
+#include <sstream>
+
+/* Standard C header files */
 #include <stdlib.h>
 
 
@@ -28,7 +45,8 @@
 
 namespace {
 
-    static void TEST_JOIN();
+    static void TEST_JOIN(void);
+    static void TEST_STREAM_INSERTION(void);
 } // anonymous namespace
 
 
@@ -46,6 +64,7 @@ int main(int argc, char* argv[])
     if (XTESTS_START_RUNNER(__FILE__, verbosity))
     {
         XTESTS_RUN_CASE(TEST_JOIN);
+        XTESTS_RUN_CASE(TEST_STREAM_INSERTION);
 
         XTESTS_PRINT_RESULTS();
 
@@ -68,7 +87,16 @@ static void TEST_JOIN()
     p.push("file.txt");
     TEST_MS_EQ("C:/temp/file.txt", stlsoft::c_str_ptr_a(p));
 }
-} // anonymous namespace
 
+static void TEST_STREAM_INSERTION()
+{
+    winstl::path_a const    p("C:/temp/file.txt");
+    std::ostringstream      stm;
+
+    stm << p;
+
+    TEST_MS_EQ(stlsoft::c_str_ptr_a(p), stm.str().c_str());
+}
+} // anonymous namespace
 
 /* ///////////////////////////// end of file //////////////////////////// */

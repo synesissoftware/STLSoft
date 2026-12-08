@@ -4,7 +4,7 @@
  * Purpose: Field-based properties.
  *
  * Created: 6th October 2003
- * Updated: 13th November 2026
+ * Updated: 6th December 2026
  *
  * Home:    http://stlsoft.org/
  *
@@ -41,6 +41,7 @@
  * ////////////////////////////////////////////////////////////////////// */
 
 
+/* STLSOFT:FILE_DEPRECATED */
 /* STLSOFT:C++98:FILE_DEPRECATED */
 /* STLSOFT:C++03:FILE_DEPRECATED */
 
@@ -63,7 +64,7 @@
 # define STLSOFT_VER_STLSOFT_PROPERTIES_HPP_FIELD_PROPERTIES_MAJOR      4
 # define STLSOFT_VER_STLSOFT_PROPERTIES_HPP_FIELD_PROPERTIES_MINOR      0
 # define STLSOFT_VER_STLSOFT_PROPERTIES_HPP_FIELD_PROPERTIES_REVISION   12
-# define STLSOFT_VER_STLSOFT_PROPERTIES_HPP_FIELD_PROPERTIES_EDIT       54
+# define STLSOFT_VER_STLSOFT_PROPERTIES_HPP_FIELD_PROPERTIES_EDIT       56
 #endif /* !STLSOFT_DOCUMENTATION_SKIP_SECTION */
 
 
@@ -77,6 +78,10 @@
 #ifdef STLSOFT_TRACE_INCLUDE
 # pragma message(__FILE__)
 #endif /* STLSOFT_TRACE_INCLUDE */
+
+#ifdef STLSOFT_PPF_pragma_message_SUPPORT
+# pragma message(STLSOFT_FILELINE_MESSAGE("This file and the field property components are deprecated, and will be removed from a future version"))
+#endif /* STLSOFT_PPF_pragma_message_SUPPORT */
 
 
 /* /////////////////////////////////////////////////////////////////////////
@@ -378,31 +383,41 @@ public:
 
 // field_property_get
 
-template<   ss_typename_param_k V
-        ,   ss_typename_param_k R
-        ,   ss_typename_param_k C
-        ,   ss_typename_param_k S
-        >
-inline S& operator <<(  S& s
-                    ,   field_property_get<V, R, C> const&  prop)
+template<
+    ss_typename_param_k V
+,   ss_typename_param_k R
+,   ss_typename_param_k C
+,   ss_typename_param_k S
+>
+inline
+S&
+operator <<(
+    S&                                      stm
+,   field_property_get<V, R, C> const&      prop
+)
 {
-    s << static_cast<R>(prop);
+    stm << static_cast<R>(prop);
 
-    return s;
+    return stm;
 }
 
 // field_property_get_external
 
-template<   ss_typename_param_k V
-        ,   ss_typename_param_k R
-        ,   ss_typename_param_k S
-        >
-inline S& operator <<(  S& s
-                    ,   field_property_get_external<V, R> const& prop)
+template<
+    ss_typename_param_k V
+,   ss_typename_param_k R
+,   ss_typename_param_k S
+>
+inline
+S&
+operator <<(
+    S&                                          stm
+,   field_property_get_external<V, R> const&    prop
+)
 {
-    s << static_cast<R>(prop);
+    stm << static_cast<R>(prop);
 
-    return s;
+    return stm;
 }
 
 

@@ -4,20 +4,33 @@
  * Purpose: Component-tests for `filesystem operation`.
  *
  * Created: 9th August 2026
- * Updated: 14th November 2026
+ * Updated: 6th December 2026
  * Note:    Auto-generated on 9th August 2026 (test initiative); regenerate via test/scripts/ rather than hand-editing layout.
  *
  * ////////////////////////////////////////////////////////////////////// */
-
 
 
 /* /////////////////////////////////////////////////////////////////////////
  * includes
  */
 
+/* /////////////////////////////////////
+ * test component header file include(s)
+ */
+
 #include <winstl/filesystem/file_path_buffer.hpp>
+
+/* /////////////////////////////////////
+ * general includes
+ */
+
+/* xTests header files */
 #include <xtests/terse-api.h>
+
+/* STLSoft header files */
 #include <stlsoft/stlsoft.h>
+
+/* Standard C header files */
 #include <stdlib.h>
 
 
@@ -68,5 +81,5 @@ static void TEST_SMOKE()
 }
 } // anonymous namespace
 
-
 /* ///////////////////////////// end of file //////////////////////////// */
+

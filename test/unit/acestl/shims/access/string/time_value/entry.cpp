@@ -4,7 +4,7 @@
  * Purpose: Unit-tests for string-access-shims for `ACE_Time_Value`.
  *
  * Created: 7th August 2026
- * Updated: 14th November 2026
+ * Updated: 6th December 2026
  *
  * ////////////////////////////////////////////////////////////////////// */
 
@@ -32,6 +32,9 @@
 /* STLSoft header files */
 #include <stlsoft/stlsoft.h>
 
+/* Standard C++ header files */
+#include <sstream>
+
 /* Standard C header files */
 #include <stdio.h>
 #include <stdlib.h>
@@ -49,6 +52,7 @@ namespace {
     static void TEST_c_str_len();
     static void TEST_c_str_ptr_FORMAT_AND_MILLISECONDS();
     static void TEST_c_str_ptr_w_MATCHES_NARROW();
+    static void TEST_STREAM_INSERTION();
 } // anonymous namespace
 
 
@@ -69,6 +73,7 @@ int main(int argc, char* argv[])
         XTESTS_RUN_CASE(TEST_c_str_len);
         XTESTS_RUN_CASE(TEST_c_str_ptr_FORMAT_AND_MILLISECONDS);
         XTESTS_RUN_CASE(TEST_c_str_ptr_w_MATCHES_NARROW);
+        XTESTS_RUN_CASE(TEST_STREAM_INSERTION);
 
         XTESTS_PRINT_RESULTS();
 
@@ -197,7 +202,18 @@ static void TEST_c_str_ptr_w_MATCHES_NARROW()
     TEST_WS_EQ(wide.data(), data_w.data());
     TEST_WS_EQ(wide.data(), null_w.data());
 }
+
+static void TEST_STREAM_INSERTION()
+{
+    ACE_Time_Value const                    tv(1, 234567);
+    stlsoft::basic_shim_string<char> const  text = stlsoft::c_str_ptr_a(tv);
+    std::ostringstream                      stm;
+
+    stm << tv;
+
+    TEST_MS_EQ(text.data(), stm.str().c_str());
+}
 } // anonymous namespace
 
-
 /* ///////////////////////////// end of file //////////////////////////// */
+

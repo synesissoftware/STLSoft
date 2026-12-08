@@ -843,13 +843,13 @@ template <ss_typename_param_k S, ss_typename_param_k C, ss_typename_param_k T>
 inline
 S&
 operator <<(
-    S&                                              s
+    S&                                              stm
 ,   basic_findfile_sequence_value_type<C, T> const& value
 )
 {
-    s << value.get_path();
+    stm << value.get_path();
 
-    return s;
+    return stm;
 }
 
 

@@ -4,22 +4,40 @@
  * Purpose: Unit-tests for `atlstl::CComBSTR_veneer`.
  *
  * Created: 9th August 2026
- * Updated: 14th November 2026
+ * Updated: 6th December 2026
  * Note:    Auto-generated on 9th August 2026 (test initiative); regenerate via test/scripts/ rather than hand-editing layout.
  *
  * ////////////////////////////////////////////////////////////////////// */
-
 
 
 /* /////////////////////////////////////////////////////////////////////////
  * includes
  */
 
+/* /////////////////////////////////////
+ * test component header file include(s)
+ */
+
 #include <atlstl/string/CComBSTR_veneer.hpp>
+
+/* /////////////////////////////////////
+ * general includes
+ */
+
+/* xTests header files */
 #include <xtests/xtests.h>
 #include <xtests/terse-api.h>
+
+/* STLSoft header files */
 #include <stlsoft/stlsoft.h>
+
+/* ATL header files */
 #include <atlbase.h>
+
+/* Standard C++ header files */
+#include <sstream>
+
+/* Standard C header files */
 #include <stdlib.h>
 #include <string.h>
 
@@ -36,6 +54,7 @@ namespace {
     static void TEST_INDEXING_AND_SWAP();
     static void TEST_COMPARISON_OPERATORS();
     static void TEST_STRING_ACCESS_SHIMS();
+    static void TEST_STREAM_INSERTION();
 } // anonymous namespace
 
 
@@ -58,6 +77,7 @@ int main(int argc, char* argv[])
         XTESTS_RUN_CASE(TEST_INDEXING_AND_SWAP);
         XTESTS_RUN_CASE(TEST_COMPARISON_OPERATORS);
         XTESTS_RUN_CASE(TEST_STRING_ACCESS_SHIMS);
+        XTESTS_RUN_CASE(TEST_STREAM_INSERTION);
 
         XTESTS_PRINT_RESULTS();
 
@@ -153,7 +173,17 @@ static void TEST_STRING_ACCESS_SHIMS()
     TEST_PTR_EQ(NULL, stlsoft::c_str_ptr_null_w(empty));
     TEST_WS_EQ(L"", stlsoft::c_str_ptr_w(empty));
 }
+
+static void TEST_STREAM_INSERTION()
+{
+    atlstl::CComBSTR_veneer const   s(L"hello");
+    std::wostringstream             stm;
+
+    stm << s;
+
+    TEST_WS_EQ(L"hello", stm.str().c_str());
+}
 } // anonymous namespace
 
-
 /* ///////////////////////////// end of file //////////////////////////// */
+

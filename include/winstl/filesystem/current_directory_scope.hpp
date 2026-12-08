@@ -55,7 +55,7 @@
 # define WINSTL_VER_WINSTL_FILESYSTEM_HPP_CURRENT_DIRECTORY_SCOPE_MAJOR     5
 # define WINSTL_VER_WINSTL_FILESYSTEM_HPP_CURRENT_DIRECTORY_SCOPE_MINOR     3
 # define WINSTL_VER_WINSTL_FILESYSTEM_HPP_CURRENT_DIRECTORY_SCOPE_REVISION  1
-# define WINSTL_VER_WINSTL_FILESYSTEM_HPP_CURRENT_DIRECTORY_SCOPE_EDIT      152
+# define WINSTL_VER_WINSTL_FILESYSTEM_HPP_CURRENT_DIRECTORY_SCOPE_EDIT      153
 #endif /* !STLSOFT_DOCUMENTATION_SKIP_SECTION */
 
 
@@ -301,13 +301,13 @@ template<
 inline
 S&
 operator <<(
-    S&                                          s
+    S&                                          stm
 ,   basic_current_directory_scope<C, T> const&  b
 )
 {
-    s << b.get_previous();
+    stm << b.get_previous();
 
-    return s;
+    return stm;
 }
 
 
@@ -387,7 +387,7 @@ inline
 ss_typename_type_ret_k basic_current_directory_scope<C, T>::char_type const*
 basic_current_directory_scope<C, T>::get_previous() const
 {
-    return STLSOFT_NS_QUAL(c_str_ptr)(m_previous);
+    return m_previous.data();
 }
 
 template<

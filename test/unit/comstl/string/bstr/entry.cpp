@@ -4,22 +4,38 @@
  * Purpose: Unit-tests for `comstl::bstr`.
  *
  * Created: 9th August 2026
- * Updated: 14th November 2026
+ * Updated: 6th December 2026
  * Note:    Auto-generated on 9th August 2026 (test initiative); regenerate via test/scripts/ rather than hand-editing layout.
  *
  * ////////////////////////////////////////////////////////////////////// */
-
 
 
 /* /////////////////////////////////////////////////////////////////////////
  * includes
  */
 
+/* /////////////////////////////////////
+ * test component header file include(s)
+ */
+
 #include <comstl/string/bstr.hpp>
+
+/* /////////////////////////////////////
+ * general includes
+ */
+
+/* xTests header files */
 #include <xtests/xtests.h>
 #include <xtests/terse-api.h>
+
+/* STLSoft header files */
 #include <stlsoft/stlsoft.h>
 #include <stlsoft/shims/access/string.hpp>
+
+/* Standard C++ header files */
+#include <sstream>
+
+/* Standard C header files */
 #include <stdlib.h>
 #include <string.h>
 
@@ -33,6 +49,7 @@ namespace {
     static void TEST_DEFAULT_CONSTRUCTION();
     static void TEST_CONSTRUCTION_FROM_STRING();
     static void TEST_ATTACH_DETACH();
+    static void TEST_STREAM_INSERTION();
 } // anonymous namespace
 
 
@@ -54,6 +71,7 @@ int main(int argc, char* argv[])
         XTESTS_RUN_CASE(TEST_DEFAULT_CONSTRUCTION);
         XTESTS_RUN_CASE(TEST_CONSTRUCTION_FROM_STRING);
         XTESTS_RUN_CASE(TEST_ATTACH_DETACH);
+        XTESTS_RUN_CASE(TEST_STREAM_INSERTION);
 
         XTESTS_PRINT_RESULTS();
 
@@ -101,7 +119,17 @@ static void TEST_ATTACH_DETACH()
 
     ::SysFreeString(detached);
 }
+
+static void TEST_STREAM_INSERTION()
+{
+    comstl::bstr const  s(L"hello");
+    std::wostringstream stm;
+
+    stm << s;
+
+    TEST_WS_EQ(L"hello", stm.str().c_str());
+}
 } // anonymous namespace
 
-
 /* ///////////////////////////// end of file //////////////////////////// */
+

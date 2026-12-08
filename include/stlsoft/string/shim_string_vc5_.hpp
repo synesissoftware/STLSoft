@@ -8,7 +8,7 @@
  *
  * Home:    http://stlsoft.org/
  *
- * Copyright (c) 2019-2025, Matthew Wilson and Synesis Information Systems
+ * Copyright (c) 2019-2026, Matthew Wilson and Synesis Information Systems
  * Copyright (c) 2006-2019, Matthew Wilson and Synesis Software
  * All rights reserved.
  *
@@ -113,10 +113,10 @@ template<   ss_typename_param_k C
 class basic_shim_string
 {
 public:
-    typedef C                           char_type;
-    typedef ss_size_t                   size_type;
-    typedef basic_shim_string<C, N, U>  class_type;
-    typedef stlsoft_char_traits<C>      traits_type;
+    typedef C                                               char_type;
+    typedef ss_size_t                                       size_type;
+    typedef basic_shim_string<C, N, U>                      class_type;
+    typedef stlsoft_char_traits<C>                          traits_type;
 
 public:
     ss_explicit_k basic_shim_string(ss_size_t n)
@@ -339,11 +339,16 @@ inline ss_char_w_t const* c_str_ptr_w(basic_shim_string<ss_char_w_t> const& ss)
 template<   ss_typename_param_k S
         ,   ss_typename_param_k C
         >
-inline S& operator <<(S& s, basic_shim_string<C> const& ss)
+inline
+S&
+operator <<(
+    S&                          stm
+,   basic_shim_string<C> const& ss
+)
 {
-    s << ss.data();
+    stm << ss.data();
 
-    return s;
+    return stm;
 }
 
 
