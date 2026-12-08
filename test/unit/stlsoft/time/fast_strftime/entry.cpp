@@ -84,6 +84,7 @@ namespace {
     static void TEST_fast_strftime_WITH_BUFFER_OF_EXACT_FIT();
     static void TEST_fast_strftime_WITH_BUFFER_ONE_ELEMENT_TOO_SMALL();
     static void TEST_fast_strftime_WITH_BUFFER_OF_ZERO_LENGTH();
+    static void TEST_fast_strftime_WITH_FIVE_DIGIT_YEAR();
     static void TEST_fast_wcsftime_WITH_LITERAL_ONLY_FORMAT();
     static void TEST_fast_wcsftime_WITH_SPECIFIER_percent();
     static void TEST_fast_wcsftime_WITH_NAME_SPECIFIERS();
@@ -155,6 +156,7 @@ int main(int argc, char* argv[])
         XTESTS_RUN_CASE(TEST_fast_strftime_WITH_BUFFER_OF_EXACT_FIT);
         XTESTS_RUN_CASE(TEST_fast_strftime_WITH_BUFFER_ONE_ELEMENT_TOO_SMALL);
         XTESTS_RUN_CASE(TEST_fast_strftime_WITH_BUFFER_OF_ZERO_LENGTH);
+        XTESTS_RUN_CASE(TEST_fast_strftime_WITH_FIVE_DIGIT_YEAR);
         XTESTS_RUN_CASE(TEST_fast_wcsftime_WITH_LITERAL_ONLY_FORMAT);
         XTESTS_RUN_CASE(TEST_fast_wcsftime_WITH_SPECIFIER_percent);
         XTESTS_RUN_CASE(TEST_fast_wcsftime_WITH_NAME_SPECIFIERS);
@@ -1020,6 +1022,32 @@ static void TEST_fast_strftime_WITH_BUFFER_OF_ZERO_LENGTH()
         TEST_BOOLEAN_TRUE(L'~' == buff[0]);
         TEST_BOOLEAN_TRUE(L'~' == buff[1]);
     }
+}
+
+// `%Y` / `%F` split the calendar year into two two-digit indexes into
+// `tens_and_units` ("00".."99"); `%C` indexes that table with
+// `(1900 + tm_year) / 100`. Calendar year 10000 yields index 100 and is
+// therefore out of range. The lock-in requires the full decimal forms
+// (five-digit year; three-digit century), matching `strftime()` for such
+// years rather than reading past the table. Until fixed, a run may crash
+// (UB) instead of failing the assertions cleanly.
+static void TEST_fast_strftime_WITH_FIVE_DIGIT_YEAR()
+{
+    // Years stay under the current debug bound (`tm_year < 9900` =>
+    // calendar year < 11800) so the OOB path is reached rather than the
+    // assert.
+    EXPECT_STRFTIME_("10000",       "%Y", make_tm(10000,  1,  1,  0,  0,  0, 6,   0));
+    EXPECT_STRFTIME_("10001",       "%Y", make_tm(10001,  1,  1,  0,  0,  0, 0,   0));
+    EXPECT_STRFTIME_("10999",       "%Y", make_tm(10999,  6, 15, 12,  0,  0, 1, 165));
+    EXPECT_STRFTIME_("100",         "%C", make_tm(10000,  1,  1,  0,  0,  0, 6,   0));
+    EXPECT_STRFTIME_("100",         "%C", make_tm(10099, 12, 31, 23, 59, 59, 5, 364));
+    EXPECT_STRFTIME_("101",         "%C", make_tm(10100,  1,  1,  0,  0,  0, 6,   0));
+    EXPECT_STRFTIME_("10000-01-01", "%F", make_tm(10000,  1,  1,  0,  0,  0, 6,   0));
+    EXPECT_STRFTIME_("10001-12-31", "%F", make_tm(10001, 12, 31, 23, 59, 59, 1, 364));
+
+    EXPECT_WCSFTIME_(L"10000" ,      L"%Y", make_tm(10000,  1,  1,  0,  0,  0, 6,   0));
+    EXPECT_WCSFTIME_(L"100",         L"%C", make_tm(10000,  1,  1,  0,  0,  0, 6,   0));
+    EXPECT_WCSFTIME_(L"10000-01-01", L"%F", make_tm(10000,  1,  1,  0,  0,  0, 6,   0));
 }
 
 static void TEST_fast_wcsftime_WITH_LITERAL_ONLY_FORMAT()
