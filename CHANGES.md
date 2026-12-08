@@ -3,6 +3,16 @@
 
 ## 1.11.11 - 12th December 2026
 
+* fixes:
+  * **include/stlsoft/time/fast_strftime.hpp** — `stlsoft::fast_strftime()` / `fast_wcsftime()` defect hardening: unsupported and unknown conversion codes (and `%#%`) restore the literal parser state so following text is emitted; `%#j` formats day-of-year values below 100 correctly (including day 10); `cchDest == 0` returns `0` without writing through `dest` (strftime-style; unlike `snprintf()`, a zero or undersized buffer does not report a required length); years ≥ 10000 use variable-width decimal; MSVC `#` (unpadded) fields size the destination by characters actually written so exact-fit buffers succeed; cautious `v >= 10` on the hashed three-digit day path;
+* testing:
+  * **test.unit.stlsoft.time.fast_strftime** — unit lock-ins for supported conversion codes and the hardening cases above (narrow + wide where applicable); **TESTING.md** regenerated;
+  * **test.performance.stlsoft.time.fast_strftime** — performance comparison against `strftime()` / `wcsftime()`;
+* documentation:
+  * Doxygen for `fast_strftime` / `fast_wcsftime` documents the zero/undersized-buffer return contract versus `snprintf()`, and aligns `#` / `%n` notes with behaviour;
+  * **TODO.md** — 1.11 hardening marked done; **1.12** tracks GNU `%-` and the remaining stubbed conversion codes (`%c`, `%g`, `%G`, `%p`, `%r`, `%V`, `%x`, `%X`, `%z`, `%Z`) with example/unit/blog completeness;
+* version:
+  * **_STLSOFT_VER** is **1.11.11** (**_STLSOFT_VER_1_11_11** = `0x010B0BFF`); **test.unit.versions** asserts it. No subproject composite version changed;
 
 
 ## 1.11.10 - 8th December 2026
