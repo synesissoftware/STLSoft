@@ -4,7 +4,7 @@
  * Purpose: Efficient drop-in replacement for strftime().
  *
  * Created: 23rd December 2018
- * Updated: 15th November 2026
+ * Updated: 8th December 2026
  *
  * Home:    http://stlsoft.org/
  *
@@ -54,8 +54,8 @@
 #ifndef STLSOFT_DOCUMENTATION_SKIP_SECTION
 # define STLSOFT_VER_STLSOFT_TIME_HPP_FAST_STRFTIME_MAJOR       1
 # define STLSOFT_VER_STLSOFT_TIME_HPP_FAST_STRFTIME_MINOR       3
-# define STLSOFT_VER_STLSOFT_TIME_HPP_FAST_STRFTIME_REVISION    2
-# define STLSOFT_VER_STLSOFT_TIME_HPP_FAST_STRFTIME_EDIT        20
+# define STLSOFT_VER_STLSOFT_TIME_HPP_FAST_STRFTIME_REVISION    10
+# define STLSOFT_VER_STLSOFT_TIME_HPP_FAST_STRFTIME_EDIT        31
 #endif /* !STLSOFT_DOCUMENTATION_SKIP_SECTION */
 
 
@@ -362,6 +362,165 @@ struct fast_strftime_traits_<wchar_t>
     }
 };
 
+/** Appends one character if there is room for it plus a terminating nul.
+ *   Character argument types are independent of \c T_char so narrow
+ *   literals work when \c T_char is <code>wchar_t</code>.
+ */
+template <
+    ss_typename_param_k T_char
+,   ss_typename_param_k T_ch0
+>
+inline
+bool
+try_append_chars_(
+    T_char          dest[]
+,   size_t const    cchDest
+,   size_t&         n
+,   T_ch0 const     c0
+)
+{
+    if ((cchDest - n) < 2)
+    {
+        return false;
+    }
+
+    dest[n++] = static_cast<T_char>(c0);
+
+    return true;
+}
+
+/** Appends two characters with a single fit check (chars + nul). */
+template <
+    ss_typename_param_k T_char
+,   ss_typename_param_k T_ch0
+,   ss_typename_param_k T_ch1
+>
+inline
+bool
+try_append_chars_(
+    T_char          dest[]
+,   size_t const    cchDest
+,   size_t&         n
+,   T_ch0 const     c0
+,   T_ch1 const     c1
+)
+{
+    if ((cchDest - n) < 3)
+    {
+        return false;
+    }
+
+    dest[n++] = static_cast<T_char>(c0);
+    dest[n++] = static_cast<T_char>(c1);
+
+    return true;
+}
+
+/** Appends three characters with a single fit check (chars + nul). */
+template <
+    ss_typename_param_k T_char
+,   ss_typename_param_k T_ch0
+,   ss_typename_param_k T_ch1
+,   ss_typename_param_k T_ch2
+>
+inline
+bool
+try_append_chars_(
+    T_char          dest[]
+,   size_t const    cchDest
+,   size_t&         n
+,   T_ch0 const     c0
+,   T_ch1 const     c1
+,   T_ch2 const     c2
+)
+{
+    if ((cchDest - n) < 4)
+    {
+        return false;
+    }
+
+    dest[n++] = static_cast<T_char>(c0);
+    dest[n++] = static_cast<T_char>(c1);
+    dest[n++] = static_cast<T_char>(c2);
+
+    return true;
+}
+
+/** Appends four characters with a single fit check (chars + nul). */
+template <
+    ss_typename_param_k T_char
+,   ss_typename_param_k T_ch0
+,   ss_typename_param_k T_ch1
+,   ss_typename_param_k T_ch2
+,   ss_typename_param_k T_ch3
+>
+inline
+bool
+try_append_chars_(
+    T_char          dest[]
+,   size_t const    cchDest
+,   size_t&         n
+,   T_ch0 const     c0
+,   T_ch1 const     c1
+,   T_ch2 const     c2
+,   T_ch3 const     c3
+)
+{
+    if ((cchDest - n) < 5)
+    {
+        return false;
+    }
+
+    dest[n++] = static_cast<T_char>(c0);
+    dest[n++] = static_cast<T_char>(c1);
+    dest[n++] = static_cast<T_char>(c2);
+    dest[n++] = static_cast<T_char>(c3);
+
+    return true;
+}
+
+/** Appends the decimal digits of non-negative \c v to \c dest at \c n.
+ *
+ * \return \c true on success; \c false if there is not room for the
+ *   digits plus a terminating nul (matching the strftime()-style fit
+ *   rule used elsewhere in this translation unit).
+ */
+template <ss_typename_param_k T_char>
+inline
+bool
+try_append_decimal_(
+    T_char          dest[]
+,   size_t const    cchDest
+,   size_t&         n
+,   int             v
+)
+{
+    STLSOFT_ASSERT(v >= 0);
+
+    T_char  digits[3 * sizeof(int) + 1];
+    size_t  nd = 0;
+    int     t  = v;
+
+    do
+    {
+        digits[nd++] = static_cast<T_char>('0' + (t % 10));
+
+        t /= 10;
+    } while (0 != t);
+
+    if ((cchDest - n) < (nd + 1))
+    {
+        return false;
+    }
+
+    while (0 != nd)
+    {
+        dest[n++] = digits[--nd];
+    }
+
+    return true;
+}
+
 
 /** Formats a time into \c dest according to \c fmt.
  *
@@ -371,14 +530,20 @@ struct fast_strftime_traits_<wchar_t>
  * \param tm Broken-down time. Must not be null;
  * \param info Locale slices used by the format;
  *
- * \return The number of characters written, excluding the terminating
- *   nul.
+ * \return The number of characters written into \c dest, excluding the
+ *   terminating nul; or \c 0 if the formatted result (including the
+ *   terminating nul) does not fit in \c cchDest characters. A
+ *   <code>cchDest</code> of \c 0 always yields \c 0 and does not write
+ *   through \c dest (which may be null). This matches
+ *   <code>strftime()</code>: unlike <code>snprintf()</code>, a zero or
+ *   undersized buffer does <em>not</em> return the length that would
+ *   have been required.
  *
  * \pre 0 == cchDest || NULL != dest
  * \pre NULL != fmt
  * \pre NULL != tm
  */
-template <
+template<
     ss_typename_param_k T_char
 ,   ss_typename_param_k T_info
 >
@@ -438,6 +603,13 @@ fast_strftime_(
         STLSOFT_ASSERT(NULL != info.months_short[i].ptr);
     }}
 #endif
+
+    // strftime()-style: no room for a terminating nul => write nothing,
+    // return 0. Unlike snprintf(), do not report a required length.
+    if (0 == cchDest)
+    {
+        return 0;
+    }
 
     enum state_t
     {
@@ -526,8 +698,9 @@ fast_strftime_(
                     }
 
                     dest[n++] = ch;
-                    break;
 
+                    state = state_literal;
+                    break;
                 case 0:
 week_number_U:
 
@@ -547,44 +720,30 @@ week_number_U:
 
 finish_two_digit:
 
-                    if ((cchDest - n) < 3)
-                    {
-                        return 0;
-                    }
-
+                    // When hashed, a leading '0' is omitted — size for the
+                    // characters actually emitted (one check per batch).
                     STLSOFT_ASSERT(v >= 0 && v < 100);
 
                     s = tens_and_units[v];
 
                     if (!hashed || '0' != s[0])
                     {
-                        if (!(n + 1 < cchDest))
+                        if (!try_append_chars_(dest, cchDest, n, s[0], s[1]))
                         {
                             return 0;
                         }
-
-                        dest[n++] = s[0];
                     }
-
-                    if (!(n + 1 < cchDest))
+                    else if (!try_append_chars_(dest, cchDest, n, s[1]))
                     {
                         return 0;
                     }
-
-                    dest[n++] = s[1];
 
                     state = state_literal;
 
                     break;
-
 finish_three_digit:
 
                     STLSOFT_ASSERT(v >= 0 && v < 1000);
-
-                    if ((cchDest - n) < 4)
-                    {
-                        return 0;
-                    }
 
                     if (v > 99)
                     {
@@ -593,14 +752,10 @@ finish_three_digit:
                         T_char const*   tu0 = tens_and_units[ix0];
                         T_char const*   tu1 = tens_and_units[ix1];
 
-                        if (!(n + 3 < cchDest))
+                        if (!try_append_chars_(dest, cchDest, n, tu1[1], tu0[0], tu0[1]))
                         {
                             return 0;
                         }
-
-                        dest[n++] = tu1[1];
-                        dest[n++] = tu0[0];
-                        dest[n++] = tu0[1];
                     }
                     else
                     {
@@ -608,40 +763,42 @@ finish_three_digit:
 
                         if (hashed)
                         {
-                            if (v > 10)
+                            // v >= 10: emit both digits (v == 10 must be
+                            // "10", not units-only). %#j with v < 100
+                            // currently uses finish_two_digit instead.
+                            if (v >= 10)
                             {
-                                if (!(n + 1 < cchDest))
+                                if (!try_append_chars_(dest, cchDest, n, tu0[0], tu0[1]))
                                 {
                                     return 0;
                                 }
-
-                                dest[n++] = tu0[0];
                             }
-
-                            if (!(n + 1 < cchDest))
+                            else if (!try_append_chars_(dest, cchDest, n, tu0[1]))
                             {
                                 return 0;
                             }
-
-                            dest[n++] = tu0[1];
                         }
-                        else
+                        else if (!try_append_chars_(dest, cchDest, n, '0', tu0[0], tu0[1]))
                         {
-                            if (!(n + 3 < cchDest))
-                            {
-                                return 0;
-                            }
-
-                            dest[n++] = '0';
-                            dest[n++] = tu0[0];
-                            dest[n++] = tu0[1];
+                            return 0;
                         }
                     }
 
                     state = state_literal;
 
                     break;
+finish_one_digit:
 
+                    if ((cchDest - n) < 2)
+                    {
+                        return 0;
+                    }
+
+                    dest[n++] = T_char('0' + v);
+
+                    state = state_literal;
+
+                    break;
 finish_sliced_item:
 
                     if ((cchDest - n) < (1 + sl->len))
@@ -657,44 +814,37 @@ finish_sliced_item:
                     state = state_literal;
 
                     break;
-
                 case 'A':
 
                     sl = &info.weekdays_long[tm->tm_wday];
 
                     goto finish_sliced_item;
-
                 case 'a':
 
                     sl = &info.weekdays_short[tm->tm_wday];
 
                     goto finish_sliced_item;
-
                 case 'B':
 
                     sl = &info.months_long[tm->tm_mon];
 
                     goto finish_sliced_item;
-
                 case 'b':
                 case 'h':
 
                     sl = &info.months_short[tm->tm_mon];
 
                     goto finish_sliced_item;
-
                 case 'd':
 
                     v = tm->tm_mday;
 
                     goto finish_two_digit;
-
                 case 'H':
 
                     v = tm->tm_hour;
 
                     goto finish_two_digit;
-
                 case 'I':
 
                     v = tm->tm_hour % 12;
@@ -705,37 +855,43 @@ finish_sliced_item:
                     }
 
                     goto finish_two_digit;
-
                 case 'j':
 
                     v = 1 + tm->tm_yday;
 
-                    goto finish_three_digit;
+                    if (hashed)
+                    {
+                        if (v < 0)
+                        {
+                            goto finish_one_digit;
+                        }
+                        if (v < 100)
+                        {
+                            goto finish_two_digit;
+                        }
+                    }
 
+                    goto finish_three_digit;
                 case 'M':
 
                     v = tm->tm_min;
 
                     goto finish_two_digit;
-
                 case 'm':
 
                     v = tm->tm_mon + 1;
 
                     goto finish_two_digit;
-
                 case 'S':
 
                     v = tm->tm_sec;
 
                     goto finish_two_digit;
-
                 case 'U':
 
                     wd = tm->tm_wday;
 
                     goto week_number_U;
-
                 case 'W':
 
                     if (0 == tm->tm_wday)
@@ -748,7 +904,6 @@ finish_sliced_item:
                     }
 
                     goto week_number_U;
-
                 case 'w':
 
                     v = tm->tm_wday;
@@ -763,56 +918,71 @@ finish_sliced_item:
                     state = state_literal;
 
                     break;
-
                 case 'Y':
 
                     v = 1900 + tm->tm_year;
 
-                    if ((cchDest - n) < 5)
+                    if (v < 10000)
                     {
-                        return 0;
-                    }
-                    else
-                    {
-                        int const       ix0 = v % 100;
-                        int const       ix1 = v / 100;
-                        T_char const*   tu0 = tens_and_units[ix0];
-                        T_char const*   tu1 = tens_and_units[ix1];
-
-                        if (!(n + 4 < cchDest))
+                        if ((cchDest - n) < 5)
                         {
                             return 0;
                         }
+                        else
+                        {
+                            int const       ix0 = v % 100;
+                            int const       ix1 = v / 100;
+                            T_char const*   tu0 = tens_and_units[ix0];
+                            T_char const*   tu1 = tens_and_units[ix1];
 
-                        dest[n++] = tu1[0];
-                        dest[n++] = tu1[1];
-                        dest[n++] = tu0[0];
-                        dest[n++] = tu0[1];
+                            if (!(n + 4 < cchDest))
+                            {
+                                return 0;
+                            }
+
+                            dest[n++] = tu1[0];
+                            dest[n++] = tu1[1];
+                            dest[n++] = tu0[0];
+                            dest[n++] = tu0[1];
+                        }
+                    }
+                    else if (!try_append_decimal_(dest, cchDest, n, v))
+                    {
+                        return 0;
                     }
 
                     state = state_literal;
 
                     break;
-
                 case 'y':
 
                     v = (tm->tm_year % 100);
 
                     goto finish_two_digit;
 
-
                 // The extensions
 
-                case 'C': // century (zero-padded)
+                case 'C': // century (zero-padded when < 100)
 
                     v = (1900 + tm->tm_year) / 100;
 
-                    goto finish_two_digit;
+                    if (v < 100)
+                    {
+                        goto finish_two_digit;
+                    }
+                    else if (!try_append_decimal_(dest, cchDest, n, v))
+                    {
+                        return 0;
+                    }
 
-                case 'c': // locale-specific date and time
+                    state = state_literal;
 
                     break;
+                case 'c': // locale-specific date and time
 
+                    state = state_literal;
+
+                    break;
                 case 'D': // %m/%d/%y
 
                     if ((cchDest - n) < 9)
@@ -844,13 +1014,7 @@ finish_sliced_item:
                     }
 
                     break;
-
                 case 'e': // space-leading-padded day-of-month
-
-                    if ((cchDest - n) < 3)
-                    {
-                        return 0;
-                    }
 
                     s = tens_and_units[tm->tm_mday];
 
@@ -858,75 +1022,96 @@ finish_sliced_item:
                     {
                         if (!hashed)
                         {
-                            dest[n++] = ' ';
+                            if (!try_append_chars_(dest, cchDest, n, ' ', s[1]))
+                            {
+                                return 0;
+                            }
+                        }
+                        else if (!try_append_chars_(dest, cchDest, n, s[1]))
+                        {
+                            return 0;
                         }
                     }
-                    else
+                    else if (!try_append_chars_(dest, cchDest, n, s[0], s[1]))
                     {
-                        dest[n++] = s[0];
+                        return 0;
                     }
-
-                    dest[n++] = s[1];
 
                     state = state_literal;
 
                     break;
-
                 case 'F': // %Y-%m-%d
 
-                    if ((cchDest - n) < 11)
-                    {
-                        return 0;
-                    }
-                    else
-                    {
-                        v = 1900 + tm->tm_year;
+                    v = 1900 + tm->tm_year;
 
+                    if (v < 10000)
+                    {
                         int const       ix0 = v % 100;
                         int const       ix1 = v / 100;
                         T_char const*   tu0 = tens_and_units[ix0];
                         T_char const*   tu1 = tens_and_units[ix1];
 
-                        dest[n++] = tu1[0];
-                        dest[n++] = tu1[1];
-                        dest[n++] = tu0[0];
-                        dest[n++] = tu0[1];
-
-                        dest[n++] = '-';
-
-                        s = tens_and_units[tm->tm_mon + 1];
-
-                        if (!hashed || '0' != s[0])
+                        if (!try_append_chars_(dest, cchDest, n, tu1[0], tu1[1], tu0[0], tu0[1]))
                         {
-                            dest[n++] = s[0];
+                            return 0;
                         }
-
-                        dest[n++] = s[1];
-
-                        dest[n++] = '-';
-
-                        s = tens_and_units[tm->tm_mday];
-
-                        if (!hashed || '0' != s[0])
-                        {
-                            dest[n++] = s[0];
-                        }
-
-                        dest[n++] = s[1];
-
-                        state = state_literal;
+                    }
+                    else if (!try_append_decimal_(dest, cchDest, n, v))
+                    {
+                        return 0;
                     }
 
-                    break;
+                    if (!try_append_chars_(dest, cchDest, n, '-'))
+                    {
+                        return 0;
+                    }
 
+                    s = tens_and_units[tm->tm_mon + 1];
+
+                    if (!hashed || '0' != s[0])
+                    {
+                        if (!try_append_chars_(dest, cchDest, n, s[0], s[1]))
+                        {
+                            return 0;
+                        }
+                    }
+                    else if (!try_append_chars_(dest, cchDest, n, s[1]))
+                    {
+                        return 0;
+                    }
+
+                    if (!try_append_chars_(dest, cchDest, n, '-'))
+                    {
+                        return 0;
+                    }
+
+                    s = tens_and_units[tm->tm_mday];
+
+                    if (!hashed || '0' != s[0])
+                    {
+                        if (!try_append_chars_(dest, cchDest, n, s[0], s[1]))
+                        {
+                            return 0;
+                        }
+                    }
+                    else if (!try_append_chars_(dest, cchDest, n, s[1]))
+                    {
+                        return 0;
+                    }
+
+                    state = state_literal;
+
+                    break;
                 case 'G': // week-based year
 
-                    break;
+                    state = state_literal;
 
+                    break;
                 case 'g': // week-based year - last two digits
 
-                    break;
+                    state = state_literal;
 
+                    break;
                 case 'n': // a '\n'
 
                     if ((cchDest - n) < 2)
@@ -939,92 +1124,96 @@ finish_sliced_item:
                     state = state_literal;
 
                     break;
-
                 case 'p': // locale's AM/PM indicator
 
-                    break;
+                    state = state_literal;
 
+                    break;
                 case 'R': // %H:%M
 
-                    if ((cchDest - n) < 6)
+                    s = tens_and_units[tm->tm_hour];
+
+                    if (!hashed || '0' != s[0])
+                    {
+                        if (!try_append_chars_(dest, cchDest, n, s[0], s[1], ':'))
+                        {
+                            return 0;
+                        }
+                    }
+                    else if (!try_append_chars_(dest, cchDest, n, s[1], ':'))
                     {
                         return 0;
                     }
-                    else
+
+                    s = tens_and_units[tm->tm_min];
+
+                    if (!hashed || '0' != s[0])
                     {
-                        s = tens_and_units[tm->tm_hour];
-
-                        if (!hashed || '0' != s[0])
+                        if (!try_append_chars_(dest, cchDest, n, s[0], s[1]))
                         {
-                            dest[n++] = s[0];
+                            return 0;
                         }
-
-                        dest[n++] = s[1];
-
-                        dest[n++] = ':';
-
-                        s = tens_and_units[tm->tm_min];
-
-                        if (!hashed || '0' != s[0])
-                        {
-                            dest[n++] = s[0];
-                        }
-
-                        dest[n++] = s[1];
-
-                        state = state_literal;
+                    }
+                    else if (!try_append_chars_(dest, cchDest, n, s[1]))
+                    {
+                        return 0;
                     }
 
-                    break;
+                    state = state_literal;
 
+                    break;
                 case 'r': // locale's 12-hr clock time
 
-                    break;
+                    state = state_literal;
 
+                    break;
                 case 'T': // %H:%M:%S
 
-                    if ((cchDest - n) < 9)
+                    s = tens_and_units[tm->tm_hour];
+
+                    if (!hashed || '0' != s[0])
+                    {
+                        if (!try_append_chars_(dest, cchDest, n, s[0], s[1], ':'))
+                        {
+                            return 0;
+                        }
+                    }
+                    else if (!try_append_chars_(dest, cchDest, n, s[1], ':'))
                     {
                         return 0;
                     }
-                    else
+
+                    s = tens_and_units[tm->tm_min];
+
+                    if (!hashed || '0' != s[0])
                     {
-                        s = tens_and_units[tm->tm_hour];
-
-                        if (!hashed || '0' != s[0])
+                        if (!try_append_chars_(dest, cchDest, n, s[0], s[1], ':'))
                         {
-                            dest[n++] = s[0];
+                            return 0;
                         }
-
-                        dest[n++] = s[1];
-
-                        dest[n++] = ':';
-
-                        s = tens_and_units[tm->tm_min];
-
-                        if (!hashed || '0' != s[0])
-                        {
-                            dest[n++] = s[0];
-                        }
-
-                        dest[n++] = s[1];
-
-                        dest[n++] = ':';
-
-                        s = tens_and_units[tm->tm_sec];
-
-                        if (!hashed || '0' != s[0])
-                        {
-                            dest[n++] = s[0];
-                        }
-
-                        dest[n++] = s[1];
-
-                        state = state_literal;
+                    }
+                    else if (!try_append_chars_(dest, cchDest, n, s[1], ':'))
+                    {
+                        return 0;
                     }
 
-                    break;
+                    s = tens_and_units[tm->tm_sec];
 
+                    if (!hashed || '0' != s[0])
+                    {
+                        if (!try_append_chars_(dest, cchDest, n, s[0], s[1]))
+                        {
+                            return 0;
+                        }
+                    }
+                    else if (!try_append_chars_(dest, cchDest, n, s[1]))
+                    {
+                        return 0;
+                    }
+
+                    state = state_literal;
+
+                    break;
                 case 't': // a '\t'
 
                     if ((cchDest - n) < 2)
@@ -1037,7 +1226,6 @@ finish_sliced_item:
                     state = state_literal;
 
                     break;
-
                 case 'u': // ISO 8601 weekday (1 - 7, Monday == 1)
 
                     if ((cchDest - n) < 2)
@@ -1057,30 +1245,41 @@ finish_sliced_item:
                     state = state_literal;
 
                     break;
-
                 case 'V': // ISO 8601 week number
 
-                    break;
+                    state = state_literal;
 
+                    break;
                 case 'X': // locale-dependent time
 
-                    break;
+                    state = state_literal;
 
+                    break;
                 case 'x': // locale-dependent date
 
-                    break;
+                    state = state_literal;
 
+                    break;
                 case 'Z': // Timezone abbreviation
 
-                    break;
+                    state = state_literal;
 
+                    break;
                 case 'z': // ISO 8601 offset
+
+                    state = state_literal;
+
+                    break;
+                default:
+
+                    // Unknown conversion: consume it as a no-op and resume
+                    // literals (same state restore as unsupported stubs).
+                    state = state_literal;
 
                     break;
                 }
             }
             break;
-
         default:
 
             STLSOFT_MESSAGE_ASSERT("should not get here", false);
@@ -1102,13 +1301,24 @@ finish_sliced_item:
 
 /** Partial drop-in replacement for <code>std::strftime()</code>
  *
- * \param dest
- * \param cchDest
+ * \param dest Destination. May be \c nullptr only when \c cchDest is 0
+ * \param cchDest Capacity of \c dest, in characters
  * \param fmt Format string. See remarks for details
  * \param tm Pointer to \c tm data structure. May not be \c nullptr
  *
+ * \return The number of characters written into \c dest, excluding the
+ *   terminating nul; or \c 0 if the formatted result (including the
+ *   terminating nul) does not fit in \c cchDest characters. A
+ *   <code>cchDest</code> of \c 0 always yields \c 0 and does not write
+ *   through \c dest (which may be null).
+ *
  * \pre nullptr != tm
  * \pre 0 == cchDest || nullptr != dest
+ *
+ * \note Return value follows <code>strftime()</code>, not
+ *   <code>snprintf()</code>: when the buffer is zero-sized or otherwise
+ *   too small, the function returns \c 0 rather than the length that
+ *   would have been required to store the formatted result.
  *
  * \note The following formatting codes (supported by VC++ 6) are supported:
  * \li \c \% - a percent sign
@@ -1116,7 +1326,8 @@ finish_sliced_item:
  * \li \c A - weekday name (full)
  * \li \c b - month name (abbreviated) - same as \c h
  * \li \c B - month name (full)
- * \li \c C - century as (two-digit) decimal number [00-99]
+ * \li \c C - century as decimal number (two digits [00-99] when &lt;
+ *     100; more digits when the calendar year is &ge; 10000)
  * \li \c d - day of month as decimal number [01-31]
  * \li \c h - month name (abbreviated) - same as \c b
  * \li \c H - hour as 24-hour as decimal number [00-23]
@@ -1129,14 +1340,15 @@ finish_sliced_item:
  * \li \c w - weekday, with Sunday as 0, as decimal number [0-6]
  * \li \c W - week of year, with Monday as first day, as decimal number [0-53]
  * \li \c y - year without century, as decimal number [0-99]
- * \li \c Y - year with century, as decimal number
+ * \li \c Y - year with century, as decimal number (four digits for
+ *     years &lt; 10000; more digits thereafter)
  *
  * \note The following formatting codes (supported by VC++ 10) are
  *   supported:
  * \li \c D - equivalent to "%m/%d/%y"
  * \li \c e - day of month as space-padded decimal number [ 1-31]
- * \li \c F - equivalent to "%Y-%m-%d"
- * \li \c n - a carriage return
+ * \li \c F - equivalent to "%Y-%m-%d" (year width as for \c Y)
+ * \li \c n - a newline
  * \li \c R - equivalent to "%H:%M"
  * \li \c t - a TAB
  * \li \c T - equivalent to "%H:%M:%S"
@@ -1155,9 +1367,10 @@ finish_sliced_item:
  * \li \c Z -
  *
  * \note The following supported codes are modified by the '#'
- *   character - e.g. "%#d" - to remove leading 0, if any:
+ *   character - e.g. "%#d" - to remove a leading 0 (or, for \c e, a
+ *   leading space), if any:
+ * \li \c C
  * \li \c d
- * \li \c D
  * \li \c e
  * \li \c F
  * \li \c H
@@ -1165,14 +1378,12 @@ finish_sliced_item:
  * \li \c j
  * \li \c m
  * \li \c M
- * \li \c r
+ * \li \c R
  * \li \c S
  * \li \c T
  * \li \c U
- * \li \c V
- * \li \c w
+ * \li \c W
  * \li \c y
- * \li \c Y
  *
  * \note The following supported codes are unmodified by the '#'
  *   character - e.g. "%#a":
@@ -1181,16 +1392,13 @@ finish_sliced_item:
  * \li \c A
  * \li \c b
  * \li \c B
- * \li \c G
+ * \li \c D
  * \li \c h
  * \li \c n
- * \li \c p
  * \li \c t
  * \li \c u
- * \li \c W
- * \li \c X
- * \li \c z
- * \li \c Z
+ * \li \c w
+ * \li \c Y
  */
 inline
 size_t
@@ -1262,7 +1470,11 @@ fast_strftime(
     return ximpl_fast_strftime_::fast_strftime_(dest, cchDest, fmt, tm, s_info);
 }
 
-/** wide-string form */
+/** Wide-string form of \c fast_strftime(); same parameters, return, and
+ *   buffer-fit contract (including <code>strftime()</code>-style \c 0
+ *   when \c cchDest is 0 or the result does not fit - not an
+ *   <code>snprintf()</code>-style required-length query).
+ */
 inline
 size_t
 fast_wcsftime(
@@ -1363,6 +1575,7 @@ fast_strftime(
     return fast_strftime(dest, V_dimension, fmt, tm);
 }
 #endif /* STLSOFT_CF_STATIC_ARRAY_SIZE_DETERMINATION_SUPPORT */
+
 
 /* /////////////////////////////////////////////////////////////////////////
  * namespace

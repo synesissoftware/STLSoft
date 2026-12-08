@@ -145,7 +145,7 @@ The enumerator-comma fix, the CMake program-name generator, the secure-CRT worke
   * [ ] `basic_environment_block`: `begin()` / `end()` / `cbegin()` / `cend()` over the environment entries (`char_type const*`), excluding the terminating null that `base()` keeps. `value_type` is the character type and must match the entry iterator. Unit tests for an empty block, one entry, and several entries - ⏸️ deferred;
 * [ ] Correct/ensure (and write coding guidelines for) test-function naming;
 * [ ] `stlsoft::string_tokeniser<>` fixes;
-* [ ] `stlsoft::fast_strftime()` fixes;
+* [x] ~~~`stlsoft::fast_strftime()` / `fast_wcsftime()` defect hardening~~~ - ✅ (unsupported/unknown conversion state; `%#%`; `%#j` day 10; `cchDest == 0`; years ≥ 10000; hashed exact-fit sizing; latent `finish_three_digit` `v >= 10`. Remaining missing features → **1.12**);
 * [ ] Review the relationship between **include/\*stl\*/error** and **include/\*stl\*/diagnostics**, and retain or consolidate only distinct responsibilities;
 * [ ] Make **include/stlsoft/api/external** the lowest layer of abstraction: no `STLSOFT_API_EXTERNAL_*` alias may be implemented in terms of an `stlsoft_C_*` function (e.g. `STLSOFT_API_EXTERNAL_string_strnicmp` / `STLSOFT_API_EXTERNAL_string_wcsnicmp` currently fall back to `stlsoft_C_strnicmp` / `stlsoft_C_wcsnicmp`, which inverts the layering). Where the platform lacks a function, leave the alias undefined and put the portable fallback in **include/stlsoft/api/internal**, then fix the consumers (`stricmp` / `wcsicmp` have no portable fallback at all, and the `lstrcmpiA` / `lstrcmpiW` fallbacks need `<windows.h>`) - ⏸️ deferred;
 * [ ] **include/stlsoft/conversion/byte_format_functions.hpp** known / suspected issues in `format_bytes()` (unit tests landed in **test.unit.stlsoft.conversion.byte_format_functions**; none of these is pinned by a test yet):
@@ -290,6 +290,20 @@ From **1.12** onwards, every new component or feature must ship with an **exampl
 * [ ] Memory-mapped-file class minor issues;
 * [ ] Deprecate various iterator types;
 * [ ] Standard names of integer-to-string and string-to-integer (for multiple bases; may already be done — verify);
+* [ ] `stlsoft::fast_strftime()` / `fast_wcsftime()` missing features (partial `strftime` drop-in; defect hardening landed in **1.11** on the `fast_strftime` line). Per **1.12** feature completeness: ship **example(s)**, **unit tests**, and a **blog entry** with each landed feature:
+  * [ ] GNU `%-` as an unpadded alias of MSVC `#` (same codes `#` already modifies: `C`, `d`, `e`, `F`, `H`, `I`, `j`, `m`, `M`, `R`, `S`, `T`, `U`, `W`, `y`). Scope:
+    * [ ] Parser: accept `%-` in the same role as `%#` (including combinations such as `%-%` vs `%#%` policy — match `#` behaviour unless a documented difference is required);
+    * [ ] Emit unpadded forms identical to the corresponding `%#…` results for the codes above; codes unmodified by `#` stay unmodified under `-`;
+    * [ ] Unit lock-ins: parity of `%-X` vs `%#X` for each modified code (narrow + wide); exact-fit buffer cases where `-` shortens the field (same class as hashed exact-fit);
+    * [ ] Doxygen: document `-` alongside `#`; note GNU affinity and that this is an extension beyond ISO C `strftime`;
+  * [ ] Implement the remaining recognised-but-stubbed (and any still-absent) conversion codes currently listed as unsupported — at least `%c`, `%g`, `%G`, `%p`, `%r`, `%V`, `%x`, `%X`, `%z`, `%Z`. Scope:
+    * [ ] Decide locale policy per code: keep English fixed tables where that matches the existing `fast_strftime` model, or document a deliberate locale/`setlocale` boundary; do not silently claim full libc locale fidelity without tests;
+    * [ ] `%p` / `%r` — AM/PM and 12-hour clock composite (depends on `%p` / time fields already present);
+    * [ ] `%z` / `%Z` — UTC offset and timezone abbreviation (may need `tm_gmtoff` / `tm_zone` / platform facilities; document when unavailable);
+    * [ ] `%c` / `%x` / `%X` — locale-oriented date/time composites (define concrete English or documented formats if locale-independent);
+    * [ ] `%V` / `%G` / `%g` — ISO 8601 week number and week-based year;
+    * [ ] Unit lock-ins for each newly implemented code (normative values + buffer exact-fit / one-too-small); ensure following literals still work (stubs already restore `state_literal`);
+    * [ ] Update the public “not supported” / “supported” Doxygen lists and any performance-suite format samples as codes land;
 * [ ] Remove defunct / outmoded components;
 * [ ] New Website (contemporaneous with 1.12);
 * [ ] STLSoft-related blog posts on the new Website (focusing on new components);
