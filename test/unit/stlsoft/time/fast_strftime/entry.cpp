@@ -76,6 +76,7 @@ namespace {
     static void TEST_fast_strftime_WITH_MULTIPLE_SPECIFIERS();
     static void TEST_fast_strftime_WITH_HASH_MODIFIER_ON_NUMERIC_SPECIFIERS();
     static void TEST_fast_strftime_WITH_HASH_MODIFIER_ON_SPECIFIER_j();
+    static void TEST_fast_strftime_WITH_HASH_MODIFIER_ON_SPECIFIER_j_FOR_DAY_OF_YEAR_10();
     static void TEST_fast_strftime_WITH_HASH_MODIFIER_ON_COMPOSITE_SPECIFIERS();
     static void TEST_fast_strftime_WITH_HASH_MODIFIER_ON_UNAFFECTED_SPECIFIERS();
     static void TEST_fast_strftime_WITH_BUFFER_OF_EXACT_FIT();
@@ -143,6 +144,7 @@ int main(int argc, char* argv[])
         XTESTS_RUN_CASE(TEST_fast_strftime_WITH_MULTIPLE_SPECIFIERS);
         XTESTS_RUN_CASE(TEST_fast_strftime_WITH_HASH_MODIFIER_ON_NUMERIC_SPECIFIERS);
         XTESTS_RUN_CASE(TEST_fast_strftime_WITH_HASH_MODIFIER_ON_SPECIFIER_j);
+        XTESTS_RUN_CASE(TEST_fast_strftime_WITH_HASH_MODIFIER_ON_SPECIFIER_j_FOR_DAY_OF_YEAR_10);
         XTESTS_RUN_CASE(TEST_fast_strftime_WITH_HASH_MODIFIER_ON_COMPOSITE_SPECIFIERS);
         XTESTS_RUN_CASE(TEST_fast_strftime_WITH_HASH_MODIFIER_ON_UNAFFECTED_SPECIFIERS);
         XTESTS_RUN_CASE(TEST_fast_strftime_WITH_BUFFER_OF_EXACT_FIT);
@@ -819,6 +821,18 @@ static void TEST_fast_strftime_WITH_HASH_MODIFIER_ON_SPECIFIER_j()
     EXPECT_STRFTIME_("100", "%#j", make_tm(2026,  4, 10, 13, 45,  7, 5,  99));
     EXPECT_STRFTIME_("323", "%#j", make_tm(2026, 11, 19, 13, 45,  7, 4, 322));
     EXPECT_STRFTIME_("366", "%#j", make_tm(2024, 12, 31, 13, 45,  7, 2, 365));
+}
+
+// The `#` modifier removes leading zeros, so day-of-year 10 is "10". The
+// implementation tests `v > 10` where it must test `v >= 10` (or equivalently
+// `'0' != tens digit`), and so emits only the units digit ("0").
+//
+// `tm_yday` is 0-based; `%j` / `%#j` are 1-based. For 10 January, `tm_yday`
+// is 9 and `1 + tm_yday` is 10.
+static void TEST_fast_strftime_WITH_HASH_MODIFIER_ON_SPECIFIER_j_FOR_DAY_OF_YEAR_10()
+{
+    EXPECT_STRFTIME_("10", "%#j", make_tm(2026, 1, 10, 13, 45, 7, 6, 9));
+    EXPECT_STRFTIME_("10", "%#j", make_tm(2025, 1, 10, 13, 45, 7, 5, 9));
 }
 
 static void TEST_fast_strftime_WITH_HASH_MODIFIER_ON_COMPOSITE_SPECIFIERS()
