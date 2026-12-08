@@ -77,6 +77,16 @@ namespace {
      */
     struct tm       when_wide;
 
+    /* UCRT strftime() treats tm_year outside [-1900, 8099] as an invalid
+     * parameter, and the handler terminates the process. Year 10000 is
+     * tm_year 8100, so MSVC does not time strftime().
+     */
+#if defined(STLSOFT_COMPILER_IS_MSVC)
+    bool const      time_crt_wide_year = false;
+#else /* ? STLSOFT_COMPILER_IS_MSVC */
+    bool const      time_crt_wide_year = true;
+#endif /* STLSOFT_COMPILER_IS_MSVC */
+
     /* No conversions. A format-length pre-pass is a second walk of these
      * 120 characters. 120 plus a NUL fits in DEST_N.
      */
@@ -312,7 +322,7 @@ int main(int /*argc*/, char* /*argv*/[])
         { "%a %d %b %Y %H:%M:%S",       "%a %d %b %Y %H:%M:%S",     &when_norm,  true, },
         { "%m/%d %H:%M:%S (leading 0)", "%m/%d %H:%M:%S",           &when_small, true, },
         { "%#m/%#d %#H:%#M:%#S",        "%#m/%#d %#H:%#M:%#S",      &when_small, false, },
-        { "%Y (year>=10000)",           "%Y",                       &when_wide,  true, },
+        { "%Y (year>=10000)",           "%Y",                       &when_wide,  time_crt_wide_year, },
         { "120 literals",               LONG_LITERALS,              &when_norm,  true, },
     };
 
