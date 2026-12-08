@@ -5,6 +5,7 @@
 
 * fixes:
   * **include/stlsoft/time/fast_strftime.hpp** — `stlsoft::fast_strftime()` / `fast_wcsftime()` defect hardening: unsupported and unknown conversion codes (and `%#%`) restore the literal parser state so following text is emitted; `%#j` formats day-of-year values below 100 correctly (including day 10); `cchDest == 0` returns `0` without writing through `dest` (strftime-style; unlike `snprintf()`, a zero or undersized buffer does not report a required length); years ≥ 10000 use variable-width decimal; MSVC `#` (unpadded) fields size the destination by characters actually written so exact-fit buffers succeed; cautious `v >= 10` on the hashed three-digit day path;
+  * **include/stlsoft/time/fast_strftime.hpp** — `finish_one_digit` writes `T_char('0' + v)` so MSVC C4244 (`int` → `T_char`) is not treated as an error under `/WX` (char and `wchar_t` instantiations);
 * testing:
   * **test.unit.stlsoft.time.fast_strftime** — unit lock-ins for supported conversion codes and the hardening cases above (narrow + wide where applicable); **TESTING.md** regenerated;
   * **test.performance.stlsoft.time.fast_strftime** — performance comparison against `strftime()` / `wcsftime()`;

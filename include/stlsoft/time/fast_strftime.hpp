@@ -54,8 +54,8 @@
 #ifndef STLSOFT_DOCUMENTATION_SKIP_SECTION
 # define STLSOFT_VER_STLSOFT_TIME_HPP_FAST_STRFTIME_MAJOR       1
 # define STLSOFT_VER_STLSOFT_TIME_HPP_FAST_STRFTIME_MINOR       3
-# define STLSOFT_VER_STLSOFT_TIME_HPP_FAST_STRFTIME_REVISION    12
-# define STLSOFT_VER_STLSOFT_TIME_HPP_FAST_STRFTIME_EDIT        33
+# define STLSOFT_VER_STLSOFT_TIME_HPP_FAST_STRFTIME_REVISION    13
+# define STLSOFT_VER_STLSOFT_TIME_HPP_FAST_STRFTIME_EDIT        34
 #endif /* !STLSOFT_DOCUMENTATION_SKIP_SECTION */
 
 
@@ -775,7 +775,7 @@ finish_one_digit:
                     return 0;
                 }
 
-                dest[n++] = '0' + v;
+                dest[n++] = T_char('0' + v);
 
                 break;
 finish_sliced_item:
