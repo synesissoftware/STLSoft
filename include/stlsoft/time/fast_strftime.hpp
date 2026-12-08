@@ -54,8 +54,8 @@
 #ifndef STLSOFT_DOCUMENTATION_SKIP_SECTION
 # define STLSOFT_VER_STLSOFT_TIME_HPP_FAST_STRFTIME_MAJOR       1
 # define STLSOFT_VER_STLSOFT_TIME_HPP_FAST_STRFTIME_MINOR       3
-# define STLSOFT_VER_STLSOFT_TIME_HPP_FAST_STRFTIME_REVISION    9
-# define STLSOFT_VER_STLSOFT_TIME_HPP_FAST_STRFTIME_EDIT        30
+# define STLSOFT_VER_STLSOFT_TIME_HPP_FAST_STRFTIME_REVISION    10
+# define STLSOFT_VER_STLSOFT_TIME_HPP_FAST_STRFTIME_EDIT        31
 #endif /* !STLSOFT_DOCUMENTATION_SKIP_SECTION */
 
 
@@ -73,10 +73,6 @@
 #ifndef STLSOFT_INCL_STLSOFT_STRING_H_STRING_SLICE
 # include <stlsoft/string/string_slice.h>
 #endif /* !STLSOFT_INCL_STLSOFT_STRING_H_STRING_SLICE */
-
-#ifndef STLSOFT_INCL_STLSOFT_SHIMS_ACCESS_STRING_H_FWD
-# include <stlsoft/shims/access/string/fwd.h>
-#endif /* !STLSOFT_INCL_STLSOFT_SHIMS_ACCESS_STRING_H_FWD */
 
 #ifndef STLSOFT_INCL_H_TIME
 # define STLSOFT_INCL_H_TIME
@@ -625,9 +621,7 @@ fast_strftime_(
 
     size_t              n       =   0;
 
-    size_t const        cch_fmt =   stlsoft::c_str_len(fmt);
     T_char const*       b_fmt   =   fmt;
-    T_char const* const e_fmt   =   b_fmt + cch_fmt;
     bool                hashed  =   false;
 
     int                 v       =   -1;
@@ -636,7 +630,7 @@ fast_strftime_(
 
     slice_t const*      sl;
 
-    for (; b_fmt != e_fmt; ++b_fmt)
+    for (; '\0' != *b_fmt; ++b_fmt)
     {
         T_char const ch = *b_fmt;
 
