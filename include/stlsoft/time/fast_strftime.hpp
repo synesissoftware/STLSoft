@@ -54,8 +54,8 @@
 #ifndef STLSOFT_DOCUMENTATION_SKIP_SECTION
 # define STLSOFT_VER_STLSOFT_TIME_HPP_FAST_STRFTIME_MAJOR       1
 # define STLSOFT_VER_STLSOFT_TIME_HPP_FAST_STRFTIME_MINOR       3
-# define STLSOFT_VER_STLSOFT_TIME_HPP_FAST_STRFTIME_REVISION    5
-# define STLSOFT_VER_STLSOFT_TIME_HPP_FAST_STRFTIME_EDIT        24
+# define STLSOFT_VER_STLSOFT_TIME_HPP_FAST_STRFTIME_REVISION    6
+# define STLSOFT_VER_STLSOFT_TIME_HPP_FAST_STRFTIME_EDIT        25
 #endif /* !STLSOFT_DOCUMENTATION_SKIP_SECTION */
 
 
@@ -362,6 +362,48 @@ struct fast_strftime_traits_<wchar_t>
     }
 };
 
+/** Appends the decimal digits of non-negative \c v to \c dest at \c n.
+ *
+ * \return \c true on success; \c false if there is not room for the
+ *   digits plus a terminating nul (matching the strftime()-style fit
+ *   rule used elsewhere in this translation unit).
+ */
+template <ss_typename_param_k T_char>
+inline
+bool
+try_append_decimal_(
+    T_char          dest[]
+,   size_t const    cchDest
+,   size_t&         n
+,   int             v
+)
+{
+    STLSOFT_ASSERT(v >= 0);
+
+    T_char  digits[3 * sizeof(int) + 1];
+    size_t  nd = 0;
+    int     t  = v;
+
+    do
+    {
+        digits[nd++] = static_cast<T_char>('0' + (t % 10));
+
+        t /= 10;
+    } while (0 != t);
+
+    if ((cchDest - n) < (nd + 1))
+    {
+        return false;
+    }
+
+    while (0 != nd)
+    {
+        dest[n++] = digits[--nd];
+    }
+
+    return true;
+}
+
 
 /** Formats a time into \c dest according to \c fmt.
  *
@@ -384,7 +426,7 @@ struct fast_strftime_traits_<wchar_t>
  * \pre NULL != fmt
  * \pre NULL != tm
  */
-template <
+template<
     ss_typename_param_k T_char
 ,   ss_typename_param_k T_info
 >
@@ -789,26 +831,33 @@ finish_sliced_item:
 
                     v = 1900 + tm->tm_year;
 
-                    if ((cchDest - n) < 5)
+                    if (v < 10000)
                     {
-                        return 0;
-                    }
-                    else
-                    {
-                        int const       ix0 = v % 100;
-                        int const       ix1 = v / 100;
-                        T_char const*   tu0 = tens_and_units[ix0];
-                        T_char const*   tu1 = tens_and_units[ix1];
-
-                        if (!(n + 4 < cchDest))
+                        if ((cchDest - n) < 5)
                         {
                             return 0;
                         }
+                        else
+                        {
+                            int const       ix0 = v % 100;
+                            int const       ix1 = v / 100;
+                            T_char const*   tu0 = tens_and_units[ix0];
+                            T_char const*   tu1 = tens_and_units[ix1];
 
-                        dest[n++] = tu1[0];
-                        dest[n++] = tu1[1];
-                        dest[n++] = tu0[0];
-                        dest[n++] = tu0[1];
+                            if (!(n + 4 < cchDest))
+                            {
+                                return 0;
+                            }
+
+                            dest[n++] = tu1[0];
+                            dest[n++] = tu1[1];
+                            dest[n++] = tu0[0];
+                            dest[n++] = tu0[1];
+                        }
+                    }
+                    else if (!try_append_decimal_(dest, cchDest, n, v))
+                    {
+                        return 0;
                     }
 
                     state = state_literal;
@@ -822,11 +871,22 @@ finish_sliced_item:
 
                 // The extensions
 
-                case 'C': // century (zero-padded)
+                case 'C': // century (zero-padded when < 100)
 
                     v = (1900 + tm->tm_year) / 100;
 
-                    goto finish_two_digit;
+                    if (v < 100)
+                    {
+                        goto finish_two_digit;
+                    }
+                    else if (!try_append_decimal_(dest, cchDest, n, v))
+                    {
+                        return 0;
+                    }
+
+                    state = state_literal;
+
+                    break;
                 case 'c': // locale-specific date and time
 
                     state = state_literal;
@@ -891,48 +951,60 @@ finish_sliced_item:
                     break;
                 case 'F': // %Y-%m-%d
 
-                    if ((cchDest - n) < 11)
+                    v = 1900 + tm->tm_year;
+
+                    if (v < 10000)
+                    {
+                        if ((cchDest - n) < 11)
+                        {
+                            return 0;
+                        }
+                        else
+                        {
+                            int const       ix0 = v % 100;
+                            int const       ix1 = v / 100;
+                            T_char const*   tu0 = tens_and_units[ix0];
+                            T_char const*   tu1 = tens_and_units[ix1];
+
+                            dest[n++] = tu1[0];
+                            dest[n++] = tu1[1];
+                            dest[n++] = tu0[0];
+                            dest[n++] = tu0[1];
+                        }
+                    }
+                    else if (!try_append_decimal_(dest, cchDest, n, v))
                     {
                         return 0;
                     }
-                    else
+                    else if ((cchDest - n) < 7)
                     {
-                        v = 1900 + tm->tm_year;
-
-                        int const       ix0 = v % 100;
-                        int const       ix1 = v / 100;
-                        T_char const*   tu0 = tens_and_units[ix0];
-                        T_char const*   tu1 = tens_and_units[ix1];
-
-                        dest[n++] = tu1[0];
-                        dest[n++] = tu1[1];
-                        dest[n++] = tu0[0];
-                        dest[n++] = tu0[1];
-
-                        dest[n++] = '-';
-
-                        s = tens_and_units[tm->tm_mon + 1];
-
-                        if (!hashed || '0' != s[0])
-                        {
-                            dest[n++] = s[0];
-                        }
-
-                        dest[n++] = s[1];
-
-                        dest[n++] = '-';
-
-                        s = tens_and_units[tm->tm_mday];
-
-                        if (!hashed || '0' != s[0])
-                        {
-                            dest[n++] = s[0];
-                        }
-
-                        dest[n++] = s[1];
-
-                        state = state_literal;
+                        // "-mm-dd" (6) + terminating nul
+                        return 0;
                     }
+
+                    dest[n++] = '-';
+
+                    s = tens_and_units[tm->tm_mon + 1];
+
+                    if (!hashed || '0' != s[0])
+                    {
+                        dest[n++] = s[0];
+                    }
+
+                    dest[n++] = s[1];
+
+                    dest[n++] = '-';
+
+                    s = tens_and_units[tm->tm_mday];
+
+                    if (!hashed || '0' != s[0])
+                    {
+                        dest[n++] = s[0];
+                    }
+
+                    dest[n++] = s[1];
+
+                    state = state_literal;
 
                     break;
                 case 'G': // week-based year
@@ -1147,7 +1219,8 @@ finish_sliced_item:
  * \li \c A - weekday name (full)
  * \li \c b - month name (abbreviated) - same as \c h
  * \li \c B - month name (full)
- * \li \c C - century as (two-digit) decimal number [00-99]
+ * \li \c C - century as decimal number (two digits [00-99] when &lt;
+ *     100; more digits when the calendar year is &ge; 10000)
  * \li \c d - day of month as decimal number [01-31]
  * \li \c h - month name (abbreviated) - same as \c b
  * \li \c H - hour as 24-hour as decimal number [00-23]
@@ -1160,13 +1233,14 @@ finish_sliced_item:
  * \li \c w - weekday, with Sunday as 0, as decimal number [0-6]
  * \li \c W - week of year, with Monday as first day, as decimal number [0-53]
  * \li \c y - year without century, as decimal number [0-99]
- * \li \c Y - year with century, as decimal number
+ * \li \c Y - year with century, as decimal number (four digits for
+ *     years &lt; 10000; more digits thereafter)
  *
  * \note The following formatting codes (supported by VC++ 10) are
  *   supported:
  * \li \c D - equivalent to "%m/%d/%y"
  * \li \c e - day of month as space-padded decimal number [ 1-31]
- * \li \c F - equivalent to "%Y-%m-%d"
+ * \li \c F - equivalent to "%Y-%m-%d" (year width as for \c Y)
  * \li \c n - a newline
  * \li \c R - equivalent to "%H:%M"
  * \li \c t - a TAB
