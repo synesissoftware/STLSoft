@@ -54,8 +54,8 @@
 #ifndef STLSOFT_DOCUMENTATION_SKIP_SECTION
 # define STLSOFT_VER_STLSOFT_TIME_HPP_FAST_STRFTIME_MAJOR       1
 # define STLSOFT_VER_STLSOFT_TIME_HPP_FAST_STRFTIME_MINOR       3
-# define STLSOFT_VER_STLSOFT_TIME_HPP_FAST_STRFTIME_REVISION    7
-# define STLSOFT_VER_STLSOFT_TIME_HPP_FAST_STRFTIME_EDIT        26
+# define STLSOFT_VER_STLSOFT_TIME_HPP_FAST_STRFTIME_REVISION    8
+# define STLSOFT_VER_STLSOFT_TIME_HPP_FAST_STRFTIME_EDIT        29
 #endif /* !STLSOFT_DOCUMENTATION_SKIP_SECTION */
 
 
@@ -362,6 +362,123 @@ struct fast_strftime_traits_<wchar_t>
     }
 };
 
+/** Appends one character if there is room for it plus a terminating nul.
+ *   Character argument types are independent of \c T_char so narrow
+ *   literals work when \c T_char is <code>wchar_t</code>.
+ */
+template <
+    ss_typename_param_k T_char
+,   ss_typename_param_k T_ch0
+>
+inline
+bool
+try_append_chars_(
+    T_char          dest[]
+,   size_t const    cchDest
+,   size_t&         n
+,   T_ch0 const     c0
+)
+{
+    if ((cchDest - n) < 2)
+    {
+        return false;
+    }
+
+    dest[n++] = static_cast<T_char>(c0);
+
+    return true;
+}
+
+/** Appends two characters with a single fit check (chars + nul). */
+template <
+    ss_typename_param_k T_char
+,   ss_typename_param_k T_ch0
+,   ss_typename_param_k T_ch1
+>
+inline
+bool
+try_append_chars_(
+    T_char          dest[]
+,   size_t const    cchDest
+,   size_t&         n
+,   T_ch0 const     c0
+,   T_ch1 const     c1
+)
+{
+    if ((cchDest - n) < 3)
+    {
+        return false;
+    }
+
+    dest[n++] = static_cast<T_char>(c0);
+    dest[n++] = static_cast<T_char>(c1);
+
+    return true;
+}
+
+/** Appends three characters with a single fit check (chars + nul). */
+template <
+    ss_typename_param_k T_char
+,   ss_typename_param_k T_ch0
+,   ss_typename_param_k T_ch1
+,   ss_typename_param_k T_ch2
+>
+inline
+bool
+try_append_chars_(
+    T_char          dest[]
+,   size_t const    cchDest
+,   size_t&         n
+,   T_ch0 const     c0
+,   T_ch1 const     c1
+,   T_ch2 const     c2
+)
+{
+    if ((cchDest - n) < 4)
+    {
+        return false;
+    }
+
+    dest[n++] = static_cast<T_char>(c0);
+    dest[n++] = static_cast<T_char>(c1);
+    dest[n++] = static_cast<T_char>(c2);
+
+    return true;
+}
+
+/** Appends four characters with a single fit check (chars + nul). */
+template <
+    ss_typename_param_k T_char
+,   ss_typename_param_k T_ch0
+,   ss_typename_param_k T_ch1
+,   ss_typename_param_k T_ch2
+,   ss_typename_param_k T_ch3
+>
+inline
+bool
+try_append_chars_(
+    T_char          dest[]
+,   size_t const    cchDest
+,   size_t&         n
+,   T_ch0 const     c0
+,   T_ch1 const     c1
+,   T_ch2 const     c2
+,   T_ch3 const     c3
+)
+{
+    if ((cchDest - n) < 5)
+    {
+        return false;
+    }
+
+    dest[n++] = static_cast<T_char>(c0);
+    dest[n++] = static_cast<T_char>(c1);
+    dest[n++] = static_cast<T_char>(c2);
+    dest[n++] = static_cast<T_char>(c3);
+
+    return true;
+}
+
 /** Appends the decimal digits of non-negative \c v to \c dest at \c n.
  *
  * \return \c true on success; \c false if there is not room for the
@@ -603,31 +720,23 @@ week_number_U:
 
 finish_two_digit:
 
-                    if ((cchDest - n) < 3)
-                    {
-                        return 0;
-                    }
-
+                    // When hashed, a leading '0' is omitted — size for the
+                    // characters actually emitted (one check per batch).
                     STLSOFT_ASSERT(v >= 0 && v < 100);
 
                     s = tens_and_units[v];
 
                     if (!hashed || '0' != s[0])
                     {
-                        if (!(n + 1 < cchDest))
+                        if (!try_append_chars_(dest, cchDest, n, s[0], s[1]))
                         {
                             return 0;
                         }
-
-                        dest[n++] = s[0];
                     }
-
-                    if (!(n + 1 < cchDest))
+                    else if (!try_append_chars_(dest, cchDest, n, s[1]))
                     {
                         return 0;
                     }
-
-                    dest[n++] = s[1];
 
                     state = state_literal;
 
@@ -636,11 +745,6 @@ finish_three_digit:
 
                     STLSOFT_ASSERT(v >= 0 && v < 1000);
 
-                    if ((cchDest - n) < 4)
-                    {
-                        return 0;
-                    }
-
                     if (v > 99)
                     {
                         int const       ix0 = v % 100;
@@ -648,14 +752,10 @@ finish_three_digit:
                         T_char const*   tu0 = tens_and_units[ix0];
                         T_char const*   tu1 = tens_and_units[ix1];
 
-                        if (!(n + 3 < cchDest))
+                        if (!try_append_chars_(dest, cchDest, n, tu1[1], tu0[0], tu0[1]))
                         {
                             return 0;
                         }
-
-                        dest[n++] = tu1[1];
-                        dest[n++] = tu0[0];
-                        dest[n++] = tu0[1];
                     }
                     else
                     {
@@ -665,31 +765,19 @@ finish_three_digit:
                         {
                             if (v > 10)
                             {
-                                if (!(n + 1 < cchDest))
+                                if (!try_append_chars_(dest, cchDest, n, tu0[0], tu0[1]))
                                 {
                                     return 0;
                                 }
-
-                                dest[n++] = tu0[0];
                             }
-
-                            if (!(n + 1 < cchDest))
+                            else if (!try_append_chars_(dest, cchDest, n, tu0[1]))
                             {
                                 return 0;
                             }
-
-                            dest[n++] = tu0[1];
                         }
-                        else
+                        else if (!try_append_chars_(dest, cchDest, n, '0', tu0[0], tu0[1]))
                         {
-                            if (!(n + 3 < cchDest))
-                            {
-                                return 0;
-                            }
-
-                            dest[n++] = '0';
-                            dest[n++] = tu0[0];
-                            dest[n++] = tu0[1];
+                            return 0;
                         }
                     }
 
@@ -925,26 +1013,26 @@ finish_sliced_item:
                     break;
                 case 'e': // space-leading-padded day-of-month
 
-                    if ((cchDest - n) < 3)
-                    {
-                        return 0;
-                    }
-
                     s = tens_and_units[tm->tm_mday];
 
                     if ('0' == s[0])
                     {
                         if (!hashed)
                         {
-                            dest[n++] = ' ';
+                            if (!try_append_chars_(dest, cchDest, n, ' ', s[1]))
+                            {
+                                return 0;
+                            }
+                        }
+                        else if (!try_append_chars_(dest, cchDest, n, s[1]))
+                        {
+                            return 0;
                         }
                     }
-                    else
+                    else if (!try_append_chars_(dest, cchDest, n, s[0], s[1]))
                     {
-                        dest[n++] = s[0];
+                        return 0;
                     }
-
-                    dest[n++] = s[1];
 
                     state = state_literal;
 
@@ -955,54 +1043,58 @@ finish_sliced_item:
 
                     if (v < 10000)
                     {
-                        if ((cchDest - n) < 11)
+                        int const       ix0 = v % 100;
+                        int const       ix1 = v / 100;
+                        T_char const*   tu0 = tens_and_units[ix0];
+                        T_char const*   tu1 = tens_and_units[ix1];
+
+                        if (!try_append_chars_(dest, cchDest, n, tu1[0], tu1[1], tu0[0], tu0[1]))
                         {
                             return 0;
-                        }
-                        else
-                        {
-                            int const       ix0 = v % 100;
-                            int const       ix1 = v / 100;
-                            T_char const*   tu0 = tens_and_units[ix0];
-                            T_char const*   tu1 = tens_and_units[ix1];
-
-                            dest[n++] = tu1[0];
-                            dest[n++] = tu1[1];
-                            dest[n++] = tu0[0];
-                            dest[n++] = tu0[1];
                         }
                     }
                     else if (!try_append_decimal_(dest, cchDest, n, v))
                     {
                         return 0;
                     }
-                    else if ((cchDest - n) < 7)
+
+                    if (!try_append_chars_(dest, cchDest, n, '-'))
                     {
-                        // "-mm-dd" (6) + terminating nul
                         return 0;
                     }
-
-                    dest[n++] = '-';
 
                     s = tens_and_units[tm->tm_mon + 1];
 
                     if (!hashed || '0' != s[0])
                     {
-                        dest[n++] = s[0];
+                        if (!try_append_chars_(dest, cchDest, n, s[0], s[1]))
+                        {
+                            return 0;
+                        }
+                    }
+                    else if (!try_append_chars_(dest, cchDest, n, s[1]))
+                    {
+                        return 0;
                     }
 
-                    dest[n++] = s[1];
-
-                    dest[n++] = '-';
+                    if (!try_append_chars_(dest, cchDest, n, '-'))
+                    {
+                        return 0;
+                    }
 
                     s = tens_and_units[tm->tm_mday];
 
                     if (!hashed || '0' != s[0])
                     {
-                        dest[n++] = s[0];
+                        if (!try_append_chars_(dest, cchDest, n, s[0], s[1]))
+                        {
+                            return 0;
+                        }
                     }
-
-                    dest[n++] = s[1];
+                    else if (!try_append_chars_(dest, cchDest, n, s[1]))
+                    {
+                        return 0;
+                    }
 
                     state = state_literal;
 
@@ -1036,34 +1128,35 @@ finish_sliced_item:
                     break;
                 case 'R': // %H:%M
 
-                    if ((cchDest - n) < 6)
+                    s = tens_and_units[tm->tm_hour];
+
+                    if (!hashed || '0' != s[0])
+                    {
+                        if (!try_append_chars_(dest, cchDest, n, s[0], s[1], ':'))
+                        {
+                            return 0;
+                        }
+                    }
+                    else if (!try_append_chars_(dest, cchDest, n, s[1], ':'))
                     {
                         return 0;
                     }
-                    else
+
+                    s = tens_and_units[tm->tm_min];
+
+                    if (!hashed || '0' != s[0])
                     {
-                        s = tens_and_units[tm->tm_hour];
-
-                        if (!hashed || '0' != s[0])
+                        if (!try_append_chars_(dest, cchDest, n, s[0], s[1]))
                         {
-                            dest[n++] = s[0];
+                            return 0;
                         }
-
-                        dest[n++] = s[1];
-
-                        dest[n++] = ':';
-
-                        s = tens_and_units[tm->tm_min];
-
-                        if (!hashed || '0' != s[0])
-                        {
-                            dest[n++] = s[0];
-                        }
-
-                        dest[n++] = s[1];
-
-                        state = state_literal;
                     }
+                    else if (!try_append_chars_(dest, cchDest, n, s[1]))
+                    {
+                        return 0;
+                    }
+
+                    state = state_literal;
 
                     break;
                 case 'r': // locale's 12-hr clock time
@@ -1073,45 +1166,49 @@ finish_sliced_item:
                     break;
                 case 'T': // %H:%M:%S
 
-                    if ((cchDest - n) < 9)
+                    s = tens_and_units[tm->tm_hour];
+
+                    if (!hashed || '0' != s[0])
+                    {
+                        if (!try_append_chars_(dest, cchDest, n, s[0], s[1], ':'))
+                        {
+                            return 0;
+                        }
+                    }
+                    else if (!try_append_chars_(dest, cchDest, n, s[1], ':'))
                     {
                         return 0;
                     }
-                    else
+
+                    s = tens_and_units[tm->tm_min];
+
+                    if (!hashed || '0' != s[0])
                     {
-                        s = tens_and_units[tm->tm_hour];
-
-                        if (!hashed || '0' != s[0])
+                        if (!try_append_chars_(dest, cchDest, n, s[0], s[1], ':'))
                         {
-                            dest[n++] = s[0];
+                            return 0;
                         }
-
-                        dest[n++] = s[1];
-
-                        dest[n++] = ':';
-
-                        s = tens_and_units[tm->tm_min];
-
-                        if (!hashed || '0' != s[0])
-                        {
-                            dest[n++] = s[0];
-                        }
-
-                        dest[n++] = s[1];
-
-                        dest[n++] = ':';
-
-                        s = tens_and_units[tm->tm_sec];
-
-                        if (!hashed || '0' != s[0])
-                        {
-                            dest[n++] = s[0];
-                        }
-
-                        dest[n++] = s[1];
-
-                        state = state_literal;
                     }
+                    else if (!try_append_chars_(dest, cchDest, n, s[1], ':'))
+                    {
+                        return 0;
+                    }
+
+                    s = tens_and_units[tm->tm_sec];
+
+                    if (!hashed || '0' != s[0])
+                    {
+                        if (!try_append_chars_(dest, cchDest, n, s[0], s[1]))
+                        {
+                            return 0;
+                        }
+                    }
+                    else if (!try_append_chars_(dest, cchDest, n, s[1]))
+                    {
+                        return 0;
+                    }
+
+                    state = state_literal;
 
                     break;
                 case 't': // a '\t'

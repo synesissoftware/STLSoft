@@ -937,10 +937,10 @@ static void TEST_fast_strftime_WITH_HASH_MODIFIER_ON_COMPOSITE_SPECIFIERS()
     EXPECT_STRFTIME_("2005-3-7",   "%#F", make_tm(2005,  3,  7,  1,  2,  3, 1,  65));
     EXPECT_STRFTIME_("2026-11-19", "%#F", make_tm(2026, 11, 19, 13, 45,  7, 4, 322));
     EXPECT_STRFTIME_("2024-12-31", "%#F", make_tm(2024, 12, 31, 12,  0,  0, 2, 365));
-    EXPECT_STRFTIME_("0:0:0",    "%#T", make_tm(1970,  1,  1,  0,  0,  0, 4,   0));
-    EXPECT_STRFTIME_("1:2:3",    "%#T", make_tm(2005,  3,  7,  1,  2,  3, 1,  65));
-    EXPECT_STRFTIME_("13:45:7",  "%#T", make_tm(2026, 11, 19, 13, 45,  7, 4, 322));
-    EXPECT_STRFTIME_("23:59:59", "%#T", make_tm(2000,  2, 29, 23, 59, 59, 2,  59));
+    EXPECT_STRFTIME_("0:0:0",      "%#T", make_tm(1970,  1,  1,  0,  0,  0, 4,   0));
+    EXPECT_STRFTIME_("1:2:3",      "%#T", make_tm(2005,  3,  7,  1,  2,  3, 1,  65));
+    EXPECT_STRFTIME_("13:45:7",    "%#T", make_tm(2026, 11, 19, 13, 45,  7, 4, 322));
+    EXPECT_STRFTIME_("23:59:59",   "%#T", make_tm(2000,  2, 29, 23, 59, 59, 2,  59));
 }
 
 static void TEST_fast_strftime_WITH_HASH_MODIFIER_ON_UNAFFECTED_SPECIFIERS()
