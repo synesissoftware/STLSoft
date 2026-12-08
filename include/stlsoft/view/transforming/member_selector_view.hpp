@@ -4,7 +4,7 @@
  * Purpose: Contains the member_selector_view class template.
  *
  * Created: 9th May 2025
- * Updated: 9th November 2026
+ * Updated: 9th December 2026
  *
  * Home:    http://stlsoft.org/
  *
@@ -52,9 +52,9 @@
 
 #ifndef STLSOFT_DOCUMENTATION_SKIP_SECTION
 # define STLSOFT_VER_STLSOFT_VIEW_TRANSFORMING_HPP_MEMBER_SELECTOR_VIEW_MAJOR       0
-# define STLSOFT_VER_STLSOFT_VIEW_TRANSFORMING_HPP_MEMBER_SELECTOR_VIEW_MINOR       0
+# define STLSOFT_VER_STLSOFT_VIEW_TRANSFORMING_HPP_MEMBER_SELECTOR_VIEW_MINOR       1
 # define STLSOFT_VER_STLSOFT_VIEW_TRANSFORMING_HPP_MEMBER_SELECTOR_VIEW_REVISION    1
-# define STLSOFT_VER_STLSOFT_VIEW_TRANSFORMING_HPP_MEMBER_SELECTOR_VIEW_EDIT        2
+# define STLSOFT_VER_STLSOFT_VIEW_TRANSFORMING_HPP_MEMBER_SELECTOR_VIEW_EDIT        3
 #endif /* !STLSOFT_DOCUMENTATION_SKIP_SECTION */
 
 
@@ -145,6 +145,16 @@ public: // iteration
     const_iterator_type end() const
     {
         return const_iterator_type(m_to, m_member);
+    }
+
+    const_iterator_type cbegin() const
+    {
+        return begin();
+    }
+
+    const_iterator_type cend() const
+    {
+        return end();
     }
 
 private: // fields

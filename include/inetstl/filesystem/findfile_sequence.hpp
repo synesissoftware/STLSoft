@@ -5,7 +5,7 @@
  *          and Unicode specialisations thereof.
  *
  * Created: 30th April 1999
- * Updated: 7th December 2026
+ * Updated: 9th December 2026
  *
  * Home:    http://stlsoft.org/
  *
@@ -54,9 +54,9 @@
 
 #ifndef STLSOFT_DOCUMENTATION_SKIP_SECTION
 # define INETSTL_VER_INETSTL_FILESYSTEM_HPP_FINDFILE_SEQUENCE_MAJOR     3
-# define INETSTL_VER_INETSTL_FILESYSTEM_HPP_FINDFILE_SEQUENCE_MINOR     1
+# define INETSTL_VER_INETSTL_FILESYSTEM_HPP_FINDFILE_SEQUENCE_MINOR     2
 # define INETSTL_VER_INETSTL_FILESYSTEM_HPP_FINDFILE_SEQUENCE_REVISION  1
-# define INETSTL_VER_INETSTL_FILESYSTEM_HPP_FINDFILE_SEQUENCE_EDIT      177
+# define INETSTL_VER_INETSTL_FILESYSTEM_HPP_FINDFILE_SEQUENCE_EDIT      179
 #endif /* !STLSOFT_DOCUMENTATION_SKIP_SECTION */
 
 
@@ -269,6 +269,12 @@ public:
     ///
     /// \return An iterator representing the end of the sequence
     const_iterator      end() const;
+
+    /// Non-mutating iterator at the start of the sequence
+    const_iterator      cbegin() const;
+
+    /// Non-mutating iterator at the end of the sequence
+    const_iterator      cend() const;
 /// @}
 
 /// \name Attributes
@@ -1023,6 +1029,30 @@ inline ss_typename_type_ret_k basic_findfile_sequence<C, T, X>::const_iterator b
     INETSTL_ASSERT(is_valid());
 
     return const_input_iterator(*this);
+}
+
+template<
+    ss_typename_param_k C
+,   ss_typename_param_k T
+,   ss_typename_param_k X
+>
+inline
+ss_typename_type_ret_k basic_findfile_sequence<C, T, X>::const_iterator
+basic_findfile_sequence<C, T, X>::cbegin() const
+{
+    return begin();
+}
+
+template<
+    ss_typename_param_k C
+,   ss_typename_param_k T
+,   ss_typename_param_k X
+>
+inline
+ss_typename_type_ret_k basic_findfile_sequence<C, T, X>::const_iterator
+basic_findfile_sequence<C, T, X>::cend() const
+{
+    return end();
 }
 
 // Attributes

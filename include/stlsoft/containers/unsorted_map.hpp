@@ -4,7 +4,7 @@
  * Purpose: An associative container that maintains the order of element insertion.
  *
  * Created: 12th February 2006
- * Updated: 11th November 2026
+ * Updated: 9th December 2026
  *
  * Home:    http://stlsoft.org/
  *
@@ -53,9 +53,9 @@
 
 #ifndef STLSOFT_DOCUMENTATION_SKIP_SECTION
 # define STLSOFT_VER_STLSOFT_CONTAINERS_HPP_UNSORTED_MAP_MAJOR      1
-# define STLSOFT_VER_STLSOFT_CONTAINERS_HPP_UNSORTED_MAP_MINOR      3
-# define STLSOFT_VER_STLSOFT_CONTAINERS_HPP_UNSORTED_MAP_REVISION   8
-# define STLSOFT_VER_STLSOFT_CONTAINERS_HPP_UNSORTED_MAP_EDIT       39
+# define STLSOFT_VER_STLSOFT_CONTAINERS_HPP_UNSORTED_MAP_MINOR      4
+# define STLSOFT_VER_STLSOFT_CONTAINERS_HPP_UNSORTED_MAP_REVISION   1
+# define STLSOFT_VER_STLSOFT_CONTAINERS_HPP_UNSORTED_MAP_EDIT       40
 #endif /* !STLSOFT_DOCUMENTATION_SKIP_SECTION */
 
 
@@ -265,6 +265,16 @@ public:
     {
         return sap_cast<value_type const*>(&*m_elements.end());
     }
+
+    const_iterator  cbegin() const
+    {
+        return begin();
+    }
+
+    const_iterator  cend() const
+    {
+        return end();
+    }
 #if defined(STLSOFT_LF_BIDIRECTIONAL_ITERATOR_SUPPORT)
     reverse_iterator    rbegin()
     {
@@ -281,6 +291,16 @@ public:
     const_reverse_iterator  rend() const
     {
         return const_reverse_iterator(begin());
+    }
+
+    const_reverse_iterator  crbegin() const
+    {
+        return rbegin();
+    }
+
+    const_reverse_iterator  crend() const
+    {
+        return rend();
     }
 #endif /* STLSOFT_LF_BIDIRECTIONAL_ITERATOR_SUPPORT */
 

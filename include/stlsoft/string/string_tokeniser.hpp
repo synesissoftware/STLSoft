@@ -4,7 +4,7 @@
  * Purpose: String token parsing class.
  *
  * Created: 6th January 2001
- * Updated: 12th November 2026
+ * Updated: 9th December 2026
  *
  * Home:    http://stlsoft.org/
  *
@@ -53,9 +53,9 @@
 
 #ifndef STLSOFT_DOCUMENTATION_SKIP_SECTION
 # define STLSOFT_VER_STLSOFT_STRING_HPP_STRING_TOKENISER_MAJOR      5
-# define STLSOFT_VER_STLSOFT_STRING_HPP_STRING_TOKENISER_MINOR      1
-# define STLSOFT_VER_STLSOFT_STRING_HPP_STRING_TOKENISER_REVISION   18
-# define STLSOFT_VER_STLSOFT_STRING_HPP_STRING_TOKENISER_EDIT       248
+# define STLSOFT_VER_STLSOFT_STRING_HPP_STRING_TOKENISER_MINOR      2
+# define STLSOFT_VER_STLSOFT_STRING_HPP_STRING_TOKENISER_REVISION   1
+# define STLSOFT_VER_STLSOFT_STRING_HPP_STRING_TOKENISER_EDIT       249
 #endif /* !STLSOFT_DOCUMENTATION_SKIP_SECTION */
 
 
@@ -1045,6 +1045,16 @@ public:
         STLSOFT_ASSERT(is_valid());
 
         return const_iterator(traits_type::end(m_str), traits_type::end(m_str), m_delimiter);
+    }
+
+    const_iterator cbegin() const
+    {
+        return begin();
+    }
+
+    const_iterator cend() const
+    {
+        return end();
     }
 /// @}
 

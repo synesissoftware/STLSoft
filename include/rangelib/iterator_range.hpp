@@ -4,7 +4,7 @@
  * Purpose: Iterator range adaptor.
  *
  * Created: 4th November 2003
- * Updated: 12th November 2026
+ * Updated: 9th December 2026
  *
  * Home:    http://stlsoft.org/
  *
@@ -48,9 +48,9 @@
 
 #ifndef STLSOFT_DOCUMENTATION_SKIP_SECTION
 # define RANGELIB_VER_RANGELIB_HPP_ITERATOR_RANGE_MAJOR     2
-# define RANGELIB_VER_RANGELIB_HPP_ITERATOR_RANGE_MINOR     6
-# define RANGELIB_VER_RANGELIB_HPP_ITERATOR_RANGE_REVISION  10
-# define RANGELIB_VER_RANGELIB_HPP_ITERATOR_RANGE_EDIT      61
+# define RANGELIB_VER_RANGELIB_HPP_ITERATOR_RANGE_MINOR     7
+# define RANGELIB_VER_RANGELIB_HPP_ITERATOR_RANGE_REVISION  1
+# define RANGELIB_VER_RANGELIB_HPP_ITERATOR_RANGE_EDIT      62
 #endif /* !STLSOFT_DOCUMENTATION_SKIP_SECTION */
 
 
@@ -433,6 +433,16 @@ public:
     const_iterator end() const
     {
         return m_last;
+    }
+
+    const_iterator cbegin() const
+    {
+        return begin();
+    }
+
+    const_iterator cend() const
+    {
+        return end();
     }
 /// @}
 

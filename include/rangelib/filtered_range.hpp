@@ -4,7 +4,7 @@
  * Purpose: Range filter adaptor.
  *
  * Created: 9th July 2004
- * Updated: 12th November 2026
+ * Updated: 9th December 2026
  *
  * Home:    http://stlsoft.org/
  *
@@ -48,9 +48,9 @@
 
 #ifndef STLSOFT_DOCUMENTATION_SKIP_SECTION
 # define RANGELIB_VER_RANGELIB_HPP_FILTERED_RANGE_MAJOR     2
-# define RANGELIB_VER_RANGELIB_HPP_FILTERED_RANGE_MINOR     5
-# define RANGELIB_VER_RANGELIB_HPP_FILTERED_RANGE_REVISION  7
-# define RANGELIB_VER_RANGELIB_HPP_FILTERED_RANGE_EDIT      49
+# define RANGELIB_VER_RANGELIB_HPP_FILTERED_RANGE_MINOR     6
+# define RANGELIB_VER_RANGELIB_HPP_FILTERED_RANGE_REVISION  1
+# define RANGELIB_VER_RANGELIB_HPP_FILTERED_RANGE_EDIT      50
 #endif /* !STLSOFT_DOCUMENTATION_SKIP_SECTION */
 
 
@@ -287,6 +287,16 @@ public:
     const_iterator end() const
     {
         return const_iterator(m_range.end(), m_range.end(), m_predicate);
+    }
+
+    const_iterator cbegin() const
+    {
+        return begin();
+    }
+
+    const_iterator cend() const
+    {
+        return end();
     }
 /// @}
 

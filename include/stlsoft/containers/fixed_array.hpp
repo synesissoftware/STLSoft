@@ -5,7 +5,7 @@
  *          fixed_array_4d template classes.
  *
  * Created: 4th August 1998
- * Updated: 7th December 2026
+ * Updated: 9th December 2026
  *
  * Thanks:  Neal Becker for suggesting the uninitialised mode, requesting
  *          the function call operator, and for requesting the
@@ -62,9 +62,9 @@
 
 #ifndef STLSOFT_DOCUMENTATION_SKIP_SECTION
 # define STLSOFT_VER_STLSOFT_CONTAINERS_HPP_FIXED_ARRAY_MAJOR       4
-# define STLSOFT_VER_STLSOFT_CONTAINERS_HPP_FIXED_ARRAY_MINOR       10
-# define STLSOFT_VER_STLSOFT_CONTAINERS_HPP_FIXED_ARRAY_REVISION    1
-# define STLSOFT_VER_STLSOFT_CONTAINERS_HPP_FIXED_ARRAY_EDIT        215
+# define STLSOFT_VER_STLSOFT_CONTAINERS_HPP_FIXED_ARRAY_MINOR       11
+# define STLSOFT_VER_STLSOFT_CONTAINERS_HPP_FIXED_ARRAY_REVISION    2
+# define STLSOFT_VER_STLSOFT_CONTAINERS_HPP_FIXED_ARRAY_EDIT        218
 #endif /* !STLSOFT_DOCUMENTATION_SKIP_SECTION */
 
 
@@ -301,11 +301,19 @@ public:
     const_iterator          begin() const;
     const_iterator          end() const;
 
+    const_iterator          cbegin() const;
+
+    const_iterator          cend() const;
+
 #if defined(STLSOFT_LF_BIDIRECTIONAL_ITERATOR_SUPPORT)
     reverse_iterator        rbegin();
     reverse_iterator        rend();
     const_reverse_iterator  rbegin() const;
     const_reverse_iterator  rend() const;
+
+    const_reverse_iterator  crbegin() const;
+
+    const_reverse_iterator  crend() const;
 #endif /* STLSOFT_LF_BIDIRECTIONAL_ITERATOR_SUPPORT */
 
 // Access
@@ -463,11 +471,19 @@ public:
     const_iterator          begin() const;
     const_iterator          end() const;
 
+    const_iterator          cbegin() const;
+
+    const_iterator          cend() const;
+
 #if defined(STLSOFT_LF_BIDIRECTIONAL_ITERATOR_SUPPORT)
     reverse_iterator        rbegin();
     reverse_iterator        rend();
     const_reverse_iterator  rbegin() const;
     const_reverse_iterator  rend() const;
+
+    const_reverse_iterator  crbegin() const;
+
+    const_reverse_iterator  crend() const;
 #endif /* STLSOFT_LF_BIDIRECTIONAL_ITERATOR_SUPPORT */
 
 // Access
@@ -628,11 +644,19 @@ public:
     const_iterator          begin() const;
     const_iterator          end() const;
 
+    const_iterator          cbegin() const;
+
+    const_iterator          cend() const;
+
 #if defined(STLSOFT_LF_BIDIRECTIONAL_ITERATOR_SUPPORT)
     reverse_iterator        rbegin();
     reverse_iterator        rend();
     const_reverse_iterator  rbegin() const;
     const_reverse_iterator  rend() const;
+
+    const_reverse_iterator  crbegin() const;
+
+    const_reverse_iterator  crend() const;
 #endif /* STLSOFT_LF_BIDIRECTIONAL_ITERATOR_SUPPORT */
 
 // Access
@@ -794,11 +818,19 @@ public:
     const_iterator          begin() const;
     const_iterator          end() const;
 
+    const_iterator          cbegin() const;
+
+    const_iterator          cend() const;
+
 #if defined(STLSOFT_LF_BIDIRECTIONAL_ITERATOR_SUPPORT)
     reverse_iterator        rbegin();
     reverse_iterator        rend();
     const_reverse_iterator  rbegin() const;
     const_reverse_iterator  rend() const;
+
+    const_reverse_iterator  crbegin() const;
+
+    const_reverse_iterator  crend() const;
 #endif /* STLSOFT_LF_BIDIRECTIONAL_ITERATOR_SUPPORT */
 
 // Access
@@ -1140,6 +1172,32 @@ inline ss_typename_type_ret_k fixed_array_1d<T, A, P, R>::const_iterator fixed_a
     return m_data + size();
 }
 
+template<
+    ss_typename_param_k T
+,   ss_typename_param_k A
+,   ss_typename_param_k P
+,   ss_bool_t           R
+>
+inline
+ss_typename_type_ret_k fixed_array_1d<T, A, P, R>::const_iterator
+fixed_array_1d<T, A, P, R>::cbegin() const
+{
+    return begin();
+}
+
+template<
+    ss_typename_param_k T
+,   ss_typename_param_k A
+,   ss_typename_param_k P
+,   ss_bool_t           R
+>
+inline
+ss_typename_type_ret_k fixed_array_1d<T, A, P, R>::const_iterator
+fixed_array_1d<T, A, P, R>::cend() const
+{
+    return end();
+}
+
 #if defined(STLSOFT_LF_BIDIRECTIONAL_ITERATOR_SUPPORT)
 
 template <ss_typename_param_k T, ss_typename_param_k A, ss_typename_param_k P, ss_bool_t R>
@@ -1164,6 +1222,32 @@ template <ss_typename_param_k T, ss_typename_param_k A, ss_typename_param_k P, s
 inline ss_typename_type_ret_k fixed_array_1d<T, A, P, R>::const_reverse_iterator fixed_array_1d<T, A, P, R>::rend() const
 {
     return const_reverse_iterator(begin());
+}
+
+template<
+    ss_typename_param_k T
+,   ss_typename_param_k A
+,   ss_typename_param_k P
+,   ss_bool_t           R
+>
+inline
+ss_typename_type_ret_k fixed_array_1d<T, A, P, R>::const_reverse_iterator
+fixed_array_1d<T, A, P, R>::crbegin() const
+{
+    return rbegin();
+}
+
+template<
+    ss_typename_param_k T
+,   ss_typename_param_k A
+,   ss_typename_param_k P
+,   ss_bool_t           R
+>
+inline
+ss_typename_type_ret_k fixed_array_1d<T, A, P, R>::const_reverse_iterator
+fixed_array_1d<T, A, P, R>::crend() const
+{
+    return rend();
 }
 
 #endif /* STLSOFT_LF_BIDIRECTIONAL_ITERATOR_SUPPORT */
@@ -1551,6 +1635,32 @@ inline ss_typename_type_ret_k fixed_array_2d<T, A, P, R>::const_iterator fixed_a
     return m_data + size();
 }
 
+template<
+    ss_typename_param_k T
+,   ss_typename_param_k A
+,   ss_typename_param_k P
+,   ss_bool_t           R
+>
+inline
+ss_typename_type_ret_k fixed_array_2d<T, A, P, R>::const_iterator
+fixed_array_2d<T, A, P, R>::cbegin() const
+{
+    return begin();
+}
+
+template<
+    ss_typename_param_k T
+,   ss_typename_param_k A
+,   ss_typename_param_k P
+,   ss_bool_t           R
+>
+inline
+ss_typename_type_ret_k fixed_array_2d<T, A, P, R>::const_iterator
+fixed_array_2d<T, A, P, R>::cend() const
+{
+    return end();
+}
+
 #if defined(STLSOFT_LF_BIDIRECTIONAL_ITERATOR_SUPPORT)
 
 template <ss_typename_param_k T, ss_typename_param_k A, ss_typename_param_k P, ss_bool_t R>
@@ -1575,6 +1685,32 @@ template <ss_typename_param_k T, ss_typename_param_k A, ss_typename_param_k P, s
 inline ss_typename_type_ret_k fixed_array_2d<T, A, P, R>::const_reverse_iterator fixed_array_2d<T, A, P, R>::rend() const
 {
     return const_reverse_iterator(begin());
+}
+
+template<
+    ss_typename_param_k T
+,   ss_typename_param_k A
+,   ss_typename_param_k P
+,   ss_bool_t           R
+>
+inline
+ss_typename_type_ret_k fixed_array_2d<T, A, P, R>::const_reverse_iterator
+fixed_array_2d<T, A, P, R>::crbegin() const
+{
+    return rbegin();
+}
+
+template<
+    ss_typename_param_k T
+,   ss_typename_param_k A
+,   ss_typename_param_k P
+,   ss_bool_t           R
+>
+inline
+ss_typename_type_ret_k fixed_array_2d<T, A, P, R>::const_reverse_iterator
+fixed_array_2d<T, A, P, R>::crend() const
+{
+    return rend();
 }
 
 #endif /* STLSOFT_LF_BIDIRECTIONAL_ITERATOR_SUPPORT */
@@ -1967,6 +2103,32 @@ inline ss_typename_type_ret_k fixed_array_3d<T, A, P, R>::const_iterator fixed_a
     return m_data + size();
 }
 
+template<
+    ss_typename_param_k T
+,   ss_typename_param_k A
+,   ss_typename_param_k P
+,   ss_bool_t           R
+>
+inline
+ss_typename_type_ret_k fixed_array_3d<T, A, P, R>::const_iterator
+fixed_array_3d<T, A, P, R>::cbegin() const
+{
+    return begin();
+}
+
+template<
+    ss_typename_param_k T
+,   ss_typename_param_k A
+,   ss_typename_param_k P
+,   ss_bool_t           R
+>
+inline
+ss_typename_type_ret_k fixed_array_3d<T, A, P, R>::const_iterator
+fixed_array_3d<T, A, P, R>::cend() const
+{
+    return end();
+}
+
 #if defined(STLSOFT_LF_BIDIRECTIONAL_ITERATOR_SUPPORT)
 
 template <ss_typename_param_k T, ss_typename_param_k A, ss_typename_param_k P, ss_bool_t R>
@@ -1991,6 +2153,32 @@ template <ss_typename_param_k T, ss_typename_param_k A, ss_typename_param_k P, s
 inline ss_typename_type_ret_k fixed_array_3d<T, A, P, R>::const_reverse_iterator fixed_array_3d<T, A, P, R>::rend() const
 {
     return const_reverse_iterator(begin());
+}
+
+template<
+    ss_typename_param_k T
+,   ss_typename_param_k A
+,   ss_typename_param_k P
+,   ss_bool_t           R
+>
+inline
+ss_typename_type_ret_k fixed_array_3d<T, A, P, R>::const_reverse_iterator
+fixed_array_3d<T, A, P, R>::crbegin() const
+{
+    return rbegin();
+}
+
+template<
+    ss_typename_param_k T
+,   ss_typename_param_k A
+,   ss_typename_param_k P
+,   ss_bool_t           R
+>
+inline
+ss_typename_type_ret_k fixed_array_3d<T, A, P, R>::const_reverse_iterator
+fixed_array_3d<T, A, P, R>::crend() const
+{
+    return rend();
 }
 
 #endif /* STLSOFT_LF_BIDIRECTIONAL_ITERATOR_SUPPORT */
@@ -2399,6 +2587,32 @@ inline ss_typename_type_ret_k fixed_array_4d<T, A, P, R>::const_iterator fixed_a
     return m_data + size();
 }
 
+template<
+    ss_typename_param_k T
+,   ss_typename_param_k A
+,   ss_typename_param_k P
+,   ss_bool_t           R
+>
+inline
+ss_typename_type_ret_k fixed_array_4d<T, A, P, R>::const_iterator
+fixed_array_4d<T, A, P, R>::cbegin() const
+{
+    return begin();
+}
+
+template<
+    ss_typename_param_k T
+,   ss_typename_param_k A
+,   ss_typename_param_k P
+,   ss_bool_t           R
+>
+inline
+ss_typename_type_ret_k fixed_array_4d<T, A, P, R>::const_iterator
+fixed_array_4d<T, A, P, R>::cend() const
+{
+    return end();
+}
+
 #if defined(STLSOFT_LF_BIDIRECTIONAL_ITERATOR_SUPPORT)
 
 template <ss_typename_param_k T, ss_typename_param_k A, ss_typename_param_k P, ss_bool_t R>
@@ -2423,6 +2637,32 @@ template <ss_typename_param_k T, ss_typename_param_k A, ss_typename_param_k P, s
 inline ss_typename_type_ret_k fixed_array_4d<T, A, P, R>::const_reverse_iterator fixed_array_4d<T, A, P, R>::rend() const
 {
     return const_reverse_iterator(begin());
+}
+
+template<
+    ss_typename_param_k T
+,   ss_typename_param_k A
+,   ss_typename_param_k P
+,   ss_bool_t           R
+>
+inline
+ss_typename_type_ret_k fixed_array_4d<T, A, P, R>::const_reverse_iterator
+fixed_array_4d<T, A, P, R>::crbegin() const
+{
+    return rbegin();
+}
+
+template<
+    ss_typename_param_k T
+,   ss_typename_param_k A
+,   ss_typename_param_k P
+,   ss_bool_t           R
+>
+inline
+ss_typename_type_ret_k fixed_array_4d<T, A, P, R>::const_reverse_iterator
+fixed_array_4d<T, A, P, R>::crend() const
+{
+    return rend();
 }
 
 #endif /* STLSOFT_LF_BIDIRECTIONAL_ITERATOR_SUPPORT */

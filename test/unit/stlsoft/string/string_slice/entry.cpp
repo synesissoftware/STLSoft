@@ -4,7 +4,7 @@
  * Purpose: Unit-tests for `stlsoft::basic_string_slice`.
  *
  * Created: 19th February 2010
- * Updated: 14th November 2026
+ * Updated: 9th December 2026
  *
  * ////////////////////////////////////////////////////////////////////// */
 
@@ -64,6 +64,7 @@ namespace {
     static void TEST_INSERTION_2();
     static void TEST_INSERTION_3();
     static void TEST_INSERTION_4();
+    static void TEST_CONST_ITERATORS();
 } // anonymous namespace
 
 
@@ -83,6 +84,7 @@ int main(int argc, char *argv[])
         XTESTS_RUN_CASE(TEST_TYPE_EXISTS);
         XTESTS_RUN_CASE(TEST_CONSTRUCTOR_CALLABLE);
         XTESTS_RUN_CASE(TEST_CONSTRUCTED_STATE);
+        XTESTS_RUN_CASE(TEST_CONST_ITERATORS);
         XTESTS_RUN_CASE(TEST_CONSTRUCTED_SUBSLICE_1);
         XTESTS_RUN_CASE(TEST_CONSTRUCTED_FROM_C_STRING_1);
         XTESTS_RUN_CASE(TEST_COPY_CONSTRUCTION_1);
@@ -210,6 +212,26 @@ static void TEST_CONSTRUCTED_STATE()
     TEST_PTR_NOT_NULL(::stlsoft::c_str_data(&slice));
     TEST_INT_EQ(0u, ::stlsoft::c_str_len(&slice_w));
     TEST_PTR_NOT_NULL(::stlsoft::c_str_data(&slice_w));
+}
+
+static void TEST_CONST_ITERATORS()
+{
+    {
+        stlsoft::string_slice<char> const empty;
+
+        TEST_BOOLEAN_TRUE(empty.cbegin() == empty.begin());
+        TEST_BOOLEAN_TRUE(empty.cend() == empty.end());
+        TEST_BOOLEAN_TRUE(empty.cbegin() == empty.cend());
+    }
+
+    {
+        stlsoft::string_slice<char> const slice("abcd");
+
+        TEST_BOOLEAN_TRUE(slice.cbegin() == slice.begin());
+        TEST_BOOLEAN_TRUE(slice.cend() == slice.end());
+        TEST_CHAR_EQ('a', *slice.cbegin());
+        TEST_CHAR_EQ('d', *(slice.cend() - 1));
+    }
 }
 
 static void TEST_CONSTRUCTED_SUBSLICE_1()

@@ -4,7 +4,7 @@
  * Purpose: Process Id sequence class.
  *
  * Created: 16th August 2025
- * Updated: 13th November 2026
+ * Updated: 9th December 2026
  *
  * Home:    http://stlsoft.org/
  *
@@ -51,9 +51,9 @@
 
 #ifndef STLSOFT_DOCUMENTATION_SKIP_SECTION
 # define UNIXSTL_VER_UNIXSTL_SYSTEM_HPP_PID_SEQUENCE_MAJOR      0
-# define UNIXSTL_VER_UNIXSTL_SYSTEM_HPP_PID_SEQUENCE_MINOR      1
+# define UNIXSTL_VER_UNIXSTL_SYSTEM_HPP_PID_SEQUENCE_MINOR      2
 # define UNIXSTL_VER_UNIXSTL_SYSTEM_HPP_PID_SEQUENCE_REVISION   1
-# define UNIXSTL_VER_UNIXSTL_SYSTEM_HPP_PID_SEQUENCE_EDIT       6
+# define UNIXSTL_VER_UNIXSTL_SYSTEM_HPP_PID_SEQUENCE_EDIT       7
 #endif /* !STLSOFT_DOCUMENTATION_SKIP_SECTION */
 
 
@@ -254,6 +254,12 @@ public:
     ///
     /// \return An iterator representing the end of the reverse sequence
     const_reverse_iterator  rend() const;
+
+    /// Non-mutating iterator at the start of the reverse sequence
+    const_reverse_iterator  crbegin() const;
+
+    /// Non-mutating iterator at the end of the reverse sequence
+    const_reverse_iterator  crend() const;
 #endif /* STLSOFT_LF_BIDIRECTIONAL_ITERATOR_SUPPORT */
 /// @}
 
@@ -526,6 +532,20 @@ pid_sequence::const_reverse_iterator
 pid_sequence::rend() const
 {
     return const_reverse_iterator(begin());
+}
+
+inline
+pid_sequence::const_reverse_iterator
+pid_sequence::crbegin() const
+{
+    return rbegin();
+}
+
+inline
+pid_sequence::const_reverse_iterator
+pid_sequence::crend() const
+{
+    return rend();
 }
 #endif /* STLSOFT_LF_BIDIRECTIONAL_ITERATOR_SUPPORT */
 

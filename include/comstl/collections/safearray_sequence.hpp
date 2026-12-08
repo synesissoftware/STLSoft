@@ -4,7 +4,7 @@
  * Purpose: STL sequence for COM collection interfaces.
  *
  * Created: 17th April 2004
- * Updated: 13th November 2026
+ * Updated: 9th December 2026
  *
  * Home:    http://stlsoft.org/
  *
@@ -53,9 +53,9 @@
 
 #ifndef STLSOFT_DOCUMENTATION_SKIP_SECTION
 # define COMSTL_VER_COMSTL_COLLECTIONS_HPP_SAFEARRAY_SEQUENCE_MAJOR     4
-# define COMSTL_VER_COMSTL_COLLECTIONS_HPP_SAFEARRAY_SEQUENCE_MINOR     3
+# define COMSTL_VER_COMSTL_COLLECTIONS_HPP_SAFEARRAY_SEQUENCE_MINOR     4
 # define COMSTL_VER_COMSTL_COLLECTIONS_HPP_SAFEARRAY_SEQUENCE_REVISION  1
-# define COMSTL_VER_COMSTL_COLLECTIONS_HPP_SAFEARRAY_SEQUENCE_EDIT      86
+# define COMSTL_VER_COMSTL_COLLECTIONS_HPP_SAFEARRAY_SEQUENCE_EDIT      88
 #endif /* !STLSOFT_DOCUMENTATION_SKIP_SECTION */
 
 
@@ -198,6 +198,12 @@ public:
     ///
     /// \return An iterator representing the end of the sequence
     const_iterator          end() const;
+
+    /// Non-mutating iterator at the start of the sequence
+    const_iterator          cbegin() const;
+
+    /// Non-mutating iterator at the end of the sequence
+    const_iterator          cend() const;
 #if defined(STLSOFT_LF_BIDIRECTIONAL_ITERATOR_SUPPORT)
     /// Begins the reverse iteration
     ///
@@ -207,6 +213,12 @@ public:
     ///
     /// \return An iterator representing the end of the reverse sequence
     const_reverse_iterator  rend() const;
+
+    /// Non-mutating iterator at the start of the reverse sequence
+    const_reverse_iterator  crbegin() const;
+
+    /// Non-mutating iterator at the end of the reverse sequence
+    const_reverse_iterator  crend() const;
 #endif /* STLSOFT_LF_BIDIRECTIONAL_ITERATOR_SUPPORT */
 
     /// Begins the iteration
@@ -320,6 +332,22 @@ safearray_sequence<T>::end() const
     return static_cast<pointer>(m_sa->pvData) + size();
 }
 
+template <ss_typename_param_k T>
+inline
+ss_typename_type_ret_k safearray_sequence<T>::const_iterator
+safearray_sequence<T>::cbegin() const
+{
+    return begin();
+}
+
+template <ss_typename_param_k T>
+inline
+ss_typename_type_ret_k safearray_sequence<T>::const_iterator
+safearray_sequence<T>::cend() const
+{
+    return end();
+}
+
 #if defined(STLSOFT_LF_BIDIRECTIONAL_ITERATOR_SUPPORT)
 template <ss_typename_param_k T>
 inline
@@ -335,6 +363,22 @@ ss_typename_type_ret_k safearray_sequence<T>::const_reverse_iterator
 safearray_sequence<T>::rend() const
 {
     return const_reverse_iterator(begin());
+}
+
+template <ss_typename_param_k T>
+inline
+ss_typename_type_ret_k safearray_sequence<T>::const_reverse_iterator
+safearray_sequence<T>::crbegin() const
+{
+    return rbegin();
+}
+
+template <ss_typename_param_k T>
+inline
+ss_typename_type_ret_k safearray_sequence<T>::const_reverse_iterator
+safearray_sequence<T>::crend() const
+{
+    return rend();
 }
 #endif /* STLSOFT_LF_BIDIRECTIONAL_ITERATOR_SUPPORT */
 

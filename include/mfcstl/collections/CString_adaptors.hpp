@@ -5,7 +5,7 @@
  *          CString_iadaptor class templates.
  *
  * Created: 1st October 2002
- * Updated: 15th November 2026
+ * Updated: 9th December 2026
  *
  * Home:    http://stlsoft.org/
  *
@@ -54,9 +54,9 @@
 
 #ifndef STLSOFT_DOCUMENTATION_SKIP_SECTION
 # define MFCSTL_VER_MFCSTL_COLLECTIONS_HPP_CSTRING_ADAPTORS_MAJOR       4
-# define MFCSTL_VER_MFCSTL_COLLECTIONS_HPP_CSTRING_ADAPTORS_MINOR       1
-# define MFCSTL_VER_MFCSTL_COLLECTIONS_HPP_CSTRING_ADAPTORS_REVISION    11
-# define MFCSTL_VER_MFCSTL_COLLECTIONS_HPP_CSTRING_ADAPTORS_EDIT        112
+# define MFCSTL_VER_MFCSTL_COLLECTIONS_HPP_CSTRING_ADAPTORS_MINOR       2
+# define MFCSTL_VER_MFCSTL_COLLECTIONS_HPP_CSTRING_ADAPTORS_REVISION    1
+# define MFCSTL_VER_MFCSTL_COLLECTIONS_HPP_CSTRING_ADAPTORS_EDIT        114
 #endif /* !STLSOFT_DOCUMENTATION_SKIP_SECTION */
 
 
@@ -270,6 +270,12 @@ public:
     ///
     /// \return A non-mutating (const) iterator representing the end of the sequence
     const_iterator          end() const;
+
+    /// Non-mutating iterator at the start of the sequence
+    const_iterator          cbegin() const;
+
+    /// Non-mutating iterator at the end of the sequence
+    const_iterator          cend() const;
 #ifdef STLSOFT_LF_BIDIRECTIONAL_ITERATOR_SUPPORT
     /// Begins the iteration
     ///
@@ -287,6 +293,12 @@ public:
     ///
     /// \return A non-mutating (const) reverse iterator representing the end of the sequence
     const_reverse_iterator  rend() const;
+
+    /// Non-mutating iterator at the start of the reverse sequence
+    const_reverse_iterator  crbegin() const;
+
+    /// Non-mutating iterator at the end of the reverse sequence
+    const_reverse_iterator  crend() const;
 #endif /* STLSOFT_LF_BIDIRECTIONAL_ITERATOR_SUPPORT */
 /// @}
 
@@ -1386,6 +1398,22 @@ inline ss_typename_type_ret_k CString_adaptor_base<I>::const_iterator CString_ad
     return this->begin() + this->size();
 }
 
+template <ss_typename_param_k I>
+inline
+ss_typename_type_ret_k CString_adaptor_base<I>::const_iterator
+CString_adaptor_base<I>::cbegin() const
+{
+    return begin();
+}
+
+template <ss_typename_param_k I>
+inline
+ss_typename_type_ret_k CString_adaptor_base<I>::const_iterator
+CString_adaptor_base<I>::cend() const
+{
+    return end();
+}
+
 #ifdef STLSOFT_LF_BIDIRECTIONAL_ITERATOR_SUPPORT
 template <ss_typename_param_k I>
 inline ss_typename_type_ret_k CString_adaptor_base<I>::reverse_iterator CString_adaptor_base<I>::rbegin()
@@ -1406,6 +1434,22 @@ template <ss_typename_param_k I>
 inline ss_typename_type_ret_k CString_adaptor_base<I>::const_reverse_iterator CString_adaptor_base<I>::rend() const
 {
     return const_reverse_iterator(begin());
+}
+
+template <ss_typename_param_k I>
+inline
+ss_typename_type_ret_k CString_adaptor_base<I>::const_reverse_iterator
+CString_adaptor_base<I>::crbegin() const
+{
+    return rbegin();
+}
+
+template <ss_typename_param_k I>
+inline
+ss_typename_type_ret_k CString_adaptor_base<I>::const_reverse_iterator
+CString_adaptor_base<I>::crend() const
+{
+    return rend();
 }
 #endif /* STLSOFT_LF_BIDIRECTIONAL_ITERATOR_SUPPORT */
 

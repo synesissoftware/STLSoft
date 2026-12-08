@@ -4,7 +4,7 @@
  * Purpose: Contains the edit_line_sequence class.
  *
  * Created: 23rd March 2006
- * Updated: 12th November 2026
+ * Updated: 9th December 2026
  *
  * Home:    http://stlsoft.org/
  *
@@ -53,9 +53,9 @@
 
 #ifndef STLSOFT_DOCUMENTATION_SKIP_SECTION
 # define WINSTL_VER_WINSTL_CONTROLS_HPP_EDIT_LINE_SEQUENCE_MAJOR    1
-# define WINSTL_VER_WINSTL_CONTROLS_HPP_EDIT_LINE_SEQUENCE_MINOR    0
-# define WINSTL_VER_WINSTL_CONTROLS_HPP_EDIT_LINE_SEQUENCE_REVISION 13
-# define WINSTL_VER_WINSTL_CONTROLS_HPP_EDIT_LINE_SEQUENCE_EDIT     36
+# define WINSTL_VER_WINSTL_CONTROLS_HPP_EDIT_LINE_SEQUENCE_MINOR    1
+# define WINSTL_VER_WINSTL_CONTROLS_HPP_EDIT_LINE_SEQUENCE_REVISION 1
+# define WINSTL_VER_WINSTL_CONTROLS_HPP_EDIT_LINE_SEQUENCE_EDIT     38
 #endif /* !STLSOFT_DOCUMENTATION_SKIP_SECTION */
 
 
@@ -173,8 +173,16 @@ public:
 public:
     const_iterator          begin() const;
     const_iterator          end() const;
+
+    const_iterator          cbegin() const;
+
+    const_iterator          cend() const;
     const_reverse_iterator  rbegin() const;
     const_reverse_iterator  rend() const;
+
+    const_reverse_iterator  crbegin() const;
+
+    const_reverse_iterator  crend() const;
 /// @}
 
 /// \name Fields
@@ -278,6 +286,32 @@ template<
 ,   ss_typename_param_k S
 ,   ss_typename_param_k Q
 >
+inline
+ss_typename_type_ret_k edit_line_sequence<C, A, S, Q>::const_iterator
+edit_line_sequence<C, A, S, Q>::cbegin() const
+{
+    return begin();
+}
+
+template<
+    ss_typename_param_k C
+,   ss_typename_param_k A
+,   ss_typename_param_k S
+,   ss_typename_param_k Q
+>
+inline
+ss_typename_type_ret_k edit_line_sequence<C, A, S, Q>::const_iterator
+edit_line_sequence<C, A, S, Q>::cend() const
+{
+    return end();
+}
+
+template<
+    ss_typename_param_k C
+,   ss_typename_param_k A
+,   ss_typename_param_k S
+,   ss_typename_param_k Q
+>
 inline ss_typename_type_ret_k edit_line_sequence<C, A, S, Q>::const_reverse_iterator edit_line_sequence<C, A, S, Q>::rbegin() const
 {
     return const_reverse_iterator(end());
@@ -292,6 +326,32 @@ template<
 inline ss_typename_type_ret_k edit_line_sequence<C, A, S, Q>::const_reverse_iterator edit_line_sequence<C, A, S, Q>::rend() const
 {
     return const_reverse_iterator(begin());
+}
+
+template<
+    ss_typename_param_k C
+,   ss_typename_param_k A
+,   ss_typename_param_k S
+,   ss_typename_param_k Q
+>
+inline
+ss_typename_type_ret_k edit_line_sequence<C, A, S, Q>::const_reverse_iterator
+edit_line_sequence<C, A, S, Q>::crbegin() const
+{
+    return rbegin();
+}
+
+template<
+    ss_typename_param_k C
+,   ss_typename_param_k A
+,   ss_typename_param_k S
+,   ss_typename_param_k Q
+>
+inline
+ss_typename_type_ret_k edit_line_sequence<C, A, S, Q>::const_reverse_iterator
+edit_line_sequence<C, A, S, Q>::crend() const
+{
+    return rend();
 }
 
 #endif /* !STLSOFT_DOCUMENTATION_SKIP_SECTION */

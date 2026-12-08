@@ -4,7 +4,7 @@
  * Purpose: readdir_sequence class.
  *
  * Created: 15th January 2002
- * Updated: 12th November 2026
+ * Updated: 9th December 2026
  *
  * Home:    http://stlsoft.org/
  *
@@ -52,9 +52,9 @@
 
 #ifndef STLSOFT_DOCUMENTATION_SKIP_SECTION
 # define UNIXSTL_VER_UNIXSTL_FILESYSTEM_HPP_READDIR_SEQUENCE_MAJOR      5
-# define UNIXSTL_VER_UNIXSTL_FILESYSTEM_HPP_READDIR_SEQUENCE_MINOR      6
-# define UNIXSTL_VER_UNIXSTL_FILESYSTEM_HPP_READDIR_SEQUENCE_REVISION   3
-# define UNIXSTL_VER_UNIXSTL_FILESYSTEM_HPP_READDIR_SEQUENCE_EDIT       181
+# define UNIXSTL_VER_UNIXSTL_FILESYSTEM_HPP_READDIR_SEQUENCE_MINOR      7
+# define UNIXSTL_VER_UNIXSTL_FILESYSTEM_HPP_READDIR_SEQUENCE_REVISION   1
+# define UNIXSTL_VER_UNIXSTL_FILESYSTEM_HPP_READDIR_SEQUENCE_EDIT       182
 #endif /* !STLSOFT_DOCUMENTATION_SKIP_SECTION */
 
 
@@ -314,6 +314,12 @@ public:
     ///
     /// \return An iterator representing the end of the sequence
     const_iterator  end() const;
+
+    /// Non-mutating iterator at the start of the sequence
+    const_iterator  cbegin() const;
+
+    /// Non-mutating iterator at the end of the sequence
+    const_iterator  cend() const;
 /// @}
 
 /// \name Attributes
@@ -735,6 +741,20 @@ readdir_sequence::const_iterator
 readdir_sequence::end() const
 {
     return const_iterator();
+}
+
+inline
+readdir_sequence::const_iterator
+readdir_sequence::cbegin() const
+{
+    return begin();
+}
+
+inline
+readdir_sequence::const_iterator
+readdir_sequence::cend() const
+{
+    return end();
 }
 
 inline

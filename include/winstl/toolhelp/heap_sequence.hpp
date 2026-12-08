@@ -4,7 +4,7 @@
  * Purpose: TOOLHELP heap sequence class.
  *
  * Created: 21st May 2005
- * Updated: 9th November 2026
+ * Updated: 9th December 2026
  *
  * Thanks:  To Pablo for contributing this great library.
  *
@@ -55,9 +55,9 @@
 
 #ifndef STLSOFT_DOCUMENTATION_SKIP_SECTION
 # define WINSTL_VER_WINSTL_TOOLHELP_HPP_HEAP_SEQUENCE_MAJOR     1
-# define WINSTL_VER_WINSTL_TOOLHELP_HPP_HEAP_SEQUENCE_MINOR     1
-# define WINSTL_VER_WINSTL_TOOLHELP_HPP_HEAP_SEQUENCE_REVISION  6
-# define WINSTL_VER_WINSTL_TOOLHELP_HPP_HEAP_SEQUENCE_EDIT      26
+# define WINSTL_VER_WINSTL_TOOLHELP_HPP_HEAP_SEQUENCE_MINOR     2
+# define WINSTL_VER_WINSTL_TOOLHELP_HPP_HEAP_SEQUENCE_REVISION  1
+# define WINSTL_VER_WINSTL_TOOLHELP_HPP_HEAP_SEQUENCE_EDIT      27
 #endif /* !STLSOFT_DOCUMENTATION_SKIP_SECTION */
 
 
@@ -121,6 +121,10 @@ public: // construction
 public: // iteration
     const_iterator  begin() const;
     const_iterator  end() const;
+
+    const_iterator  cbegin() const;
+
+    const_iterator  cend() const;
 };
 
 #else /* ? STLSOFT_DOCUMENTATION_SKIP_SECTION */

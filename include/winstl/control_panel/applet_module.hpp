@@ -4,7 +4,7 @@
  * Purpose: Control Panel module/applet manipulation classes.
  *
  * Created: 1st April 2006
- * Updated: 13th November 2026
+ * Updated: 9th December 2026
  *
  * Home:    http://stlsoft.org/
  *
@@ -56,9 +56,9 @@
 
 #ifndef STLSOFT_DOCUMENTATION_SKIP_SECTION
 # define WINSTL_VER_WINSTL_CONTROL_PANEL_HPP_APPLET_MODULE_MAJOR    1
-# define WINSTL_VER_WINSTL_CONTROL_PANEL_HPP_APPLET_MODULE_MINOR    2
+# define WINSTL_VER_WINSTL_CONTROL_PANEL_HPP_APPLET_MODULE_MINOR    3
 # define WINSTL_VER_WINSTL_CONTROL_PANEL_HPP_APPLET_MODULE_REVISION 1
-# define WINSTL_VER_WINSTL_CONTROL_PANEL_HPP_APPLET_MODULE_EDIT     53
+# define WINSTL_VER_WINSTL_CONTROL_PANEL_HPP_APPLET_MODULE_EDIT     54
 #endif /* !STLSOFT_DOCUMENTATION_SKIP_SECTION */
 
 
@@ -464,6 +464,12 @@ public:
     ///
     /// \return An iterator representing the end of the sequence
     const_iterator  end() const;
+
+    /// Non-mutating iterator at the start of the sequence
+    const_iterator  cbegin() const;
+
+    /// Non-mutating iterator at the end of the sequence
+    const_iterator  cend() const;
 /// @}
 
 /// \name Implementation
@@ -842,6 +848,16 @@ inline applet_module::const_iterator applet_module::begin() const
 inline applet_module::const_iterator applet_module::end() const
 {
     return m_applets.end();
+}
+
+inline applet_module::const_iterator applet_module::cbegin() const
+{
+    return begin();
+}
+
+inline applet_module::const_iterator applet_module::cend() const
+{
+    return end();
 }
 
 #endif /* !STLSOFT_DOCUMENTATION_SKIP_SECTION */

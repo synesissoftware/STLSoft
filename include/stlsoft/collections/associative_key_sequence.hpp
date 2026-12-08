@@ -4,7 +4,7 @@
  * Purpose: Adapts associative containers into a sequence of their values.
  *
  * Created: 28th January 2005
- * Updated: 12th November 2026
+ * Updated: 9th December 2026
  *
  * Home:    http://stlsoft.org/
  *
@@ -53,9 +53,9 @@
 
 #ifndef STLSOFT_DOCUMENTATION_SKIP_SECTION
 # define STLSOFT_VER_STLSOFT_COLLECTIONS_HPP_ASSOCIATIVE_KEY_SEQUENCE_MAJOR     2
-# define STLSOFT_VER_STLSOFT_COLLECTIONS_HPP_ASSOCIATIVE_KEY_SEQUENCE_MINOR     1
-# define STLSOFT_VER_STLSOFT_COLLECTIONS_HPP_ASSOCIATIVE_KEY_SEQUENCE_REVISION  9
-# define STLSOFT_VER_STLSOFT_COLLECTIONS_HPP_ASSOCIATIVE_KEY_SEQUENCE_EDIT      46
+# define STLSOFT_VER_STLSOFT_COLLECTIONS_HPP_ASSOCIATIVE_KEY_SEQUENCE_MINOR     2
+# define STLSOFT_VER_STLSOFT_COLLECTIONS_HPP_ASSOCIATIVE_KEY_SEQUENCE_REVISION  1
+# define STLSOFT_VER_STLSOFT_COLLECTIONS_HPP_ASSOCIATIVE_KEY_SEQUENCE_EDIT      48
 #endif /* !STLSOFT_DOCUMENTATION_SKIP_SECTION */
 
 
@@ -211,6 +211,12 @@ public:
     /// \return A non-mutable (const) iterator representing the end of the sequence
     const_iterator          end() const;
 
+    /// Non-mutating iterator at the start of the sequence
+    const_iterator          cbegin() const;
+
+    /// Non-mutating iterator at the end of the sequence
+    const_iterator          cend() const;
+
 #if defined(STLSOFT_LF_BIDIRECTIONAL_ITERATOR_SUPPORT)
     /// Begins the reverse iteration
     ///
@@ -220,6 +226,12 @@ public:
     ///
     /// \return A non-mutable (const) iterator representing the end of the reverse sequence
     const_reverse_iterator  rend() const;
+
+    /// Non-mutating iterator at the start of the reverse sequence
+    const_reverse_iterator  crbegin() const;
+
+    /// Non-mutating iterator at the end of the reverse sequence
+    const_reverse_iterator  crend() const;
 #endif /* STLSOFT_LF_BIDIRECTIONAL_ITERATOR_SUPPORT */
 /// @}
 
@@ -278,6 +290,22 @@ inline ss_typename_type_ret_k associative_key_sequence<A>::const_iterator associ
     return const_iterator(m_container.end());
 }
 
+template <ss_typename_param_k A>
+inline
+ss_typename_type_ret_k associative_key_sequence<A>::const_iterator
+associative_key_sequence<A>::cbegin() const
+{
+    return begin();
+}
+
+template <ss_typename_param_k A>
+inline
+ss_typename_type_ret_k associative_key_sequence<A>::const_iterator
+associative_key_sequence<A>::cend() const
+{
+    return end();
+}
+
 # if defined(STLSOFT_LF_BIDIRECTIONAL_ITERATOR_SUPPORT)
 template <ss_typename_param_k A>
 inline ss_typename_type_ret_k associative_key_sequence<A>::const_reverse_iterator associative_key_sequence<A>::rbegin() const
@@ -289,6 +317,22 @@ template <ss_typename_param_k A>
 inline ss_typename_type_ret_k associative_key_sequence<A>::const_reverse_iterator associative_key_sequence<A>::rend() const
 {
     return const_reverse_iterator(m_container.rend());
+}
+
+template <ss_typename_param_k A>
+inline
+ss_typename_type_ret_k associative_key_sequence<A>::const_reverse_iterator
+associative_key_sequence<A>::crbegin() const
+{
+    return rbegin();
+}
+
+template <ss_typename_param_k A>
+inline
+ss_typename_type_ret_k associative_key_sequence<A>::const_reverse_iterator
+associative_key_sequence<A>::crend() const
+{
+    return rend();
 }
 # endif /* STLSOFT_LF_BIDIRECTIONAL_ITERATOR_SUPPORT */
 

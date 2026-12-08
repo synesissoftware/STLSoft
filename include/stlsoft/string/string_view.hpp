@@ -4,7 +4,7 @@
  * Purpose: basic_string_view class.
  *
  * Created: 16th October 2004
- * Updated: 7th December 2026
+ * Updated: 9th December 2026
  *
  * Thanks:  Bjorn Karlsson and Scott Patterson for discussions on various
  *          naming and design issues. Thanks also to Pablo Aguilar for
@@ -57,9 +57,9 @@
 
 #ifndef STLSOFT_DOCUMENTATION_SKIP_SECTION
 # define STLSOFT_VER_STLSOFT_STRING_HPP_STRING_VIEW_MAJOR       4
-# define STLSOFT_VER_STLSOFT_STRING_HPP_STRING_VIEW_MINOR       0
-# define STLSOFT_VER_STLSOFT_STRING_HPP_STRING_VIEW_REVISION    4
-# define STLSOFT_VER_STLSOFT_STRING_HPP_STRING_VIEW_EDIT        129
+# define STLSOFT_VER_STLSOFT_STRING_HPP_STRING_VIEW_MINOR       1
+# define STLSOFT_VER_STLSOFT_STRING_HPP_STRING_VIEW_REVISION    1
+# define STLSOFT_VER_STLSOFT_STRING_HPP_STRING_VIEW_EDIT        131
 #endif /* !STLSOFT_DOCUMENTATION_SKIP_SECTION */
 
 
@@ -429,6 +429,12 @@ public:
     /// \return A non-mutable (const) iterator representing the end of the
     ///   sequence
     const_iterator          end() const;
+
+    /// Non-mutating iterator at the start of the sequence
+    const_iterator          cbegin() const;
+
+    /// Non-mutating iterator at the end of the sequence
+    const_iterator          cend() const;
 #if 0
 
     /// Begins the iteration
@@ -452,6 +458,12 @@ public:
     /// \return A non-mutable (const) iterator representing the end of the
     ///   reverse sequence
     const_reverse_iterator  rend() const;
+
+    /// Non-mutating iterator at the start of the reverse sequence
+    const_reverse_iterator  crbegin() const;
+
+    /// Non-mutating iterator at the end of the reverse sequence
+    const_reverse_iterator  crend() const;
 #if 0
 
     /// Begins the reverse iteration
@@ -1988,6 +2000,30 @@ inline ss_typename_type_ret_k basic_string_view<C, T, A>::const_iterator basic_s
 
     return end_();
 }
+
+template<
+    ss_typename_param_k C
+,   ss_typename_param_k T
+,   ss_typename_param_k A
+>
+inline
+ss_typename_type_ret_k basic_string_view<C, T, A>::const_iterator
+basic_string_view<C, T, A>::cbegin() const
+{
+    return begin();
+}
+
+template<
+    ss_typename_param_k C
+,   ss_typename_param_k T
+,   ss_typename_param_k A
+>
+inline
+ss_typename_type_ret_k basic_string_view<C, T, A>::const_iterator
+basic_string_view<C, T, A>::cend() const
+{
+    return end();
+}
 #if 0
 
 template<
@@ -2038,6 +2074,30 @@ inline ss_typename_type_ret_k basic_string_view<C, T, A>::const_reverse_iterator
     STLSOFT_ASSERT(is_valid());
 
     return const_reverse_iterator(begin_());
+}
+
+template<
+    ss_typename_param_k C
+,   ss_typename_param_k T
+,   ss_typename_param_k A
+>
+inline
+ss_typename_type_ret_k basic_string_view<C, T, A>::const_reverse_iterator
+basic_string_view<C, T, A>::crbegin() const
+{
+    return rbegin();
+}
+
+template<
+    ss_typename_param_k C
+,   ss_typename_param_k T
+,   ss_typename_param_k A
+>
+inline
+ss_typename_type_ret_k basic_string_view<C, T, A>::const_reverse_iterator
+basic_string_view<C, T, A>::crend() const
+{
+    return rend();
 }
 #if 0
 

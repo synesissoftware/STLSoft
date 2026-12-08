@@ -4,7 +4,7 @@
  * Purpose: Associative container range adaptor.
  *
  * Created: 1st October 2004
- * Updated: 11th November 2026
+ * Updated: 9th December 2026
  *
  * Home:    http://stlsoft.org/
  *
@@ -48,9 +48,9 @@
 
 #ifndef STLSOFT_DOCUMENTATION_SKIP_SECTION
 # define RANGELIB_VER_RANGELIB_HPP_ASSOCIATIVE_RANGE_MAJOR      1
-# define RANGELIB_VER_RANGELIB_HPP_ASSOCIATIVE_RANGE_MINOR      4
-# define RANGELIB_VER_RANGELIB_HPP_ASSOCIATIVE_RANGE_REVISION   12
-# define RANGELIB_VER_RANGELIB_HPP_ASSOCIATIVE_RANGE_EDIT       52
+# define RANGELIB_VER_RANGELIB_HPP_ASSOCIATIVE_RANGE_MINOR      5
+# define RANGELIB_VER_RANGELIB_HPP_ASSOCIATIVE_RANGE_REVISION   1
+# define RANGELIB_VER_RANGELIB_HPP_ASSOCIATIVE_RANGE_EDIT       53
 #endif /* !STLSOFT_DOCUMENTATION_SKIP_SECTION */
 
 
@@ -476,6 +476,16 @@ public:
     const_iterator end() const
     {
         return m_last;
+    }
+
+    const_iterator cbegin() const
+    {
+        return begin();
+    }
+
+    const_iterator cend() const
+    {
+        return end();
     }
 /// @}
 

@@ -5,7 +5,7 @@
  *          and Unicode specialisations thereof.
  *
  * Created: 18th January 2006
- * Updated: 12th November 2026
+ * Updated: 9th December 2026
  *
  * Home:    http://stlsoft.org/
  *
@@ -54,9 +54,9 @@
 
 #ifndef STLSOFT_DOCUMENTATION_SKIP_SECTION
 # define INETSTL_VER_INETSTL_FILESYSTEM_HPP_FTPDIR_SEQUENCE_MAJOR       2
-# define INETSTL_VER_INETSTL_FILESYSTEM_HPP_FTPDIR_SEQUENCE_MINOR       1
-# define INETSTL_VER_INETSTL_FILESYSTEM_HPP_FTPDIR_SEQUENCE_REVISION    10
-# define INETSTL_VER_INETSTL_FILESYSTEM_HPP_FTPDIR_SEQUENCE_EDIT        48
+# define INETSTL_VER_INETSTL_FILESYSTEM_HPP_FTPDIR_SEQUENCE_MINOR       2
+# define INETSTL_VER_INETSTL_FILESYSTEM_HPP_FTPDIR_SEQUENCE_REVISION    1
+# define INETSTL_VER_INETSTL_FILESYSTEM_HPP_FTPDIR_SEQUENCE_EDIT        49
 #endif /* !STLSOFT_DOCUMENTATION_SKIP_SECTION */
 
 
@@ -248,6 +248,16 @@ public:
     {
         return m_values.end();
     }
+
+    const_iterator          cbegin() const
+    {
+        return begin();
+    }
+
+    const_iterator          cend() const
+    {
+        return end();
+    }
     const_reverse_iterator  rbegin() const
     {
         return m_values.rbegin();
@@ -255,6 +265,16 @@ public:
     const_reverse_iterator  rend() const
     {
         return m_values.rend();
+    }
+
+    const_reverse_iterator  crbegin() const
+    {
+        return rbegin();
+    }
+
+    const_reverse_iterator  crend() const
+    {
+        return rend();
     }
 /// @}
 

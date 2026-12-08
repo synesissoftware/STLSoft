@@ -4,7 +4,7 @@
  * Purpose: Collection of the peers of a given window.
  *
  * Created: 11th July 2005
- * Updated: 9th November 2026
+ * Updated: 9th December 2026
  *
  * Home:    http://stlsoft.org/
  *
@@ -53,9 +53,9 @@
 
 #ifndef STLSOFT_DOCUMENTATION_SKIP_SECTION
 # define WINSTL_VER_WINSTL_WINDOW_HPP_ZORDER_SEQUENCES_MAJOR    2
-# define WINSTL_VER_WINSTL_WINDOW_HPP_ZORDER_SEQUENCES_MINOR    0
-# define WINSTL_VER_WINSTL_WINDOW_HPP_ZORDER_SEQUENCES_REVISION 11
-# define WINSTL_VER_WINSTL_WINDOW_HPP_ZORDER_SEQUENCES_EDIT     35
+# define WINSTL_VER_WINSTL_WINDOW_HPP_ZORDER_SEQUENCES_MINOR    1
+# define WINSTL_VER_WINSTL_WINDOW_HPP_ZORDER_SEQUENCES_REVISION 1
+# define WINSTL_VER_WINSTL_WINDOW_HPP_ZORDER_SEQUENCES_EDIT     36
 #endif /* !STLSOFT_DOCUMENTATION_SKIP_SECTION */
 
 
@@ -146,10 +146,18 @@ public: // iteration
     iterator                end();
     const_iterator          begin() const;
     const_iterator          end() const;
+
+    const_iterator          cbegin() const;
+
+    const_iterator          cend() const;
     reverse_iterator        rbegin();
     reverse_iterator        rend();
     const_reverse_iterator  rbegin() const;
     const_reverse_iterator  rend() const;
+
+    const_reverse_iterator  crbegin() const;
+
+    const_reverse_iterator  crend() const;
 
 public: // state
     ws_bool_t   empty() const;
@@ -249,6 +257,28 @@ template<
 ,   zorder_iterator_base::search    E
 >
 inline
+ss_typename_type_ret_k zorder_sequence_base<B, E>::const_iterator
+zorder_sequence_base<B, E>::cbegin() const
+{
+    return begin();
+}
+
+template<
+    zorder_iterator_base::search    B
+,   zorder_iterator_base::search    E
+>
+inline
+ss_typename_type_ret_k zorder_sequence_base<B, E>::const_iterator
+zorder_sequence_base<B, E>::cend() const
+{
+    return end();
+}
+
+template<
+    zorder_iterator_base::search    B
+,   zorder_iterator_base::search    E
+>
+inline
 ss_typename_type_ret_k zorder_sequence_base<B, E>::reverse_iterator
 zorder_sequence_base<B, E>::rbegin()
 {
@@ -286,6 +316,28 @@ ss_typename_type_ret_k zorder_sequence_base<B, E>::const_reverse_iterator
 zorder_sequence_base<B, E>::rend() const
 {
     return const_reverse_iterator::create(m_hwnd, E);
+}
+
+template<
+    zorder_iterator_base::search    B
+,   zorder_iterator_base::search    E
+>
+inline
+ss_typename_type_ret_k zorder_sequence_base<B, E>::const_reverse_iterator
+zorder_sequence_base<B, E>::crbegin() const
+{
+    return rbegin();
+}
+
+template<
+    zorder_iterator_base::search    B
+,   zorder_iterator_base::search    E
+>
+inline
+ss_typename_type_ret_k zorder_sequence_base<B, E>::const_reverse_iterator
+zorder_sequence_base<B, E>::crend() const
+{
+    return rend();
 }
 
 template<

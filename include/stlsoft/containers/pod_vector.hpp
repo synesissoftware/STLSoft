@@ -4,7 +4,7 @@
  * Purpose: Contains the pod_vector class.
  *
  * Created: 23rd December 2003
- * Updated: 7th December 2026
+ * Updated: 9th December 2026
  *
  * Thanks:  Chris Newcombe for requesting sufficient enhancements to
  *          auto_buffer such that pod_vector was born. Christian Roessel,
@@ -58,9 +58,9 @@
 
 #ifndef STLSOFT_DOCUMENTATION_SKIP_SECTION
 # define STLSOFT_VER_STLSOFT_CONTAINERS_HPP_POD_VECTOR_MAJOR    4
-# define STLSOFT_VER_STLSOFT_CONTAINERS_HPP_POD_VECTOR_MINOR    4
+# define STLSOFT_VER_STLSOFT_CONTAINERS_HPP_POD_VECTOR_MINOR    5
 # define STLSOFT_VER_STLSOFT_CONTAINERS_HPP_POD_VECTOR_REVISION 1
-# define STLSOFT_VER_STLSOFT_CONTAINERS_HPP_POD_VECTOR_EDIT     110
+# define STLSOFT_VER_STLSOFT_CONTAINERS_HPP_POD_VECTOR_EDIT     111
 #endif /* !STLSOFT_DOCUMENTATION_SKIP_SECTION */
 
 
@@ -206,11 +206,19 @@ public:
     const_iterator          begin() const;
     iterator                end();
     const_iterator          end() const;
+
+    const_iterator          cbegin() const;
+
+    const_iterator          cend() const;
 #if defined(STLSOFT_LF_BIDIRECTIONAL_ITERATOR_SUPPORT)
     reverse_iterator        rbegin();
     const_reverse_iterator  rbegin() const;
     reverse_iterator        rend();
     const_reverse_iterator  rend() const;
+
+    const_reverse_iterator  crbegin() const;
+
+    const_reverse_iterator  crend() const;
 #endif /* STLSOFT_LF_BIDIRECTIONAL_ITERATOR_SUPPORT */
 /// @}
 
@@ -661,6 +669,30 @@ pod_vector<T_value, T_allocator, V_internalSize>::end() const
     return &begin_()[size()];
 }
 
+template <
+    ss_typename_param_k T_value
+,   ss_typename_param_k T_allocator
+,   ss_size_t           V_internalSize
+>
+inline
+ss_typename_type_ret_k pod_vector<T_value, T_allocator, V_internalSize>::const_iterator
+pod_vector<T_value, T_allocator, V_internalSize>::cbegin() const
+{
+    return begin();
+}
+
+template <
+    ss_typename_param_k T_value
+,   ss_typename_param_k T_allocator
+,   ss_size_t           V_internalSize
+>
+inline
+ss_typename_type_ret_k pod_vector<T_value, T_allocator, V_internalSize>::const_iterator
+pod_vector<T_value, T_allocator, V_internalSize>::cend() const
+{
+    return end();
+}
+
 #if defined(STLSOFT_LF_BIDIRECTIONAL_ITERATOR_SUPPORT)
 template <
     ss_typename_param_k T_value
@@ -716,6 +748,30 @@ pod_vector<T_value, T_allocator, V_internalSize>::rend() const
     STLSOFT_ASSERT(is_valid_());
 
     return const_reverse_iterator(begin());
+}
+
+template <
+    ss_typename_param_k T_value
+,   ss_typename_param_k T_allocator
+,   ss_size_t           V_internalSize
+>
+inline
+ss_typename_type_ret_k pod_vector<T_value, T_allocator, V_internalSize>::const_reverse_iterator
+pod_vector<T_value, T_allocator, V_internalSize>::crbegin() const
+{
+    return rbegin();
+}
+
+template <
+    ss_typename_param_k T_value
+,   ss_typename_param_k T_allocator
+,   ss_size_t           V_internalSize
+>
+inline
+ss_typename_type_ret_k pod_vector<T_value, T_allocator, V_internalSize>::const_reverse_iterator
+pod_vector<T_value, T_allocator, V_internalSize>::crend() const
+{
+    return rend();
 }
 #endif /* STLSOFT_LF_BIDIRECTIONAL_ITERATOR_SUPPORT */
 

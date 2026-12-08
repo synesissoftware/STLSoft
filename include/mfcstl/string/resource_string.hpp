@@ -4,7 +4,7 @@
  * Purpose: resource_string class.
  *
  * Created: 1st November 1994
- * Updated: 6th December 2026
+ * Updated: 9th December 2026
  *
  * Home:    http://stlsoft.org/
  *
@@ -52,9 +52,9 @@
 
 #ifndef STLSOFT_DOCUMENTATION_SKIP_SECTION
 # define MFCSTL_VER_MFCSTL_STRING_HPP_RESOURCE_STRING_MAJOR     4
-# define MFCSTL_VER_MFCSTL_STRING_HPP_RESOURCE_STRING_MINOR     0
-# define MFCSTL_VER_MFCSTL_STRING_HPP_RESOURCE_STRING_REVISION  9
-# define MFCSTL_VER_MFCSTL_STRING_HPP_RESOURCE_STRING_EDIT      182
+# define MFCSTL_VER_MFCSTL_STRING_HPP_RESOURCE_STRING_MINOR     1
+# define MFCSTL_VER_MFCSTL_STRING_HPP_RESOURCE_STRING_REVISION  1
+# define MFCSTL_VER_MFCSTL_STRING_HPP_RESOURCE_STRING_EDIT      183
 #endif /* !STLSOFT_DOCUMENTATION_SKIP_SECTION */
 
 
@@ -171,6 +171,12 @@ public:
     ///
     /// \return An iterator representing the end of the sequence
     const_iterator  end() const;
+
+    /// Non-mutating iterator at the start of the sequence
+    const_iterator  cbegin() const;
+
+    /// Non-mutating iterator at the end of the sequence
+    const_iterator  cend() const;
 
 // Attributes
 public:
@@ -337,6 +343,20 @@ resource_string::const_iterator
 resource_string::end() const
 {
     return begin() + length();
+}
+
+inline
+resource_string::const_iterator
+resource_string::cbegin() const
+{
+    return begin();
+}
+
+inline
+resource_string::const_iterator
+resource_string::cend() const
+{
+    return end();
 }
 
 inline
