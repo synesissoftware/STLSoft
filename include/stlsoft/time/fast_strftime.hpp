@@ -54,8 +54,8 @@
 #ifndef STLSOFT_DOCUMENTATION_SKIP_SECTION
 # define STLSOFT_VER_STLSOFT_TIME_HPP_FAST_STRFTIME_MAJOR       1
 # define STLSOFT_VER_STLSOFT_TIME_HPP_FAST_STRFTIME_MINOR       3
-# define STLSOFT_VER_STLSOFT_TIME_HPP_FAST_STRFTIME_REVISION    8
-# define STLSOFT_VER_STLSOFT_TIME_HPP_FAST_STRFTIME_EDIT        29
+# define STLSOFT_VER_STLSOFT_TIME_HPP_FAST_STRFTIME_REVISION    9
+# define STLSOFT_VER_STLSOFT_TIME_HPP_FAST_STRFTIME_EDIT        30
 #endif /* !STLSOFT_DOCUMENTATION_SKIP_SECTION */
 
 
@@ -763,7 +763,10 @@ finish_three_digit:
 
                         if (hashed)
                         {
-                            if (v > 10)
+                            // v >= 10: emit both digits (v == 10 must be
+                            // "10", not units-only). %#j with v < 100
+                            // currently uses finish_two_digit instead.
+                            if (v >= 10)
                             {
                                 if (!try_append_chars_(dest, cchDest, n, tu0[0], tu0[1]))
                                 {
