@@ -12,6 +12,7 @@
 * documentation:
   * Doxygen for `fast_strftime` / `fast_wcsftime` documents the zero/undersized-buffer return contract versus `snprintf()`, and aligns `#` / `%n` notes with behaviour;
   * **TODO.md** — 1.11 hardening marked done; **1.12** tracks GNU `%-` and the remaining stubbed conversion codes (`%c`, `%g`, `%G`, `%p`, `%r`, `%V`, `%x`, `%X`, `%z`, `%Z`) with example/unit/blog completeness;
+  * Current-release stamps moved to **1.11.11** (12th December 2026): **INSTALL.md** archive and install paths, **README.md** “current release”, **Doxyfile** `PROJECT_NUMBER`;
 * version:
   * **_STLSOFT_VER** is **1.11.11** (**_STLSOFT_VER_1_11_11** = `0x010B0BFF`); **test.unit.versions** asserts it. No subproject composite version changed;
 
