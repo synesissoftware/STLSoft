@@ -4,7 +4,7 @@
  * Purpose: Contains the basic_environment_block class.
  *
  * Created: 25th June 2004
- * Updated: 9th November 2026
+ * Updated: 7th December 2026
  *
  * Home:    http://stlsoft.org/
  *
@@ -55,7 +55,7 @@
 # define STLSOFT_VER_STLSOFT_CONTAINERS_HPP_ENVIRONMENT_BLOCK_MAJOR     4
 # define STLSOFT_VER_STLSOFT_CONTAINERS_HPP_ENVIRONMENT_BLOCK_MINOR     2
 # define STLSOFT_VER_STLSOFT_CONTAINERS_HPP_ENVIRONMENT_BLOCK_REVISION  12
-# define STLSOFT_VER_STLSOFT_CONTAINERS_HPP_ENVIRONMENT_BLOCK_EDIT      65
+# define STLSOFT_VER_STLSOFT_CONTAINERS_HPP_ENVIRONMENT_BLOCK_EDIT      68
 #endif /* !STLSOFT_DOCUMENTATION_SKIP_SECTION */
 
 
@@ -122,7 +122,7 @@ template<
 >
 class basic_environment_block
 {
-/// \name Types
+/// \name Member Types
 /// @{
 public:
     /// The value type
@@ -159,7 +159,13 @@ public:
 /// \name Operations
 /// @{
 public:
-    /// Append a full NAME=VALUE environment pair
+    /** Appends a full NAME=VALUE environment pair.
+     *
+     * \param s The pair, including the '='. Must not be null;
+     * \param cch The number of characters in \c s. Must be at least 3;
+     *
+     * \pre NULL != s
+     */
     void push_back(char_type const* s, ss_size_t cch)
     {
         STLSOFT_ASSERT(NULL != s);
@@ -197,7 +203,18 @@ public:
         push_back(STLSOFT_NS_QUAL(c_str_data)(s), STLSOFT_NS_QUAL(c_str_len)(s));
     }
 
-    /// Append a full NAME=VALUE environment pair
+    /** Appends a name and a value as one environment pair.
+     *
+     * \param name The variable name. Must not be null and must not
+     *   contain '=';
+     * \param cchName The number of characters in \c name. Must not be 0;
+     * \param value The variable value. Must not be null;
+     * \param cchValue The number of characters in \c value. Must not
+     *   be 0;
+     *
+     * \pre NULL != name
+     * \pre NULL != value
+     */
     void push_back(char_type const* name, ss_size_t cchName, char_type const* value, ss_size_t cchValue)
     {
         STLSOFT_ASSERT(NULL != name);

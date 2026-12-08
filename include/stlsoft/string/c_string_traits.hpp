@@ -4,7 +4,7 @@
  * Purpose: Contains the c_string_traits class template.
  *
  * Created: 15th November 2002
- * Updated: 9th November 2026
+ * Updated: 7th December 2026
  *
  * Home:    http://stlsoft.org/
  *
@@ -55,7 +55,7 @@
 # define STLSOFT_VER_STLSOFT_STRING_HPP_C_STRING_TRAITS_MAJOR       6
 # define STLSOFT_VER_STLSOFT_STRING_HPP_C_STRING_TRAITS_MINOR       0
 # define STLSOFT_VER_STLSOFT_STRING_HPP_C_STRING_TRAITS_REVISION    4
-# define STLSOFT_VER_STLSOFT_STRING_HPP_C_STRING_TRAITS_EDIT        166
+# define STLSOFT_VER_STLSOFT_STRING_HPP_C_STRING_TRAITS_EDIT        170
 #endif /* !STLSOFT_DOCUMENTATION_SKIP_SECTION */
 
 
@@ -121,7 +121,7 @@ namespace stlsoft
 template <ss_typename_param_k C>
 struct c_string_traits
 {
-/// \name Types
+/// \name Member Types
 /// @{
 public:
     /// The character type
@@ -187,6 +187,17 @@ public:
     typedef ss_bool_t                                       bool_type;
 
 public:
+    /** Copies \c n characters from \c src to \c dest.
+     *
+     * \param dest Destination. Must not be null;
+     * \param src Source. May be null only when \c n is 0;
+     * \param n The number of characters to copy;
+     *
+     * \return \c dest.
+     *
+     * \pre NULL != dest
+     * \pre 0 == n || NULL != src
+     */
     static char_type* char_copy(char_type* dest, char_type const* src, size_type n)
     {
         STLSOFT_ASSERT(NULL != dest);
@@ -195,6 +206,16 @@ public:
         return static_cast<char_type*>(STLSOFT_API_INTERNAL_memfns_memcpy(dest, src, sizeof(char_type) * n));
     }
 
+    /** Compares two C-strings.
+     *
+     * \param s1 First string. Must not be null;
+     * \param s2 Second string. Must not be null;
+     *
+     * \return Less than 0, 0, or greater than 0.
+     *
+     * \pre NULL != s1
+     * \pre NULL != s2
+     */
     static int_type str_compare(char_type const* s1, char_type const* s2)
     {
         STLSOFT_ASSERT(NULL != s1);
@@ -208,6 +229,16 @@ public:
 #endif /* STLSOFT_MIN_CRT */
     }
 
+    /** Compares two C-strings without regard to case.
+     *
+     * \param s1 First string. Must not be null;
+     * \param s2 Second string. Must not be null;
+     *
+     * \return Less than 0, 0, or greater than 0.
+     *
+     * \pre NULL != s1
+     * \pre NULL != s2
+     */
     static int_type str_compare_no_case(char_type const* s1, char_type const* s2)
 #ifdef STLSOFT_API_EXTERNAL_string_stricmp
     {
@@ -220,6 +251,17 @@ public:
     ;
 #endif
 
+    /** Compares up to \c cch characters of two C-strings.
+     *
+     * \param s1 First string. Must not be null;
+     * \param s2 Second string. Must not be null;
+     * \param cch Maximum number of characters to compare;
+     *
+     * \return Less than 0, 0, or greater than 0.
+     *
+     * \pre NULL != s1
+     * \pre NULL != s2
+     */
     static int_type str_n_compare(char_type const* s1, char_type const* s2, size_type cch)
     {
         STLSOFT_ASSERT(NULL != s1);
@@ -228,6 +270,17 @@ public:
         return ::strncmp(s1, s2, cch);
     }
 
+    /** Compares up to \c cch characters without regard to case.
+     *
+     * \param s1 First string. Must not be null;
+     * \param s2 Second string. Must not be null;
+     * \param cch Maximum number of characters to compare;
+     *
+     * \return Less than 0, 0, or greater than 0.
+     *
+     * \pre NULL != s1
+     * \pre NULL != s2
+     */
     static int_type str_n_compare_no_case(char_type const* s1, char_type const* s2, size_type cch)
 #ifdef STLSOFT_API_EXTERNAL_string_strnicmp
     {
@@ -240,6 +293,14 @@ public:
     ;
 #endif
 
+    /** Returns the length of a C-string.
+     *
+     * \param src The string. Must not be null;
+     *
+     * \return The number of characters before the terminating nul.
+     *
+     * \pre NULL != src
+     */
     static size_type str_len(char_type const* src)
     {
         STLSOFT_ASSERT(NULL != src);
@@ -252,6 +313,15 @@ public:
 #endif /* STLSOFT_MIN_CRT */
     }
 
+    /** Finds a character in a C-string.
+     *
+     * \param s The string. Must not be null;
+     * \param ch The character to find;
+     *
+     * \return A pointer to the match, or null when it is absent.
+     *
+     * \pre NULL != s
+     */
     static char_type* str_chr(char_type const* s, char_type ch)
     {
         STLSOFT_ASSERT(NULL != s);
@@ -259,6 +329,15 @@ public:
         return const_cast<char_type*>(::strchr(s, ch));
     }
 
+    /** Finds the last occurrence of a character in a C-string.
+     *
+     * \param s The string. Must not be null;
+     * \param ch The character to find;
+     *
+     * \return A pointer to the match, or null when it is absent.
+     *
+     * \pre NULL != s
+     */
     static char_type* str_rchr(char_type const* s, char_type ch)
     {
         STLSOFT_ASSERT(NULL != s);
@@ -266,6 +345,16 @@ public:
         return const_cast<char_type*>(::strrchr(s, ch));
     }
 
+    /** Finds a substring.
+     *
+     * \param s The string to search. Must not be null;
+     * \param sub The substring to find. Must not be null;
+     *
+     * \return A pointer to the match, or null when it is absent.
+     *
+     * \pre NULL != s
+     * \pre NULL != sub
+     */
     static char_type* str_str(char_type const* s, char_type const* sub)
     {
         STLSOFT_ASSERT(NULL != s);
@@ -274,6 +363,16 @@ public:
         return const_cast<char_type*>(::strstr(s, sub));
     }
 
+    /** Finds any character from a set.
+     *
+     * \param s The string to search. Must not be null;
+     * \param charSet The set of characters. Must not be null;
+     *
+     * \return A pointer to the match, or null when it is absent.
+     *
+     * \pre NULL != s
+     * \pre NULL != charSet
+     */
     static char_type* str_pbrk(char_type const* s, char_type const* charSet)
     {
         STLSOFT_ASSERT(NULL != s);
@@ -282,6 +381,14 @@ public:
         return const_cast<char_type*>(::strpbrk(s, charSet));
     }
 
+    /** Returns a pointer to the terminating nul.
+     *
+     * \param s The string. Must not be null;
+     *
+     * \return A pointer to the terminating nul.
+     *
+     * \pre NULL != s
+     */
     static char_type* str_end(char_type const* s)
     {
         STLSOFT_ASSERT(NULL != s);
@@ -292,6 +399,16 @@ public:
         return const_cast<char_type*>(s);
     }
 
+    /** Assigns \c c to \c n characters.
+     *
+     * \param s Destination. May be null only when \c n is 0;
+     * \param n The number of characters;
+     * \param c The character to assign;
+     *
+     * \return \c s.
+     *
+     * \pre NULL != s || 0u == n
+     */
     static char_type* str_set(char_type* s, size_type n, char_type c)
     {
         STLSOFT_ASSERT(NULL != s || 0u == n);
@@ -317,6 +434,17 @@ public:
     typedef ss_bool_t                                       bool_type;
 
 public:
+    /** Copies \c n characters from \c src to \c dest.
+     *
+     * \param dest Destination. Must not be null;
+     * \param src Source. May be null only when \c n is 0;
+     * \param n The number of characters to copy;
+     *
+     * \return \c dest.
+     *
+     * \pre NULL != dest
+     * \pre 0 == n || NULL != src
+     */
     static char_type* char_copy(char_type* dest, char_type const* src, size_type n)
     {
         STLSOFT_ASSERT(NULL != dest);
@@ -325,6 +453,16 @@ public:
         return static_cast<char_type*>(STLSOFT_API_INTERNAL_memfns_memcpy(dest, src, sizeof(char_type) * n));
     }
 
+    /** Compares two C-strings.
+     *
+     * \param s1 First string. Must not be null;
+     * \param s2 Second string. Must not be null;
+     *
+     * \return Less than 0, 0, or greater than 0.
+     *
+     * \pre NULL != s1
+     * \pre NULL != s2
+     */
     static int_type str_compare(char_type const* s1, char_type const* s2)
     {
         STLSOFT_ASSERT(NULL != s1);
@@ -338,6 +476,16 @@ public:
 #endif /* STLSOFT_MIN_CRT */
     }
 
+    /** Compares two C-strings without regard to case.
+     *
+     * \param s1 First string. Must not be null;
+     * \param s2 Second string. Must not be null;
+     *
+     * \return Less than 0, 0, or greater than 0.
+     *
+     * \pre NULL != s1
+     * \pre NULL != s2
+     */
     static int_type str_compare_no_case(char_type const* s1, char_type const* s2)
 #ifdef STLSOFT_API_EXTERNAL_string_wcsicmp
     {
@@ -350,6 +498,17 @@ public:
     ;
 #endif
 
+    /** Compares up to \c cch characters of two C-strings.
+     *
+     * \param s1 First string. Must not be null;
+     * \param s2 Second string. Must not be null;
+     * \param cch Maximum number of characters to compare;
+     *
+     * \return Less than 0, 0, or greater than 0.
+     *
+     * \pre NULL != s1
+     * \pre NULL != s2
+     */
     static int_type str_n_compare(char_type const* s1, char_type const* s2, size_type cch)
     {
         STLSOFT_ASSERT(NULL != s1);
@@ -358,6 +517,17 @@ public:
         return ::wcsncmp(s1, s2, cch);
     }
 
+    /** Compares up to \c cch characters without regard to case.
+     *
+     * \param s1 First string. Must not be null;
+     * \param s2 Second string. Must not be null;
+     * \param cch Maximum number of characters to compare;
+     *
+     * \return Less than 0, 0, or greater than 0.
+     *
+     * \pre NULL != s1
+     * \pre NULL != s2
+     */
     static int_type str_n_compare_no_case(char_type const* s1, char_type const* s2, size_type cch)
 #ifdef STLSOFT_API_EXTERNAL_string_wcsnicmp
     {
@@ -370,6 +540,14 @@ public:
     ;
 #endif
 
+    /** Returns the length of a C-string.
+     *
+     * \param src The string. Must not be null;
+     *
+     * \return The number of characters before the terminating nul.
+     *
+     * \pre NULL != src
+     */
     static size_type str_len(char_type const* src)
     {
         STLSOFT_ASSERT(NULL != src);
@@ -382,6 +560,15 @@ public:
 #endif /* STLSOFT_MIN_CRT */
     }
 
+    /** Finds a character in a C-string.
+     *
+     * \param s The string. Must not be null;
+     * \param ch The character to find;
+     *
+     * \return A pointer to the match, or null when it is absent.
+     *
+     * \pre NULL != s
+     */
     static char_type* str_chr(char_type const* s, char_type ch)
     {
         STLSOFT_ASSERT(NULL != s);
@@ -389,6 +576,15 @@ public:
         return const_cast<char_type*>(::wcschr(s, ch));
     }
 
+    /** Finds the last occurrence of a character in a C-string.
+     *
+     * \param s The string. Must not be null;
+     * \param ch The character to find;
+     *
+     * \return A pointer to the match, or null when it is absent.
+     *
+     * \pre NULL != s
+     */
     static char_type* str_rchr(char_type const* s, char_type ch)
     {
         STLSOFT_ASSERT(NULL != s);
@@ -396,6 +592,16 @@ public:
         return const_cast<char_type*>(::wcsrchr(s, ch));
     }
 
+    /** Finds a substring.
+     *
+     * \param s The string to search. Must not be null;
+     * \param sub The substring to find. Must not be null;
+     *
+     * \return A pointer to the match, or null when it is absent.
+     *
+     * \pre NULL != s
+     * \pre NULL != sub
+     */
     static char_type* str_str(char_type const* s, char_type const* sub)
     {
         STLSOFT_ASSERT(NULL != s);
@@ -404,6 +610,16 @@ public:
         return const_cast<char_type*>(::wcsstr(s, sub));
     }
 
+    /** Finds any character from a set.
+     *
+     * \param s The string to search. Must not be null;
+     * \param charSet The set of characters. Must not be null;
+     *
+     * \return A pointer to the match, or null when it is absent.
+     *
+     * \pre NULL != s
+     * \pre NULL != charSet
+     */
     static char_type* str_pbrk(char_type const* s, char_type const* charSet)
     {
         STLSOFT_ASSERT(NULL != s);
@@ -412,6 +628,14 @@ public:
         return const_cast<char_type*>(::wcspbrk(s, charSet));
     }
 
+    /** Returns a pointer to the terminating nul.
+     *
+     * \param s The string. Must not be null;
+     *
+     * \return A pointer to the terminating nul.
+     *
+     * \pre NULL != s
+     */
     static char_type* str_end(char_type const* s)
     {
         STLSOFT_ASSERT(NULL != s);
@@ -422,6 +646,16 @@ public:
         return const_cast<char_type*>(s);
     }
 
+    /** Assigns \c c to \c n characters.
+     *
+     * \param s Destination. May be null only when \c n is 0;
+     * \param n The number of characters;
+     * \param c The character to assign;
+     *
+     * \return \c s.
+     *
+     * \pre NULL != s || 0u == n
+     */
     static char_type* str_set(char_type* s, size_type n, char_type c)
     {
         STLSOFT_ASSERT(NULL != s || 0u == n);

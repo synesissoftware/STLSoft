@@ -1,7 +1,7 @@
 # STLSoft - CHANGES <!-- omit in toc -->
 
 
-## 1.12.0-alpha2 - 15th November 2026
+## 1.12.0-alpha2 - 15th December 2026
 
 * additions:
   * **include/stlsoft/string/trim_functions.h** — C slice-trimming API: `stlsoft_C_string_trim_left_m()`, `stlsoft_C_string_trim_right_m()`, `stlsoft_C_string_trim_all_m()`, the `_chars_` forms, and wide counterparts (`_w`). Each returns a non-owning `stlsoft_C_string_slice_m_t` / `stlsoft_C_string_slice_w_t`. An empty result has `ptr` of `""` / `L""`, never `NULL`. Default whitespace is space, newline, carriage return, tab, and vertical tab;
@@ -17,7 +17,60 @@
   * **_STLSOFT_VER** is **1.12.0-alpha1** (**_STLSOFT_VER_1_12_0_A1** = `0x010C0041`); **test.unit.versions** asserts it. No subproject composite version changed;
 
 
-## 1.12.0-alpha1 - 10th November 2026
+## 1.12.0-alpha1 - 10th December 2026
+
+
+## 1.11.10 - 8th December 2026
+
+* build:
+  * CI job **cell-unixem** (`windows-cl-unixem`, Visual C++ only) builds and runs the full suite with `USE_UNIXEM`, so **UNIXSTL** is exercised under synthesised UNIX on Windows. **.github/workflows/ci-cell.yml** installs **UNIXem** into the shared SIS deps prefix, installs **PThreads4W** (`pthreads:x64-windows` via vcpkg), passes `-DUSE_UNIXEM:BOOL=ON` and `-DPTHREADS4W_ROOT`, and fails the job if `USE_UNIXEM` is not on or `PThreads4W_DIR` is missing. A non-`cl` **UNIXem** request exits 1;
+  * **CMakeLists.txt** — on Windows, `USE_UNIXEM` `find_package`s **PThreads4W** without the vcpkg toolchain file: `_VCPKG_INSTALLED_DIR` and `VCPKG_TARGET_TRIPLET` are derived from `PTHREADS4W_ROOT` so `PThreads4WConfig.cmake`'s `NO_DEFAULT_PATH` search succeeds. The build defines `HAS_PThreads4W`, `HAS_PTHREADS4W`, and `UNIXSTL_FORCE_PTHREADS`. **cmake/TargetMacros.cmake** links `PThreads4W::PThreads4W` into test and example programs. The **unixstl** synch component tests (`process_mutex`, `thread_mutex`, `tss_index`) apply GCC `-pthread` when `UNIX` is set;
+  * **unixstl::pid_sequence** is Linux/macOS only. Under `USE_UNIXEM`, `PLATFORMSTL_OS_IS_UNIX` would select that header on Windows and it `#error`s. **examples/by_library/system/CMakeLists.txt**, **test/component/unixstl/system/CMakeLists.txt**, and **test/unit/platformstl/system/CMakeLists.txt** drop `# SIS:AUTO_GENERATED` and add the `pid_sequence` subdirectory only when `NOT USE_UNIXEM`;
+* fixes:
+  * **include/unixstl/filesystem/pipe.hpp** — a failed `::pipe()` sets both handles to `-1` before the exception policy runs, so a noreturn policy is not followed by unreachable assignments;
+  * **include/platformstl/system/environment_variable_traits.hpp** — the POSIX `extern "C" char **environ` is declared on native UNIX hosts. Under **UNIXem**, `PLATFORMSTL_OS_IS_UNIX` is set while the CRT is still the Windows UCRT, where `environ` is a macro for `__p__environ`; the bare declaration is MSVC C4273 (inconsistent dll linkage);
+  * **include/stlsoft/conversion/integer_to_string/integer_to_octal_string.hpp** — the array overload static-asserts against `maxOctalWidth` rather than `maxDecimalWidth`, so an array long enough for the decimal form but not the octal form (e.g. 21 elements for a signed 64-bit value, which needs 24) no longer compiles and then underruns;
+  * documented input-parameter `\pre` clauses that had no check now have a debug-only assert, and release builds are unchanged: the pointer-form `integer_to_decimal_string()`, `integer_to_hexadecimal_string()`, `integer_to_octal_string()`, `integer_to_base32_string()`, and `integer_to_base36_string()` (`buf`, the `cchBuf` width floor, and `numWritten`); `integer_to_lc_string()` (the `cchDest` width floor, documented under that name); `stlsoft_C_environment_variable_exists_m()` (`name`); `unixstl::system_traits<>::get_environment_variable()` (`name`, and `buffer` when `cchBuffer` is non-zero); and the **winstl** C++ `write_console_string()` / `write_console_line()` overloads (`s` when `n` is non-zero);
+  * **include/unixstl/filesystem/filesystem_traits.hpp** and **include/winstl/filesystem/filesystem_traits.hpp** — the three-argument `remove_dir_end()` overloads assert `0 == len || NULL != dir`, matching their `\pre`, rather than `NULL != dir`, so a null `dir` with a zero `len` no longer trips a debug assert;
+  * **include/unixstl/filesystem/current_directory_scope.hpp** and **include/winstl/filesystem/current_directory_scope.hpp** — `get_previous()` returns `m_previous.data()`, so the previous path is returned as a C string rather than being passed to a non-existent `c_str_ptr()` overload for `auto_buffer`;
+  * **include/winstl/shims/access/string/LSA_UNICODE_STRING.hpp** — `LSA_UNICODE_STRING::Length` is treated as a byte count (`Length / sizeof(WCHAR)`) when copying into `cstring_maker` and when `c_str_len` reports the character count;
+  * Stream inserters that named the stream parameter `s` and then referred to `stm` (or the reverse) now use `stm` throughout, so those `operator<<` overloads compile (**acestl** `ACE_String_Base`, **comstl** `errorinfo_desc`, and the other touched inserters);
+* deprecation:
+  * **include/stlsoft/properties/field_properties.hpp** and **include/stlsoft/properties/method_properties.hpp** are marked `STLSOFT:FILE_DEPRECATED` and emit a `#pragma message` that they will be removed from a future version. Their unit tests are removed (they did not build on compilers that lack member-function template parameters);
+* testing:
+  * **test.unit.unixstl.exception.throw_policies** — `unix_exception_policy` throws are caught inside the `try`, and `TEST_BOOLEAN_TRUE` runs after it, so a noreturn `STLSOFT_THROW_X` is not followed by `TEST_FAIL` (MSVC C4702 under `/WX`);
+  * UNIXSTL component tests tolerate **UNIXem** gaps: `PATH_MAX` falls back to 4096 in **test/component/unixstl/filesystem/current_directory_scope/entry.cpp** and **test/component/unixstl/system/directory_functions/entry.cpp**; **test/component/unixstl/filesystem/directory_functions/entry.cpp** zero-initialises `stat` and tests `S_IFDIR == (st.st_mode & S_IFMT)` (`S_ISDIR` is absent under MSVC/**UNIXem**; the zero-init keeps MSVC C4701 off under `/WX`); **test/component/unixstl/filesystem/memory_map_functions/entry.cpp** and **test/component/unixstl/filesystem/handles/memory_mapped_file_view_handle/entry.cpp** map with `MAP_PRIVATE` (`MAP_SHARED` is absent) and compare `write()` as `int` (`ssize_t` is absent); **test/component/unixstl/filesystem/pipe/entry.cpp** does the same for `read()` / `write()`; **test/component/unixstl/system/console_functions/entry.cpp** narrows `get_console_width()` to `int` so the `~0` "no width" sentinel is `-1` (C4267);
+  * canonicalisation of test-case function names;
+  * Stream-insertion unit coverage for the touched inserters (**acestl**, **atlstl**, **comstl** including `errorinfo_desc`, **mfcstl**, **stlsoft**, **unixstl**, **winstl**), plus MinGW-clean `FILETIME` / `LSA_UNICODE_STRING` fixtures;
+* documentation:
+  * Comment and Doxygen prose now spells **filesystem** (the hyphenated **file-system** form is gone). No identifier or behaviour changed. **Updated:** is **7th December 2026**, and each file's EDIT counter advanced: **include/inetstl/filesystem/filesystem_traits.hpp**, **include/inetstl/filesystem/findfile_sequence.hpp**, **include/inetstl/filesystem/functionals.hpp**, **include/inetstl/filesystem/searchspec_sequence.hpp**, **include/platformstl/error/error_desc.hpp**, **include/platformstl/filesystem/file_path_buffer.hpp**, **include/platformstl/filesystem/filesystem_traits.hpp**, **include/platformstl/filesystem/path.hpp**, **include/platformstl/filesystem/path_buffer.hpp**, **include/platformstl/filesystem/readdir_sequence.hpp**, **include/stlsoft/filesystem/io_functions.hpp**, **include/stlsoft/filesystem/searchspec_sequence.hpp**, **include/unixstl/filesystem/current_directory_scope.hpp**, **include/unixstl/filesystem/filesystem_traits.hpp**, **include/unixstl/filesystem/functionals.hpp**, **include/unixstl/filesystem/glob_sequence.hpp**, **include/unixstl/filesystem/path.hpp**, **include/winstl/filesystem/current_directory_scope.hpp**, **include/winstl/filesystem/filesystem_traits.hpp**, **include/winstl/filesystem/findfile_sequence.hpp**, **include/winstl/filesystem/functionals.hpp**, **include/winstl/filesystem/path.hpp**, and **include/winstl/winstl.h**;
+  * **strategy/COMPONENTS-INVENTORY.md** — the **inetstl/filesystem/functionals.hpp** row says "Filesystem functionals";
+  * The **1.9.1-beta12** bullets for `unixstl::system_traits` and `winstl::system_traits` now say "non filesystem related";
+  * **include/unixstl/synch/process_mutex.hpp** — member and shim documentation is sentence-cased and reflowed (comment and layout only);
+  * Input-parameter precondition checks now have a matching Doxygen `\pre` (comment only; no new asserts). Covered: null and non-empty pointers, subscript and `range_check_` indexes, and ordering relationships (stopwatch epochs, string positions, iterator ranges, case-table indexes) across **comstl**, **inetstl**, **platformstl**, **rangelib**, **stlsoft**, **unixstl**, and **winstl**. Object-state checks (`empty()`, `is_valid()`, member nullness) are not recorded as input-parameter `\pre`. Clauses that had no check are now enforced (see **fixes**);
+  * `\pre` clauses that did not describe their function are corrected: `nullptr != pfnAlloc` is removed from `stlsoft_C_auto_buffer_initialise()` and `stlsoft_C_auto_buffer_resize()` (not a parameter); `nullptr != pLenToDecrease` is removed from the **unixstl** and **winstl** `filesystem_traits` `remove_dir_end()` declarations (the pointer is optional); the four parameterless **winstl** `get_*_time_as_*()` overloads no longer state a `\pre` on their local; `localise_local_time_to_UTC_time()` names `localTime`; and a stray `#if 0` `\pre` pair is gone from **include/winstl/filesystem/filesystem_traits.hpp**;
+* version:
+  * **_STLSOFT_VER** is **1.11.10** (**_STLSOFT_VER_1_11_10** = `0x010B0AFF`); **test.unit.versions** asserts it. No subproject composite version changed;
+
+
+## 1.11.9 - 14th November 2026
+
+* behaviour:
+  * exception messages across **acestl**, **atlstl**, **comstl**, **inetstl**, **mfcstl**, **platformstl**, **rangelib**, **stlsoft**, **unixstl**, and **winstl** use the house forms: `"failed to <verb> <object>"` for runtime conditions, and a bare lowercase noun phrase (e.g. `"index out of range"`) for programmer errors. The `"Cannot …"` / `"Could not …"` / `"Failed to …"` and class-prefix qualifier forms are gone. Notable cases: **unixstl** mutex `"failed to set initialise PTHREADS mutex"` is now grammatical; **winstl** `process_module_sequence` (`"failed to enumerate process modules"`) is distinct from `pid_sequence` (`"failed to enumerate processes"`); **comstl** `variant_type_exception` no longer carries a fixed `"VARIANT type exception"` constructor message (it forwards the `HRESULT` and gains a reason-taking overload);
+* layout:
+  * wholesale canonicalisation of header-block indents, including the version-number lines;
+* documentation:
+  * **strategy/DOXYGEN_GROUPS.md** defines the Full Group Form (FGF) and Simplified Group Form (SGF) of member groups in aggregate types;
+  * **.dev/bin/convert-doxy-groups.rb** converts between FGF and SGF (`--to-sgf` / `--to-fgf`, with `expansive` and `line-preserving` modes) and validates SGF group names (`--validate`, with optional `--fix`), with `--allow-sgf-triple-exemptions` for unmapped labels written as `/// Title`, and is the **Doxyfile** `INPUT_FILTER` so that Doxygen processes FGF while the source is written in SGF;
+  * **.dev/config/doc/group-section-mappings.PSV** maps FGF titles to a canonical SGF name and any SGF aliases;
+  * the 1.10 Doxygen `\defgroup` catalogues are restored under **doc/src/** as `*.cxx` (**concepts**, **libraries**, **pages**, **patterns**, **principles**, **projects**, **publishing**). **Doxyfile** `FILE_PATTERNS` includes `*.cxx`. Library group ids are canonical (`group__library__FileSystem`, `group__library__Error`, `group__library__Exception`, `group__library__Iterator`, `group__library__Security`, `group__library__ToolHelp`). `\example` paths point at current **examples/** programs. An `UNC` alias keeps Windows long-path fragments from being read as commands. `\param` names match signatures;
+  * programmer-error exception types carry a Doxygen note distinguishing them from a valid runtime condition (`rangelib::empty_range_exception`, `comstl::variant_type_exception`, `winstl::invalid_calling_convention_exception`, and the `wait_failed_logic_exception` derivatives in **include/winstl/synch/exceptions.hpp**);
+  * aggregate-type documentation section labels are sentence case;
+  * **strategy/EXCEPTION_MESSAGES.md** surveys the messages, with links into the headers;
+* testing:
+  * **.dev/test/unit/test_convert_doxy_groups.rb** covers **convert-doxy-groups.rb**;
+* version:
+  * **_STLSOFT_VER** is **1.11.9** (**_STLSOFT_VER_1_11_9** = `0x010B09FF`); **test.unit.versions** asserts it. No subproject composite version changed;
 
 
 ## 1.11.8 - 10th November 2026
@@ -3713,8 +3766,8 @@
 * stlsoft::special_string_instance, which supports the "Special String Instance" pattern (see online docs for expl);
 * unixstl::current_directory, winstl::current_directory, winstl::absolute_path, winstl::module_directory, winstl::module_filename, winstl::system_directory, winstl::windows_directory, are no longer separate classes, but rather specialisations (with different policies, as appropriate) of stlsoft::special_string_instance;
 * stlsoft::is_same_type now works correctly in all circumstances with Borland, thanks to some work by Pablo Aguilar;
-* unixstl::system_traits (unixstl/system/system_traits.hpp), containing non file-system related elements previously in unixstl::filesystem_traits;
-* winstl::system_traits (winstl/system/system_traits.hpp), containing non file-system related elements previously in winstl::filesystem_traits;
+* unixstl::system_traits (unixstl/system/system_traits.hpp), containing non filesystem related elements previously in unixstl::filesystem_traits;
+* winstl::system_traits (winstl/system/system_traits.hpp), containing non filesystem related elements previously in winstl::filesystem_traits;
 * unixstl::filesystem_traits (unixstl/filesystem/filesystem_traits.hpp) now derives from unixstl::system_traits;
 * winstl::filesystem_traits (winstl/filesystem/filesystem_traits.hpp) now derives from winstl::system_traits;
 * lots and lots more directory re-arrangements, and addition of "better" documentation (to be seen currently at http://stlsoft.org/doc-1.9);

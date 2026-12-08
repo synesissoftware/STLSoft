@@ -4,7 +4,7 @@
  * Purpose: basic_string_view class.
  *
  * Created: 16th October 2004
- * Updated: 9th November 2026
+ * Updated: 7th December 2026
  *
  * Thanks:  Bjorn Karlsson and Scott Patterson for discussions on various
  *          naming and design issues. Thanks also to Pablo Aguilar for
@@ -59,7 +59,7 @@
 # define STLSOFT_VER_STLSOFT_STRING_HPP_STRING_VIEW_MAJOR       4
 # define STLSOFT_VER_STLSOFT_STRING_HPP_STRING_VIEW_MINOR       0
 # define STLSOFT_VER_STLSOFT_STRING_HPP_STRING_VIEW_REVISION    4
-# define STLSOFT_VER_STLSOFT_STRING_HPP_STRING_VIEW_EDIT        125
+# define STLSOFT_VER_STLSOFT_STRING_HPP_STRING_VIEW_EDIT        129
 #endif /* !STLSOFT_DOCUMENTATION_SKIP_SECTION */
 
 
@@ -506,7 +506,7 @@ private:
 #endif /* 0 */
 /// @}
 
-/// \name Members
+/// \name Fields
 /// @{
 private:
     size_type           m_length;  // The number of elements in the view
@@ -1162,6 +1162,13 @@ inline basic_string_view<C, T, A>::basic_string_view(basic_string_view<C, T, A> 
     STLSOFT_ASSERT(is_valid());
 }
 
+/** Constructs a view of \c rhs from \c pos to its end.
+ *
+ * \param rhs The view to slice;
+ * \param pos Start of the slice;
+ *
+ * \pre pos <= rhs.m_length
+ */
 template<
     ss_typename_param_k C
 ,   ss_typename_param_k T
@@ -1540,6 +1547,19 @@ inline ss_sint_t basic_string_view<C, T, A>::compare(ss_typename_type_k basic_st
     return compare_(m_base, lhs_len, rhs, rhs_len);
 }
 
+/** Compares a substring of this view with a substring of \c rhs.
+ *
+ * \param pos Start of the substring in this view;
+ * \param cch Length of the substring in this view;
+ * \param rhs The view to compare;
+ * \param posRhs Start of the substring in \c rhs;
+ * \param cchRhs Length of the substring in \c rhs;
+ *
+ * \return Less than 0, 0, or greater than 0.
+ *
+ * \pre pos <= size()
+ * \pre posRhs <= rhs.size()
+ */
 template<
     ss_typename_param_k C
 ,   ss_typename_param_k T
@@ -1659,6 +1679,14 @@ inline ss_typename_type_ret_k basic_string_view<C, T, A>::reference basic_string
 }
 #endif /* 0 */
 
+/** Returns the element at \c index.
+ *
+ * \param index Index into the string;
+ *
+ * \return The element at \c index.
+ *
+ * \pre index <= size()
+ */
 template<
     ss_typename_param_k C
 ,   ss_typename_param_k T

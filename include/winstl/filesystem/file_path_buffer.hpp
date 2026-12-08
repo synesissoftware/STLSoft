@@ -5,7 +5,7 @@
  *          Unicode specialisations thereof.
  *
  * Created: 7th February 2002
- * Updated: 9th November 2026
+ * Updated: 15th November 2026
  *
  * Thanks:  Pablo Aguilar for discovering the Borland weirdness which is now
  *          addressed with the calc_path_max_() method.
@@ -59,7 +59,7 @@
 # define WINSTL_VER_WINSTL_FILESYSTEM_HPP_FILE_PATH_BUFFER_MAJOR    4
 # define WINSTL_VER_WINSTL_FILESYSTEM_HPP_FILE_PATH_BUFFER_MINOR    6
 # define WINSTL_VER_WINSTL_FILESYSTEM_HPP_FILE_PATH_BUFFER_REVISION 17
-# define WINSTL_VER_WINSTL_FILESYSTEM_HPP_FILE_PATH_BUFFER_EDIT     157
+# define WINSTL_VER_WINSTL_FILESYSTEM_HPP_FILE_PATH_BUFFER_EDIT     159
 #endif /* !STLSOFT_DOCUMENTATION_SKIP_SECTION */
 
 
@@ -518,7 +518,7 @@ private:
     }
 /// @}
 
-/// \name Members
+/// \name Fields
 /// @{
 private:
     buffer_type         m_buffer;
@@ -721,12 +721,18 @@ template<   ss_typename_param_k S
         ,   ss_typename_param_k C
         ,   ss_typename_param_k A
         >
-inline S& operator <<(S& s, WINSTL_NS_QUAL(basic_file_path_buffer)<C, A> const& b)
+inline
+S&
+operator <<(
+    S&                                                  stm
+,   WINSTL_NS_QUAL(basic_file_path_buffer)<C, A> const& b
+)
 {
-    s << b.c_str();
+    stm << b.c_str();
 
-    return s;
+    return stm;
 }
+
 
 /* /////////////////////////////////////////////////////////////////////////
  * namespace

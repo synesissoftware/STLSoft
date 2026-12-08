@@ -4,7 +4,7 @@
  * Purpose: Intra-process mutext, based on PTHREADS.
  *
  * Created: 15th May 2002
- * Updated: 9th November 2026
+ * Updated: 3rd December 2026
  *
  * Home:    http://stlsoft.org/
  *
@@ -52,9 +52,9 @@
 
 #ifndef STLSOFT_DOCUMENTATION_SKIP_SECTION
 # define UNIXSTL_VER_UNIXSTL_SYNCH_HPP_PROCESS_MUTEX_MAJOR      4
-# define UNIXSTL_VER_UNIXSTL_SYNCH_HPP_PROCESS_MUTEX_MINOR      6
-# define UNIXSTL_VER_UNIXSTL_SYNCH_HPP_PROCESS_MUTEX_REVISION   14
-# define UNIXSTL_VER_UNIXSTL_SYNCH_HPP_PROCESS_MUTEX_EDIT       93
+# define UNIXSTL_VER_UNIXSTL_SYNCH_HPP_PROCESS_MUTEX_MINOR      7
+# define UNIXSTL_VER_UNIXSTL_SYNCH_HPP_PROCESS_MUTEX_REVISION   1
+# define UNIXSTL_VER_UNIXSTL_SYNCH_HPP_PROCESS_MUTEX_EDIT       95
 #endif /* !STLSOFT_DOCUMENTATION_SKIP_SECTION */
 
 
@@ -122,31 +122,32 @@ namespace unixstl_project
  * \ingroup group__library__Synch
  */
 class process_mutex
-    : public STLSOFT_NS_QUAL(critical_section)< STLSOFT_CRITICAL_SECTION_ISNOT_RECURSIVE
-                                            ,   STLSOFT_CRITICAL_SECTION_IS_TRYABLE
-                                            >
+    : public STLSOFT_NS_QUAL(critical_section)<
+            STLSOFT_CRITICAL_SECTION_ISNOT_RECURSIVE
+        ,   STLSOFT_CRITICAL_SECTION_IS_TRYABLE
+        >
 {
 /// \name Member Types
 /// @{
 public:
-    /// This type
+    /// This type.
     typedef process_mutex                                   class_type;
-    /// The boolean type
+    /// The boolean type.
     typedef us_bool_t                                       bool_type;
-    /// The resource type
+    /// The resource type.
     typedef pthread_mutex_t*                                resource_type;
 /// @}
 
 /// \name Construction
 /// @{
 public:
-    /// Creates an instance of the mutex
+    /// Creates an instance of the mutex.
     ///
-    /// \note This creates a recursive mutex. Use the other constructor(s) to
-    ///  obtain a non-recursive mutex.
+    /// \note This creates a recursive mutex. Use the other constructor(s)
+    ///   to obtain a non-recursive mutex.
     ///
-    /// \note On systems that support shared mutexes, this will be not shared. Use
-    ///  the other constructor to obtain a shared mutex
+    /// \note On systems that support shared mutexes, this will be not
+    ///   shared. Use the other constructor to obtain a shared mutex.
     process_mutex()
         : m_mx(&m_mx_)
 #if defined(_POSIX_THREAD_PROCESS_SHARED)
@@ -157,7 +158,7 @@ public:
         , m_bOwnHandle(true)
     {}
 
-    /// Conversion constructor
+    /// Conversion constructor.
     ///
     /// \param mx The raw mutex object handle that this instance will use
     /// \param bTakeOwnership If true, the handle is closed when this instance is destroyed
@@ -169,10 +170,10 @@ public:
         UNIXSTL_ASSERT(NULL != mx);
     }
 
-    /// Creates an instance of the mutex
+    /// Creates an instance of the mutex.
     ///
-    /// \note On systems that support shared mutexes, this will be not shared. Use
-    /// the two-parameter constructor to obtain a shared mutex
+    /// \note On systems that support shared mutexes, this will be not
+    ///   shared. Use the 2-parameter constructor to obtain a shared mutex.
     ss_explicit_k process_mutex(bool_type bRecursive)
         : m_mx(&m_mx_)
 #if defined(_POSIX_THREAD_PROCESS_SHARED)
@@ -183,11 +184,13 @@ public:
         , m_bOwnHandle(true)
     {}
 #if defined(_POSIX_THREAD_PROCESS_SHARED)
-    /// Creates an instance of the mutex, optionally recursive and/or shared between processes
+    /// Creates an instance of the mutex, optionally recursive and/or shared
+    /// between processes.
     ///
-    /// \param pshared A value from the PTHREADS_PROCESS_* group that determines the sharing
-    ///  characteristics of the mutex.
-    /// \param bRecursive A boolean value denoting whether the mutex should be recursive or not
+    /// \param pshared A value from the PTHREADS_PROCESS_* group that
+    ///   determines the sharing characteristics of the mutex;
+    /// \param bRecursive A boolean value denoting whether the mutex should
+    ///    be recursive or not;
     process_mutex(int pshared, bool_type bRecursive)
         : m_mx(&m_mx_)
         , m_error(create_(&m_mx_, pshared, bRecursive))
@@ -211,7 +214,8 @@ private:
 /// \name Operations
 /// @{
 public:
-    /// Acquires a lock on the mutex, pending the thread until the lock is acquired
+    /// Acquires a lock on the mutex, pending the thread until the lock is
+    /// acquired.
     ///
     /// \exception unixstl::synchronisation_exception When compiling with exception support, this will throw
     /// unixstl::synchronisation_exception if the lock cannot be acquired. When
@@ -224,11 +228,11 @@ public:
 #ifdef STLSOFT_CF_EXCEPTION_SUPPORT
         if (0 != m_error)
         {
-            STLSOFT_THROW_X(synchronisation_exception("Mutex lock failed", m_error));
+            STLSOFT_THROW_X(synchronisation_exception("failed to lock mutex", m_error));
         }
 #endif /* STLSOFT_CF_EXCEPTION_SUPPORT */
     }
-    /// Attempts to lock the mutex
+    /// Attempts to lock the mutex.
     ///
     /// \return <b>true</b> if the mutex was acquired, or <b>false</b> if not.
     ///
@@ -250,14 +254,14 @@ public:
 #ifdef STLSOFT_CF_EXCEPTION_SUPPORT
             if (EBUSY != m_error)
             {
-                STLSOFT_THROW_X(synchronisation_exception("Mutex try-lock failed", m_error));
+                STLSOFT_THROW_X(synchronisation_exception("failed to lock mutex", m_error));
             }
 #endif /* STLSOFT_CF_EXCEPTION_SUPPORT */
 
             return false;
         }
     }
-    /// Releases an acquired lock on the mutex
+    /// Releases an acquired lock on the mutex.
     ///
     /// \exception unixstl::synchronisation_exception When compiling with exception support, this will throw
     /// unixstl::synchronisation_exception if the lock cannot be released. When
@@ -270,12 +274,13 @@ public:
 #ifdef STLSOFT_CF_EXCEPTION_SUPPORT
         if (0 != m_error)
         {
-            STLSOFT_THROW_X(synchronisation_exception("Mutex unlock failed", m_error));
+            STLSOFT_THROW_X(synchronisation_exception("failed to unlock mutex", m_error));
         }
 #endif /* STLSOFT_CF_EXCEPTION_SUPPORT */
     }
 
-    /// Contains the last failed error code from the underlying PTHREADS API
+    /// Contains the last failed error code from the underlying PTHREADS
+    /// API.
     int get_error() const STLSOFT_NOEXCEPT
     {
         return m_error;
@@ -285,12 +290,12 @@ public:
 /// \name Accessors
 /// @{
 public:
-    /// The underlying kernel object handle
+    /// The underlying kernel object handle.
     resource_type handle() STLSOFT_NOEXCEPT
     {
         return m_mx;
     }
-    /// The underlying kernel object handle
+    /// The underlying kernel object handle.
     resource_type get() STLSOFT_NOEXCEPT
     {
         return m_mx;
@@ -336,7 +341,7 @@ private:
 #ifdef STLSOFT_CF_EXCEPTION_SUPPORT
                     else
                     {
-                        STLSOFT_THROW_X(synchronisation_exception("failed to set initialise PTHREADS mutex", res));
+                        STLSOFT_THROW_X(synchronisation_exception("failed to initialise PTHREADS mutex", res));
                     }
 #endif /* STLSOFT_CF_EXCEPTION_SUPPORT */
                 }
@@ -383,22 +388,24 @@ private:
 # endif /* STLSOFT_NO_NAMESPACE */
 #endif /* !UNIXSTL_NO_NAMESPACE */
 
-/** This \ref group__concept__Shim "control shim" acquires a lock on the given mutex
+/** This \ref group__concept__Shim "control shim" acquires a lock on the
+ * given mutex.
  *
  * \ingroup group__concept__Shim__synchronisation_control
  *
- * \param mx The mutex on which to acquire the lock.
+ * \param mx The mutex on which to acquire the lock;
  */
 inline void lock_instance(UNIXSTL_NS_QUAL(process_mutex) &mx)
 {
     mx.lock();
 }
 
-/** This \ref group__concept__Shim "control shim" releases a lock on the given mutex
+/** This \ref group__concept__Shim "control shim" releases a lock on the
+ * given mutex.
  *
  * \ingroup group__concept__Shim__synchronisation_control
  *
- * \param mx The mutex on which to release the lock
+ * \param mx The mutex on which to release the lock;
  */
 inline void unlock_instance(UNIXSTL_NS_QUAL(process_mutex) &mx)
 {
@@ -421,21 +428,21 @@ namespace unixstl_project {
  */
 
 // class lock_traits
-/** Traits for the process_mutex class
+/** Traits for the process_mutex class.
  *
  * \ingroup group__library__Synch
  */
 struct process_mutex_lock_traits
 {
 public:
-    /// The lockable type
-    typedef process_mutex                lock_type;
-    /// This type
-    typedef process_mutex_lock_traits    class_type;
+    /// The lockable type.
+    typedef process_mutex                                   lock_type;
+    /// This type.
+    typedef process_mutex_lock_traits                       class_type;
 
 // Operations
 public:
-    /// Lock the given process_mutex instance
+    /// Lock the given process_mutex instance.
     static void lock(process_mutex &c)
     {
 #if defined(STLSOFT_COMPILER_IS_BORLAND)
@@ -447,7 +454,7 @@ public:
 #endif /* compiler */
     }
 
-    /// Unlock the given process_mutex instance
+    /// Unlock the given process_mutex instance.
     static void unlock(process_mutex &c)
     {
 #if defined(STLSOFT_COMPILER_IS_BORLAND)

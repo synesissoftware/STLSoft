@@ -4,7 +4,7 @@
  * Purpose: GUID helper functions.
  *
  * Created: 12th May 2010
- * Updated: 9th November 2026
+ * Updated: 15th November 2026
  *
  * Home:    http://stlsoft.org/
  *
@@ -52,9 +52,9 @@
 
 #ifndef STLSOFT_DOCUMENTATION_SKIP_SECTION
 # define COMSTL_VER_COMSTL_UTIL_H_GUID_FUNCTIONS_MAJOR      1
-# define COMSTL_VER_COMSTL_UTIL_H_GUID_FUNCTIONS_MINOR      4
-# define COMSTL_VER_COMSTL_UTIL_H_GUID_FUNCTIONS_REVISION   9
-# define COMSTL_VER_COMSTL_UTIL_H_GUID_FUNCTIONS_EDIT       31
+# define COMSTL_VER_COMSTL_UTIL_H_GUID_FUNCTIONS_MINOR      5
+# define COMSTL_VER_COMSTL_UTIL_H_GUID_FUNCTIONS_REVISION   1
+# define COMSTL_VER_COMSTL_UTIL_H_GUID_FUNCTIONS_EDIT       34
 #endif /* !STLSOFT_DOCUMENTATION_SKIP_SECTION */
 
 
@@ -292,6 +292,19 @@ comstl_C_GUID_equal(
 }
 
 
+/** [C] Converts a wide-string GUID to a GUID structure
+ *
+ * \ingroup group__library__COM_Utility
+ *
+ * \param str The string form of the GUID. Must not be null;
+ * \param pguid Pointer to a GUID that receives the converted value.
+ *   Must not be null;
+ *
+ * \return An HRESULT indicating success or failure.
+ *
+ * \pre NULL != str
+ * \pre NULL != pguid
+ */
 STLSOFT_INLINE
 HRESULT
 comstl_C_GUID_from_string_w(
@@ -305,6 +318,19 @@ comstl_C_GUID_from_string_w(
     return STLSOFT_NS_GLOBAL(CLSIDFromString(stlsoft_const_cast(LPOLESTR, str), pguid));
 }
 
+/** [C] Converts a multibyte-string GUID to a GUID structure
+ *
+ * \ingroup group__library__COM_Utility
+ *
+ * \param str The string form of the GUID. Must not be null;
+ * \param pguid Pointer to a GUID that receives the converted value.
+ *   Must not be null;
+ *
+ * \return An HRESULT indicating success or failure.
+ *
+ * \pre NULL != str
+ * \pre NULL != pguid
+ */
 STLSOFT_INLINE
 HRESULT
 comstl_C_GUID_from_string_a(
@@ -335,6 +361,23 @@ comstl_C_GUID_from_string_a(
     return hr;
 }
 
+/** [C] Converts a GUID to its wide-string form
+ *
+ * \ingroup group__library__COM_Utility
+ *
+ * \param guid The GUID to convert. When compiled as C this is a pointer
+ *   and must not be null;
+ * \param buff Pointer to an array of 1 + COMSTL_CCH_GUID wide characters
+ *   that receives the string form. Must not be null;
+ *
+ * \return An HRESULT indicating success or failure.
+ * \retval S_OK The string form was written, including the terminating
+ *   nul;
+ * \retval E_INVALIDARG The conversion failed, and the first character of
+ *   \c buff was set to the nul character;
+ *
+ * \pre NULL != buff
+ */
 STLSOFT_INLINE
 HRESULT
 comstl_C_GUID_to_string_w(
@@ -365,6 +408,22 @@ comstl_C_GUID_to_string_w(
     }
 }
 
+/** [C] Converts a GUID to its multibyte-string form
+ *
+ * \ingroup group__library__COM_Utility
+ *
+ * \param guid The GUID to convert. When compiled as C this is a pointer
+ *   and must not be null;
+ * \param buff Pointer to an array of 1 + COMSTL_CCH_GUID multibyte
+ *   characters that receives the string form. Must not be null;
+ *
+ * \return An HRESULT indicating success or failure.
+ * \retval S_OK The string form was written, including the terminating
+ *   nul;
+ * \retval E_INVALIDARG The conversion failed;
+ *
+ * \pre NULL != buff
+ */
 STLSOFT_INLINE
 HRESULT
 comstl_C_GUID_to_string_a(
@@ -506,7 +565,7 @@ GUID_compare(
 #   pragma message(__FILE__ "(" STLSOFT_STRINGIZE(__LINE__) "): Should make comstl_exception abstract, and throw here a comparison_exception instead")
 #  endif
 # endif
-            STLSOFT_THROW_X(comstl_exception("comparison failed", succeeded));
+            STLSOFT_THROW_X(comstl_exception("failed to compare two GUIDs", succeeded));
         }
         else
         {

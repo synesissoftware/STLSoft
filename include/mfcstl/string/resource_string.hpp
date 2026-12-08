@@ -1,12 +1,12 @@
 /* /////////////////////////////////////////////////////////////////////////
- * File:        mfcstl/string/resource_string.hpp (originally MWResStr.h: ::SynesisWin)
+ * File:    mfcstl/string/resource_string.hpp (originally MWResStr.h: ::SynesisWin)
  *
- * Purpose:     resource_string class.
+ * Purpose: resource_string class.
  *
- * Created:     1st November 1994
- * Updated:     9th November 2026
+ * Created: 1st November 1994
+ * Updated: 6th December 2026
  *
- * Home:        http://stlsoft.org/
+ * Home:    http://stlsoft.org/
  *
  * Copyright (c) 2019-2026, Matthew Wilson and Synesis Information Systems
  * Copyright (c) 1994-2019, Matthew Wilson and Synesis Software
@@ -51,10 +51,10 @@
 #define MFCSTL_INCL_MFCSTL_STRING_HPP_RESOURCE_STRING
 
 #ifndef STLSOFT_DOCUMENTATION_SKIP_SECTION
-# define MFCSTL_VER_MFCSTL_STRING_HPP_RESOURCE_STRING_MAJOR      4
-# define MFCSTL_VER_MFCSTL_STRING_HPP_RESOURCE_STRING_MINOR      0
-# define MFCSTL_VER_MFCSTL_STRING_HPP_RESOURCE_STRING_REVISION   9
-# define MFCSTL_VER_MFCSTL_STRING_HPP_RESOURCE_STRING_EDIT       98
+# define MFCSTL_VER_MFCSTL_STRING_HPP_RESOURCE_STRING_MAJOR     4
+# define MFCSTL_VER_MFCSTL_STRING_HPP_RESOURCE_STRING_MINOR     0
+# define MFCSTL_VER_MFCSTL_STRING_HPP_RESOURCE_STRING_REVISION  9
+# define MFCSTL_VER_MFCSTL_STRING_HPP_RESOURCE_STRING_EDIT      182
 #endif /* !STLSOFT_DOCUMENTATION_SKIP_SECTION */
 
 
@@ -124,13 +124,13 @@ class resource_string
     , public STLSOFT_NS_QUAL(stl_collection_tag)
 {
 private:
-    typedef CString         parent_class_type;
-    typedef resource_string class_type;
+    typedef CString                                         parent_class_type;
+    typedef resource_string                                 class_type;
 public:
-    /// The type of the const (non-mutating) iterator
-    typedef LPCTSTR         const_iterator;
-    /// The size type
-    typedef UINT            size_type;
+    /// The type of the const (non-mutating) iterator.
+    typedef LPCTSTR                                         const_iterator;
+    /// The size type.
+    typedef UINT                                            size_type;
 
 // Construction
 public:
@@ -376,7 +376,7 @@ resource_string::data() const
 
 
 /* /////////////////////////////////////////////////////////////////////////
- * namespace
+ * implementation
  */
 
 #ifndef MFCSTL_NO_NAMESPACE

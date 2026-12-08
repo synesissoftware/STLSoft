@@ -1,12 +1,12 @@
 /* /////////////////////////////////////////////////////////////////////////
- * File:        inetstl/filesystem/functionals.hpp
+ * File:    inetstl/filesystem/functionals.hpp
  *
- * Purpose:     File-system functionals.
+ * Purpose: filesystem functionals.
  *
- * Created:     19th January 2002
- * Updated:     9th November 2026
+ * Created: 19th January 2002
+ * Updated: 7th December 2026
  *
- * Home:        http://stlsoft.org/
+ * Home:    http://stlsoft.org/
  *
  * Copyright (c) 2019-2026, Matthew Wilson and Synesis Information Systems
  * Copyright (c) 2002-2019, Matthew Wilson and Synesis Software
@@ -43,7 +43,7 @@
 
 /** \file inetstl/filesystem/functionals.hpp
  *
- * \brief [C++] File-system functionals
+ * \brief [C++] filesystem functionals
  *   (\ref group__library__FileSystem "File System" Library).
  */
 
@@ -54,7 +54,7 @@
 # define INETSTL_VER_INETSTL_FILESYSTEM_HPP_FUNCTIONALS_MAJOR       4
 # define INETSTL_VER_INETSTL_FILESYSTEM_HPP_FUNCTIONALS_MINOR       0
 # define INETSTL_VER_INETSTL_FILESYSTEM_HPP_FUNCTIONALS_REVISION    13
-# define INETSTL_VER_INETSTL_FILESYSTEM_HPP_FUNCTIONALS_EDIT        56
+# define INETSTL_VER_INETSTL_FILESYSTEM_HPP_FUNCTIONALS_EDIT        58
 #endif /* !STLSOFT_DOCUMENTATION_SKIP_SECTION */
 
 
@@ -113,7 +113,7 @@ namespace inetstl_project
  * classes
  */
 
-/** A function class that compares two file-system paths
+/** A function class that compares two filesystem paths.
  *
  * \ingroup group__library__FileSystem
  *

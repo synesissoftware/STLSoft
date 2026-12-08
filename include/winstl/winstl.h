@@ -5,7 +5,7 @@
  *          platform discriminations, and definitions of types.
  *
  * Created: 15th January 2002
- * Updated: 10th November 2026
+ * Updated: 7th December 2026
  *
  * Home:    http://stlsoft.org/
  *
@@ -51,7 +51,7 @@
 # define WINSTL_VER_WINSTL_H_WINSTL_MAJOR       3
 # define WINSTL_VER_WINSTL_H_WINSTL_MINOR       18
 # define WINSTL_VER_WINSTL_H_WINSTL_REVISION    19
-# define WINSTL_VER_WINSTL_H_WINSTL_EDIT        253
+# define WINSTL_VER_WINSTL_H_WINSTL_EDIT        254
 #endif /* !STLSOFT_DOCUMENTATION_SKIP_SECTION */
 
 /** \file winstl/winstl.h
@@ -1054,7 +1054,7 @@ typedef ws_uptrint_t                                        uptrint_t;
  *  Windows NT: 4 + 32767.
  *
  * Windows NT supports so-called "long names" in the Unicode variants (e.g.
- * <code>CreateFileW()</code>) of many of its file-system API functions. The
+ * <code>CreateFileW()</code>) of many of its filesystem API functions. The
  * maximum length of a long name is 32767, and a long name must be prefixed
  * with the 4-character sequence <code>\\\\\?\\</code>. This constant can be
  * used when there is a need to allocate the maximum possible size for a

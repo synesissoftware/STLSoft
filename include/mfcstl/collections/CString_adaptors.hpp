@@ -5,7 +5,7 @@
  *          CString_iadaptor class templates.
  *
  * Created: 1st October 2002
- * Updated: 9th November 2026
+ * Updated: 15th November 2026
  *
  * Home:    http://stlsoft.org/
  *
@@ -46,7 +46,7 @@
  *
  * \brief [C++] Definition of the mfcstl::CString_cadaptor and
  *   mfcstl::CString_iadaptor class templates
- *   (\ref group__library__Collection "Collection" Library).
+ *   (\ref group__library__String "String" Library).
  */
 
 #ifndef MFCSTL_INCL_MFCSTL_COLLECTIONS_HPP_CSTRING_ADAPTORS
@@ -56,7 +56,7 @@
 # define MFCSTL_VER_MFCSTL_COLLECTIONS_HPP_CSTRING_ADAPTORS_MAJOR       4
 # define MFCSTL_VER_MFCSTL_COLLECTIONS_HPP_CSTRING_ADAPTORS_MINOR       1
 # define MFCSTL_VER_MFCSTL_COLLECTIONS_HPP_CSTRING_ADAPTORS_REVISION    11
-# define MFCSTL_VER_MFCSTL_COLLECTIONS_HPP_CSTRING_ADAPTORS_EDIT        110
+# define MFCSTL_VER_MFCSTL_COLLECTIONS_HPP_CSTRING_ADAPTORS_EDIT        112
 #endif /* !STLSOFT_DOCUMENTATION_SKIP_SECTION */
 
 
@@ -122,7 +122,7 @@ namespace mfcstl_project
 
 /** Applies standard string (std::basic_string) interface to the CString class
  *
- * \ingroup group__library__Collection
+ * \ingroup group__library__String
  *
  * This class adapts the MFC CString type to express a standard String-like interface
  *
@@ -324,7 +324,7 @@ public:
 
 /** Adaptor class, representing a Class Adaptor over the MFC CString type
  *
- * \ingroup group__library__Collection
+ * \ingroup group__library__String
  *
  * It can be used wherever a CString is, or it can be used via the std::basic_string-like interface
  */
@@ -389,7 +389,7 @@ private:
 
 /** Adaptor class, representing an Instance Adaptor over the MFC CString type
  *
- * \ingroup group__library__Collection
+ * \ingroup group__library__String
  *
  * It can be used via the std::basic_string-like interface
  */
@@ -451,7 +451,7 @@ private:
     }
 /// @}
 
-/// \name Members
+/// \name Fields
 /// @{
 private:
     CString* m_str;
@@ -460,7 +460,7 @@ private:
 
 /** Non-mutable Adaptor class, representing an Instance Adaptor over the MFC CString type
  *
- * \ingroup group__library__Collection
+ * \ingroup group__library__String
  *
  * It can be used via the std::basic_string-like interface
  */
@@ -503,7 +503,7 @@ private:
     }
 /// @}
 
-/// \name Members
+/// \name Fields
 /// @{
 private:
     CString const* m_str;

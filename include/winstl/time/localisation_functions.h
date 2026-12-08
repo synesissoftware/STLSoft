@@ -1,12 +1,12 @@
 /* /////////////////////////////////////////////////////////////////////////
- * File:        winstl/time/localisation_functions.h
+ * File:    winstl/time/localisation_functions.h
  *
- * Purpose:     Localisation functions for Windows time structures.
+ * Purpose: Localisation functions for Windows time structures.
  *
- * Created:     9th October 2014
- * Updated:     9th November 2026
+ * Created: 9th October 2014
+ * Updated: 7th December 2026
  *
- * Home:        http://stlsoft.org/
+ * Home:    http://stlsoft.org/
  *
  * Copyright (c) 2019-2026, Matthew Wilson and Synesis Information Systems
  * Copyright (c) 2014-2019, Matthew Wilson and Synesis Software
@@ -53,8 +53,8 @@
 #ifndef STLSOFT_DOCUMENTATION_SKIP_SECTION
 # define WINSTL_VER_WINSTL_TIME_H_LOCALISATION_FUNCTIONS_MAJOR      2
 # define WINSTL_VER_WINSTL_TIME_H_LOCALISATION_FUNCTIONS_MINOR      0
-# define WINSTL_VER_WINSTL_TIME_H_LOCALISATION_FUNCTIONS_REVISION   3
-# define WINSTL_VER_WINSTL_TIME_H_LOCALISATION_FUNCTIONS_EDIT       16
+# define WINSTL_VER_WINSTL_TIME_H_LOCALISATION_FUNCTIONS_REVISION   4
+# define WINSTL_VER_WINSTL_TIME_H_LOCALISATION_FUNCTIONS_EDIT       18
 #endif /* !STLSOFT_DOCUMENTATION_SKIP_SECTION */
 
 
@@ -365,7 +365,7 @@ localise_UTC_time_to_local_time(
  *
  * \return The local time
  *
- * \pre nullptr != utcTime
+ * \pre nullptr != localTime
  *
  * \exception winstl::conversion_error Thrown if the conversion cannot be
  *   performed

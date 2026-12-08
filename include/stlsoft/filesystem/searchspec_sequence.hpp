@@ -1,5 +1,5 @@
 /* /////////////////////////////////////////////////////////////////////////
- * File:        stlsoft/filesystem/searchspec_sequence.hpp
+ * File:    stlsoft/filesystem/searchspec_sequence.hpp
  *
  * Purpose:     Contains the searchspec_sequence template class, and ANSI
  *              and Unicode specialisations thereof.
@@ -8,7 +8,7 @@
  *              one of the typedefs
  *
  * Created:     1st May 2004
- * Updated:     9th November 2026
+ * Updated:     7th December 2026
  *
  * Home:        http://stlsoft.org/
  *
@@ -59,7 +59,7 @@
 # define STLSOFT_VER_STLSOFT_FILESYSTEM_HPP_SEARCHSPEC_SEQUENCE_MAJOR       4
 # define STLSOFT_VER_STLSOFT_FILESYSTEM_HPP_SEARCHSPEC_SEQUENCE_MINOR       1
 # define STLSOFT_VER_STLSOFT_FILESYSTEM_HPP_SEARCHSPEC_SEQUENCE_REVISION    12
-# define STLSOFT_VER_STLSOFT_FILESYSTEM_HPP_SEARCHSPEC_SEQUENCE_EDIT        79
+# define STLSOFT_VER_STLSOFT_FILESYSTEM_HPP_SEARCHSPEC_SEQUENCE_EDIT        83
 #endif /* !STLSOFT_DOCUMENTATION_SKIP_SECTION */
 
 
@@ -111,6 +111,13 @@ namespace stlsoft
  * functions
  */
 
+/** Invokes a member and then clears the pointer.
+ *
+ * \param pt Pointer to the object. Must not be null;
+ * \param F Member function to invoke on \c *pt;
+ *
+ * \pre NULL != pt
+ */
 template <ss_typename_param_k T>
 inline void call_set_null(T *&pt, void (T::*F)())
 {
@@ -126,7 +133,8 @@ inline void call_set_null(T *&pt, void (T::*F)())
  * classes
  */
 
-/** Provides multi-pattern functionality over a file-system search sequence class
+/** Provides multi-pattern functionality over a filesystem search sequence
+ * class.
  *
  * \ingroup group__library__FileSystem
  */
@@ -509,7 +517,7 @@ private:
     }
 /// @}
 
-/// \name Members
+/// \name Fields
 /// @{
 private:
     string_type m_rootDir;

@@ -1,12 +1,12 @@
 /* /////////////////////////////////////////////////////////////////////////
- * File:        stlsoft/collections/util/collections.hpp
+ * File:    stlsoft/collections/util/collections.hpp
  *
- * Purpose:     Collection types.
+ * Purpose: Collection types.
  *
- * Created:     10th January 2006
- * Updated:     9th November 2026
+ * Created: 10th January 2006
+ * Updated: 15th November 2026
  *
- * Home:        http://stlsoft.org/
+ * Home:    http://stlsoft.org/
  *
  * Copyright (c) 2019-2026, Matthew Wilson and Synesis Information Systems
  * Copyright (c) 2007-2019, Matthew Wilson and Synesis Software
@@ -54,7 +54,7 @@
 # define STLSOFT_VER_STLSOFT_COLLECTIONS_UTIL_HPP_COLLECTIONS_MAJOR     2
 # define STLSOFT_VER_STLSOFT_COLLECTIONS_UTIL_HPP_COLLECTIONS_MINOR     0
 # define STLSOFT_VER_STLSOFT_COLLECTIONS_UTIL_HPP_COLLECTIONS_REVISION  7
-# define STLSOFT_VER_STLSOFT_COLLECTIONS_UTIL_HPP_COLLECTIONS_EDIT      26
+# define STLSOFT_VER_STLSOFT_COLLECTIONS_UTIL_HPP_COLLECTIONS_EDIT      28
 #endif /* !STLSOFT_DOCUMENTATION_SKIP_SECTION */
 
 
@@ -78,20 +78,6 @@
 namespace stlsoft
 {
 #endif /* STLSOFT_NO_NAMESPACE */
-
-/* ////////////////////////////////////////////////////////////////////// */
-
-/** \weakgroup collections Collections
- * STL-extension collections
- *
- * \ingroup group__library__Collection
- */
-
-/** \weakgroup pod_collections POD Collections
- * Collections for manipulating POD types
- * \ingroup collections
- * @{
- */
 
 
 /* /////////////////////////////////////////////////////////////////////////
@@ -131,12 +117,6 @@ public:
 };
 #endif /* 0 */
 
-////////////////////////////////////////////////////////////////////////////
-
-/** @} // end of group pod_collections
- *
- * \ingroup group__library__Collection
- */
 
 /* /////////////////////////////////////////////////////////////////////////
  * namespace

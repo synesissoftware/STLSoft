@@ -1,12 +1,12 @@
 /* /////////////////////////////////////////////////////////////////////////
- * File:        acestl/shims/access/string/string_base.hpp
+ * File:    acestl/shims/access/string/string_base.hpp
  *
- * Purpose:     Helper functions for the ACE_String_XXXX classes.
+ * Purpose: Helper functions for the ACE_String_XXXX classes.
  *
- * Created:     2nd December 2004
- * Updated:     9th November 2026
+ * Created: 2nd December 2004
+ * Updated: 15th November 2026
  *
- * Home:        http://stlsoft.org/
+ * Home:    http://stlsoft.org/
  *
  * Copyright (c) 2019-2026, Matthew Wilson and Synesis Information Systems
  * Copyright (c) 2004-2019, Matthew Wilson and Synesis Software
@@ -52,10 +52,10 @@
 #define ACESTL_INCL_ACESTL_SHIMS_ACCESS_STRING_HPP_STRING_BASE
 
 #ifndef STLSOFT_DOCUMENTATION_SKIP_SECTION
-# define ACESTL_VER_ACESTL_SHIMS_ACCESS_STRING_HPP_STRING_BASE_MAJOR       2
-# define ACESTL_VER_ACESTL_SHIMS_ACCESS_STRING_HPP_STRING_BASE_MINOR       0
-# define ACESTL_VER_ACESTL_SHIMS_ACCESS_STRING_HPP_STRING_BASE_REVISION    7
-# define ACESTL_VER_ACESTL_SHIMS_ACCESS_STRING_HPP_STRING_BASE_EDIT        44
+# define ACESTL_VER_ACESTL_SHIMS_ACCESS_STRING_HPP_STRING_BASE_MAJOR    2
+# define ACESTL_VER_ACESTL_SHIMS_ACCESS_STRING_HPP_STRING_BASE_MINOR    0
+# define ACESTL_VER_ACESTL_SHIMS_ACCESS_STRING_HPP_STRING_BASE_REVISION 7
+# define ACESTL_VER_ACESTL_SHIMS_ACCESS_STRING_HPP_STRING_BASE_EDIT     47
 #endif /* !STLSOFT_DOCUMENTATION_SKIP_SECTION */
 
 
@@ -218,12 +218,18 @@ inline C const* c_str_ptr_null(ACE_String_Base<C> const& s)
 template<   ss_typename_param_k S
         ,   ss_typename_param_k C
         >
-inline S& operator <<(S& s, ACE_String_Base<C> const& str)
+inline
+S&
+operator <<(
+    S&                          stm
+,   ACE_String_Base<C> const&   str
+)
 {
-    s.write(str.fast_rep(), str.length());
+    stm.write(str.fast_rep(), str.length());
 
-    return s;
+    return stm;
 }
+
 
 /* /////////////////////////////////////////////////////////////////////////
  * namespace
@@ -246,11 +252,16 @@ inline S& operator <<(S& s, ACE_String_Base<C> const& str)
 template<   ss_typename_param_k S
         ,   ss_typename_param_k C
         >
-inline S& operator <<(S& s, ACE_String_Base<C> const& str)
+inline
+S&
+operator <<(
+    S&                          stm
+,   ACE_String_Base<C> const&   str
+)
 {
-    s.write(str.fast_rep(), str.length());
+    stm.write(str.fast_rep(), str.length());
 
-    return s;
+    return stm;
 }
 
 namespace stlsoft
@@ -273,7 +284,6 @@ namespace stlsoft
     using ::acestl::c_str_ptr_null_w;
 
 } // namespace stlsoft
-
 #endif /* !ACESTL_NO_NAMESPACE */
 
 

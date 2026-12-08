@@ -4,7 +4,7 @@
  * Purpose: glob_sequence class.
  *
  * Created: 15th January 2002
- * Updated: 9th November 2026
+ * Updated: 7th December 2026
  *
  * Thanks:  To Carlos Santander Bernal for helping with Mac compatibility.
  *          To Nevin Liber for pressing upon me the need to lead by example
@@ -58,7 +58,7 @@
 # define UNIXSTL_VER_UNIXSTL_FILESYSTEM_HPP_GLOB_SEQUENCE_MAJOR     5
 # define UNIXSTL_VER_UNIXSTL_FILESYSTEM_HPP_GLOB_SEQUENCE_MINOR     7
 # define UNIXSTL_VER_UNIXSTL_FILESYSTEM_HPP_GLOB_SEQUENCE_REVISION  1
-# define UNIXSTL_VER_UNIXSTL_FILESYSTEM_HPP_GLOB_SEQUENCE_EDIT      196
+# define UNIXSTL_VER_UNIXSTL_FILESYSTEM_HPP_GLOB_SEQUENCE_EDIT      198
 #endif /* !STLSOFT_DOCUMENTATION_SKIP_SECTION */
 
 
@@ -260,7 +260,7 @@ class glob_sequence_exception
     : public STLSOFT_NS_QUAL_STD(exception)
 #endif /* compiler */
 {
-/// \name Types
+/// \name Member Types
 /// @{
 public:
     /// The parent class type
@@ -310,7 +310,7 @@ public:
     }
 /// @}
 
-/// \name Members
+/// \name Fields
 /// @{
 private:
     us_int_t const  m_globStatus;
@@ -319,17 +319,18 @@ private:
 };
 #endif /* STLSOFT_CF_EXCEPTION_SUPPORT */
 
-/** STL-like readonly sequence based on the results of file-system wildcard matches
+/** STL-like readonly sequence based on the results of filesystem wildcard
+ * matches.
  *
  * \ingroup group__library__FileSystem
  *
  * This class presents and STL-like readonly sequence interface to allow the
- * iteration over the results of file-system wildcard matches.
+ * iteration over the results of filesystem wildcard matches.
  */
 class glob_sequence
     : public STLSOFT_NS_QUAL(stl_collection_tag)
 {
-/// \name Types
+/// \name Member Types
 /// @{
 public:
     /// This type
@@ -418,8 +419,9 @@ public:
     /// The constructor initialises a glob_sequence instance on the given
     /// pattern with the given flags.
     ///
-    /// \param pattern The pattern against which to match the file-system contents
-    /// \param flags Flags to alter the behaviour of the search
+    /// \param pattern The pattern against which to match the filesystem
+    ///   contents;
+    /// \param flags Flags to alter the behaviour of the search;
     ///
     /// \note If exceptions are supported, then this will throw a glob_sequence_exception
     /// on failure of any underlying functions
@@ -452,14 +454,15 @@ public:
     }
 # endif /* !STLSOFT_DOCUMENTATION_SKIP_SECTION */
 
-    /// Constructs a sequence according to the given criteria
+    /// Constructs a sequence according to the given criteria.
     ///
     /// The constructor initialises a glob_sequence instance on the given
     /// pattern with the given flags.
     ///
-    /// \param directory The directory in which the pattern is located
-    /// \param pattern The pattern against which to match the file-system contents
-    /// \param flags Flags to alter the behaviour of the search
+    /// \param directory The directory in which the pattern is located;
+    /// \param pattern The pattern against which to match the filesystem
+    ///   contents;
+    /// \param flags Flags to alter the behaviour of the search;
     ///
     /// \note If exceptions are supported, then this will throw a glob_sequence_exception
     /// on failure of any underlying functions
@@ -578,14 +581,15 @@ public:
 #endif /* constructor form */
 #if 0
 
-    /// Constructs a sequence according to the given criteria
+    /// Constructs a sequence according to the given criteria.
     ///
     /// The constructor initialises a glob_sequence instance on the given
     /// pattern with the given flags.
     ///
-    /// \param directory The directory in which the pattern is located
-    /// \param pattern The pattern against which to match the file-system contents
-    /// \param flags Flags to alter the behaviour of the search
+    /// \param directory The directory in which the pattern is located;
+    /// \param pattern The pattern against which to match the filesystem
+    ///   contents;
+    /// \param flags Flags to alter the behaviour of the search;
     ///
     /// \note If exceptions are supported, then this will throw a glob_sequence_exception
     /// on failure of any underlying functions
@@ -699,7 +703,7 @@ private:
     );
 /// @}
 
-/// \name Members
+/// \name Fields
 /// @{
 private:
     typedef STLSOFT_NS_QUAL(auto_buffer)<

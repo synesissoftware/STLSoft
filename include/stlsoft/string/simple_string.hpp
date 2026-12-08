@@ -4,7 +4,7 @@
  * Purpose: basic_simple_string class template.
  *
  * Created: 19th March 1993
- * Updated: 9th November 2026
+ * Updated: 7th December 2026
  *
  * Home:    http://stlsoft.org/
  *
@@ -53,9 +53,9 @@
 
 #ifndef STLSOFT_DOCUMENTATION_SKIP_SECTION
 # define STLSOFT_VER_STLSOFT_STRING_HPP_SIMPLE_STRING_MAJOR     5
-# define STLSOFT_VER_STLSOFT_STRING_HPP_SIMPLE_STRING_MINOR     0
-# define STLSOFT_VER_STLSOFT_STRING_HPP_SIMPLE_STRING_REVISION  2
-# define STLSOFT_VER_STLSOFT_STRING_HPP_SIMPLE_STRING_EDIT      289
+# define STLSOFT_VER_STLSOFT_STRING_HPP_SIMPLE_STRING_MINOR     1
+# define STLSOFT_VER_STLSOFT_STRING_HPP_SIMPLE_STRING_REVISION  1
+# define STLSOFT_VER_STLSOFT_STRING_HPP_SIMPLE_STRING_EDIT      296
 #endif /* !STLSOFT_DOCUMENTATION_SKIP_SECTION */
 
 
@@ -631,7 +631,7 @@ private:
     static void                 destroy_buffer_(string_buffer*) STLSOFT_NOEXCEPT;
     static void                 destroy_buffer_(char_type*) STLSOFT_NOEXCEPT;
 
-    // Iteration
+    // iteration
     pointer                     begin_() STLSOFT_NOEXCEPT;
     pointer                     end_() STLSOFT_NOEXCEPT;
 
@@ -748,7 +748,7 @@ private:
 #endif /* STLSOFT_CF_MEMBER_TEMPLATE_RANGE_METHOD_SUPPORT */
 /// @}
 
-/// \name Members
+/// \name Fields
 /// @{
 private:
     member_pointer  m_buffer;
@@ -1666,6 +1666,14 @@ basic_simple_string<C, T, A>::char_pointer_from_member_pointer_(ss_typename_type
 }
 
 
+/** Obtains the string buffer that contains \c m.
+ *
+ * \param m Member pointer into a string buffer. Must not be null;
+ *
+ * \return The buffer that contains \c m.
+ *
+ * \pre ss_nullptr_k != m
+ */
 template <
     ss_typename_param_k C
 ,   ss_typename_param_k T
@@ -1688,6 +1696,14 @@ basic_simple_string<C, T, A>::string_buffer_from_member_pointer_(ss_typename_typ
 #endif /* STLSOFT_SIMPLE_STRING_NO_PTR_ADJUST */
 }
 
+/** Obtains the string buffer that contains \c m.
+ *
+ * \param m Member pointer into a string buffer. Must not be null;
+ *
+ * \return The buffer that contains \c m.
+ *
+ * \pre ss_nullptr_k != m
+ */
 template <
     ss_typename_param_k C
 ,   ss_typename_param_k T
@@ -2440,6 +2456,18 @@ basic_simple_string<C, T, A>::equal_(
     return true;
 }
 
+/** Compares a substring with a character sequence.
+ *
+ * \param pos Start of the substring within this string;
+ * \param cch Length of the substring;
+ * \param s The character sequence. May be null only when \c cchRhs
+ *   is 0;
+ * \param cchRhs Length of \c s;
+ *
+ * \return true when the sequences compare equal.
+ *
+ * \pre 0 == cchRhs || ss_nullptr_k != s
+ */
 template <
     ss_typename_param_k C
 ,   ss_typename_param_k T
@@ -2470,7 +2498,7 @@ basic_simple_string<C, T, A>::equal(
     {
         if (0 != pos)
         {
-            STLSOFT_THROW_X(STLSOFT_NS_QUAL_STD(out_of_range)("`basic_simple_string#equal()` index out of range"));
+            STLSOFT_THROW_X(STLSOFT_NS_QUAL_STD(out_of_range)("index out of range"));
         }
 
         return false;
@@ -2535,7 +2563,7 @@ basic_simple_string<C, T, A>::equal(
                 if (pos > buffer->length ||
                     0 != lhs_n)
                 {
-                    STLSOFT_THROW_X(STLSOFT_NS_QUAL_STD(out_of_range)("`basic_simple_string#equal()` index out of range"));
+                    STLSOFT_THROW_X(STLSOFT_NS_QUAL_STD(out_of_range)("index out of range"));
                 }
             }
 
@@ -2606,14 +2634,14 @@ basic_simple_string<C, T, A>::equal(
     {
         if (0 != pos)
         {
-            STLSOFT_THROW_X(STLSOFT_NS_QUAL_STD(out_of_range)("`basic_simple_string#equal()` index out of range"));
+            STLSOFT_THROW_X(STLSOFT_NS_QUAL_STD(out_of_range)("index out of range"));
         }
 
         if (ss_nullptr_k == rhs.m_buffer)
         {
             if (0 != posRhs)
             {
-                STLSOFT_THROW_X(STLSOFT_NS_QUAL_STD(out_of_range)("`basic_simple_string#equal()` index out of range"));
+                STLSOFT_THROW_X(STLSOFT_NS_QUAL_STD(out_of_range)("index out of range"));
             }
         }
 
@@ -2629,7 +2657,7 @@ basic_simple_string<C, T, A>::equal(
         {
             if (0 != posRhs)
             {
-                STLSOFT_THROW_X(STLSOFT_NS_QUAL_STD(out_of_range)("`basic_simple_string#equal()` index out of range"));
+                STLSOFT_THROW_X(STLSOFT_NS_QUAL_STD(out_of_range)("index out of range"));
             }
 
             return 0 == cchRhs;
@@ -2680,7 +2708,7 @@ basic_simple_string<C, T, A>::equal(
             if (pos > lhs_buffer->length ||
                 0 != lhs_n)
             {
-                STLSOFT_THROW_X(STLSOFT_NS_QUAL_STD(out_of_range)("`basic_simple_string#equal()` index out of range"));
+                STLSOFT_THROW_X(STLSOFT_NS_QUAL_STD(out_of_range)("index out of range"));
             }
         }
 
@@ -3011,6 +3039,14 @@ basic_simple_string<C, T, A>::ends_with(ss_typename_type_k basic_simple_string<C
 }
 
 // Accessors
+/** Returns the element at \c index.
+ *
+ * \param index Index into the string;
+ *
+ * \return The element at \c index.
+ *
+ * \pre index < size()
+ */
 template <
     ss_typename_param_k C
 ,   ss_typename_param_k T
@@ -3027,6 +3063,14 @@ basic_simple_string<C, T, A>::operator [](ss_typename_type_k basic_simple_string
     return char_pointer_from_member_pointer_(m_buffer)[index];
 }
 
+/** Returns the element at \c index.
+ *
+ * \param index Index into the string;
+ *
+ * \return The element at \c index.
+ *
+ * \pre index < size() + 1
+ */
 template <
     ss_typename_param_k C
 ,   ss_typename_param_k T

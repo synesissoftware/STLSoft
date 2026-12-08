@@ -4,7 +4,7 @@
  * Purpose: Contains the basic_shim_string template class.
  *
  * Created: 9th July 2004
- * Updated: 9th November 2026
+ * Updated: 7th December 2026
  *
  * Thanks:  Dimitri Kaparis, for spotting a typo in the string access shims.
  *
@@ -57,7 +57,7 @@
 # define STLSOFT_VER_STLSOFT_STRING_HPP_SHIM_STRING_MAJOR       3
 # define STLSOFT_VER_STLSOFT_STRING_HPP_SHIM_STRING_MINOR       7
 # define STLSOFT_VER_STLSOFT_STRING_HPP_SHIM_STRING_REVISION    5
-# define STLSOFT_VER_STLSOFT_STRING_HPP_SHIM_STRING_EDIT        77
+# define STLSOFT_VER_STLSOFT_STRING_HPP_SHIM_STRING_EDIT        81
 #endif /* !STLSOFT_DOCUMENTATION_SKIP_SECTION */
 
 
@@ -165,7 +165,7 @@ template <
 >
 class basic_shim_string
 {
-/// \name Types
+/// \name Member Types
 /// @{
 public:
     /// The value type
@@ -297,8 +297,12 @@ private:
 /// @{
 public:
     /// Writes a C-style string into space storage already allocated by the
-    /// constructor
+    /// constructor.
     ///
+    /// \param s The string to write. Must not be null, and its length
+    ///   must equal size();
+    ///
+    /// \pre NULL != s
     /// \pre size() == strlen(s)
     void write(char_type const* s)
     {
@@ -315,10 +319,15 @@ public:
     }
 
     /// Appends the given number of characters from the given C-style string
-    /// to the end of the string
+    /// to the end of the string.
     ///
-    /// \param s The C-style string to append
-    /// \param n The number of characters to append
+    /// \param s The C-style string to append. May be null only when
+    ///   \c n is 0;
+    /// \param n The number of characters to append;
+    ///
+    /// \return A reference to this string.
+    ///
+    /// \pre 0 == n || NULL != s
     ///
     /// A good use-case where you need to build up a string whose length
     /// is not exactly known is to construct with a large size, and then
@@ -601,7 +610,7 @@ private:
 
 /// @}
 
-/// \name Members
+/// \name Fields
 /// @{
 private:
     size_type   m_len;
@@ -851,15 +860,15 @@ template <
 inline
 std::basic_ostream<C>&
 operator <<(
-    std::basic_ostream<C>&                              s
+    std::basic_ostream<C>&                              stm
 ,   stlsoft::basic_shim_string<C, N, U, A, T> const&    ss
 )
 {
     STLSOFT_COVER_MARK_LINE();
 
-    s << ss.data();
+    stm << ss.data();
 
-    return s;
+    return stm;
 }
 # endif /* compiler */
 #endif /* STLSOFT_NO_NAMESPACE */

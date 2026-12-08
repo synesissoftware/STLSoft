@@ -6,7 +6,7 @@
  *          problems.
  *
  * Created: 11th November 2002
- * Updated: 9th November 2026
+ * Updated: 7th December 2026
  *
  * Home:    http://stlsoft.org/
  *
@@ -57,7 +57,7 @@
 # define STLSOFT_VER_STLSOFT_COLLECTIONS_HPP_ARRAY_PROXY_MAJOR      4
 # define STLSOFT_VER_STLSOFT_COLLECTIONS_HPP_ARRAY_PROXY_MINOR      0
 # define STLSOFT_VER_STLSOFT_COLLECTIONS_HPP_ARRAY_PROXY_REVISION   11
-# define STLSOFT_VER_STLSOFT_COLLECTIONS_HPP_ARRAY_PROXY_EDIT       75
+# define STLSOFT_VER_STLSOFT_COLLECTIONS_HPP_ARRAY_PROXY_EDIT       76
 #endif /* !STLSOFT_DOCUMENTATION_SKIP_SECTION */
 
 
@@ -297,20 +297,32 @@ public:
 /// \name Subscripting
 /// @{
 public:
-    /// Returns the element at the given index
+    /// Returns the element at the given index.
     ///
-    /// \param index The offset of the requested element
-    /// \note No runtime checking of the validity of the index is provided in release builds, only a debug-time assert
+    /// \param index The offset of the requested element;
+    ///
+    /// \return The element at \c index.
+    ///
+    /// \pre !(size() < index)
+    ///
+    /// \note Release builds do not check \c index. A debug build
+    ///   asserts.
     reference operator [](ss_size_t index)
     {
         STLSOFT_MESSAGE_ASSERT("index out of bounds, in array_proxy", !(size() < index));
 
         return m_begin[index];
     }
-    /// Returns the element at the given index
+    /// Returns the element at the given index.
     ///
-    /// \param index The offset of the requested element
-    /// \note No runtime checking of the validity of the index is provided in release builds, only a debug-time assert
+    /// \param index The offset of the requested element;
+    ///
+    /// \return The element at \c index.
+    ///
+    /// \pre !(size() < index)
+    ///
+    /// \note Release builds do not check \c index. A debug build
+    ///   asserts.
     const_reference operator [](ss_size_t index) const
     {
         STLSOFT_MESSAGE_ASSERT("index out of bounds, in array_proxy", !(size() < index));

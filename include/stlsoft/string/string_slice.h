@@ -4,7 +4,7 @@
  * Purpose: Defines the string_slice class template.
  *
  * Created: 3rd May 2014
- * Updated: 10th November 2026
+ * Updated: 11th November 2026
  *
  * Home:    http://stlsoft.org/
  *

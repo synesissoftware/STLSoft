@@ -4,7 +4,7 @@
  * Purpose: Contains the pod_vector class.
  *
  * Created: 23rd December 2003
- * Updated: 9th November 2026
+ * Updated: 7th December 2026
  *
  * Thanks:  Chris Newcombe for requesting sufficient enhancements to
  *          auto_buffer such that pod_vector was born. Christian Roessel,
@@ -57,10 +57,10 @@
 #define STLSOFT_INCL_STLSOFT_CONTAINERS_HPP_POD_VECTOR
 
 #ifndef STLSOFT_DOCUMENTATION_SKIP_SECTION
-# define STLSOFT_VER_STLSOFT_CONTAINERS_HPP_POD_VECTOR_MAJOR       4
-# define STLSOFT_VER_STLSOFT_CONTAINERS_HPP_POD_VECTOR_MINOR       3
-# define STLSOFT_VER_STLSOFT_CONTAINERS_HPP_POD_VECTOR_REVISION    4
-# define STLSOFT_VER_STLSOFT_CONTAINERS_HPP_POD_VECTOR_EDIT        102
+# define STLSOFT_VER_STLSOFT_CONTAINERS_HPP_POD_VECTOR_MAJOR    4
+# define STLSOFT_VER_STLSOFT_CONTAINERS_HPP_POD_VECTOR_MINOR    4
+# define STLSOFT_VER_STLSOFT_CONTAINERS_HPP_POD_VECTOR_REVISION 1
+# define STLSOFT_VER_STLSOFT_CONTAINERS_HPP_POD_VECTOR_EDIT     110
 #endif /* !STLSOFT_DOCUMENTATION_SKIP_SECTION */
 
 
@@ -141,7 +141,7 @@ template <
 class pod_vector
     : public stl_collection_tag
 {
-/// \name Typedefs
+/// \name Member Types
 /// @{
 private:
     typedef auto_buffer<
@@ -271,7 +271,7 @@ private:
     ss_bool_t   is_valid_() const;
 /// @}
 
-/// \name Members
+/// \name Fields
 /// @{
 private:
     size_type       m_cItems;   // A size member is used, rather than m_end (iterator), because some of the state
@@ -413,6 +413,12 @@ pod_vector<T_value, T_allocator, V_internalSize>::begin_() const
     return m_buffer.data();
 }
 
+/** Rejects an index that is not less than size().
+ *
+ * \param index The index to check;
+ *
+ * \pre index < size()
+ */
 template <
     ss_typename_param_k T_value
 ,   ss_typename_param_k T_allocator
@@ -428,7 +434,7 @@ pod_vector<T_value, T_allocator, V_internalSize>::range_check_(
 
     if (!(index < size()))
     {
-        STLSOFT_THROW_X(STLSOFT_NS_QUAL_STD(out_of_range)("pod vector index out of range"));
+        STLSOFT_THROW_X(STLSOFT_NS_QUAL_STD(out_of_range)("index out of range"));
     }
 #else /* ? STLSOFT_CF_EXCEPTION_SUPPORT */
 
@@ -826,6 +832,14 @@ pod_vector<T_value, T_allocator, V_internalSize>::at(
     return begin_()[index];
 }
 
+/** Returns the element at \c index, which may be the end position.
+ *
+ * \param index Index into the vector. May equal size();
+ *
+ * \return The element at \c index.
+ *
+ * \pre !(size() < index)
+ */
 template <
     ss_typename_param_k T_value
 ,   ss_typename_param_k T_allocator
@@ -846,6 +860,14 @@ pod_vector<T_value, T_allocator, V_internalSize>::operator [](
     return begin_()[index];
 }
 
+/** Returns the element at \c index.
+ *
+ * \param index Index into the vector;
+ *
+ * \return The element at \c index.
+ *
+ * \pre index < size()
+ */
 template <
     ss_typename_param_k T_value
 ,   ss_typename_param_k T_allocator
@@ -1259,6 +1281,18 @@ pod_vector<T_value, T_allocator, V_internalSize>::erase(
     return it;
 }
 
+/** Erases the half-open range from \c first to \c last.
+ *
+ * \param first Start of the range;
+ * \param last End of the range;
+ *
+ * \return An iterator to the element now at \c first.
+ *
+ * \pre !(first < begin())
+ * \pre first <= end()
+ * \pre !(last < begin())
+ * \pre !(end() < last)
+ */
 template <
     ss_typename_param_k T_value
 ,   ss_typename_param_k T_allocator

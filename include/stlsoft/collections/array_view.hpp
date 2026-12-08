@@ -6,7 +6,7 @@
  *          problems.
  *
  * Created: 11th November 2002
- * Updated: 9th November 2026
+ * Updated: 7th December 2026
  *
  * Home:    http://stlsoft.org/
  *
@@ -55,9 +55,9 @@
 
 #ifndef STLSOFT_DOCUMENTATION_SKIP_SECTION
 # define STLSOFT_VER_STLSOFT_COLLECTIONS_HPP_ARRAY_VIEW_MAJOR       4
-# define STLSOFT_VER_STLSOFT_COLLECTIONS_HPP_ARRAY_VIEW_MINOR       1
-# define STLSOFT_VER_STLSOFT_COLLECTIONS_HPP_ARRAY_VIEW_REVISION    7
-# define STLSOFT_VER_STLSOFT_COLLECTIONS_HPP_ARRAY_VIEW_EDIT        89
+# define STLSOFT_VER_STLSOFT_COLLECTIONS_HPP_ARRAY_VIEW_MINOR       2
+# define STLSOFT_VER_STLSOFT_COLLECTIONS_HPP_ARRAY_VIEW_REVISION    1
+# define STLSOFT_VER_STLSOFT_COLLECTIONS_HPP_ARRAY_VIEW_EDIT        93
 #endif /* !STLSOFT_DOCUMENTATION_SKIP_SECTION */
 
 
@@ -100,9 +100,8 @@ namespace stlsoft
  * classes
  */
 
-/** Acts as a view for built-in arrays, ensuring functions passed
- *    array proxies have safe access to both array pointer and length, to
- *    avoid polymorphic array problems.
+/** Acts as a view over a built-in array, giving the callee the pointer and
+ *    the length together, and so avoiding polymorphic array problems.
  *
  * \ingroup group__library__Collection
  */
@@ -110,7 +109,7 @@ template <ss_typename_param_k T>
 class array_view
     : public stl_collection_tag
 {
-/// \name Types
+/// \name Member Types
 /// @{
 public:
     typedef T                                               value_type;
@@ -266,10 +265,16 @@ public:
 /// \name Subscripting
 /// @{
 public:
-    /// Returns the element at the given index
+    /// Returns the element at the given index.
     ///
-    /// \param index The offset of the requested element
-    /// \note No runtime checking of the validity of the index is provided in release builds, only a debug-time assert
+    /// \param index The offset of the requested element;
+    ///
+    /// \return The element at \c index.
+    ///
+    /// \pre !(size() < index)
+    ///
+    /// \note Release builds do not check \c index. A debug build
+    ///   asserts.
     reference operator [](size_type index)
     {
         STLSOFT_MESSAGE_ASSERT("index out of bounds, in array_view", !(size() < index));
@@ -278,10 +283,16 @@ public:
 
         return m_base[index];
     }
-    /// Returns the element at the given index
+    /// Returns the element at the given index.
     ///
-    /// \param index The offset of the requested element
-    /// \note No runtime checking of the validity of the index is provided in release builds, only a debug-time assert
+    /// \param index The offset of the requested element;
+    ///
+    /// \return The element at \c index.
+    ///
+    /// \pre !(size() < index)
+    ///
+    /// \note Release builds do not check \c index. A debug build
+    ///   asserts.
     const_reference operator [](size_type index) const
     {
         STLSOFT_MESSAGE_ASSERT("index out of bounds, in array_view", !(size() < index));
@@ -415,13 +426,13 @@ private:
     {
         if (!(index < size()))
         {
-            STLSOFT_THROW_X(STLSOFT_NS_QUAL_STD(out_of_range)("array view index out of range"));
+            STLSOFT_THROW_X(STLSOFT_NS_QUAL_STD(out_of_range)("index out of range"));
         }
     }
 #endif /* STLSOFT_CF_EXCEPTION_SUPPORT */
 ///  @}
 
-/// \name Members
+/// \name Fields
 /// @{
 private:
     size_type   m_size;

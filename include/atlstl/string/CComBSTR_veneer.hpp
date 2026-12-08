@@ -4,7 +4,7 @@
  * Purpose: Contains the definition of the CComBSTR_veneer template.
  *
  * Created: 1st October 2002
- * Updated: 9th November 2026
+ * Updated: 15th November 2026
  *
  * Home:    http://stlsoft.org/
  *
@@ -51,10 +51,10 @@
 #define ATLSTL_INCL_ATLSTL_STRING_HPP_CCOMBSTR_VENEER
 
 #ifndef STLSOFT_DOCUMENTATION_SKIP_SECTION
-# define ATLSTL_VER_ATLSTL_STRING_HPP_CCOMBSTR_VENEER_MAJOR    5
-# define ATLSTL_VER_ATLSTL_STRING_HPP_CCOMBSTR_VENEER_MINOR    3
-# define ATLSTL_VER_ATLSTL_STRING_HPP_CCOMBSTR_VENEER_REVISION 11
-# define ATLSTL_VER_ATLSTL_STRING_HPP_CCOMBSTR_VENEER_EDIT     97
+# define ATLSTL_VER_ATLSTL_STRING_HPP_CCOMBSTR_VENEER_MAJOR     5
+# define ATLSTL_VER_ATLSTL_STRING_HPP_CCOMBSTR_VENEER_MINOR     3
+# define ATLSTL_VER_ATLSTL_STRING_HPP_CCOMBSTR_VENEER_REVISION  11
+# define ATLSTL_VER_ATLSTL_STRING_HPP_CCOMBSTR_VENEER_EDIT      99
 #endif /* !STLSOFT_DOCUMENTATION_SKIP_SECTION */
 
 
@@ -519,11 +519,16 @@ inline LPCOLESTR c_str_ptr_null_w(ATLSTL_NS_QUAL(CComBSTR_veneer) const& str)   
  * \ingroup group__concept__Shim__stream_insertion
  */
 template <ss_typename_param_k S>
-inline S& operator <<(S& s, ATLSTL_NS_QUAL(CComBSTR_veneer) const& str)
+inline
+S&
+operator <<(
+    S&                                      stm
+,   ATLSTL_NS_QUAL(CComBSTR_veneer) const&  str
+)
 {
-    s << str.c_str();
+    stm << str.c_str();
 
-    return s;
+    return stm;
 }
 
 

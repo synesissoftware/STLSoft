@@ -4,7 +4,7 @@
  * Purpose: Definition of the doomgram class.
  *
  * Created: 13th May 2013
- * Updated: 9th November 2026
+ * Updated: 7th December 2026
  *
  * Home:    http://stlsoft.org/
  *
@@ -54,7 +54,7 @@
 # define STLSOFT_VER_STLSOFT_DIAGNOSTICS_HPP_DOOMGRAM_MAJOR     2
 # define STLSOFT_VER_STLSOFT_DIAGNOSTICS_HPP_DOOMGRAM_MINOR     0
 # define STLSOFT_VER_STLSOFT_DIAGNOSTICS_HPP_DOOMGRAM_REVISION  2
-# define STLSOFT_VER_STLSOFT_DIAGNOSTICS_HPP_DOOMGRAM_EDIT      36
+# define STLSOFT_VER_STLSOFT_DIAGNOSTICS_HPP_DOOMGRAM_EDIT      39
 #endif /* !STLSOFT_DOCUMENTATION_SKIP_SECTION */
 
 
@@ -142,15 +142,25 @@ public: // accessors
     /// Obtains the total event time (in nanoseconds), regardless of whether
     ///
     integer_type total_event_time_ns_raw() const STLSOFT_NOEXCEPT;
-    /// Attempts to obtain the minimum event time (in nanoseconds)
+    /// Attempts to obtain the minimum event time (in nanoseconds).
     ///
     /// \param value Pointer to variable to receive the value. May not be
-    ///  \c nullptr
+    ///   \c nullptr;
+    ///
+    /// \retval true The minimum was stored;
+    /// \retval false No event has been recorded;
+    ///
+    /// \pre ss_nullptr_k != value
     bool try_get_min_event_time_ns(integer_type* value) const STLSOFT_NOEXCEPT;
-    /// Attempts to obtain the maximum event time (in nanoseconds)
+    /// Attempts to obtain the maximum event time (in nanoseconds).
     ///
     /// \param value Pointer to variable to receive the value. May not be
-    ///  \c nullptr
+    ///   \c nullptr;
+    ///
+    /// \retval true The maximum was stored;
+    /// \retval false No event has been recorded;
+    ///
+    /// \pre ss_nullptr_k != value
     bool try_get_max_event_time_ns(integer_type* value) const STLSOFT_NOEXCEPT;
     /// Number of events counted in the interval [1ns, 10ns)
     integer_type num_events_in_1ns() const STLSOFT_NOEXCEPT;

@@ -4,7 +4,7 @@
  * Purpose: String-switch functions.
  *
  * Created: 10th May 2010
- * Updated: 9th November 2026
+ * Updated: 7th December 2026
  *
  * Home:    http://stlsoft.org/
  *
@@ -53,8 +53,8 @@
 #ifndef STLSOFT_DOCUMENTATION_SKIP_SECTION
 # define STLSOFT_VER_STLSOFT_UTIL_INCL_HPP_STRING_SWITCH_MAJOR      1
 # define STLSOFT_VER_STLSOFT_UTIL_INCL_HPP_STRING_SWITCH_MINOR      3
-# define STLSOFT_VER_STLSOFT_UTIL_INCL_HPP_STRING_SWITCH_REVISION   8
-# define STLSOFT_VER_STLSOFT_UTIL_INCL_HPP_STRING_SWITCH_EDIT       38
+# define STLSOFT_VER_STLSOFT_UTIL_INCL_HPP_STRING_SWITCH_REVISION   9
+# define STLSOFT_VER_STLSOFT_UTIL_INCL_HPP_STRING_SWITCH_EDIT       43
 #endif /* !STLSOFT_DOCUMENTATION_SKIP_SECTION */
 
 
@@ -131,6 +131,13 @@ namespace ximpl {
         typedef string_case_item_array_t<C, E, N>   class_type;
 
     public:
+        /** Copies \c n case items into the fixed table.
+         *
+         * \param p The source items;
+         * \param n The number of items. Must equal \c N;
+         *
+         * \pre N == n
+         */
         string_case_item_array_t(string_case_item_t<C, E> const* p, ss_size_t n)
             : len(n)
         {
@@ -160,6 +167,14 @@ namespace ximpl {
             return N;
         }
 
+        /** Returns the case at \c i.
+         *
+         * \param i Index into the table;
+         *
+         * \return The case at \c i.
+         *
+         * \pre i < N
+         */
         string_case_item_t<C, E> const& operator [](ss_size_t i) const
         {
             STLSOFT_ASSERT(i < N);
@@ -1234,25 +1249,27 @@ string_switch_(
 #endif /* !STLSOFT_DOCUMENTATION_SKIP_SECTION */
 
 /** Conducts a string-switch over the given string \c s, according to the
- * given cases, putting the matching value into the given \c result
+ *   given cases, putting the matching value into the given \c result.
  *
- * \param s The string whose value is to be tested
+ * \param s The string whose value is to be tested;
  * \param result Pointer to the variable to receive the result, if any of
- *   the cases are matched
+ *   the cases are matched;
  * \param cases The sequence of cases, created via string_cases(), to be
- *   tested against
+ *   tested against;
  * \param resultBase The value to which the result is set before being
  *   combined with the result, if any, of the matched cases. This allows
- *   the function to act in a bit-flag combination mode
+ *   the function to act in a bit-flag combination mode;
  *
- * \retval true <code>*result</code> is assigned to a combination of the
- *   matching case's value and <code>resultBase</code>
- * \retval true <code>*result</code> is assigned to <code>resultBase</code>
+ * \retval true \c *result is assigned to a combination of the matching
+ *   case's value and \c resultBase;
+ * \retval false \c *result is assigned to \c resultBase;
+ *
+ * \pre NULL != stlsoft::c_str_data(s)
  *
  * \warning If this function is used with an enumeration type that does not
- *   have flag-semantics, the use of the value of <code>resultBase</code>
- *   in evaluating the value of the out-parameter <code>result<code>,
- *   regardless of whether match occurs, can lead to confusing results.
+ *   have flag-semantics, the use of the value of \c resultBase in
+ *   evaluating the value of the out-parameter \c result, regardless of
+ *   whether a match occurs, can lead to confusing results.
  */
 template<
     ss_typename_param_k S
@@ -1278,17 +1295,18 @@ string_switch(
 }
 
 /** Conducts a string-switch over the given string \c s, according to the
- * given cases, putting the matching value into the given \c result
+ *   given cases, putting the matching value into the given \c result.
  *
- * \param s The string whose value is to be tested
+ * \param s The string whose value is to be tested;
  * \param result Pointer to the variable to receive the result, if any of
- *   the cases are matched
+ *   the cases are matched;
  * \param cases The sequence of cases, created via string_cases(), to be
- *   tested against
+ *   tested against;
  *
- * \retval true <code>*result</code> is assigned to the matching case's
- *   value and <code>resultBase</code>
- * \retval true <code>*result</code> is not assigned
+ * \retval true \c *result is assigned to the matching case's value;
+ * \retval false \c *result is not assigned;
+ *
+ * \pre NULL != stlsoft::c_str_data(s)
  */
 template<
     ss_typename_param_k S
@@ -1313,6 +1331,18 @@ string_switch(
 
 #ifndef STLSOFT_DOCUMENTATION_SKIP_SECTION
 
+/** Selects a result from a fixed table of string cases.
+ *
+ * \param s The string to match. Must not be null;
+ * \param len The number of characters in \c s;
+ * \param result Receives the matched value;
+ * \param cases The case table;
+ * \param resultBase Value returned when no case matches;
+ *
+ * \return true when a case matches.
+ *
+ * \pre NULL != s
+ */
 template<
     ss_typename_param_k C
 ,   ss_typename_param_k R
@@ -1360,6 +1390,17 @@ string_switch_(
     return false;
 }
 
+/** Selects a result from a fixed table of string cases.
+ *
+ * \param s The string to match. Must not be null;
+ * \param len The number of characters in \c s;
+ * \param result Receives the matched value;
+ * \param cases The case table;
+ *
+ * \return true when a case matches.
+ *
+ * \pre NULL != s
+ */
 template<
     ss_typename_param_k C
 ,   ss_typename_param_k R

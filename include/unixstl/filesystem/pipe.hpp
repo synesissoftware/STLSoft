@@ -4,7 +4,7 @@
  * Purpose: pipe class, based on UNIX pipe.
  *
  * Created: 19th June 2004
- * Updated: 9th November 2026
+ * Updated: 3rd December 2026
  *
  * Home:    http://stlsoft.org/
  *
@@ -53,8 +53,8 @@
 #ifndef STLSOFT_DOCUMENTATION_SKIP_SECTION
 # define UNIXSTL_VER_UNIXSTL_FILESYSTEM_HPP_PIPE_MAJOR      4
 # define UNIXSTL_VER_UNIXSTL_FILESYSTEM_HPP_PIPE_MINOR      1
-# define UNIXSTL_VER_UNIXSTL_FILESYSTEM_HPP_PIPE_REVISION   14
-# define UNIXSTL_VER_UNIXSTL_FILESYSTEM_HPP_PIPE_EDIT       63
+# define UNIXSTL_VER_UNIXSTL_FILESYSTEM_HPP_PIPE_REVISION   16
+# define UNIXSTL_VER_UNIXSTL_FILESYSTEM_HPP_PIPE_EDIT       66
 #endif /* !STLSOFT_DOCUMENTATION_SKIP_SECTION */
 
 
@@ -127,9 +127,9 @@ class pipe
 /// @{
 public:
     /// The class type
-    typedef pipe                    class_type;
+    typedef pipe                                            class_type;
     /// The exception policy type
-    typedef unix_exception_policy   exception_policy_type;
+    typedef unix_exception_policy                           exception_policy_type;
 /// @}
 
 /// \name Construction
@@ -145,10 +145,10 @@ public:
         if (0 != ::pipe(&m_handles[0]))
 #endif /* _WIN32 */
         {
-            exception_policy_type()(errno);
-
             m_handles[0] = -1;
             m_handles[1] = -1;
+
+            exception_policy_type()(errno);
         }
     }
 
@@ -234,7 +234,7 @@ private:
     }
 /// @}
 
-/// \name Members
+/// \name Fields
 /// @{
 private:
     int m_handles[2];
