@@ -55,7 +55,7 @@
 # define STLSOFT_VER_STLSOFT_TIME_HPP_FAST_STRFTIME_MAJOR       1
 # define STLSOFT_VER_STLSOFT_TIME_HPP_FAST_STRFTIME_MINOR       3
 # define STLSOFT_VER_STLSOFT_TIME_HPP_FAST_STRFTIME_REVISION    3
-# define STLSOFT_VER_STLSOFT_TIME_HPP_FAST_STRFTIME_EDIT        21
+# define STLSOFT_VER_STLSOFT_TIME_HPP_FAST_STRFTIME_EDIT        22
 #endif /* !STLSOFT_DOCUMENTATION_SKIP_SECTION */
 
 
@@ -1121,7 +1121,7 @@ finish_sliced_item:
  * \li \c D - equivalent to "%m/%d/%y"
  * \li \c e - day of month as space-padded decimal number [ 1-31]
  * \li \c F - equivalent to "%Y-%m-%d"
- * \li \c n - a carriage return
+ * \li \c n - a newline
  * \li \c R - equivalent to "%H:%M"
  * \li \c t - a TAB
  * \li \c T - equivalent to "%H:%M:%S"
@@ -1140,9 +1140,10 @@ finish_sliced_item:
  * \li \c Z -
  *
  * \note The following supported codes are modified by the '#'
- *   character - e.g. "%#d" - to remove leading 0, if any:
+ *   character - e.g. "%#d" - to remove a leading 0 (or, for \c e, a
+ *   leading space), if any:
+ * \li \c C
  * \li \c d
- * \li \c D
  * \li \c e
  * \li \c F
  * \li \c H
@@ -1150,14 +1151,12 @@ finish_sliced_item:
  * \li \c j
  * \li \c m
  * \li \c M
- * \li \c r
+ * \li \c R
  * \li \c S
  * \li \c T
  * \li \c U
- * \li \c V
- * \li \c w
+ * \li \c W
  * \li \c y
- * \li \c Y
  *
  * \note The following supported codes are unmodified by the '#'
  *   character - e.g. "%#a":
@@ -1166,16 +1165,13 @@ finish_sliced_item:
  * \li \c A
  * \li \c b
  * \li \c B
- * \li \c G
+ * \li \c D
  * \li \c h
  * \li \c n
- * \li \c p
  * \li \c t
  * \li \c u
- * \li \c W
- * \li \c X
- * \li \c z
- * \li \c Z
+ * \li \c w
+ * \li \c Y
  */
 inline
 size_t
