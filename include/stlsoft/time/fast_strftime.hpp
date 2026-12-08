@@ -4,7 +4,7 @@
  * Purpose: Efficient drop-in replacement for strftime().
  *
  * Created: 23rd December 2018
- * Updated: 19th November 2026
+ * Updated: 8th December 2026
  *
  * Home:    http://stlsoft.org/
  *
@@ -54,8 +54,8 @@
 #ifndef STLSOFT_DOCUMENTATION_SKIP_SECTION
 # define STLSOFT_VER_STLSOFT_TIME_HPP_FAST_STRFTIME_MAJOR       1
 # define STLSOFT_VER_STLSOFT_TIME_HPP_FAST_STRFTIME_MINOR       3
-# define STLSOFT_VER_STLSOFT_TIME_HPP_FAST_STRFTIME_REVISION    2
-# define STLSOFT_VER_STLSOFT_TIME_HPP_FAST_STRFTIME_EDIT        20
+# define STLSOFT_VER_STLSOFT_TIME_HPP_FAST_STRFTIME_REVISION    3
+# define STLSOFT_VER_STLSOFT_TIME_HPP_FAST_STRFTIME_EDIT        21
 #endif /* !STLSOFT_DOCUMENTATION_SKIP_SECTION */
 
 
@@ -639,6 +639,18 @@ finish_three_digit:
                     state = state_literal;
 
                     break;
+finish_one_digit:
+
+                    if ((cchDest - n) < 2)
+                    {
+                        return 0;
+                    }
+
+                    dest[n++] = '0' + v;
+
+                    state = state_literal;
+
+                    break;
 finish_sliced_item:
 
                     if ((cchDest - n) < (1 + sl->len))
@@ -698,6 +710,18 @@ finish_sliced_item:
                 case 'j':
 
                     v = 1 + tm->tm_yday;
+
+                    if (hashed)
+                    {
+                        if (v < 0)
+                        {
+                            goto finish_one_digit;
+                        }
+                        if (v < 100)
+                        {
+                            goto finish_two_digit;
+                        }
+                    }
 
                     goto finish_three_digit;
                 case 'M':
