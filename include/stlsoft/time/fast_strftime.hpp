@@ -54,8 +54,8 @@
 #ifndef STLSOFT_DOCUMENTATION_SKIP_SECTION
 # define STLSOFT_VER_STLSOFT_TIME_HPP_FAST_STRFTIME_MAJOR       1
 # define STLSOFT_VER_STLSOFT_TIME_HPP_FAST_STRFTIME_MINOR       3
-# define STLSOFT_VER_STLSOFT_TIME_HPP_FAST_STRFTIME_REVISION    11
-# define STLSOFT_VER_STLSOFT_TIME_HPP_FAST_STRFTIME_EDIT        32
+# define STLSOFT_VER_STLSOFT_TIME_HPP_FAST_STRFTIME_REVISION    12
+# define STLSOFT_VER_STLSOFT_TIME_HPP_FAST_STRFTIME_EDIT        33
 #endif /* !STLSOFT_DOCUMENTATION_SKIP_SECTION */
 
 
@@ -819,6 +819,23 @@ finish_sliced_item:
                 goto finish_two_digit;
             case 'H':
 
+                /* Unhashed "%H:%M:%S" is "%T". A hashed hour must stay
+                 * here: %#T would also strip zeros from the minutes and
+                 * seconds.
+                 */
+                if (!hashed &&
+                    ':' == b_fmt[0] &&
+                    '%' == b_fmt[1] &&
+                    'M' == b_fmt[2] &&
+                    ':' == b_fmt[3] &&
+                    '%' == b_fmt[4] &&
+                    'S' == b_fmt[5])
+                {
+                    b_fmt += 6;
+
+                    goto case_T_;
+                }
+
                 v = tm->tm_hour;
 
                 goto finish_two_digit;
@@ -894,6 +911,23 @@ finish_sliced_item:
 
                 break;
             case 'Y':
+
+                /* Unhashed "%Y-%m-%d" is "%F". A hashed year must stay
+                 * here: %#F would also strip zeros from the month and
+                 * the day.
+                 */
+                if (!hashed &&
+                    '-' == b_fmt[0] &&
+                    '%' == b_fmt[1] &&
+                    'm' == b_fmt[2] &&
+                    '-' == b_fmt[3] &&
+                    '%' == b_fmt[4] &&
+                    'd' == b_fmt[5])
+                {
+                    b_fmt += 6;
+
+                    goto case_F_;
+                }
 
                 v = 1900 + tm->tm_year;
 
@@ -1006,6 +1040,7 @@ finish_sliced_item:
 
                 break;
             case 'F': // %Y-%m-%d
+case_F_:
 
                 v = 1900 + tm->tm_year;
 
@@ -1119,6 +1154,7 @@ finish_sliced_item:
 
                 break;
             case 'T': // %H:%M:%S
+case_T_:
 
                 s = tens_and_units[tm->tm_hour];
 
