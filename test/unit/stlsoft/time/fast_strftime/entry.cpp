@@ -78,6 +78,7 @@ namespace {
     static void TEST_fast_strftime_WITH_HASH_MODIFIER_ON_SPECIFIER_j();
     static void TEST_fast_strftime_WITH_HASH_MODIFIER_ON_SPECIFIER_j_FOR_DAY_OF_YEAR_10();
     static void TEST_fast_strftime_WITH_UNSUPPORTED_SPECIFIER_FOLLOWED_BY_LITERAL();
+    static void TEST_fast_strftime_WITH_HASH_MODIFIER_ON_SPECIFIER_percent();
     static void TEST_fast_strftime_WITH_HASH_MODIFIER_ON_COMPOSITE_SPECIFIERS();
     static void TEST_fast_strftime_WITH_HASH_MODIFIER_ON_UNAFFECTED_SPECIFIERS();
     static void TEST_fast_strftime_WITH_BUFFER_OF_EXACT_FIT();
@@ -147,6 +148,7 @@ int main(int argc, char* argv[])
         XTESTS_RUN_CASE(TEST_fast_strftime_WITH_HASH_MODIFIER_ON_SPECIFIER_j);
         XTESTS_RUN_CASE(TEST_fast_strftime_WITH_HASH_MODIFIER_ON_SPECIFIER_j_FOR_DAY_OF_YEAR_10);
         XTESTS_RUN_CASE(TEST_fast_strftime_WITH_UNSUPPORTED_SPECIFIER_FOLLOWED_BY_LITERAL);
+        XTESTS_RUN_CASE(TEST_fast_strftime_WITH_HASH_MODIFIER_ON_SPECIFIER_percent);
         XTESTS_RUN_CASE(TEST_fast_strftime_WITH_HASH_MODIFIER_ON_COMPOSITE_SPECIFIERS);
         XTESTS_RUN_CASE(TEST_fast_strftime_WITH_HASH_MODIFIER_ON_UNAFFECTED_SPECIFIERS);
         XTESTS_RUN_CASE(TEST_fast_strftime_WITH_BUFFER_OF_EXACT_FIT);
@@ -882,6 +884,18 @@ static void TEST_fast_strftime_WITH_UNSUPPORTED_SPECIFIER_FOLLOWED_BY_LITERAL()
     // the following character would otherwise be a valid specifier
     EXPECT_STRFTIME_ENDS_WITH_("abc", "%pabc", make_tm(2026, 11, 19, 13, 45, 7, 4, 322));
     EXPECT_STRFTIME_ENDS_WITH_("abc", "%zabc", make_tm(2026, 11, 19, 13, 45, 7, 4, 322));
+}
+
+// `%` is documented as unmodified by `#`, so "%#%" yields a single '%' and
+// the parser then resumes with literal text. The implementation emits the
+// '%' but remains in the `#` modifier state, so text that follows is
+// misinterpreted as a conversion specifier (or silently dropped).
+static void TEST_fast_strftime_WITH_HASH_MODIFIER_ON_SPECIFIER_percent()
+{
+    EXPECT_STRFTIME_("%",    "%#%",    make_tm(2026, 11, 19, 13, 45, 7, 4, 322));
+    EXPECT_STRFTIME_("%d",   "%#%d",   make_tm(2026, 11, 19, 13, 45, 7, 4, 322));
+    EXPECT_STRFTIME_("%abc", "%#%abc", make_tm(2026, 11, 19, 13, 45, 7, 4, 322));
+    EXPECT_STRFTIME_("[%]",  "[%#%]",  make_tm(2026, 11, 19, 13, 45, 7, 4, 322));
 }
 
 static void TEST_fast_strftime_WITH_HASH_MODIFIER_ON_COMPOSITE_SPECIFIERS()
