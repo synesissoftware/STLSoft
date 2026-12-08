@@ -5,7 +5,7 @@
  *          and Unicode specialisations thereof.
  *
  * Created: 30th April 1999
- * Updated: 13th November 2026
+ * Updated: 7th December 2026
  *
  * Home:    http://stlsoft.org/
  *
@@ -56,7 +56,7 @@
 # define INETSTL_VER_INETSTL_FILESYSTEM_HPP_FINDFILE_SEQUENCE_MAJOR     3
 # define INETSTL_VER_INETSTL_FILESYSTEM_HPP_FINDFILE_SEQUENCE_MINOR     1
 # define INETSTL_VER_INETSTL_FILESYSTEM_HPP_FINDFILE_SEQUENCE_REVISION  1
-# define INETSTL_VER_INETSTL_FILESYSTEM_HPP_FINDFILE_SEQUENCE_EDIT      176
+# define INETSTL_VER_INETSTL_FILESYSTEM_HPP_FINDFILE_SEQUENCE_EDIT      177
 #endif /* !STLSOFT_DOCUMENTATION_SKIP_SECTION */
 
 
@@ -154,7 +154,8 @@ class basic_findfile_sequence_const_input_iterator;
  */
 
 // class basic_findfile_sequence
-/** Presents an STL-like sequence interface over the items on the file-system
+/** Presents an STL-like sequence interface over the items on the
+ * filesystem.
  *
  * \ingroup group__library__FileSystem
  *

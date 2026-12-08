@@ -4,7 +4,7 @@
  * Purpose: Contains the random_access_transforming_view_base class template.
  *
  * Created: 4th January 2010
- * Updated: 12th November 2026
+ * Updated: 7th December 2026
  *
  * Home:    http://stlsoft.org/
  *
@@ -55,7 +55,7 @@
 # define STLSOFT_VER_STLSOFT_VIEW_TRANSFORMING_HPP_RANDOM_ACCESS_TRANSFORMING_VIEW_BASE_MAJOR       1
 # define STLSOFT_VER_STLSOFT_VIEW_TRANSFORMING_HPP_RANDOM_ACCESS_TRANSFORMING_VIEW_BASE_MINOR       1
 # define STLSOFT_VER_STLSOFT_VIEW_TRANSFORMING_HPP_RANDOM_ACCESS_TRANSFORMING_VIEW_BASE_REVISION    5
-# define STLSOFT_VER_STLSOFT_VIEW_TRANSFORMING_HPP_RANDOM_ACCESS_TRANSFORMING_VIEW_BASE_EDIT        22
+# define STLSOFT_VER_STLSOFT_VIEW_TRANSFORMING_HPP_RANDOM_ACCESS_TRANSFORMING_VIEW_BASE_EDIT        23
 #endif /* !STLSOFT_DOCUMENTATION_SKIP_SECTION */
 
 
@@ -304,7 +304,14 @@ public: // size
         return 0u == size();
     }
 
-    /// Subscript operator
+    /** Returns the transformed element at \c index.
+     *
+     * \param index Index into the view;
+     *
+     * \return The transformed element at \c index.
+     *
+     * \pre index < difference_type(size())
+     */
     value_type operator [](difference_type index) const
     {
         STLSOFT_ASSERT(index < difference_type(size()));

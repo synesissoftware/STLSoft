@@ -4,7 +4,7 @@
  * Purpose: Contains the listview_sequence class template.
  *
  * Created: 8th May 2003
- * Updated: 12th November 2026
+ * Updated: 6th December 2026
  *
  * Thanks:  To Pablo Aguilar for making the requisite feature requests.
  *
@@ -56,7 +56,7 @@
 # define WINSTL_VER_WINSTL_CONTROLS_HPP_LISTVIEW_SEQUENCE_MAJOR     4
 # define WINSTL_VER_WINSTL_CONTROLS_HPP_LISTVIEW_SEQUENCE_MINOR     3
 # define WINSTL_VER_WINSTL_CONTROLS_HPP_LISTVIEW_SEQUENCE_REVISION  11
-# define WINSTL_VER_WINSTL_CONTROLS_HPP_LISTVIEW_SEQUENCE_EDIT      98
+# define WINSTL_VER_WINSTL_CONTROLS_HPP_LISTVIEW_SEQUENCE_EDIT      99
 #endif /* !STLSOFT_DOCUMENTATION_SKIP_SECTION */
 
 
@@ -546,11 +546,16 @@ inline ws_size_t c_str_len(listview_sequence_item const& lvi)
 
 template<   ss_typename_param_k S
         >
-inline S& operator <<(S& s, listview_sequence_item const& lvi)
+inline
+S&
+operator <<(
+    S&                              stm
+,   listview_sequence_item const&   lvi
+)
 {
-    s << lvi.text();
+    stm << lvi.text();
 
-    return s;
+    return stm;
 }
 
 

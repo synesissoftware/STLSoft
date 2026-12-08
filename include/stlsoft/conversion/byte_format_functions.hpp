@@ -4,7 +4,7 @@
  * Purpose: Byte formatting functions.
  *
  * Created: 23rd July 2006
- * Updated: 9th November 2026
+ * Updated: 7th December 2026
  *
  * Home:    http://stlsoft.org/
  *
@@ -54,7 +54,7 @@
 # define STLSOFT_VER_STLSOFT_CONVERSION_HPP_BYTE_FORMAT_FUNCTIONS_MAJOR     1
 # define STLSOFT_VER_STLSOFT_CONVERSION_HPP_BYTE_FORMAT_FUNCTIONS_MINOR     1
 # define STLSOFT_VER_STLSOFT_CONVERSION_HPP_BYTE_FORMAT_FUNCTIONS_REVISION  16
-# define STLSOFT_VER_STLSOFT_CONVERSION_HPP_BYTE_FORMAT_FUNCTIONS_EDIT      45
+# define STLSOFT_VER_STLSOFT_CONVERSION_HPP_BYTE_FORMAT_FUNCTIONS_EDIT      47
 #endif /* !STLSOFT_DOCUMENTATION_SKIP_SECTION */
 
 
@@ -126,6 +126,14 @@ inline char const* format_hex_chars(bool requestUppercaseAlpha)
     return requestUppercaseAlpha ? s_upper : s_lower;
 }
 
+/** Writes two hexadecimal characters for one byte.
+ *
+ * \param buff Array of two characters that receives the digits;
+ * \param py Pointer to the byte. Must not be null;
+ * \param requestUppercaseAlpha Selects A-F rather than a-f;
+ *
+ * \pre NULL != py
+ */
 inline void format_hex_uint8(char buff[2], ss_byte_t const* py, bool requestUppercaseAlpha)
 {
     STLSOFT_ASSERT(NULL != py);

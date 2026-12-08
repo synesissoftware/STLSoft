@@ -4,7 +4,7 @@
  * Purpose: basic_static_string class template.
  *
  * Created: 11th June 1994
- * Updated: 13th November 2026
+ * Updated: 7th December 2026
  *
  * Thanks:  To Cláudio Albuquerque for supplying the pop_back() member.
  *
@@ -57,7 +57,7 @@
 # define STLSOFT_VER_STLSOFT_STRING_HPP_STATIC_STRING_MAJOR     5
 # define STLSOFT_VER_STLSOFT_STRING_HPP_STATIC_STRING_MINOR     6
 # define STLSOFT_VER_STLSOFT_STRING_HPP_STATIC_STRING_REVISION  1
-# define STLSOFT_VER_STLSOFT_STRING_HPP_STATIC_STRING_EDIT      237
+# define STLSOFT_VER_STLSOFT_STRING_HPP_STATIC_STRING_EDIT      241
 #endif /* !STLSOFT_DOCUMENTATION_SKIP_SECTION */
 
 
@@ -1625,6 +1625,16 @@ basic_static_string<C, V_internalSize, T>::assign(
     return *this;
 }
 
+/** Assigns a substring of \c rhs to this string.
+ *
+ * \param rhs The source string;
+ * \param pos Start of the substring in \c rhs;
+ * \param n Maximum number of characters to copy;
+ *
+ * \return A reference to this string.
+ *
+ * \pre pos <= rhs.size()
+ */
 template <
     ss_typename_param_k C
 ,   ss_size_t           V_internalSize
@@ -2409,6 +2419,14 @@ basic_static_string<C, V_internalSize, T>::ends_with(ss_typename_type_k basic_st
 }
 
 
+/** Returns the element at \c index.
+ *
+ * \param index Index into the string;
+ *
+ * \return The element at \c index.
+ *
+ * \pre index < size()
+ */
 template <
     ss_typename_param_k C
 ,   ss_size_t           V_internalSize
@@ -2425,6 +2443,14 @@ basic_static_string<C, V_internalSize, T>::operator [](ss_typename_type_k basic_
     return m_buffer[index];
 }
 
+/** Returns the element at \c index.
+ *
+ * \param index Index into the string;
+ *
+ * \return The element at \c index.
+ *
+ * \pre index < size() + 1
+ */
 template <
     ss_typename_param_k C
 ,   ss_size_t           V_internalSize

@@ -1,13 +1,15 @@
 
 /*
  * Created: 23rd May 2006
- * Updated: 14th November 2026
+ * Updated: 15th November 2026
  */
 
 /** \defgroup group__library__Container Container Library
  * \ingroup group__libraries
  *
  * \brief This library defines containers that extend the STL.
+ *
+ * \sa \ref group__concept__container "Container Concept"
  *
  * The STL-containers provided by the STLSoft libraries include:
  *

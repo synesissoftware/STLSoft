@@ -4,7 +4,7 @@
  * Purpose: Unix Domain Sockets helper functions
  *
  * Created: 21st February 2025
- * Updated: 13th November 2026
+ * Updated: 15th November 2026
  *
  * Home:    http://stlsoft.org/
  *
@@ -53,7 +53,7 @@
 # define INETSTL_VER_INETSTL_UTIL_H_UDS_HELPERS_MAJOR       1
 # define INETSTL_VER_INETSTL_UTIL_H_UDS_HELPERS_MINOR       0
 # define INETSTL_VER_INETSTL_UTIL_H_UDS_HELPERS_REVISION    4
-# define INETSTL_VER_INETSTL_UTIL_H_UDS_HELPERS_EDIT        9
+# define INETSTL_VER_INETSTL_UTIL_H_UDS_HELPERS_EDIT        10
 #endif /* !STLSOFT_DOCUMENTATION_SKIP_SECTION */
 
 
@@ -132,6 +132,9 @@
  * \retval 0 The function succeeded such that the contents of `sa_un` have
  *  been filled out correctly and the actual size written into
  *  `*pcb_actual`;
+ *
+ * \pre NULL != sa_un
+ * \pre NULL != pcb_actual
  *
  * errno values set in the current conditions:
  *  -# `EINVAL` — path cannot fit into fixed size of `sockaddr_un#sun_path`;
