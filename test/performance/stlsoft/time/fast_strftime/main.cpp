@@ -76,6 +76,14 @@ namespace {
      * tm_year 8100 is inside the debug assert (tm_year < 9900).
      */
     struct tm       when_wide;
+
+    /* No conversions. A format-length pre-pass is a second walk of these
+     * 120 characters. 120 plus a NUL fits in DEST_N.
+     */
+    char const      LONG_LITERALS[] =
+        "xxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxx"
+        "xxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxx"
+        "xxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxx";
 } // anonymous namespace
 
 
@@ -305,6 +313,7 @@ int main(int /*argc*/, char* /*argv*/[])
         { "%m/%d %H:%M:%S (leading 0)", "%m/%d %H:%M:%S",           &when_small, true, },
         { "%#m/%#d %#H:%#M:%#S",        "%#m/%#d %#H:%#M:%#S",      &when_small, false, },
         { "%Y (year>=10000)",           "%Y",                       &when_wide,  true, },
+        { "120 literals",               LONG_LITERALS,              &when_norm,  true, },
     };
 
     perf_maybe_emit_groupgaps_banner(std::cout);
