@@ -814,6 +814,8 @@ finish_sliced_item:
                     goto finish_two_digit;
                 case 'c': // locale-specific date and time
 
+                    state = state_literal;
+
                     break;
                 case 'D': // %m/%d/%y
 
@@ -920,8 +922,12 @@ finish_sliced_item:
                     break;
                 case 'G': // week-based year
 
+                    state = state_literal;
+
                     break;
                 case 'g': // week-based year - last two digits
+
+                    state = state_literal;
 
                     break;
                 case 'n': // a '\n'
@@ -937,6 +943,8 @@ finish_sliced_item:
 
                     break;
                 case 'p': // locale's AM/PM indicator
+
+                    state = state_literal;
 
                     break;
                 case 'R': // %H:%M
@@ -972,6 +980,8 @@ finish_sliced_item:
 
                     break;
                 case 'r': // locale's 12-hr clock time
+
+                    state = state_literal;
 
                     break;
                 case 'T': // %H:%M:%S
@@ -1050,17 +1060,27 @@ finish_sliced_item:
                     break;
                 case 'V': // ISO 8601 week number
 
+                    state = state_literal;
+
                     break;
                 case 'X': // locale-dependent time
+
+                    state = state_literal;
 
                     break;
                 case 'x': // locale-dependent date
 
+                    state = state_literal;
+
                     break;
                 case 'Z': // Timezone abbreviation
 
+                    state = state_literal;
+
                     break;
                 case 'z': // ISO 8601 offset
+
+                    state = state_literal;
 
                     break;
                 }
