@@ -82,6 +82,7 @@ namespace {
     static void TEST_fast_strftime_WITH_HASH_MODIFIER_ON_SPECIFIER_percent();
     static void TEST_fast_strftime_WITH_HASH_MODIFIER_ON_COMPOSITE_SPECIFIERS();
     static void TEST_fast_strftime_WITH_HASH_MODIFIER_ON_UNAFFECTED_SPECIFIERS();
+    static void TEST_fast_strftime_WITH_HASH_MODIFIER_AND_BUFFER_OF_EXACT_FIT();
     static void TEST_fast_strftime_WITH_BUFFER_OF_EXACT_FIT();
     static void TEST_fast_strftime_WITH_BUFFER_ONE_ELEMENT_TOO_SMALL();
     static void TEST_fast_strftime_WITH_BUFFER_OF_ZERO_LENGTH();
@@ -155,6 +156,7 @@ int main(int argc, char* argv[])
         XTESTS_RUN_CASE(TEST_fast_strftime_WITH_HASH_MODIFIER_ON_SPECIFIER_percent);
         XTESTS_RUN_CASE(TEST_fast_strftime_WITH_HASH_MODIFIER_ON_COMPOSITE_SPECIFIERS);
         XTESTS_RUN_CASE(TEST_fast_strftime_WITH_HASH_MODIFIER_ON_UNAFFECTED_SPECIFIERS);
+        XTESTS_RUN_CASE(TEST_fast_strftime_WITH_HASH_MODIFIER_AND_BUFFER_OF_EXACT_FIT);
         XTESTS_RUN_CASE(TEST_fast_strftime_WITH_BUFFER_OF_EXACT_FIT);
         XTESTS_RUN_CASE(TEST_fast_strftime_WITH_BUFFER_ONE_ELEMENT_TOO_SMALL);
         XTESTS_RUN_CASE(TEST_fast_strftime_WITH_BUFFER_OF_ZERO_LENGTH);
@@ -953,6 +955,35 @@ static void TEST_fast_strftime_WITH_HASH_MODIFIER_ON_UNAFFECTED_SPECIFIERS()
     EXPECT_STRFTIME_("4",        "%#u", make_tm(2026, 11, 19, 13, 45,  7, 4, 322));
     EXPECT_STRFTIME_("4",        "%#w", make_tm(2026, 11, 19, 13, 45,  7, 4, 322));
     EXPECT_STRFTIME_("2026",     "%#Y", make_tm(2026, 11, 19, 13, 45,  7, 4, 322));
+}
+
+// `#` shortens zero-/space-padded fields, but several paths size-check for
+// the unhashed width first. A buffer that is exact for the hashed result
+// (result + NUL) must succeed; today those checks return 0 early.
+static void TEST_fast_strftime_WITH_HASH_MODIFIER_AND_BUFFER_OF_EXACT_FIT()
+{
+    EXPECT_STRFTIME_EXACT_FIT_("1",        "%#d", make_tm(2026,  1,  1, 13, 45,  7, 4,   0));
+    EXPECT_STRFTIME_EXACT_FIT_("9",        "%#d", make_tm(2026,  1,  9, 13, 45,  7, 5,   8));
+    EXPECT_STRFTIME_EXACT_FIT_("1",        "%#e", make_tm(2026,  1,  1, 13, 45,  7, 4,   0));
+    EXPECT_STRFTIME_EXACT_FIT_("0",        "%#H", make_tm(2026, 11, 19,  0, 45,  7, 4, 322));
+    EXPECT_STRFTIME_EXACT_FIT_("9",        "%#H", make_tm(2026, 11, 19,  9, 45,  7, 4, 322));
+    EXPECT_STRFTIME_EXACT_FIT_("1",        "%#I", make_tm(2026, 11, 19,  1, 45,  7, 4, 322));
+    EXPECT_STRFTIME_EXACT_FIT_("1",        "%#j", make_tm(2026,  1,  1, 13, 45,  7, 4,   0));
+    EXPECT_STRFTIME_EXACT_FIT_("9",        "%#j", make_tm(2026,  1,  9, 13, 45,  7, 5,   8));
+    EXPECT_STRFTIME_EXACT_FIT_("1",        "%#m", make_tm(2026,  1, 15, 13, 45,  7, 4,  14));
+    EXPECT_STRFTIME_EXACT_FIT_("0",        "%#M", make_tm(2026, 11, 19, 13,  0,  7, 4, 322));
+    EXPECT_STRFTIME_EXACT_FIT_("0",        "%#S", make_tm(2026, 11, 19, 13, 45,  0, 4, 322));
+    EXPECT_STRFTIME_EXACT_FIT_("5",        "%#y", make_tm(2005,  1,  1,  0,  0,  0, 6,   0));
+    EXPECT_STRFTIME_EXACT_FIT_("0:0",      "%#R", make_tm(1970,  1,  1,  0,  0,  0, 4,   0));
+    EXPECT_STRFTIME_EXACT_FIT_("1:2",      "%#R", make_tm(2005,  3,  7,  1,  2,  3, 1,  65));
+    EXPECT_STRFTIME_EXACT_FIT_("0:0:0",    "%#T", make_tm(1970,  1,  1,  0,  0,  0, 4,   0));
+    EXPECT_STRFTIME_EXACT_FIT_("1:2:3",    "%#T", make_tm(2005,  3,  7,  1,  2,  3, 1,  65));
+    EXPECT_STRFTIME_EXACT_FIT_("1970-1-1", "%#F", make_tm(1970,  1,  1,  0,  0,  0, 4,   0));
+    EXPECT_STRFTIME_EXACT_FIT_("2005-3-7", "%#F", make_tm(2005,  3,  7,  1,  2,  3, 1,  65));
+
+    EXPECT_WCSFTIME_EXACT_FIT_(L"1",        L"%#d", make_tm(2026,  1,  1, 13, 45,  7, 4,   0));
+    EXPECT_WCSFTIME_EXACT_FIT_(L"0:0:0",    L"%#T", make_tm(1970,  1,  1,  0,  0,  0, 4,   0));
+    EXPECT_WCSFTIME_EXACT_FIT_(L"1970-1-1", L"%#F", make_tm(1970,  1,  1,  0,  0,  0, 4,   0));
 }
 
 static void TEST_fast_strftime_WITH_BUFFER_OF_EXACT_FIT()
