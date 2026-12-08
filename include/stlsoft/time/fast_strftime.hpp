@@ -54,8 +54,8 @@
 #ifndef STLSOFT_DOCUMENTATION_SKIP_SECTION
 # define STLSOFT_VER_STLSOFT_TIME_HPP_FAST_STRFTIME_MAJOR       1
 # define STLSOFT_VER_STLSOFT_TIME_HPP_FAST_STRFTIME_MINOR       3
-# define STLSOFT_VER_STLSOFT_TIME_HPP_FAST_STRFTIME_REVISION    4
-# define STLSOFT_VER_STLSOFT_TIME_HPP_FAST_STRFTIME_EDIT        23
+# define STLSOFT_VER_STLSOFT_TIME_HPP_FAST_STRFTIME_REVISION    5
+# define STLSOFT_VER_STLSOFT_TIME_HPP_FAST_STRFTIME_EDIT        24
 #endif /* !STLSOFT_DOCUMENTATION_SKIP_SECTION */
 
 
@@ -371,8 +371,14 @@ struct fast_strftime_traits_<wchar_t>
  * \param tm Broken-down time. Must not be null;
  * \param info Locale slices used by the format;
  *
- * \return The number of characters written, excluding the terminating
- *   nul.
+ * \return The number of characters written into \c dest, excluding the
+ *   terminating nul; or \c 0 if the formatted result (including the
+ *   terminating nul) does not fit in \c cchDest characters. A
+ *   <code>cchDest</code> of \c 0 always yields \c 0 and does not write
+ *   through \c dest (which may be null). This matches
+ *   <code>strftime()</code>: unlike <code>snprintf()</code>, a zero or
+ *   undersized buffer does <em>not</em> return the length that would
+ *   have been required.
  *
  * \pre 0 == cchDest || NULL != dest
  * \pre NULL != fmt
@@ -438,6 +444,13 @@ fast_strftime_(
         STLSOFT_ASSERT(NULL != info.months_short[i].ptr);
     }}
 #endif
+
+    // strftime()-style: no room for a terminating nul => write nothing,
+    // return 0. Unlike snprintf(), do not report a required length.
+    if (0 == cchDest)
+    {
+        return 0;
+    }
 
     enum state_t
     {
@@ -1109,13 +1122,24 @@ finish_sliced_item:
 
 /** Partial drop-in replacement for <code>std::strftime()</code>
  *
- * \param dest
- * \param cchDest
+ * \param dest Destination. May be \c nullptr only when \c cchDest is 0
+ * \param cchDest Capacity of \c dest, in characters
  * \param fmt Format string. See remarks for details
  * \param tm Pointer to \c tm data structure. May not be \c nullptr
  *
+ * \return The number of characters written into \c dest, excluding the
+ *   terminating nul; or \c 0 if the formatted result (including the
+ *   terminating nul) does not fit in \c cchDest characters. A
+ *   <code>cchDest</code> of \c 0 always yields \c 0 and does not write
+ *   through \c dest (which may be null).
+ *
  * \pre nullptr != tm
  * \pre 0 == cchDest || nullptr != dest
+ *
+ * \note Return value follows <code>strftime()</code>, not
+ *   <code>snprintf()</code>: when the buffer is zero-sized or otherwise
+ *   too small, the function returns \c 0 rather than the length that
+ *   would have been required to store the formatted result.
  *
  * \note The following formatting codes (supported by VC++ 6) are supported:
  * \li \c \% - a percent sign
@@ -1265,7 +1289,11 @@ fast_strftime(
     return ximpl_fast_strftime_::fast_strftime_(dest, cchDest, fmt, tm, s_info);
 }
 
-/** wide-string form */
+/** Wide-string form of \c fast_strftime(); same parameters, return, and
+ *   buffer-fit contract (including <code>strftime()</code>-style \c 0
+ *   when \c cchDest is 0 or the result does not fit - not an
+ *   <code>snprintf()</code>-style required-length query).
+ */
 inline
 size_t
 fast_wcsftime(
