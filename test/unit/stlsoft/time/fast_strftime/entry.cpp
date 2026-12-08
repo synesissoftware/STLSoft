@@ -77,6 +77,7 @@ namespace {
     static void TEST_fast_strftime_WITH_HASH_MODIFIER_ON_NUMERIC_SPECIFIERS();
     static void TEST_fast_strftime_WITH_HASH_MODIFIER_ON_SPECIFIER_j();
     static void TEST_fast_strftime_WITH_HASH_MODIFIER_ON_SPECIFIER_j_FOR_DAY_OF_YEAR_10();
+    static void TEST_fast_strftime_WITH_UNSUPPORTED_SPECIFIER_FOLLOWED_BY_LITERAL();
     static void TEST_fast_strftime_WITH_HASH_MODIFIER_ON_COMPOSITE_SPECIFIERS();
     static void TEST_fast_strftime_WITH_HASH_MODIFIER_ON_UNAFFECTED_SPECIFIERS();
     static void TEST_fast_strftime_WITH_BUFFER_OF_EXACT_FIT();
@@ -145,6 +146,7 @@ int main(int argc, char* argv[])
         XTESTS_RUN_CASE(TEST_fast_strftime_WITH_HASH_MODIFIER_ON_NUMERIC_SPECIFIERS);
         XTESTS_RUN_CASE(TEST_fast_strftime_WITH_HASH_MODIFIER_ON_SPECIFIER_j);
         XTESTS_RUN_CASE(TEST_fast_strftime_WITH_HASH_MODIFIER_ON_SPECIFIER_j_FOR_DAY_OF_YEAR_10);
+        XTESTS_RUN_CASE(TEST_fast_strftime_WITH_UNSUPPORTED_SPECIFIER_FOLLOWED_BY_LITERAL);
         XTESTS_RUN_CASE(TEST_fast_strftime_WITH_HASH_MODIFIER_ON_COMPOSITE_SPECIFIERS);
         XTESTS_RUN_CASE(TEST_fast_strftime_WITH_HASH_MODIFIER_ON_UNAFFECTED_SPECIFIERS);
         XTESTS_RUN_CASE(TEST_fast_strftime_WITH_BUFFER_OF_EXACT_FIT);
@@ -270,6 +272,30 @@ static struct tm make_tm(
         size_t const    n_      =   stlsoft::fast_strftime(&buff_[0], sizeof(buff_), (fmt), &tm_);  \
                                                                                             \
         TEST_INT_EQ(static_cast<size_t>(0), n_);                                            \
+    } while (0)
+
+/* Formats into a roomy buffer; expects the result to end with the stated
+ * suffix, whatever (if anything) precedes it. This allows a scenario to
+ * assert on literal text that follows a specifier without presuming what
+ * that specifier produces.
+ */
+#define EXPECT_STRFTIME_ENDS_WITH_(suffix, fmt, tm_expr)                                    \
+                                                                                            \
+    do                                                                                      \
+    {                                                                                       \
+        struct tm const tm_     =   (tm_expr);                                              \
+        char            buff_[64];                                                          \
+                                                                                            \
+        ::memset(&buff_[0], '~', sizeof(buff_));                                            \
+                                                                                            \
+        size_t const    n_      =   stlsoft::fast_strftime(&buff_[0], sizeof(buff_), (fmt), &tm_);  \
+                                                                                            \
+        TEST_BOOLEAN_TRUE(n_ >= sizeof(suffix) - 1);                                        \
+                                                                                            \
+        if (n_ >= sizeof(suffix) - 1)                                                       \
+        {                                                                                   \
+            TEST_MS_EQ((suffix), &buff_[n_ - (sizeof(suffix) - 1)]);                        \
+        }                                                                                   \
     } while (0)
 
 /* Wide equivalents. */
@@ -833,6 +859,29 @@ static void TEST_fast_strftime_WITH_HASH_MODIFIER_ON_SPECIFIER_j_FOR_DAY_OF_YEAR
 {
     EXPECT_STRFTIME_("10", "%#j", make_tm(2026, 1, 10, 13, 45, 7, 6, 9));
     EXPECT_STRFTIME_("10", "%#j", make_tm(2025, 1, 10, 13, 45, 7, 5, 9));
+}
+
+// Recognised-but-unsupported conversion codes must not leave the parser in
+// the `%` state: whatever (if anything) such a code produces, literal text
+// that follows it is copied. The implementation currently `break`s without
+// restoring `state_literal`, so the next character is treated as another
+// conversion (and, if unmatched, is dropped along with the rest).
+static void TEST_fast_strftime_WITH_UNSUPPORTED_SPECIFIER_FOLLOWED_BY_LITERAL()
+{
+    EXPECT_STRFTIME_ENDS_WITH_("]", "[%c]", make_tm(2026, 11, 19, 13, 45, 7, 4, 322));
+    EXPECT_STRFTIME_ENDS_WITH_("]", "[%g]", make_tm(2026, 11, 19, 13, 45, 7, 4, 322));
+    EXPECT_STRFTIME_ENDS_WITH_("]", "[%G]", make_tm(2026, 11, 19, 13, 45, 7, 4, 322));
+    EXPECT_STRFTIME_ENDS_WITH_("]", "[%p]", make_tm(2026, 11, 19, 13, 45, 7, 4, 322));
+    EXPECT_STRFTIME_ENDS_WITH_("]", "[%r]", make_tm(2026, 11, 19, 13, 45, 7, 4, 322));
+    EXPECT_STRFTIME_ENDS_WITH_("]", "[%V]", make_tm(2026, 11, 19, 13, 45, 7, 4, 322));
+    EXPECT_STRFTIME_ENDS_WITH_("]", "[%x]", make_tm(2026, 11, 19, 13, 45, 7, 4, 322));
+    EXPECT_STRFTIME_ENDS_WITH_("]", "[%X]", make_tm(2026, 11, 19, 13, 45, 7, 4, 322));
+    EXPECT_STRFTIME_ENDS_WITH_("]", "[%z]", make_tm(2026, 11, 19, 13, 45, 7, 4, 322));
+    EXPECT_STRFTIME_ENDS_WITH_("]", "[%Z]", make_tm(2026, 11, 19, 13, 45, 7, 4, 322));
+
+    // the following character would otherwise be a valid specifier
+    EXPECT_STRFTIME_ENDS_WITH_("abc", "%pabc", make_tm(2026, 11, 19, 13, 45, 7, 4, 322));
+    EXPECT_STRFTIME_ENDS_WITH_("abc", "%zabc", make_tm(2026, 11, 19, 13, 45, 7, 4, 322));
 }
 
 static void TEST_fast_strftime_WITH_HASH_MODIFIER_ON_COMPOSITE_SPECIFIERS()
