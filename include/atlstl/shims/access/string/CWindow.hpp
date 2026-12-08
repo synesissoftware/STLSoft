@@ -4,7 +4,7 @@
  * Purpose: String access shims for CWindow
  *
  * Created: 27th May 2002
- * Updated: 9th November 2026
+ * Updated: 15th November 2026
  *
  * Home:    http://stlsoft.org/
  *
@@ -54,7 +54,7 @@
 # define ATLSTL_VER_ATLSTL_SHIMS_ACCESS_STRING_HPP_CWINDOW_MAJOR    4
 # define ATLSTL_VER_ATLSTL_SHIMS_ACCESS_STRING_HPP_CWINDOW_MINOR    0
 # define ATLSTL_VER_ATLSTL_SHIMS_ACCESS_STRING_HPP_CWINDOW_REVISION 15
-# define ATLSTL_VER_ATLSTL_SHIMS_ACCESS_STRING_HPP_CWINDOW_EDIT     124
+# define ATLSTL_VER_ATLSTL_SHIMS_ACCESS_STRING_HPP_CWINDOW_EDIT     125
 #endif /* !STLSOFT_DOCUMENTATION_SKIP_SECTION */
 
 
@@ -314,26 +314,26 @@ template <ss_typename_param_k S>
 inline
 S&
 operator <<(
-    S&                                  s
+    S&                                  stm
 ,   c_str_ptr_null_CWindow_proxy const& shim
 )
 {
-    s << static_cast<LPCTSTR>(shim);
+    stm << static_cast<LPCTSTR>(shim);
 
-    return s;
+    return stm;
 }
 
 template <ss_typename_param_k S>
 inline
 S&
 operator <<(
-    S&                              s
+    S&                              stm
 ,   c_str_ptr_CWindow_proxy const&  shim
 )
 {
-    s << static_cast<LPCTSTR>(shim);
+    stm << static_cast<LPCTSTR>(shim);
 
-    return s;
+    return stm;
 }
 
 

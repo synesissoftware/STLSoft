@@ -127,19 +127,26 @@ The enumerator-comma fix, the CMake program-name generator, the secure-CRT worke
 
 ### 1.11.10
 
-* [ ] Correct/ensure (and write coding guidelines for) test-function naming;
-* [ ] Review the relationship between **include/\*stl\*/error** and **include/\*stl\*/diagnostics**, and retain or consolidate only distinct responsibilities;
-* [ ] All precondition enforcements => \pre;
-* [ ] All \pre => precondition enforcements;
-* [ ] Terminology:
-  * [ ] "file-system" => "filesystem";
-  * [ ] . . .;
-* [ ] `cbegin()` / `cend()` / `crbegin()` / `crend()` wherever missing;
+* [x] ~~~Collection and Container designation: `environment_map` in the Collection library; `CString` adaptors in the String library; `array_view` brief; `associative_container_veneer` parameter; drop empty `pod_collections`; `unicode_point_map` no longer aliases itself as `collection_type`; **Collection.cxx** lists its members~~~ - ✅;
+* [x] ~~~Windows MSVC **UNIXem** CI (`USE_UNIXEM` + **PThreads4W**); `unixstl::pipe` invalidates handles before the exception policy; POSIX `environ` declared on native UNIX hosts; `pid_sequence` skipped under `USE_UNIXEM`~~~ - ✅;
+* [x] ~~~All precondition enforcements => `\pre`~~~ - ✅ (input-parameter checks only: null and non-empty pointers, indexes, and ordering. Object state such as `empty()` / `is_valid()` is not an input-parameter `\pre`);
+* [x] ~~~All `\pre` => precondition enforcements~~~ - ✅ (debug-only asserts on the clauses that had none; clauses that are prose, static, exception-gated, or declared without a definition are not enforceable. `stlsoft_C_auto_buffer_free()` `\pre nullptr != ptr` stays unenforced, as `stlsoft_C_auto_buffer_free_ex()` accepts a null pointer);
+* [x] ~~~Terminology: "file-system" => "filesystem"~~~ - ✅;
+* [x] ~~~IOStream tidying: stream-inserter layout and unit coverage; `current_directory_scope::get_previous()` returns `m_previous.data()`; `LSA_UNICODE_STRING::Length` as a byte count; field and method properties deprecated~~~ - ✅;
 
 
 ### 1.11.11
 
 
+* [ ] Terminology (further house-form sweeps);
+* [ ] Update COMPONENTS-INVENTORY.md and README.md;
+* [ ] `cbegin()` / `cend()` / `crbegin()` / `crend()`:
+  * [ ] wherever missing;
+  * [ ] `basic_environment_block`: `begin()` / `end()` / `cbegin()` / `cend()` over the environment entries (`char_type const*`), excluding the terminating null that `base()` keeps. `value_type` is the character type and must match the entry iterator. Unit tests for an empty block, one entry, and several entries - ⏸️ deferred;
+* [ ] Correct/ensure (and write coding guidelines for) test-function naming;
+* [ ] `stlsoft::string_tokeniser<>` fixes;
+* [ ] `stlsoft::fast_strftime()` fixes;
+* [ ] Review the relationship between **include/\*stl\*/error** and **include/\*stl\*/diagnostics**, and retain or consolidate only distinct responsibilities;
 * [ ] Make **include/stlsoft/api/external** the lowest layer of abstraction: no `STLSOFT_API_EXTERNAL_*` alias may be implemented in terms of an `stlsoft_C_*` function (e.g. `STLSOFT_API_EXTERNAL_string_strnicmp` / `STLSOFT_API_EXTERNAL_string_wcsnicmp` currently fall back to `stlsoft_C_strnicmp` / `stlsoft_C_wcsnicmp`, which inverts the layering). Where the platform lacks a function, leave the alias undefined and put the portable fallback in **include/stlsoft/api/internal**, then fix the consumers (`stricmp` / `wcsicmp` have no portable fallback at all, and the `lstrcmpiA` / `lstrcmpiW` fallbacks need `<windows.h>`) - ⏸️ deferred;
 * [ ] **include/stlsoft/conversion/byte_format_functions.hpp** known / suspected issues in `format_bytes()` (unit tests landed in **test.unit.stlsoft.conversion.byte_format_functions**; none of these is pinned by a test yet):
   * [x] ~~~the line-separator copy uses `STLSOFT_API_EXTERNAL_memfns_memcpy()` rather than `STLSOFT_API_INTERNAL_memfns_memcpy()`, so a `nullptr` `lineSeparator` with `groupsPerLine > 0` calls `memcpy(buff, nullptr, 0)` (the case the internal adaptation exists for)~~~ - ✅;

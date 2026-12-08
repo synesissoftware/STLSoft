@@ -4,22 +4,40 @@
  * Purpose: Unit-tests for string-access-shims for `ACE_INET_Addr`.
  *
  * Created: 9th August 2026
- * Updated: 7th November 2026
+ * Updated: 6th December 2026
  * Note:    Auto-generated on 9th August 2026 (test initiative); regenerate via test/scripts/ rather than hand-editing layout.
  *
  * ////////////////////////////////////////////////////////////////////// */
-
 
 
 /* /////////////////////////////////////////////////////////////////////////
  * includes
  */
 
+/* /////////////////////////////////////
+ * test component header file include(s)
+ */
+
 #include <acestl/shims/access/string/inet_addr.hpp>
+
+/* /////////////////////////////////////
+ * general includes
+ */
+
+/* xTests header files */
 #include <xtests/xtests.h>
 #include <xtests/terse-api.h>
+
+/* STLSoft header files */
 #include <stlsoft/stlsoft.h>
+
+/* ACE header files */
 #include <ace/INET_Addr.h>
+
+/* Standard C++ header files */
+#include <sstream>
+
+/* Standard C header files */
 #include <stdlib.h>
 #include <string.h>
 
@@ -30,8 +48,9 @@
 
 namespace {
 
-    static void TEST_calls_possible(void);
-    static void TEST_loopback_addr(void);
+    static void TEST_CALLS_POSSIBLE();
+    static void TEST_LOOPBACK_ADDR();
+    static void TEST_STREAM_INSERTION();
 } // anonymous namespace
 
 
@@ -48,8 +67,9 @@ int main(int argc, char* argv[])
 
     if (XTESTS_START_RUNNER(__FILE__, verbosity))
     {
-        XTESTS_RUN_CASE(TEST_calls_possible);
-        XTESTS_RUN_CASE(TEST_loopback_addr);
+        XTESTS_RUN_CASE(TEST_CALLS_POSSIBLE);
+        XTESTS_RUN_CASE(TEST_LOOPBACK_ADDR);
+        XTESTS_RUN_CASE(TEST_STREAM_INSERTION);
 
         XTESTS_PRINT_RESULTS();
 
@@ -66,7 +86,7 @@ int main(int argc, char* argv[])
 
 namespace {
 
-static void TEST_calls_possible()
+static void TEST_CALLS_POSSIBLE()
 {
     ACE_INET_Addr const addr;
 
@@ -85,7 +105,7 @@ static void TEST_calls_possible()
     TEST_PASSED();
 }
 
-static void TEST_loopback_addr()
+static void TEST_LOOPBACK_ADDR()
 {
     ACE_INET_Addr addr;
 
@@ -96,7 +116,20 @@ static void TEST_loopback_addr()
     TEST_BOOLEAN_TRUE(s.size() > 0u);
     TEST_BOOLEAN_TRUE(::strstr(s.data(), "127.0.0.1") != NULL);
 }
+
+static void TEST_STREAM_INSERTION()
+{
+    ACE_INET_Addr addr;
+
+    TEST_INT_EQ(0, addr.set(static_cast<u_short>(0), INADDR_LOOPBACK));
+
+    std::ostringstream stm;
+
+    stm << addr;
+
+    TEST_BOOLEAN_TRUE(::strstr(stm.str().c_str(), "127.0.0.1") != NULL);
+}
 } // anonymous namespace
 
-
 /* ///////////////////////////// end of file //////////////////////////// */
+

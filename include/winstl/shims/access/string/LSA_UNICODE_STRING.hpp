@@ -4,7 +4,7 @@
  * Purpose: String access shims for LSA strings.
  *
  * Created: 24th May 2002
- * Updated: 9th November 2026
+ * Updated: 7th December 2026
  *
  * Home:    http://stlsoft.org/
  *
@@ -54,8 +54,8 @@
 #ifndef STLSOFT_DOCUMENTATION_SKIP_SECTION
 # define WINSTL_VER_WINSTL_SHIMS_ACCESS_STRING_HPP_LSA_UNICODE_STRING_MAJOR     4
 # define WINSTL_VER_WINSTL_SHIMS_ACCESS_STRING_HPP_LSA_UNICODE_STRING_MINOR     2
-# define WINSTL_VER_WINSTL_SHIMS_ACCESS_STRING_HPP_LSA_UNICODE_STRING_REVISION  4
-# define WINSTL_VER_WINSTL_SHIMS_ACCESS_STRING_HPP_LSA_UNICODE_STRING_EDIT      137
+# define WINSTL_VER_WINSTL_SHIMS_ACCESS_STRING_HPP_LSA_UNICODE_STRING_REVISION  5
+# define WINSTL_VER_WINSTL_SHIMS_ACCESS_STRING_HPP_LSA_UNICODE_STRING_EDIT      139
 #endif /* !STLSOFT_DOCUMENTATION_SKIP_SECTION */
 
 
@@ -138,7 +138,7 @@ public: // construction
     ///
     /// \param s The LSA_UNICODE_STRING instance from which the text will be retrieved
     ss_explicit_k c_str_ptr_LSA_UNICODE_STRING_proxy(LSA_UNICODE_STRING const& s)
-        : m_block(cstring_maker_type_::alloc(s.Buffer, s.Length))
+        : m_block(cstring_maker_type_::alloc(s.Buffer, s.Length / sizeof(WCHAR)))
     {}
 
     // Copy constructor
@@ -187,7 +187,7 @@ public: // construction
     ///
     /// \param s The LSA_UNICODE_STRING instance from which the text will be retrieved
     ss_explicit_k c_str_ptr_null_LSA_UNICODE_STRING_proxy(LSA_UNICODE_STRING const& s)
-        : m_block(cstring_maker_type_::alloc_null(s.Buffer, s.Length))
+        : m_block(cstring_maker_type_::alloc_null(s.Buffer, s.Length / sizeof(WCHAR)))
     {}
 
     // Copy constructor
@@ -229,26 +229,26 @@ template <ss_typename_param_k S>
 inline
 S&
 operator <<(
-    S&                                          s
+    S&                                          stm
 ,   c_str_ptr_LSA_UNICODE_STRING_proxy const&   shim
 )
 {
-    s << static_cast<LPCWSTR>(shim);
+    stm << static_cast<LPCWSTR>(shim);
 
-    return s;
+    return stm;
 }
 
 template <ss_typename_param_k S>
 inline
 S&
 operator <<(
-    S&                                              s
+    S&                                              stm
 ,   c_str_ptr_null_LSA_UNICODE_STRING_proxy const&  shim
 )
 {
-    s << static_cast<LPCWSTR>(shim);
+    stm << static_cast<LPCWSTR>(shim);
 
-    return s;
+    return stm;
 }
 
 /* /////////////////////////////////////////////////////////////////////////
@@ -296,7 +296,7 @@ inline
 ws_size_t
 c_str_len_w(LSA_UNICODE_STRING const& s)
 {
-    return s.Length;
+    return s.Length / sizeof(WCHAR);
 }
 # endif /* !STLSOFT_DOCUMENTATION_SKIP_SECTION */
 
@@ -309,7 +309,7 @@ inline
 ws_size_t
 c_str_len(LSA_UNICODE_STRING const& s)
 {
-    return s.Length;
+    return s.Length / sizeof(WCHAR);
 }
 
 

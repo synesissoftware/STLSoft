@@ -4,7 +4,7 @@
  * Purpose: Helper functions for the ACE_String_XXXX classes.
  *
  * Created: 2nd December 2004
- * Updated: 11th November 2026
+ * Updated: 15th November 2026
  *
  * Home:    http://stlsoft.org/
  *
@@ -55,7 +55,7 @@
 # define ACESTL_VER_ACESTL_SHIMS_ACCESS_STRING_HPP_STRING_BASE_MAJOR    2
 # define ACESTL_VER_ACESTL_SHIMS_ACCESS_STRING_HPP_STRING_BASE_MINOR    0
 # define ACESTL_VER_ACESTL_SHIMS_ACCESS_STRING_HPP_STRING_BASE_REVISION 7
-# define ACESTL_VER_ACESTL_SHIMS_ACCESS_STRING_HPP_STRING_BASE_EDIT     46
+# define ACESTL_VER_ACESTL_SHIMS_ACCESS_STRING_HPP_STRING_BASE_EDIT     47
 #endif /* !STLSOFT_DOCUMENTATION_SKIP_SECTION */
 
 
@@ -218,12 +218,18 @@ inline C const* c_str_ptr_null(ACE_String_Base<C> const& s)
 template<   ss_typename_param_k S
         ,   ss_typename_param_k C
         >
-inline S& operator <<(S& s, ACE_String_Base<C> const& str)
+inline
+S&
+operator <<(
+    S&                          stm
+,   ACE_String_Base<C> const&   str
+)
 {
-    s.write(str.fast_rep(), str.length());
+    stm.write(str.fast_rep(), str.length());
 
-    return s;
+    return stm;
 }
+
 
 /* /////////////////////////////////////////////////////////////////////////
  * namespace
@@ -246,11 +252,16 @@ inline S& operator <<(S& s, ACE_String_Base<C> const& str)
 template<   ss_typename_param_k S
         ,   ss_typename_param_k C
         >
-inline S& operator <<(S& s, ACE_String_Base<C> const& str)
+inline
+S&
+operator <<(
+    S&                          stm
+,   ACE_String_Base<C> const&   str
+)
 {
-    s.write(str.fast_rep(), str.length());
+    stm.write(str.fast_rep(), str.length());
 
-    return s;
+    return stm;
 }
 
 namespace stlsoft
@@ -273,7 +284,6 @@ namespace stlsoft
     using ::acestl::c_str_ptr_null_w;
 
 } // namespace stlsoft
-
 #endif /* !ACESTL_NO_NAMESPACE */
 
 

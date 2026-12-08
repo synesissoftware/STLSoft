@@ -4,7 +4,7 @@
  * Purpose: Contains the basic_path_buffer template class.
  *
  * Created: 27th May 2020
- * Updated: 9th November 2026
+ * Updated: 7th December 2026
  *
  * Home:    http://stlsoft.org/
  *
@@ -54,7 +54,7 @@
 # define STLSOFT_VER_STLSOFT_FILESYSTEM_HPP_PATH_BUFFER_MAJOR       1
 # define STLSOFT_VER_STLSOFT_FILESYSTEM_HPP_PATH_BUFFER_MINOR       3
 # define STLSOFT_VER_STLSOFT_FILESYSTEM_HPP_PATH_BUFFER_REVISION    6
-# define STLSOFT_VER_STLSOFT_FILESYSTEM_HPP_PATH_BUFFER_EDIT        15
+# define STLSOFT_VER_STLSOFT_FILESYSTEM_HPP_PATH_BUFFER_EDIT        19
 #endif /* !STLSOFT_DOCUMENTATION_SKIP_SECTION */
 
 
@@ -451,6 +451,14 @@ public: // accessors
         return static_cast<size_type>(-1) / sizeof(char_type);
     }
 
+    /** Returns the character at \c index.
+     *
+     * \param index Index into the buffer;
+     *
+     * \return The character at \c index.
+     *
+     * \pre index < m_buffer.size()
+     */
     reference
     operator [](size_type index) STLSOFT_NOEXCEPT
     {
@@ -459,6 +467,14 @@ public: // accessors
         return m_buffer[index];
     }
 
+    /** Returns the character at \c index.
+     *
+     * \param index Index into the buffer;
+     *
+     * \return The character at \c index.
+     *
+     * \pre index < m_buffer.size()
+     */
     const_reference
     operator [](size_type index) const STLSOFT_NOEXCEPT
     {
@@ -526,6 +542,15 @@ public: // accessors
     }
 
 private: // implementation
+    /** Copies \c n characters into the buffer at \c offset.
+     *
+     * \param dest The destination buffer;
+     * \param offset Index at which to write;
+     * \param src Source characters. May be null only when \c n is 0;
+     * \param n Number of characters to copy;
+     *
+     * \pre 0 == n || ss_nullptr_k != src
+     */
     static
     void
     memcpy_(
