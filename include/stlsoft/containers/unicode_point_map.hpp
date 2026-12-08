@@ -5,11 +5,11 @@
  *          character points it contains.
  *
  * Created: 5th November 2024
- * Updated: 9th November 2026
+ * Updated: 7th December 2026
  *
  * Home:    http://stlsoft.org/
  *
- * Copyright (c) 2024, Matthew Wilson and Synesis Information Systems
+ * Copyright (c) 2024-2026, Matthew Wilson and Synesis Information Systems
  * All rights reserved.
  *
  * Redistribution and use in source and binary forms, with or without
@@ -54,8 +54,8 @@
 #ifndef STLSOFT_DOCUMENTATION_SKIP_SECTION
 # define STLSOFT_VER_STLSOFT_CONTAINERS_HPP_UNICODE_POINT_MAP_MAJOR     1
 # define STLSOFT_VER_STLSOFT_CONTAINERS_HPP_UNICODE_POINT_MAP_MINOR     0
-# define STLSOFT_VER_STLSOFT_CONTAINERS_HPP_UNICODE_POINT_MAP_REVISION  5
-# define STLSOFT_VER_STLSOFT_CONTAINERS_HPP_UNICODE_POINT_MAP_EDIT      6
+# define STLSOFT_VER_STLSOFT_CONTAINERS_HPP_UNICODE_POINT_MAP_REVISION  6
+# define STLSOFT_VER_STLSOFT_CONTAINERS_HPP_UNICODE_POINT_MAP_EDIT      8
 #endif /* !STLSOFT_DOCUMENTATION_SKIP_SECTION */
 
 
@@ -123,10 +123,6 @@ namespace stlsoft
 class unicode_point_map
 {
 public: // types
-#ifndef STLSOFT_DOCUMENTATION_SKIP_SECTION
-
-    typedef unicode_point_map                               collection_type;
-#endif /* !STLSOFT_DOCUMENTATION_SKIP_SECTION */
     /// This type
     typedef unicode_point_map                               class_type;
     /// The char type
@@ -211,6 +207,8 @@ public:
             >
     {
         friend class unicode_point_map;
+
+        typedef unicode_point_map                               collection_type;
 
     public: // types
         typedef const_iterator                                  class_type;
@@ -353,7 +351,6 @@ private: // fields
 
 #ifndef STLSOFT_DOCUMENTATION_SKIP_SECTION
 
-
 // //// unicode_point_map::const_iterator
 
 // construction
@@ -361,7 +358,7 @@ private: // fields
 inline
 /* ss_explicit_k */
 unicode_point_map::const_iterator::const_iterator(
-    collection_type const& collection
+    unicode_point_map const& collection
 )
     : m_collection(&collection)
     , m_vec_iter(collection.m_vec.begin())
@@ -422,6 +419,14 @@ unicode_point_map::const_iterator::operator *() const STLSOFT_NOEXCEPT
     }
 }
 
+/** Compares this iterator with \c rhs.
+ *
+ * \param rhs The iterator to compare;
+ *
+ * \return true when the iterators designate the same position.
+ *
+ * \pre NULL == m_collection || NULL == rhs.m_collection || m_collection == rhs.m_collection
+ */
 inline
 bool
 unicode_point_map::const_iterator::operator ==(class_type const& rhs) const STLSOFT_NOEXCEPT

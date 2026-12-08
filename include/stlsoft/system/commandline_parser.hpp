@@ -4,7 +4,7 @@
  * Purpose: commandline_parser class.
  *
  * Created: 20th May 2000
- * Updated: 9th November 2026
+ * Updated: 7th December 2026
  *
  * Home:    http://stlsoft.org/
  *
@@ -55,7 +55,7 @@
 # define STLSOFT_VER_STLSOFT_SYSTEM_HPP_COMMANDLINE_PARSER_MAJOR    2
 # define STLSOFT_VER_STLSOFT_SYSTEM_HPP_COMMANDLINE_PARSER_MINOR    3
 # define STLSOFT_VER_STLSOFT_SYSTEM_HPP_COMMANDLINE_PARSER_REVISION 2
-# define STLSOFT_VER_STLSOFT_SYSTEM_HPP_COMMANDLINE_PARSER_EDIT     61
+# define STLSOFT_VER_STLSOFT_SYSTEM_HPP_COMMANDLINE_PARSER_EDIT     62
 #endif /* !STLSOFT_DOCUMENTATION_SKIP_SECTION */
 
 
@@ -295,13 +295,16 @@ public: // accessors
         return m_pointers.size() - 1;
     }
 
-    /** Returns a non-mutating (const) pointer to each argument
-     *   string.
+    /** Returns a non-mutating pointer to the argument string.
      *
-     * \param index The index of the argument
+     * \param index The index of the argument;
      *
-     * \note The behaviour is undefined if <code>index</code> is not less
-     *  than <code>size()</code>.
+     * \return The argument at \c index.
+     *
+     * \pre index <= size()
+     *
+     * \note The behaviour is undefined if \c index is not less than
+     *   \c size().
      */
     value_type const& operator [](size_type index) const
     {

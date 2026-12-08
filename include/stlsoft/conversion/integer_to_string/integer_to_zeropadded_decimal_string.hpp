@@ -5,7 +5,7 @@
  *          function template.
  *
  * Created: 29th October 2016
- * Updated: 11th November 2026
+ * Updated: 7th December 2026
  *
  * Home:    http://stlsoft.org/
  *
@@ -56,7 +56,7 @@
 # define STLSOFT_VER_STLSOFT_CONVERSION_INTEGER_TO_STRING_HPP_INTEGER_TO_ZEROPADDED_DECIMAL_STRING_MAJOR    1
 # define STLSOFT_VER_STLSOFT_CONVERSION_INTEGER_TO_STRING_HPP_INTEGER_TO_ZEROPADDED_DECIMAL_STRING_MINOR    0
 # define STLSOFT_VER_STLSOFT_CONVERSION_INTEGER_TO_STRING_HPP_INTEGER_TO_ZEROPADDED_DECIMAL_STRING_REVISION 3
-# define STLSOFT_VER_STLSOFT_CONVERSION_INTEGER_TO_STRING_HPP_INTEGER_TO_ZEROPADDED_DECIMAL_STRING_EDIT     13
+# define STLSOFT_VER_STLSOFT_CONVERSION_INTEGER_TO_STRING_HPP_INTEGER_TO_ZEROPADDED_DECIMAL_STRING_EDIT     16
 #endif /* !STLSOFT_DOCUMENTATION_SKIP_SECTION */
 
 
@@ -90,6 +90,19 @@ namespace stlsoft
  * classes
  */
 
+/** Converts an unsigned integer to a zero-padded decimal string.
+ *
+ * \param buf Buffer that receives the conversion;
+ * \param cchBuf Capacity of \c buf, in characters;
+ * \param i The value to convert;
+ * \param cchWidth Field width. Must be less than \c cchBuf;
+ * \param numWritten Receives the number of characters written. Must not
+ *   be null;
+ *
+ * \return Pointer to the converted form within \c buf.
+ *
+ * \pre ss_nullptr_k != numWritten
+ */
 template<
     ss_typename_param_k T_integer
 ,   ss_typename_param_k T_character

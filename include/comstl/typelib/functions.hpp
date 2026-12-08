@@ -4,7 +4,7 @@
  * Purpose: Functions for manipulating COM Type Libraries.
  *
  * Created: 5th April 2005
- * Updated: 11th November 2026
+ * Updated: 15th November 2026
  *
  * Home:    http://stlsoft.org/
  *
@@ -53,7 +53,7 @@
 # define COMSTL_VER_COMSTL_TYPELIB_HPP_FUNCTIONS_MAJOR      1
 # define COMSTL_VER_COMSTL_TYPELIB_HPP_FUNCTIONS_MINOR      4
 # define COMSTL_VER_COMSTL_TYPELIB_HPP_FUNCTIONS_REVISION   4
-# define COMSTL_VER_COMSTL_TYPELIB_HPP_FUNCTIONS_EDIT       88
+# define COMSTL_VER_COMSTL_TYPELIB_HPP_FUNCTIONS_EDIT       90
 #endif /* !STLSOFT_DOCUMENTATION_SKIP_SECTION */
 
 
@@ -297,6 +297,18 @@ typelib_get_typeinfo(
     return hr;
 }
 
+/** Obtains the documentation name of a type in a type library
+ *
+ * \param typelib The type library. Must not be null;
+ * \param n The index of the type within the library;
+ * \param pbstrName Pointer to a BSTR that receives the name. Must not be
+ *   null;
+ *
+ * \return An HRESULT indicating success or failure.
+ *
+ * \pre NULL != typelib.get()
+ * \pre NULL != pbstrName
+ */
 HRESULT
 typelib_get_name(
     stlsoft::ref_ptr<ITypeLib> const&   typelib
@@ -310,6 +322,18 @@ typelib_get_name(
     return stlsoft::ref_ptr<ITypeLib>(typelib)->GetDocumentation(n, pbstrName, NULL, NULL, NULL);
 }
 
+/** Obtains the name of a member of a type
+ *
+ * \param typeinfo The type information. Must not be null;
+ * \param id The member identifier;
+ * \param pbstrName Pointer to a BSTR that receives the name. Must not be
+ *   null;
+ *
+ * \return An HRESULT indicating success or failure.
+ *
+ * \pre NULL != typeinfo.get()
+ * \pre NULL != pbstrName
+ */
 HRESULT
 typeinfo_get_name(
     stlsoft::ref_ptr<ITypeInfo> const&  typeinfo

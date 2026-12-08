@@ -1,24 +1,39 @@
 /* /////////////////////////////////////////////////////////////////////////
- * File:    test/unit/stlsoft/properties/method_properties/entry.cpp
+ * File:    test/unit/comstl/error/errorinfo_desc/entry.cpp
  *
- * Purpose: Unit-tests for `stlsoft/properties/method_properties`.
+ * Purpose: Unit-tests for `comstl::errorinfo_desc`.
  *
- * Created: 9th August 2026
- * Updated: 7th November 2026
- * Note:    Auto-generated on 9th August 2026 (test initiative); regenerate via test/scripts/ rather than hand-editing layout.
+ * Created: 6th December 2026
+ * Updated: 6th December 2026
  *
  * ////////////////////////////////////////////////////////////////////// */
-
 
 
 /* /////////////////////////////////////////////////////////////////////////
  * includes
  */
 
-#include <stlsoft/properties/method_properties.hpp>
+/* /////////////////////////////////////
+ * test component header file include(s)
+ */
+
+#include <comstl/error/errorinfo_desc.hpp>
+
+/* /////////////////////////////////////
+ * general includes
+ */
+
+/* xTests header files */
 #include <xtests/xtests.h>
 #include <xtests/terse-api.h>
+
+/* STLSoft header files */
 #include <stlsoft/stlsoft.h>
+
+/* Standard C++ header files */
+#include <sstream>
+
+/* Standard C header files */
 #include <stdlib.h>
 
 
@@ -28,7 +43,7 @@
 
 namespace {
 
-    static void test_properties_compile(void);
+    static void TEST_STREAM_INSERTION(void);
 } // anonymous namespace
 
 
@@ -43,9 +58,9 @@ int main(int argc, char* argv[])
 
     XTESTS_COMMANDLINE_PARSEVERBOSITY(argc, argv, &verbosity);
 
-    if (XTESTS_START_RUNNER(__FILE__, verbosity))
+    if (XTESTS_START_RUNNER("test.unit.comstl.error.errorinfo_desc", verbosity))
     {
-        XTESTS_RUN_CASE(test_properties_compile);
+        XTESTS_RUN_CASE(TEST_STREAM_INSERTION);
 
         XTESTS_PRINT_RESULTS();
 
@@ -62,11 +77,16 @@ int main(int argc, char* argv[])
 
 namespace {
 
-static void test_properties_compile()
+static void TEST_STREAM_INSERTION()
 {
-    TEST_BOOLEAN_TRUE(true);
+    comstl::errorinfo_desc const                        ed;
+    STLSOFT_NS_QUAL_STD(basic_ostringstream)<TCHAR>     stm;
+
+    stm << ed;
+
+    TEST_MS_EQ(ed.c_str(), stm.str().c_str());
 }
 } // anonymous namespace
 
-
 /* ///////////////////////////// end of file //////////////////////////// */
+

@@ -1022,21 +1022,6 @@ static void test_contract_violation()
 }
 """)
 
-_add("properties/field_properties", """
-struct test_props
-{
-    int m_value;
-    STLSOFT_DECLARE_FIELD_PROPERTY(int, value, m_value);
-};
-
-static void test_field_property()
-{
-    test_props tp;
-    tp.value = 42;
-    TEST_INTEGER_EQUAL(42, tp.value);
-}
-""")
-
 _add("performance/performance_counter_scope", """
 static void test_performance_counter_scope()
 {

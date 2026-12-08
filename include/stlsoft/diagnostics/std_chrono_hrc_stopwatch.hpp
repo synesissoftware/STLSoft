@@ -4,7 +4,7 @@
  * Purpose: stopwatch class based on std::chrono::high_resolution_clock.
  *
  * Created: 17th March 2024
- * Updated: 13th November 2026
+ * Updated: 7th December 2026
  *
  * Home:    http://stlsoft.org/
  *
@@ -57,7 +57,7 @@
 # define STLSOFT_VER_STLSOFT_DIAGNOSTICS_HPP_STD_CHRONO_HRC_STOPWATCH_MAJOR     1
 # define STLSOFT_VER_STLSOFT_DIAGNOSTICS_HPP_STD_CHRONO_HRC_STOPWATCH_MINOR     1
 # define STLSOFT_VER_STLSOFT_DIAGNOSTICS_HPP_STD_CHRONO_HRC_STOPWATCH_REVISION  3
-# define STLSOFT_VER_STLSOFT_DIAGNOSTICS_HPP_STD_CHRONO_HRC_STOPWATCH_EDIT      10
+# define STLSOFT_VER_STLSOFT_DIAGNOSTICS_HPP_STD_CHRONO_HRC_STOPWATCH_EDIT      11
 #endif /* !STLSOFT_DOCUMENTATION_SKIP_SECTION */
 
 
@@ -265,6 +265,15 @@ std_chrono_hrc_stopwatch::get_epoch()
     return clock_type_::now();
 }
 
+/** Measures the interval from \c start to \c end.
+ *
+ * \param start The earlier epoch;
+ * \param end The later epoch;
+ *
+ * \return The interval, in seconds.
+ *
+ * \pre start <= end
+ */
 inline
 /* static */
 std_chrono_hrc_stopwatch::interval_type
@@ -278,6 +287,15 @@ std_chrono_hrc_stopwatch::get_seconds(
     return std::chrono::duration_cast<std::chrono::seconds>(end - start).count();
 }
 
+/** Measures the interval from \c start to \c end.
+ *
+ * \param start The earlier epoch;
+ * \param end The later epoch;
+ *
+ * \return The interval, in milliseconds.
+ *
+ * \pre start <= end
+ */
 inline
 /* static */
 std_chrono_hrc_stopwatch::interval_type
@@ -291,6 +309,15 @@ std_chrono_hrc_stopwatch::get_milliseconds(
     return std::chrono::duration_cast<std::chrono::milliseconds>(end - start).count();
 }
 
+/** Measures the interval from \c start to \c end.
+ *
+ * \param start The earlier epoch;
+ * \param end The later epoch;
+ *
+ * \return The interval, in microseconds.
+ *
+ * \pre start <= end
+ */
 inline
 /* static */
 std_chrono_hrc_stopwatch::interval_type
@@ -304,6 +331,15 @@ std_chrono_hrc_stopwatch::get_microseconds(
     return std::chrono::duration_cast<std::chrono::microseconds>(end - start).count();
 }
 
+/** Measures the interval from \c start to \c end.
+ *
+ * \param start The earlier epoch;
+ * \param end The later epoch;
+ *
+ * \return The interval, in nanoseconds.
+ *
+ * \pre start <= end
+ */
 inline
 /* static */
 std_chrono_hrc_stopwatch::interval_type

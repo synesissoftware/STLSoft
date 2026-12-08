@@ -363,6 +363,21 @@ struct fast_strftime_traits_<wchar_t>
 };
 
 
+/** Formats a time into \c dest according to \c fmt.
+ *
+ * \param dest Destination. May be null only when \c cchDest is 0;
+ * \param cchDest Capacity of \c dest, in characters;
+ * \param fmt Format string. Must not be null;
+ * \param tm Broken-down time. Must not be null;
+ * \param info Locale slices used by the format;
+ *
+ * \return The number of characters written, excluding the terminating
+ *   nul.
+ *
+ * \pre 0 == cchDest || NULL != dest
+ * \pre NULL != fmt
+ * \pre NULL != tm
+ */
 template <
     ss_typename_param_k T_char
 ,   ss_typename_param_k T_info

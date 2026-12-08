@@ -4,7 +4,7 @@
  * Purpose: Statically sized multidimensional class template.
  *
  * Created: 4th August 1998
- * Updated: 13th November 2026
+ * Updated: 7th December 2026
  *
  * Thanks:  Neal Becker for suggesting the uninitialised mode.
  *
@@ -58,7 +58,7 @@
 # define STLSOFT_VER_STLSOFT_CONTAINERS_HPP_STATIC_ARRAY_MAJOR      4
 # define STLSOFT_VER_STLSOFT_CONTAINERS_HPP_STATIC_ARRAY_MINOR      5
 # define STLSOFT_VER_STLSOFT_CONTAINERS_HPP_STATIC_ARRAY_REVISION   1
-# define STLSOFT_VER_STLSOFT_CONTAINERS_HPP_STATIC_ARRAY_EDIT       210
+# define STLSOFT_VER_STLSOFT_CONTAINERS_HPP_STATIC_ARRAY_EDIT       211
 #endif /* !STLSOFT_DOCUMENTATION_SKIP_SECTION */
 
 
@@ -781,6 +781,12 @@ inline ss_typename_type_ret_k static_array_1d<T, N0, P, M>::index_type static_ar
     return i0;
 }
 
+/** Rejects an index outside the array.
+ *
+ * \param i0 Index to check;
+ *
+ * \pre i0 < N0
+ */
 template <ss_typename_param_k T, ss_size_t N0, ss_typename_param_k P, ss_typename_param_k M>
 inline void static_array_1d<T, N0, P, M>::range_check_(ss_typename_type_k static_array_1d<T, N0, P, M>::index_type i0) const stlsoft_throw_1(STLSOFT_NS_QUAL_STD(out_of_range) )
 {
@@ -995,6 +1001,13 @@ inline ss_typename_type_ret_k static_array_2d<T, N0, N1, P, M>::index_type stati
     return (i0 * N1) + i1;
 }
 
+/** Rejects an index outside the array.
+ *
+ * \param i0 Index to check;
+ * \param i1 Index to check;
+ *
+ * \pre i0 < N0 && i1 < N1
+ */
 template <ss_typename_param_k T, ss_size_t N0, ss_size_t N1, ss_typename_param_k P, ss_typename_param_k M>
 inline void static_array_2d<T, N0, N1, P, M>::range_check_(ss_typename_type_k static_array_2d<T, N0, N1, P, M>::index_type i0, ss_typename_type_k static_array_2d<T, N0, N1, P, M>::index_type i1) const stlsoft_throw_1(STLSOFT_NS_QUAL_STD(out_of_range) )
 {
@@ -1011,6 +1024,12 @@ inline void static_array_2d<T, N0, N1, P, M>::range_check_(ss_typename_type_k st
 #endif /* STLSOFT_CF_EXCEPTION_SUPPORT */
 }
 
+/** Rejects an index outside the array.
+ *
+ * \param i0 Index to check;
+ *
+ * \pre i0 < N0
+ */
 template <ss_typename_param_k T, ss_size_t N0, ss_size_t N1, ss_typename_param_k P, ss_typename_param_k M>
 inline void static_array_2d<T, N0, N1, P, M>::range_check_(ss_typename_type_k static_array_2d<T, N0, N1, P, M>::index_type i0) const stlsoft_throw_1(STLSOFT_NS_QUAL_STD(out_of_range) )
 {
@@ -1254,6 +1273,14 @@ inline ss_typename_type_ret_k static_array_3d<T, N0, N1, N2, P, M>::index_type s
     return ((i0 * N1) + i1) * N2 + i2;
 }
 
+/** Rejects an index outside the array.
+ *
+ * \param i0 Index to check;
+ * \param i1 Index to check;
+ * \param i2 Index to check;
+ *
+ * \pre i0 < N0 && i1 < N1 && i2 < N2
+ */
 template <ss_typename_param_k T, ss_size_t N0, ss_size_t N1, ss_size_t N2, ss_typename_param_k P, ss_typename_param_k M>
 inline void static_array_3d<T, N0, N1, N2, P, M>::range_check_(ss_typename_type_k static_array_3d<T, N0, N1, N2, P, M>::index_type i0, ss_typename_type_k static_array_3d<T, N0, N1, N2, P, M>::index_type i1, ss_typename_type_k static_array_3d<T, N0, N1, N2, P, M>::index_type i2) const stlsoft_throw_1(STLSOFT_NS_QUAL_STD(out_of_range) )
 {
@@ -1271,6 +1298,12 @@ inline void static_array_3d<T, N0, N1, N2, P, M>::range_check_(ss_typename_type_
 #endif /* STLSOFT_CF_EXCEPTION_SUPPORT */
 }
 
+/** Rejects an index outside the array.
+ *
+ * \param i0 Index to check;
+ *
+ * \pre i0 < N0
+ */
 template <ss_typename_param_k T, ss_size_t N0, ss_size_t N1, ss_size_t N2, ss_typename_param_k P, ss_typename_param_k M>
 inline void static_array_3d<T, N0, N1, N2, P, M>::range_check_(ss_typename_type_k static_array_3d<T, N0, N1, N2, P, M>::index_type i0) const stlsoft_throw_1(STLSOFT_NS_QUAL_STD(out_of_range) )
 {
@@ -1520,6 +1553,15 @@ inline ss_typename_type_ret_k static_array_4d<T, N0, N1, N2, N3, P, M>::index_ty
     return (((i0 * N1) + i1) * N2 + i2) * N3 + i3;
 }
 
+/** Rejects an index outside the array.
+ *
+ * \param i0 Index to check;
+ * \param i1 Index to check;
+ * \param i2 Index to check;
+ * \param i3 Index to check;
+ *
+ * \pre i0 < N0 && i1 < N1 && i2 < N2 && i3 < N3
+ */
 template <ss_typename_param_k T, ss_size_t N0, ss_size_t N1, ss_size_t N2, ss_size_t N3, ss_typename_param_k P, ss_typename_param_k M>
 inline void static_array_4d<T, N0, N1, N2, N3, P, M>::range_check_(ss_typename_type_k static_array_4d<T, N0, N1, N2, N3, P, M>::index_type i0, ss_typename_type_k static_array_4d<T, N0, N1, N2, N3, P, M>::index_type i1, ss_typename_type_k static_array_4d<T, N0, N1, N2, N3, P, M>::index_type i2, ss_typename_type_k static_array_4d<T, N0, N1, N2, N3, P, M>::index_type i3) const stlsoft_throw_1(STLSOFT_NS_QUAL_STD(out_of_range) )
 {
@@ -1538,6 +1580,12 @@ inline void static_array_4d<T, N0, N1, N2, N3, P, M>::range_check_(ss_typename_t
 #endif /* STLSOFT_CF_EXCEPTION_SUPPORT */
 }
 
+/** Rejects an index outside the array.
+ *
+ * \param i0 Index to check;
+ *
+ * \pre i0 < N0
+ */
 template <ss_typename_param_k T, ss_size_t N0, ss_size_t N1, ss_size_t N2, ss_size_t N3, ss_typename_param_k P, ss_typename_param_k M>
 inline void static_array_4d<T, N0, N1, N2, N3, P, M>::range_check_(ss_typename_type_k static_array_4d<T, N0, N1, N2, N3, P, M>::index_type i0) const stlsoft_throw_1(STLSOFT_NS_QUAL_STD(out_of_range) )
 {

@@ -5,7 +5,7 @@
  *          Unicode specialisations thereof.
  *
  * Created: 15th November 2002
- * Updated: 13th November 2026
+ * Updated: 7th December 2026
  *
  * Home:    http://stlsoft.org/
  *
@@ -55,8 +55,8 @@
 #ifndef STLSOFT_DOCUMENTATION_SKIP_SECTION
 # define WINSTL_VER_WINSTL_FILESYSTEM_HPP_FILESYSTEM_TRAITS_MAJOR       4
 # define WINSTL_VER_WINSTL_FILESYSTEM_HPP_FILESYSTEM_TRAITS_MINOR       22
-# define WINSTL_VER_WINSTL_FILESYSTEM_HPP_FILESYSTEM_TRAITS_REVISION    15
-# define WINSTL_VER_WINSTL_FILESYSTEM_HPP_FILESYSTEM_TRAITS_EDIT        202
+# define WINSTL_VER_WINSTL_FILESYSTEM_HPP_FILESYSTEM_TRAITS_REVISION    16
+# define WINSTL_VER_WINSTL_FILESYSTEM_HPP_FILESYSTEM_TRAITS_EDIT        204
 #endif /* !STLSOFT_DOCUMENTATION_SKIP_SECTION */
 
 
@@ -170,12 +170,12 @@ namespace winstl_project
 
 #ifdef STLSOFT_DOCUMENTATION_SKIP_SECTION
 
-/** Traits class for file-system operations
+/** Traits class for filesystem operations.
  *
  * \ingroup group__library__FileSystem
  *
- * filesystem_traits is a traits class for determining the correct file-system
- * structures and functions for a given character type.
+ * filesystem_traits is a traits class for determining the correct
+ * filesystem structures and functions for a given character type.
  *
  * \param C The character type (e.g. \c char, \c wchar_t)
  */
@@ -414,7 +414,6 @@ public:
     /// \return \c dir
     ///
     /// \pre 0 == len || nullptr != dir
-    /// \pre nullptr != pLenToDecrease
     ///
     /// \see \link #path_name_separator path_name_separator() \endlink
     static
@@ -662,7 +661,7 @@ public:
     static char_type const*[] patterns_all(
         size_type*          pNumElements    =   NULL
     );
-    /// The maximum length of a path on the file-system
+    /// The maximum length of a path on the filesystem.
     ///
     /// \note Because not all systems support fixed maximum path lengths, the value of this function is notionally dynamic
     static size_type    path_max();
@@ -755,25 +754,25 @@ public:
 public:
     // FindFirstFile/FindNextFile API
 
-    /// Initiate a file-system search
+    /// Initiate a filesystem search.
     static HANDLE       find_first_file(char_type const* spec, find_data_type* findData);
 #if WINSTL_WIN32_WINNT >= WINSTL_WIN32_WINNT_NT4
 
-    /// Initiate a file-system search - NT4+-only
+    /// Initiate a filesystem search - NT4+-only.
     static HANDLE       find_first_file_ex(char_type const* spec, FINDEX_SEARCH_OPS flags, find_data_type* findData);
 #endif /* _WIN32_WINNT >= _WIN32_WINNT_NT4 */
-    /// Advance a given file-system search
+    /// Advance a given filesystem search.
     static bool_type    find_next_file(HANDLE h, find_data_type* findData);
-    /// Closes the handle of the file-system search
+    /// Closes the handle of the filesystem search.
     static void         find_file_close(HANDLE h);
 
     // FindFirstVolume/FindNextVolume API
 
 #ifndef WINSTL_FINDVOLUME_API_NOT_DECLARED
 
-    /// Initiate a file-system volume search
+    /// Initiate a filesystem volume search.
     static HANDLE       find_first_volume(char_type* volume_name, size_type cch_volume_name);
-    /// Advance a given file-system volume search
+    /// Advance a given filesystem volume search.
     static bool_type    find_next_volume(HANDLE h, char_type* volume_name, size_type cch_volume_name);
     /// Closes the handle of the file-volume search
     static void         find_volume_close(HANDLE h);
@@ -1231,7 +1230,7 @@ public: // directory end
     ,   size_type*  pLenToDecrease
     )
     {
-        WINSTL_ASSERT(NULL != dir);
+        WINSTL_ASSERT(0 == len || NULL != dir);
 
         size_type dummy;
 
@@ -2430,11 +2429,6 @@ public:
         return FALSE != WINSTL_API_EXTERNAL_FileManagement_SetFileAttributesA(path, attr);
     }
 
-#if 0
-    /// \pre nullptr != path
-    /// \pre INVALID_FILE_ATTRIBUTES != attr
-#endif
-
     static bool_type is_file(stat_data_type const* stat_data)
     {
         return FILE_ATTRIBUTE_DIRECTORY != (stat_data->dwFileAttributes & FILE_ATTRIBUTE_DIRECTORY);
@@ -2927,7 +2921,7 @@ public: // directory end
     ,   size_type*  pLenToDecrease
     )
     {
-        WINSTL_ASSERT(NULL != dir);
+        WINSTL_ASSERT(0 == len || NULL != dir);
 
         size_type dummy;
 

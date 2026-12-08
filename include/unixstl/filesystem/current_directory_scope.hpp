@@ -4,7 +4,7 @@
  * Purpose: Current working directory scoping class.
  *
  * Created: 12th November 1998
- * Updated: 9th November 2026
+ * Updated: 7th December 2026
  *
  * Home:    http://stlsoft.org/
  *
@@ -55,7 +55,7 @@
 # define UNIXSTL_VER_UNIXSTL_FILESYSTEM_HPP_CURRENT_DIRECTORY_SCOPE_MAJOR       5
 # define UNIXSTL_VER_UNIXSTL_FILESYSTEM_HPP_CURRENT_DIRECTORY_SCOPE_MINOR       1
 # define UNIXSTL_VER_UNIXSTL_FILESYSTEM_HPP_CURRENT_DIRECTORY_SCOPE_REVISION    18
-# define UNIXSTL_VER_UNIXSTL_FILESYSTEM_HPP_CURRENT_DIRECTORY_SCOPE_EDIT        142
+# define UNIXSTL_VER_UNIXSTL_FILESYSTEM_HPP_CURRENT_DIRECTORY_SCOPE_EDIT        144
 #endif /* !STLSOFT_DOCUMENTATION_SKIP_SECTION */
 
 
@@ -113,7 +113,7 @@ namespace unixstl_project
  * construction, and pops back to the original at destruction.
  */
 
-/** Current directory scoping class
+/** Current directory scoping class.
  *
  * \ingroup group__library__FileSystem
  *
@@ -121,8 +121,9 @@ namespace unixstl_project
  * given in the constructor, and then, if that succeeded, changing back in the
  * destructor.
  *
- * \param C The character type (e.g. \c char, \c wchar_t)
- * \param T The file-system traits. In translators that support default template parameters that defaults to \c filesystem_traits<C>
+ * \param C The character type (e.g. \c char, \c wchar_t);
+ * \param T The filesystem traits. In translators that support default
+ *   template parameters that defaults to \c filesystem_traits<C>;
  */
 
 template<
@@ -416,13 +417,13 @@ template<
 inline
 S&
 operator <<(
-    S&                                          s
+    S&                                          stm
 ,   basic_current_directory_scope<C, T> const&  b
 )
 {
-    s << b.get_previous();
+    stm << b.get_previous();
 
-    return s;
+    return stm;
 }
 
 
@@ -489,7 +490,7 @@ basic_current_directory_scope<C, T>::get_previous() const
     return m_previous.c_str();
 #else /* ? __GNUC__ < 3 */
 
-    return STLSOFT_NS_QUAL(c_str_ptr)(m_previous);
+    return m_previous.data();
 #endif /* ? __GNUC__ < 3 */
 }
 
