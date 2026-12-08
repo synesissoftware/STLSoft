@@ -83,6 +83,7 @@ namespace {
     static void TEST_fast_strftime_WITH_HASH_MODIFIER_ON_UNAFFECTED_SPECIFIERS();
     static void TEST_fast_strftime_WITH_BUFFER_OF_EXACT_FIT();
     static void TEST_fast_strftime_WITH_BUFFER_ONE_ELEMENT_TOO_SMALL();
+    static void TEST_fast_strftime_WITH_BUFFER_OF_ZERO_LENGTH();
     static void TEST_fast_wcsftime_WITH_LITERAL_ONLY_FORMAT();
     static void TEST_fast_wcsftime_WITH_SPECIFIER_percent();
     static void TEST_fast_wcsftime_WITH_NAME_SPECIFIERS();
@@ -153,6 +154,7 @@ int main(int argc, char* argv[])
         XTESTS_RUN_CASE(TEST_fast_strftime_WITH_HASH_MODIFIER_ON_UNAFFECTED_SPECIFIERS);
         XTESTS_RUN_CASE(TEST_fast_strftime_WITH_BUFFER_OF_EXACT_FIT);
         XTESTS_RUN_CASE(TEST_fast_strftime_WITH_BUFFER_ONE_ELEMENT_TOO_SMALL);
+        XTESTS_RUN_CASE(TEST_fast_strftime_WITH_BUFFER_OF_ZERO_LENGTH);
         XTESTS_RUN_CASE(TEST_fast_wcsftime_WITH_LITERAL_ONLY_FORMAT);
         XTESTS_RUN_CASE(TEST_fast_wcsftime_WITH_SPECIFIER_percent);
         XTESTS_RUN_CASE(TEST_fast_wcsftime_WITH_NAME_SPECIFIERS);
@@ -990,6 +992,34 @@ static void TEST_fast_strftime_WITH_BUFFER_ONE_ELEMENT_TOO_SMALL()
     EXPECT_STRFTIME_ONE_TOO_SMALL_("2026",       "%Y",       make_tm(2026, 11, 19, 13, 45,  7, 4, 322));
     EXPECT_STRFTIME_ONE_TOO_SMALL_("2026-11-19", "%Y-%m-%d", make_tm(2026, 11, 19, 13, 45,  7, 4, 322));
     EXPECT_STRFTIME_ONE_TOO_SMALL_("13:45:07",   "%H:%M:%S", make_tm(2026, 11, 19, 13, 45,  7, 4, 322));
+}
+
+// Per the documented preconditions, `dest` may be NULL when `cchDest` is 0,
+// and nothing may be written. The implementation unconditionally writes the
+// terminating NUL, which for a NULL `dest` is a null-pointer write. The
+// buffers here are non-NULL, so that a failure is reported rather than
+// aborting the program.
+static void TEST_fast_strftime_WITH_BUFFER_OF_ZERO_LENGTH()
+{
+    struct tm const tm_nominal = make_tm(2026, 11, 19, 13, 45, 7, 4, 322);
+
+    {
+        char            buff[2] = { '~', '~', };
+        size_t const    n       =   stlsoft::fast_strftime(&buff[0], 0, "", &tm_nominal);
+
+        TEST_INT_EQ(static_cast<size_t>(0), n);
+        TEST_CHAR_EQ('~', buff[0]);
+        TEST_CHAR_EQ('~', buff[1]);
+    }
+
+    {
+        wchar_t         buff[2] = { L'~', L'~', };
+        size_t const    n       =   stlsoft::fast_wcsftime(&buff[0], 0, L"", &tm_nominal);
+
+        TEST_INT_EQ(static_cast<size_t>(0), n);
+        TEST_BOOLEAN_TRUE(L'~' == buff[0]);
+        TEST_BOOLEAN_TRUE(L'~' == buff[1]);
+    }
 }
 
 static void TEST_fast_wcsftime_WITH_LITERAL_ONLY_FORMAT()
