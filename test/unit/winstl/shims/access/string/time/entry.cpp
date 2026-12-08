@@ -4,7 +4,7 @@
  * Purpose: Unit-tests for `shims/access/string/time`.
  *
  * Created: 9th August 2026
- * Updated: 6th December 2026
+ * Updated: 8th December 2026
  * Note:    Auto-generated on 9th August 2026 (test initiative); regenerate via test/scripts/ rather than hand-editing layout.
  *
  * ////////////////////////////////////////////////////////////////////// */
@@ -108,7 +108,7 @@ static void TEST_STREAM_INSERTION()
 
     fstm << ft;
 
-    TEST_BOOLEAN_TRUE(fstm.str().size() >= 0u);
+    TEST_BOOLEAN_TRUE(!fstm.str().empty());
 }
 } // anonymous namespace
 
