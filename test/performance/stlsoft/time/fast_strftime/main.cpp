@@ -5,7 +5,7 @@
  *          `strftime()`.
  *
  * Created: 22nd November 2026
- * Updated: 22nd November 2026
+ * Updated: 8th December 2026
  *
  * ////////////////////////////////////////////////////////////////////// */
 
@@ -64,7 +64,36 @@ namespace {
     int const       NS_COL          = 16;
     int const       AN_COL          = 16;
 
-    struct tm       when;
+    /* 22 Nov 2026 15:12:00. Digits are two wide, so %# is not exercised. */
+    struct tm       when_norm;
+
+    /* 5 Jan 2026 09:05:05. Month, day, hour, minute, and second all have a
+     * leading zero, so %# takes the one-digit append.
+     */
+    struct tm       when_small;
+
+    /* Year 10000. %Y leaves the tens table and uses try_append_decimal_().
+     * tm_year 8100 is inside the debug assert (tm_year < 9900).
+     */
+    struct tm       when_wide;
+
+    /* UCRT strftime() treats tm_year outside [-1900, 8099] as an invalid
+     * parameter, and the handler terminates the process. Year 10000 is
+     * tm_year 8100, so MSVC does not time strftime().
+     */
+#if defined(STLSOFT_COMPILER_IS_MSVC)
+    bool const      time_crt_wide_year = false;
+#else /* ? STLSOFT_COMPILER_IS_MSVC */
+    bool const      time_crt_wide_year = true;
+#endif /* STLSOFT_COMPILER_IS_MSVC */
+
+    /* No conversions. A format-length pre-pass is a second walk of these
+     * 120 characters. 120 plus a NUL fits in DEST_N.
+     */
+    char const      LONG_LITERALS[] =
+        "xxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxx"
+        "xxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxx"
+        "xxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxx";
 } // anonymous namespace
 
 
@@ -134,26 +163,48 @@ namespace {
     }
 
     void
-    prepare_when()
+    prepare_times()
     {
-        ::memset(&when, 0, sizeof(when));
+        ::memset(&when_norm, 0, sizeof(when_norm));
 
-        when.tm_year    =   2026 - 1900;
-        when.tm_mon     =   11 - 1;
-        when.tm_mday    =   22;
-        when.tm_hour    =   15;
-        when.tm_min     =   12;
-        when.tm_sec     =   0;
-        when.tm_wday    =   0;
-        when.tm_yday    =   325;
-        when.tm_isdst   =   0;
+        when_norm.tm_year   =   2026 - 1900;
+        when_norm.tm_mon    =   11 - 1;
+        when_norm.tm_mday   =   22;
+        when_norm.tm_hour   =   15;
+        when_norm.tm_min    =   12;
+        when_norm.tm_sec    =   0;
+        when_norm.tm_wday   =   0;
+        when_norm.tm_yday   =   325;
+        when_norm.tm_isdst  =   0;
+
+        ::memset(&when_small, 0, sizeof(when_small));
+
+        when_small.tm_year  =   2026 - 1900;
+        when_small.tm_mon   =   0;
+        when_small.tm_mday  =   5;
+        when_small.tm_hour  =   9;
+        when_small.tm_min   =   5;
+        when_small.tm_sec   =   5;
+        when_small.tm_wday  =   1;
+        when_small.tm_yday  =   4;
+        when_small.tm_isdst =   0;
+
+        ::memset(&when_wide, 0, sizeof(when_wide));
+
+        when_wide.tm_year   =   10000 - 1900;
+        when_wide.tm_mon    =   0;
+        when_wide.tm_mday   =   1;
+        when_wide.tm_wday   =   4;
+        when_wide.tm_yday   =   0;
+        when_wide.tm_isdst  =   0;
     }
 
     template <ss_typename_param_k T_tag>
     interval_t
     time_format(
-        char const*     fmt
-    ,   ss_sint64_t&    anchor
+        char const*         fmt
+    ,   struct tm const*    when
+    ,   ss_sint64_t&        anchor
     )
     {
         char            dest[DEST_N];
@@ -164,7 +215,7 @@ namespace {
 
         for (ss_size_t i = 0; NUM_ITERATIONS != i; ++i)
         {
-            size_t const n = format_once<T_tag>(dest, DEST_N, fmt, &when);
+            size_t const n = format_once<T_tag>(dest, DEST_N, fmt, when);
 
             local += static_cast<ss_sint64_t>(n);
             local += dest[0];
@@ -220,24 +271,36 @@ namespace {
             << std::endl;
     }
 
+    struct row_spec
+    {
+        char const*         label;
+        char const*         format;
+        struct tm const*    when;
+
+        /* When false, strftime() is not timed. macOS/BSD strftime() treats
+         * '#' as a literal, so a %# row is not the same work.
+         */
+        bool                time_crt;
+    };
+
     template <ss_typename_param_k T_tag>
     void
     measure(
-        char const* function_name
-    ,   char const* format
+        char const*         function_name
+    ,   row_spec const&     row
     )
     {
         interval_t  ns = 0;
         ss_sint64_t anchor = 0;
 
-        perf_maybe_emit_group_gap(std::cout, format);
+        perf_maybe_emit_group_gap(std::cout, row.label);
 
         for (int w = 2; 0 != w; --w)
         {
-            ns = time_format<T_tag>(format, anchor);
+            ns = time_format<T_tag>(row.format, row.when, anchor);
         }
 
-        emit_row(function_name, format, ns, anchor);
+        emit_row(function_name, row.label, ns, anchor);
     }
 } // anonymous namespace
 
@@ -248,16 +311,20 @@ namespace {
 
 int main(int /*argc*/, char* /*argv*/[])
 {
-    char const* const FORMATS[] =
-    {
-        "%Y-%m-%dT%H:%M:%S",
-        "%A, %d %B %Y",
-        "%F %T",
-        "%a %d %b %Y %H:%M:%S",
-    };
-
     ::setlocale(LC_TIME, "C");
-    prepare_when();
+    prepare_times();
+
+    row_spec const ROWS[] =
+    {
+        { "%Y-%m-%dT%H:%M:%S",          "%Y-%m-%dT%H:%M:%S",        &when_norm,  true, },
+        { "%A, %d %B %Y",               "%A, %d %B %Y",             &when_norm,  true, },
+        { "%F %T",                      "%F %T",                    &when_norm,  true, },
+        { "%a %d %b %Y %H:%M:%S",       "%a %d %b %Y %H:%M:%S",     &when_norm,  true, },
+        { "%m/%d %H:%M:%S (leading 0)", "%m/%d %H:%M:%S",           &when_small, true, },
+        { "%#m/%#d %#H:%#M:%#S",        "%#m/%#d %#H:%#M:%#S",      &when_small, false, },
+        { "%Y (year>=10000)",           "%Y",                       &when_wide,  time_crt_wide_year, },
+        { "120 literals",               LONG_LITERALS,              &when_norm,  true, },
+    };
 
     perf_maybe_emit_groupgaps_banner(std::cout);
 
@@ -269,10 +336,14 @@ int main(int /*argc*/, char* /*argv*/[])
 
     emit_header();
 
-    for (ss_size_t i = 0; i != STLSOFT_NUM_ELEMENTS(FORMATS); ++i)
+    for (ss_size_t i = 0; i != STLSOFT_NUM_ELEMENTS(ROWS); ++i)
     {
-        measure<use_crt>("strftime", FORMATS[i]);
-        measure<use_fast>("fast_strftime", FORMATS[i]);
+        if (ROWS[i].time_crt)
+        {
+            measure<use_crt>("strftime", ROWS[i]);
+        }
+
+        measure<use_fast>("fast_strftime", ROWS[i]);
     }
 
     return EXIT_SUCCESS;
