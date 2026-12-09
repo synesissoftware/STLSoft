@@ -88,6 +88,7 @@ namespace {
     static void TEST_format_bytes__BUFFER__EXACT__NO__NUL();
     static void TEST_format_bytes__BUFFER__TOO__SMALL__RETURNS__REQUIRED__SIZE();
     static void TEST_format_bytes_NULL__BUFFER__QUERIES__REQUIRED__SIZE();
+    static void TEST_format_bytes__SIZE__ARITHMETIC__OVERFLOW();
 
 #ifndef STLSOFT_CONVERSION_BYTE_FORMAT_FUNCTIONS_USE_SPRINTF
     static void TEST_FORMAT_HEX_IMPL_UINT8__CASE();
@@ -161,6 +162,7 @@ int main(int argc, char *argv[])
         XTESTS_RUN_CASE(TEST_format_bytes__BUFFER__EXACT__NO__NUL);
         XTESTS_RUN_CASE(TEST_format_bytes__BUFFER__TOO__SMALL__RETURNS__REQUIRED__SIZE);
         XTESTS_RUN_CASE(TEST_format_bytes_NULL__BUFFER__QUERIES__REQUIRED__SIZE);
+        XTESTS_RUN_CASE(TEST_format_bytes__SIZE__ARITHMETIC__OVERFLOW);
 
 #ifndef STLSOFT_CONVERSION_BYTE_FORMAT_FUNCTIONS_USE_SPRINTF
         XTESTS_RUN_CASE(TEST_FORMAT_HEX_IMPL_UINT8__CASE);
@@ -607,6 +609,66 @@ static void TEST_format_bytes_NULL__BUFFER__QUERIES__REQUIRED__SIZE()
     TEST_INT_EQ(14, static_cast<int>(stlsoft::format_bytes(&bytes[0], sizeof(bytes), NULL, 0, 1, " ")));
     TEST_INT_EQ(17, static_cast<int>(stlsoft::format_bytes(&bytes[0], sizeof(bytes), NULL, 0, 4, " ")));
     TEST_INT_EQ(14, static_cast<int>(stlsoft::format_bytes(&bytes[0], sizeof(bytes), NULL, 0, 2, " ")));
+}
+
+/* `numGroups * (cchSeparator + 2 * byteGrouping)` can wrap for a huge `cb`.
+ * Size-query only (cchBuff == 0): do not pass a non-zero buffer until the
+ * overflow guard exists, or a wrapped size that fits the buffer would make
+ * the formatter walk an impossible range. Intended return is SIZE_MAX.
+ *
+ * `groupsPerLine` defaults to -1 (no line separation). That value is an
+ * `int`; after the unsigned cast used at the wrap check it is far larger
+ * than any `groupIndex`, so it never matches — the overflow cases below
+ * rely on that single-line size formula.
+ */
+static void TEST_format_bytes__SIZE__ARITHMETIC__OVERFLOW()
+{
+    stlsoft::byte_t const   bytes[] = { 0x00 };
+    std::size_t const       size_max = ~static_cast<std::size_t>(0);
+
+    /* byteGrouping 1, groupSeparator " " → factor 3; product wraps when
+     * numGroups > SIZE_MAX / 3.
+     */
+    {
+        std::size_t const cb = size_max / 3 + 1;
+        std::size_t const n  = stlsoft::format_bytes(
+                                    &bytes[0], cb
+                                ,   NULL, 0
+                                ,   1
+                                ,   " "
+                                );
+
+        TEST_INT_EQ(size_max, n);
+    }
+
+    /* byteGrouping 1, groupSeparator "::" → factor 4. */
+    {
+        std::size_t const cb = size_max / 4 + 1;
+        std::size_t const n  = stlsoft::format_bytes(
+                                    &bytes[0], cb
+                                ,   NULL, 0
+                                ,   1
+                                ,   "::"
+                                );
+
+        TEST_INT_EQ(size_max, n);
+    }
+
+    /* byteGrouping 2, groupSeparator " " → factor 5 (1 + 2*2). Choose
+     * `cb` so `numGroups` itself exceeds SIZE_MAX / 5.
+     */
+    {
+        std::size_t const num_groups = size_max / 5 + 1;
+        std::size_t const cb         = num_groups * 2;
+        std::size_t const n          = stlsoft::format_bytes(
+                                            &bytes[0], cb
+                                        ,   NULL, 0
+                                        ,   2
+                                        ,   " "
+                                        );
+
+        TEST_INT_EQ(size_max, n);
+    }
 }
 
 #ifndef STLSOFT_CONVERSION_BYTE_FORMAT_FUNCTIONS_USE_SPRINTF
