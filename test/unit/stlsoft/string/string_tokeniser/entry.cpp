@@ -119,12 +119,8 @@ typedef stlsoft::string_tokeniser<
  * TEST_string_AND_prefix_at_end expects a tail that is a proper prefix of
  * the delimiter to stay part of the token. The sequence is the first three
  * characters of a longer buffer, built with the (pointer, length) constructor
- * so the neighbour past end is under the test's control. The comparator
- * compares delim.length() characters and does not consult the end iterator,
- * so a neighbour that completes the delimiter is treated as a match. The
- * case reads only the first token: a further increment starts past end and
- * does not terminate. Assertions use size and character checks so a
- * carriage return in the token cannot obscure the failure report.
+ * so the neighbour past end is under the test's control. The end-bounded
+ * comparator must not treat that neighbour as completing the delimiter.
  */
 
 #define EXPECT_CHAR_TOKENS_(tokens, ...) \
@@ -475,7 +471,7 @@ static void TEST_string_AND_prefix_at_end()
         view_t const source(buf, 3u);
         view_t::const_iterator at_x = source.begin() + 2;
 
-        TEST_BOOLEAN_EQ(true, comparator_t::not_equal(delim, at_x));
+        TEST_BOOLEAN_EQ(true, comparator_t::not_equal(delim, at_x, source.end()));
     }
 }
 

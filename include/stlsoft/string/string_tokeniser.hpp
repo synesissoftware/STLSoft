@@ -4,7 +4,7 @@
  * Purpose: String token parsing class.
  *
  * Created: 6th January 2001
- * Updated: 19th November 2026
+ * Updated: 9th December 2026
  *
  * Home:    http://stlsoft.org/
  *
@@ -54,8 +54,8 @@
 #ifndef STLSOFT_DOCUMENTATION_SKIP_SECTION
 # define STLSOFT_VER_STLSOFT_STRING_HPP_STRING_TOKENISER_MAJOR      5
 # define STLSOFT_VER_STLSOFT_STRING_HPP_STRING_TOKENISER_MINOR      1
-# define STLSOFT_VER_STLSOFT_STRING_HPP_STRING_TOKENISER_REVISION   19
-# define STLSOFT_VER_STLSOFT_STRING_HPP_STRING_TOKENISER_EDIT       250
+# define STLSOFT_VER_STLSOFT_STRING_HPP_STRING_TOKENISER_REVISION   20
+# define STLSOFT_VER_STLSOFT_STRING_HPP_STRING_TOKENISER_EDIT       251
 #endif /* !STLSOFT_DOCUMENTATION_SKIP_SECTION */
 
 
@@ -325,7 +325,34 @@ private:
     }
 
     /// Evaluates whether the delimiter and the sequence are equivalent to
+    /// the extent of the delimiter, without reading past \c end.
+    template <
+        ss_typename_param_k D1
+    ,   ss_typename_param_k I
+    >
+    static ss_bool_t is_equal_(D1 const& delim, I &p2, I end)
+    {
+        ss_size_t const n = delim.length();
+        I               p = p2;
+        ss_size_t       i = 0;
+
+        for (; i != n; ++i, ++p)
+        {
+            if (p == end)
+            {
+                return false;
+            }
+        }
+
+        return class_type::is_equal_(delim.begin(), p2, n);
+    }
+
+    /// Evaluates whether the delimiter and the sequence are equivalent to
     /// the extent of the delimiter.
+    ///
+    /// \note Prefer the overload that also receives \c end. This form
+    ///   assumes that at least <code>delim.length()</code> characters
+    ///   remain in the sequence.
     template <
         ss_typename_param_k D1
     ,   ss_typename_param_k I
@@ -363,6 +390,26 @@ private:
         return true;
     }
 
+    /// Evaluates whether the contents of the two sequences are equivalent
+    /// to the given extent, without reading past \c end.
+    static
+    ss_bool_t
+    is_equal_(
+        string_type const&                                  lhs
+    ,   ss_typename_type_k string_type::value_type const*   rhs
+    ,   ss_typename_type_k string_type::value_type const*   end
+    )
+    {
+        ss_size_t const n = lhs.length();
+
+        if (static_cast<ss_size_t>(end - rhs) < n)
+        {
+            return false;
+        }
+
+        return class_type::is_equal_(lhs, rhs);
+    }
+
     /// Returns the length of the delimiter.
     static ss_size_t get_length_(string_type const& s)
     {
@@ -379,6 +426,18 @@ private:
     /// Evaluates whether the delimiter and the sequence are equivalent to
     /// the extent of the delimiter.
     static ss_bool_t is_equal_(ss_char_w_t const delim, const_iterator &it)
+    {
+        return delim == *it;
+    }
+    /// Evaluates whether the delimiter and the sequence are equivalent to
+    /// the extent of the delimiter.
+    static ss_bool_t is_equal_(ss_char_a_t const delim, const_iterator &it, const_iterator /* end */)
+    {
+        return delim == *it;
+    }
+    /// Evaluates whether the delimiter and the sequence are equivalent to
+    /// the extent of the delimiter.
+    static ss_bool_t is_equal_(ss_char_w_t const delim, const_iterator &it, const_iterator /* end */)
     {
         return delim == *it;
     }
@@ -406,7 +465,18 @@ private:
 /// @{
 public:
     /// Evaluates whether the delimiter and the sequence are not equivalent
+    /// to the extent of the delimiter, without reading past \c end.
+    static ss_bool_t not_equal(delimiter_type const& delim, const_iterator &it, const_iterator end)
+    {
+        return !is_equal_(delim, it, end);
+    }
+
+    /// Evaluates whether the delimiter and the sequence are not equivalent
     /// to the extent of the delimiter.
+    ///
+    /// \note Prefer the overload that also receives \c end. This form
+    ///   assumes that at least <code>length(delim)</code> characters
+    ///   remain in the sequence.
     static ss_bool_t not_equal(delimiter_type const& delim, const_iterator &it)
     {
         return !is_equal_(delim, it);
@@ -422,16 +492,12 @@ public:
 
     static ss_bool_t test_start_token_advance(const_iterator &it, const_iterator end, delimiter_type const& delim)
     {
-        STLSOFT_SUPPRESS_UNUSED(end);
-
-        return is_equal_(delim, it) ? (it = advance_(it, delim), true) : false;
+        return is_equal_(delim, it, end) ? (it = advance_(it, delim), true) : false;
     }
 
     static ss_bool_t test_end_token_advance(const_iterator &it, const_iterator end, delimiter_type const& delim)
     {
-        STLSOFT_SUPPRESS_UNUSED(end);
-
-        return is_equal_(delim, it) ? (it = advance_(it, delim), true) : false;
+        return is_equal_(delim, it, end) ? (it = advance_(it, delim), true) : false;
     }
 
     static const_iterator nonskip_move_to_start(const_iterator it, const_iterator end, delimiter_type const& delim)
@@ -444,9 +510,7 @@ public:
 
     static ss_bool_t test_end_token(const_iterator it, const_iterator end, delimiter_type const& delim)
     {
-        STLSOFT_SUPPRESS_UNUSED(end);
-
-        return is_equal_(delim, it);
+        return is_equal_(delim, it, end);
     }
 
     static const_iterator find_next_start(const_iterator it, const_iterator end, delimiter_type const& delim)
@@ -1009,7 +1073,7 @@ public:
             // 1. Skip blanks until at start of next item
             for (m_find0 = m_next; m_find0 != m_end; )
             {
-                if (comparator_type::not_equal(get_delim_ref_(m_delimiter), m_find0))
+                if (comparator_type::not_equal(get_delim_ref_(m_delimiter), m_find0, m_end))
                 {
                     break;
                 }
@@ -1036,7 +1100,7 @@ public:
                     m_next = m_find1;
                     break;
                 }
-                else if (comparator_type::not_equal(get_delim_ref_(m_delimiter), m_find1))
+                else if (comparator_type::not_equal(get_delim_ref_(m_delimiter), m_find1, m_end))
                 {
                     // current item does not hold a delimiter, so advance one position
                     ++m_find1;
