@@ -46,6 +46,8 @@ namespace {
     static void TEST_ITERATORS();
     static void TEST_ITERATORS_default_constructed();
     static void TEST_operator_star_returns_mutable_value();
+    static void TEST_string_AND_near_miss_search();
+    static void TEST_string_AND_overlapping_delimiter();
     static void TEST_string_AND_prefix_at_end();
     static void TEST_string_AND_PRESERVE_BLANKS();
     static void TEST_string_AND_skip_blank_tokens();
@@ -78,6 +80,8 @@ int main(int argc, char* argv[])
         XTESTS_RUN_CASE(TEST_ITERATORS);
         XTESTS_RUN_CASE(TEST_ITERATORS_default_constructed);
         XTESTS_RUN_CASE(TEST_operator_star_returns_mutable_value);
+        XTESTS_RUN_CASE(TEST_string_AND_near_miss_search);
+        XTESTS_RUN_CASE(TEST_string_AND_overlapping_delimiter);
         XTESTS_RUN_CASE(TEST_string_AND_prefix_at_end);
         XTESTS_RUN_CASE(TEST_string_AND_PRESERVE_BLANKS);
         XTESTS_RUN_CASE(TEST_string_AND_skip_blank_tokens);
@@ -147,6 +151,11 @@ typedef stlsoft::string_tokeniser<
  *
  * TEST_operator_star_returns_mutable_value expects decltype(*it) to be
  * V, not const V, so tokens can be moved from.
+ *
+ * TEST_string_AND_near_miss_search and
+ * TEST_string_AND_overlapping_delimiter lock string-delimiter location
+ * via find_delimiter (std::search), including long almost-matches and
+ * overlapping delimiter placements.
  */
 
 #define EXPECT_CHAR_TOKENS_(tokens, ...) \
@@ -566,6 +575,70 @@ static void TEST_string_AND_PRESERVE_BLANKS()
         keep_string_tokeniser_t const tokens("aaaa", string_t("aa"));
 
         EXPECT_CHAR_TOKENS_(tokens, "", "");
+    }
+}
+
+static void TEST_string_AND_near_miss_search()
+{
+    /* Long almost-matches: each "aaaab" shares a four-character prefix
+     * with the delimiter "aaaac". find_delimiter (std::search) must still
+     * locate only real delimiter hits.
+     */
+    string_t const delim("aaaac");
+    string_t       source;
+
+    { for (int i = 0; i != 8; ++i)
+    {
+        source += "aaaab";
+    }}
+
+    source += "aaaac";
+    source += "TOKEN";
+    source += "aaaac";
+    source += "TAIL";
+
+    {
+        skip_string_tokeniser_t const tokens(source, delim);
+
+        EXPECT_CHAR_TOKENS_(tokens, "aaaabaaaabaaaabaaaabaaaabaaaabaaaabaaaab", "TOKEN", "TAIL");
+    }
+
+    {
+        keep_string_tokeniser_t const tokens(source, delim);
+
+        EXPECT_CHAR_TOKENS_(tokens, "aaaabaaaabaaaabaaaabaaaabaaaabaaaabaaaab", "TOKEN", "TAIL");
+    }
+}
+
+static void TEST_string_AND_overlapping_delimiter()
+{
+    string_t const delim("aa");
+
+    {
+        skip_string_tokeniser_t const tokens("aaXaaYaa", delim);
+
+        EXPECT_CHAR_TOKENS_(tokens, "X", "Y");
+    }
+
+    {
+        keep_string_tokeniser_t const tokens("aaaa", delim);
+
+        EXPECT_CHAR_TOKENS_(tokens, "", "");
+    }
+
+    {
+        /* "aa" matches at index 1; the leftover trailing 'a' is its own
+         * token (not a delimiter).
+         */
+        keep_string_tokeniser_t const tokens("baaa", delim);
+
+        EXPECT_CHAR_TOKENS_(tokens, "b", "a");
+    }
+
+    {
+        skip_string_tokeniser_t const tokens("baaa", delim);
+
+        EXPECT_CHAR_TOKENS_(tokens, "b", "a");
     }
 }
 

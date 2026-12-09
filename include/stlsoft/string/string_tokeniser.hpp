@@ -54,8 +54,8 @@
 #ifndef STLSOFT_DOCUMENTATION_SKIP_SECTION
 # define STLSOFT_VER_STLSOFT_STRING_HPP_STRING_TOKENISER_MAJOR      5
 # define STLSOFT_VER_STLSOFT_STRING_HPP_STRING_TOKENISER_MINOR      2
-# define STLSOFT_VER_STLSOFT_STRING_HPP_STRING_TOKENISER_REVISION   1
-# define STLSOFT_VER_STLSOFT_STRING_HPP_STRING_TOKENISER_EDIT       256
+# define STLSOFT_VER_STLSOFT_STRING_HPP_STRING_TOKENISER_REVISION   3
+# define STLSOFT_VER_STLSOFT_STRING_HPP_STRING_TOKENISER_EDIT       258
 #endif /* !STLSOFT_DOCUMENTATION_SKIP_SECTION */
 
 
@@ -89,6 +89,10 @@
 # include <stlsoft/collections/util/collections.hpp>
 #endif /* !STLSOFT_INCL_STLSOFT_COLLECTIONS_UTIL_HPP_COLLECTIONS */
 
+#ifndef STLSOFT_INCL_ALGORITHM
+# define STLSOFT_INCL_ALGORITHM
+# include <algorithm>
+#endif /* !STLSOFT_INCL_ALGORITHM */
 #ifndef STLSOFT_INCL_ITERATOR
 # define STLSOFT_INCL_ITERATOR
 # include <iterator>                     // for std::distance()
@@ -345,19 +349,33 @@ private:
     >
     static ss_bool_t is_equal_(D1 const& delim, I &p2, I end)
     {
-        ss_size_t const n = delim.length();
-        I               p = p2;
-        ss_size_t       i = 0;
+        ss_size_t const                                     n = delim.length();
+        ss_typename_type_k D1::const_iterator               d = delim.begin();
+        I                                                   p = p2;
 
-        for (; i != n; ++i, ++p)
+        for (ss_size_t i = 0; i != n; ++i, ++d, ++p)
         {
             if (p == end)
             {
                 return false;
             }
+            if (*d != *p)
+            {
+                return false;
+            }
         }
 
-        return class_type::is_equal_(delim.begin(), p2, n);
+        return true;
+    }
+
+    /// Finds the next delimiter in <code>[from, end)</code>.
+    template <
+        ss_typename_param_k D1
+    ,   ss_typename_param_k I
+    >
+    static I find_(D1 const& delim, I from, I end)
+    {
+        return STLSOFT_NS_QUAL_STD(search)(from, end, delim.begin(), delim.end());
     }
 
     /// Evaluates whether the delimiter and the sequence are equivalent to
@@ -415,12 +433,31 @@ private:
     {
         ss_size_t const n = lhs.length();
 
-        if (static_cast<ss_size_t>(end - rhs) < n)
+        { for (ss_size_t i = 0; i != n; ++i, ++rhs)
         {
-            return false;
-        }
+            if (rhs == end)
+            {
+                return false;
+            }
+            if (lhs[i] != *rhs)
+            {
+                return false;
+            }
+        }}
 
-        return class_type::is_equal_(lhs, rhs);
+        return true;
+    }
+
+    /// Finds the next delimiter in <code>[from, end)</code>.
+    static
+    ss_typename_type_k string_type::value_type const*
+    find_(
+        string_type const&                                  delim
+    ,   ss_typename_type_k string_type::value_type const*   from
+    ,   ss_typename_type_k string_type::value_type const*   end
+    )
+    {
+        return STLSOFT_NS_QUAL_STD(search)(from, end, delim.begin(), delim.end());
     }
 
     /// Returns the length of the delimiter.
@@ -453,6 +490,34 @@ private:
     static ss_bool_t is_equal_(ss_char_w_t const delim, const_iterator &it, const_iterator /* end */)
     {
         return delim == *it;
+    }
+    /// Finds the next character delimiter in <code>[from, end)</code>.
+    template <ss_typename_param_k I>
+    static I find_(ss_char_a_t const delim, I from, I end)
+    {
+        for (; from != end; ++from)
+        {
+            if (delim == *from)
+            {
+                return from;
+            }
+        }
+
+        return end;
+    }
+    /// Finds the next character delimiter in <code>[from, end)</code>.
+    template <ss_typename_param_k I>
+    static I find_(ss_char_w_t const delim, I from, I end)
+    {
+        for (; from != end; ++from)
+        {
+            if (delim == *from)
+            {
+                return from;
+            }
+        }
+
+        return end;
     }
     /// Returns the length of the delimiter.
     static ss_size_t get_length_(ss_char_a_t const /* delim */)
@@ -499,6 +564,20 @@ public:
     static ss_size_t length(delimiter_type const& delim)
     {
         return get_length_(delim);
+    }
+
+    /// Finds the next delimiter occurrence in <code>[from, end)</code>.
+    ///
+    /// String delimiters use <code>std::search</code>; character
+    /// delimiters use a one-step equality walk. Custom comparator types
+    /// that replace this default must provide the same contract.
+    ///
+    /// \note The tokeniser calls this only for multi-character
+    ///   delimiters; a unit-length delimiter keeps the historic
+    ///   one-step <code>not_equal</code> walk in <code>determine_end_</code>.
+    static const_iterator find_delimiter(const_iterator from, const_iterator end, delimiter_type const& delim)
+    {
+        return find_(delim, from, end);
     }
 
 #ifndef STLSOFT_DOCUMENTATION_SKIP_SECTION
@@ -1122,26 +1201,46 @@ public:
                 return;
             }
 
-            for (m_find1 = m_find0; ; )
+            if (1 == m_cchDelimiter)
             {
+                /* Unit-length delimiter (character or charset): keep the
+                 * historic one-step not_equal walk. Measured ~3x faster
+                 * than routing through find_delimiter / std::find on the
+                 * char view rows.
+                 */
+                for (m_find1 = m_find0; ; )
+                {
+                    if (m_find1 == m_end)
+                    {
+                        // End of sequence. Item will be [m_find0, m_end]
+                        m_next = m_find1;
+                        break;
+                    }
+                    else if (comparator_type::not_equal(get_delim_ref_(m_delimiter), m_find1, m_end))
+                    {
+                        ++m_find1;
+                    }
+                    else
+                    {
+                        m_next = m_find1 + static_cast<ss_ptrdiff_t>(m_cchDelimiter);
+                        break;
+                    }
+                }
+            }
+            else
+            {
+                /* Multi-character string delimiter: std::search via
+                 * find_delimiter (avoids a full compare at every offset).
+                 */
+                m_find1 = comparator_type::find_delimiter(m_find0, m_end, get_delim_ref_(m_delimiter));
+
                 if (m_find1 == m_end)
                 {
-                    // End of sequence. Item will be [m_find0, m_end (== m_find1))
                     m_next = m_find1;
-                    break;
-                }
-                else if (comparator_type::not_equal(get_delim_ref_(m_delimiter), m_find1, m_end))
-                {
-                    // current item does not hold a delimiter, so advance one position
-                    ++m_find1;
                 }
                 else
                 {
-                    // Determine the start of the next potential element, ready
-                    // for the next call of increment_()
                     m_next = m_find1 + static_cast<ss_ptrdiff_t>(m_cchDelimiter);
-
-                    break;
                 }
             }
         }

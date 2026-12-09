@@ -4,7 +4,7 @@
  * Purpose: String token parsing class using char-sets.
  *
  * Created: 17th October 2005
- * Updated: 9th December 2026
+ * Updated: 10th December 2026
  *
  * Home:    http://stlsoft.org/
  *
@@ -54,8 +54,8 @@
 #ifndef STLSOFT_DOCUMENTATION_SKIP_SECTION
 # define STLSOFT_VER_STLSOFT_STRING_HPP_CHARSET_TOKENISER_MAJOR     2
 # define STLSOFT_VER_STLSOFT_STRING_HPP_CHARSET_TOKENISER_MINOR     0
-# define STLSOFT_VER_STLSOFT_STRING_HPP_CHARSET_TOKENISER_REVISION  11
-# define STLSOFT_VER_STLSOFT_STRING_HPP_CHARSET_TOKENISER_EDIT      44
+# define STLSOFT_VER_STLSOFT_STRING_HPP_CHARSET_TOKENISER_REVISION  12
+# define STLSOFT_VER_STLSOFT_STRING_HPP_CHARSET_TOKENISER_EDIT      45
 #endif /* !STLSOFT_DOCUMENTATION_SKIP_SECTION */
 
 
@@ -141,6 +141,24 @@ public:
     static ss_size_t length(delimiter_type const& /* delimiter */)
     {
         return 1;
+    }
+
+    /// Finds the next character that belongs to the charset in
+    /// <code>[from, end)</code>.
+    template <ss_typename_param_k const_iterator>
+    static const_iterator find_delimiter(const_iterator from, const_iterator end, delimiter_type const& delimiter)
+    {
+        for (; from != end; ++from)
+        {
+            const_iterator it = from;
+
+            if (equal_(delimiter, it))
+            {
+                return from;
+            }
+        }
+
+        return end;
     }
 
     template <ss_typename_param_k const_iterator>
