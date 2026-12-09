@@ -38,6 +38,7 @@ namespace {
     static void TEST_char_AND_skip_blank_tokens();
     static void TEST_CONSTRUCTORS();
     static void TEST_DOCUMENTED_EXAMPLES();
+    static void TEST_EMPTY_DELIMITER();
     static void TEST_EMPTY_INPUT();
     static void TEST_string_tokeniser_ignore_blanks();
     static void TEST_ITERATORS();
@@ -67,6 +68,7 @@ int main(int argc, char* argv[])
         XTESTS_RUN_CASE(TEST_char_AND_skip_blank_tokens);
         XTESTS_RUN_CASE(TEST_CONSTRUCTORS);
         XTESTS_RUN_CASE(TEST_DOCUMENTED_EXAMPLES);
+        XTESTS_RUN_CASE(TEST_EMPTY_DELIMITER);
         XTESTS_RUN_CASE(TEST_EMPTY_INPUT);
         XTESTS_RUN_CASE(TEST_string_tokeniser_ignore_blanks);
         XTESTS_RUN_CASE(TEST_ITERATORS);
@@ -128,6 +130,10 @@ typedef stlsoft::string_tokeniser<
  * const_iterator for string_tokeniser<std::string, char>. Underlying
  * iterators are value-initialised so class iterators (e.g. libc++
  * __wrap_iter) are well-formed.
+ *
+ * TEST_EMPTY_DELIMITER: a zero-length string delimiter yields a single
+ * token spanning the whole sequence (or an empty sequence when the
+ * source is empty). It must not advance by zero and hang.
  */
 
 #define EXPECT_CHAR_TOKENS_(tokens, ...) \
@@ -166,6 +172,42 @@ typedef stlsoft::string_tokeniser<
         }} \
     } while (0)
 
+
+static void TEST_EMPTY_DELIMITER()
+{
+    string_t const empty_delim;
+
+    {
+        skip_string_tokeniser_t const tokens("hello", empty_delim);
+
+        EXPECT_CHAR_TOKENS_(tokens, "hello");
+    }
+
+    {
+        keep_string_tokeniser_t const tokens("hello", empty_delim);
+
+        EXPECT_CHAR_TOKENS_(tokens, "hello");
+    }
+
+    {
+        skip_string_tokeniser_t const tokens("a:b:c", empty_delim);
+
+        EXPECT_CHAR_TOKENS_(tokens, "a:b:c");
+    }
+
+    {
+        skip_string_tokeniser_t const tokens("", empty_delim);
+
+        TEST_BOOLEAN_EQ(true, tokens.empty());
+        TEST_BOOLEAN_EQ(true, tokens.begin() == tokens.end());
+    }
+
+    {
+        keep_string_tokeniser_t const tokens("", empty_delim);
+
+        TEST_BOOLEAN_EQ(true, tokens.empty());
+    }
+}
 
 static void TEST_EMPTY_INPUT()
 {
