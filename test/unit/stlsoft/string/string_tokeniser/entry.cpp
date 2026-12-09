@@ -4,7 +4,7 @@
  * Purpose: Unit tests for stlsoft::string_tokeniser.
  *
  * Created: 9th August 2026
- * Updated: 19th November 2026
+ * Updated: 9th December 2026
  *
  * ////////////////////////////////////////////////////////////////////// */
 
@@ -41,6 +41,7 @@ namespace {
     static void TEST_EMPTY_INPUT();
     static void TEST_string_tokeniser_ignore_blanks();
     static void TEST_ITERATORS();
+    static void TEST_string_AND_prefix_at_end();
     static void TEST_string_AND_PRESERVE_BLANKS();
     static void TEST_string_AND_skip_blank_tokens();
     static void TEST_string_AND_view();
@@ -68,6 +69,7 @@ int main(int argc, char* argv[])
         XTESTS_RUN_CASE(TEST_EMPTY_INPUT);
         XTESTS_RUN_CASE(TEST_string_tokeniser_ignore_blanks);
         XTESTS_RUN_CASE(TEST_ITERATORS);
+        XTESTS_RUN_CASE(TEST_string_AND_prefix_at_end);
         XTESTS_RUN_CASE(TEST_string_AND_PRESERVE_BLANKS);
         XTESTS_RUN_CASE(TEST_string_AND_skip_blank_tokens);
         XTESTS_RUN_CASE(TEST_string_AND_view);
@@ -114,9 +116,15 @@ typedef stlsoft::string_tokeniser<
  * delimiters produce N - 1 empty tokens. That is the contract locked in
  * by these tests (and by the examples in string_tokeniser.hpp).
  *
- * A tail that is a proper prefix of a multi-character delimiter is not
- * exercised: the comparator compares delim.length() characters without
- * consulting the end iterator.
+ * TEST_string_AND_prefix_at_end expects a tail that is a proper prefix of
+ * the delimiter to stay part of the token. The sequence is the first three
+ * characters of a longer buffer, built with the (pointer, length) constructor
+ * so the neighbour past end is under the test's control. The comparator
+ * compares delim.length() characters and does not consult the end iterator,
+ * so a neighbour that completes the delimiter is treated as a match. The
+ * case reads only the first token: a further increment starts past end and
+ * does not terminate. Assertions use size and character checks so a
+ * carriage return in the token cannot obscure the failure report.
  */
 
 #define EXPECT_CHAR_TOKENS_(tokens, ...) \
@@ -404,6 +412,70 @@ static void TEST_string_AND_PRESERVE_BLANKS()
         keep_string_tokeniser_t const tokens("aaaa", string_t("aa"));
 
         EXPECT_CHAR_TOKENS_(tokens, "", "");
+    }
+}
+
+static void TEST_string_AND_prefix_at_end()
+{
+    typedef stlsoft::basic_string_view<char>                view_t;
+    typedef stlsoft::string_tokeniser<
+        view_t
+    ,   string_t
+    ,   stlsoft::skip_blank_tokens<true>
+    ,   string_t
+    >                                                       tokeniser_t;
+    typedef stlsoft::string_tokeniser_type_traits<
+        view_t
+    ,   string_t
+    >                                                       traits_t;
+    typedef stlsoft::string_tokeniser_comparator<
+        string_t
+    ,   view_t
+    ,   traits_t
+    >                                                       comparator_t;
+
+    string_t const delim("XY");
+
+    /* Neighbour does not complete the delimiter: the sequence is one token. */
+    {
+        char const buf[] = { 'a', 'b', 'X', 'Z', 'Z' };
+        tokeniser_t const           tokens(buf, 3u, delim);
+        tokeniser_t::const_iterator const it = tokens.begin();
+        string_t const              token = *it;
+
+        TEST_BOOLEAN_EQ(false, it == tokens.end());
+        TEST_INT_EQ(3, static_cast<int>(token.size()));
+        TEST_CHAR_EQ('a', token[0]);
+        TEST_CHAR_EQ('b', token[1]);
+        TEST_CHAR_EQ('X', token[2]);
+    }
+
+    /* Neighbour completes "XY" past the sequence end. A bounded compare
+     * leaves one token, "abX". The unbounded compare matches and yields
+     * "ab".
+     */
+    {
+        char const buf[] = { 'a', 'b', 'X', 'Y', 'Z' };
+        tokeniser_t const           tokens(buf, 3u, delim);
+        tokeniser_t::const_iterator const it = tokens.begin();
+        string_t const              token = *it;
+
+        TEST_BOOLEAN_EQ(false, it == tokens.end());
+        TEST_INT_EQ(3, static_cast<int>(token.size()));
+        if (3 == static_cast<int>(token.size()))
+        {
+            TEST_CHAR_EQ('a', token[0]);
+            TEST_CHAR_EQ('b', token[1]);
+            TEST_CHAR_EQ('X', token[2]);
+        }
+    }
+
+    {
+        char const buf[] = { 'a', 'b', 'X', 'Y', 'Z' };
+        view_t const source(buf, 3u);
+        view_t::const_iterator at_x = source.begin() + 2;
+
+        TEST_BOOLEAN_EQ(true, comparator_t::not_equal(delim, at_x));
     }
 }
 
