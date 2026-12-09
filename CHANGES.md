@@ -5,7 +5,7 @@
 
 * fixes:
   * **include/stlsoft/conversion/byte_format_functions.hpp** — `format_bytes()`: a null or empty `lineSeparator` disables line wrapping so group separators are still written between every pair of groups (previously the wrap path dropped the group separator and ran groups together, e.g. `"03"`+`"04"` → `"0304"`); docs and unit lock-ins (**test.unit.stlsoft.conversion.byte_format_functions**);
-  * **include/stlsoft/conversion/byte_format_functions.hpp** — `format_bytes()` residuals still open: `numGroups` size-arithmetic overflow guard; convention comment for `groupsPerLine`;
+  * **include/stlsoft/conversion/byte_format_functions.hpp** — `format_bytes()` size arithmetic uses checked multiplies/adds and returns the maximum `ss_size_t` on overflow; documents the `groupsPerLine` `< 1` / default `-1` convention versus the unsigned wrap check;
 * enhancement / completeness:
 * documentation:
 * version:

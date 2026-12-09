@@ -4,7 +4,7 @@
  * Purpose: Byte formatting functions.
  *
  * Created: 23rd July 2006
- * Updated: 10th December 2026
+ * Updated: 10th December 2026}
  *
  * Home:    http://stlsoft.org/
  *
@@ -53,8 +53,8 @@
 #ifndef STLSOFT_DOCUMENTATION_SKIP_SECTION
 # define STLSOFT_VER_STLSOFT_CONVERSION_HPP_BYTE_FORMAT_FUNCTIONS_MAJOR     1
 # define STLSOFT_VER_STLSOFT_CONVERSION_HPP_BYTE_FORMAT_FUNCTIONS_MINOR     1
-# define STLSOFT_VER_STLSOFT_CONVERSION_HPP_BYTE_FORMAT_FUNCTIONS_REVISION  17
-# define STLSOFT_VER_STLSOFT_CONVERSION_HPP_BYTE_FORMAT_FUNCTIONS_EDIT      48
+# define STLSOFT_VER_STLSOFT_CONVERSION_HPP_BYTE_FORMAT_FUNCTIONS_REVISION  18
+# define STLSOFT_VER_STLSOFT_CONVERSION_HPP_BYTE_FORMAT_FUNCTIONS_EDIT      49
 #endif /* !STLSOFT_DOCUMENTATION_SKIP_SECTION */
 
 
@@ -268,7 +268,9 @@ inline void format_hex_uint256(char buff[64], ss_byte_t const* py, bool requestU
  *
  * \return If sufficient space was available, then the number of characters
  *   written to the buffer. Otherwise, returns a size that is guaranteed to
- *   be large enough to write the result.
+ *   be large enough to write the result. If the required size cannot be
+ *   represented in \c ss_size_t (arithmetic overflow), returns the maximum
+ *   value of \c ss_size_t.
  */
 inline
 ss_size_t
@@ -316,18 +318,101 @@ format_bytes(
 
         const ss_size_t cchSeparator        =   (NULL == groupSeparator) ? (groupSeparator = "", 0) : ::strlen(groupSeparator);
         const ss_size_t cchLineSeparator    =   (NULL == lineSeparator) ? 0 : ::strlen(lineSeparator);
-        const ss_size_t numGroups           =   (cb + (byteGrouping - 1)) / byteGrouping;
+        const ss_size_t size_max            =   ~static_cast<ss_size_t>(0);
         /* A null or empty lineSeparator means no line breaks. Do not wrap
          * (and therefore do not drop the group separator) at groupsPerLine
          * boundaries — otherwise the last group of a "line" runs into the
          * first of the next.
+         *
+         * groupsPerLine is an int. Values < 1 disable line separation. The
+         * default -1, once converted to ss_size_t at the wrap check, is far
+         * larger than any groupIndex, so it deliberately never matches.
          */
         const bool      doLineSeparation    =   groupsPerLine >= 1 && 0 != cchLineSeparator;
-        const ss_size_t numLines            =   !doLineSeparation ? 1 : (numGroups + (groupsPerLine - 1)) / groupsPerLine;
-        const ss_size_t numLineSeparators   =   numLines - 1;
-        ss_size_t       size                =   (numGroups * (cchSeparator + (2 * byteGrouping))) + (numLineSeparators * cchLineSeparator) - (numLines * cchSeparator);
+        ss_size_t       numGroups;
+        ss_size_t       numLines;
+        ss_size_t       size;
 
-        if (size <= cchBuff)
+        if (cb > size_max - (byteGrouping - 1))
+        {
+            return size_max;
+        }
+
+        numGroups = (cb + (byteGrouping - 1)) / byteGrouping;
+
+        if (!doLineSeparation)
+        {
+            numLines = 1;
+        }
+        else
+        {
+            ss_size_t const gpl = static_cast<ss_size_t>(groupsPerLine);
+
+            if (numGroups > size_max - (gpl - 1))
+            {
+                return size_max;
+            }
+
+            numLines = (numGroups + (gpl - 1)) / gpl;
+        }
+
+        {
+            ss_size_t const numLineSeparators = numLines - 1;
+            ss_size_t const hexDigitsPerGroup = 2 * byteGrouping;
+
+            if (cchSeparator > size_max - hexDigitsPerGroup)
+            {
+                return size_max;
+            }
+
+            {
+                ss_size_t const charsPerGroup = cchSeparator + hexDigitsPerGroup;
+
+                if (0 != numGroups && charsPerGroup > size_max / numGroups)
+                {
+                    return size_max;
+                }
+
+                size = numGroups * charsPerGroup;
+            }
+
+            if (0 != numLineSeparators)
+            {
+                if (0 != cchLineSeparator && cchLineSeparator > size_max / numLineSeparators)
+                {
+                    return size_max;
+                }
+
+                {
+                    ss_size_t const lineSepTotal = numLineSeparators * cchLineSeparator;
+
+                    if (lineSepTotal > size_max - size)
+                    {
+                        return size_max;
+                    }
+
+                    size += lineSepTotal;
+                }
+            }
+
+            if (0 != cchSeparator && cchSeparator > size_max / numLines)
+            {
+                return size_max;
+            }
+
+            {
+                ss_size_t const trimSeparators = numLines * cchSeparator;
+
+                if (trimSeparators > size)
+                {
+                    return size_max;
+                }
+
+                size -= trimSeparators;
+            }
+        }
+
+        if (size_max != size && size <= cchBuff)
         {
             byte_t          remaining[32];
             byte_t const*   py =   static_cast<byte_t const*>(pv);
