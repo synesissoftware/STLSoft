@@ -41,6 +41,7 @@ namespace {
     static void TEST_DOCUMENTED_EXAMPLES();
     static void TEST_EMPTY_DELIMITER();
     static void TEST_EMPTY_INPUT();
+    static void TEST_EMPTY_TOKEN_CREATE();
     static void TEST_string_tokeniser_ignore_blanks();
     static void TEST_ITERATORS();
     static void TEST_ITERATORS_default_constructed();
@@ -72,6 +73,7 @@ int main(int argc, char* argv[])
         XTESTS_RUN_CASE(TEST_DOCUMENTED_EXAMPLES);
         XTESTS_RUN_CASE(TEST_EMPTY_DELIMITER);
         XTESTS_RUN_CASE(TEST_EMPTY_INPUT);
+        XTESTS_RUN_CASE(TEST_EMPTY_TOKEN_CREATE);
         XTESTS_RUN_CASE(TEST_string_tokeniser_ignore_blanks);
         XTESTS_RUN_CASE(TEST_ITERATORS);
         XTESTS_RUN_CASE(TEST_ITERATORS_default_constructed);
@@ -137,6 +139,11 @@ typedef stlsoft::string_tokeniser<
  * TEST_EMPTY_DELIMITER: a zero-length string delimiter yields a single
  * token spanning the whole sequence (or an empty sequence when the
  * source is empty). It must not advance by zero and hang.
+ *
+ * TEST_EMPTY_TOKEN_CREATE locks empty token values from
+ * string_tokeniser_type_traits::create(f, t) when f == t, including the
+ * legacy (pointer, length) create path that must not use &*f on an empty
+ * range.
  *
  * TEST_operator_star_returns_mutable_value expects decltype(*it) to be
  * V, not const V, so tokens can be moved from.
@@ -235,6 +242,102 @@ static void TEST_EMPTY_INPUT()
         skip_string_tokeniser_t const tokens("", string_t("\r\n"));
 
         TEST_BOOLEAN_EQ(true, tokens.empty());
+    }
+}
+
+static void TEST_EMPTY_TOKEN_CREATE()
+{
+    typedef stlsoft::string_tokeniser_type_traits<
+        string_t
+    ,   string_t
+    >                                                       traits_t;
+    typedef stlsoft::basic_simple_string<char>              simple_t;
+    typedef stlsoft::basic_string_view<char>                view_t;
+    typedef stlsoft::string_tokeniser_type_traits<
+        simple_t
+    ,   view_t
+    >                                                       view_traits_t;
+    typedef stlsoft::string_tokeniser<
+        simple_t
+    ,   char
+    ,   stlsoft::skip_blank_tokens<false>
+    ,   view_t
+    >                                                       keep_view_tokeniser_t;
+
+    /* Direct empty-range create (f == t). */
+    {
+        string_t const source("ab");
+        string_t const empty = traits_t::create(source.begin(), source.begin());
+
+        TEST_INT_EQ(0, static_cast<int>(empty.size()));
+        TEST_BOOLEAN_EQ(true, empty.empty());
+    }
+
+    {
+        string_t const source;
+        string_t const empty = traits_t::create(source.end(), source.end());
+
+        TEST_INT_EQ(0, static_cast<int>(empty.size()));
+    }
+
+    {
+        simple_t const source("xy");
+        view_t const empty = view_traits_t::create(source.begin(), source.begin());
+
+        TEST_INT_EQ(0, static_cast<int>(empty.size()));
+    }
+
+    /* Preserve-blanks walks that must form empty tokens via create(). */
+    {
+        keep_char_tokeniser_t const tokens("::", ':');
+
+        EXPECT_CHAR_TOKENS_(tokens, "", "");
+    }
+
+    {
+        keep_char_tokeniser_t const tokens(":a:", ':');
+
+        EXPECT_CHAR_TOKENS_(tokens, "", "a");
+    }
+
+    {
+        keep_char_tokeniser_t const tokens("a::b", ':');
+
+        EXPECT_CHAR_TOKENS_(tokens, "a", "", "b");
+    }
+
+    {
+        keep_view_tokeniser_t const tokens(simple_t(":a::b:"), ':');
+        keep_view_tokeniser_t::const_iterator it = tokens.begin();
+        view_t const leading = *it;
+
+        TEST_INT_EQ(0, static_cast<int>(leading.size()));
+
+        ++it;
+
+        {
+            view_t const a = *it;
+
+            TEST_INT_EQ(1, static_cast<int>(a.size()));
+            TEST_CHAR_EQ('a', a[0]);
+        }
+
+        ++it;
+
+        {
+            view_t const mid = *it;
+
+            TEST_INT_EQ(0, static_cast<int>(mid.size()));
+        }
+
+        ++it;
+
+        {
+            view_t const b = *it;
+
+            TEST_INT_EQ(1, static_cast<int>(b.size()));
+            TEST_CHAR_EQ('b', b[0]);
+        }
     }
 }
 

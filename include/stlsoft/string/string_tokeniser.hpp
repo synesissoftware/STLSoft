@@ -54,8 +54,8 @@
 #ifndef STLSOFT_DOCUMENTATION_SKIP_SECTION
 # define STLSOFT_VER_STLSOFT_STRING_HPP_STRING_TOKENISER_MAJOR      5
 # define STLSOFT_VER_STLSOFT_STRING_HPP_STRING_TOKENISER_MINOR      1
-# define STLSOFT_VER_STLSOFT_STRING_HPP_STRING_TOKENISER_REVISION   23
-# define STLSOFT_VER_STLSOFT_STRING_HPP_STRING_TOKENISER_EDIT       254
+# define STLSOFT_VER_STLSOFT_STRING_HPP_STRING_TOKENISER_REVISION   24
+# define STLSOFT_VER_STLSOFT_STRING_HPP_STRING_TOKENISER_EDIT       255
 #endif /* !STLSOFT_DOCUMENTATION_SKIP_SECTION */
 
 
@@ -237,19 +237,32 @@ public:
     static tokeniser_value_type create(const_iterator_type f, const_iterator_type t)
     {
         /* There's a bug in the Metrowerks 3.0 standard library string
-         * implementation, such that constructing from a range leaves
-         * a corrupted sequence due to an optimistic allocation
-         * requirement calculation result being stored as the length
+         * implementation, such that constructing from a range leaves a
+         * corrupted sequence due to an optimistic allocation requirement
+         * calculation result being stored as the length.
+         *
+         * The (pointer, length) form is retained only for Metrowerks and
+         * for Intel / Visual C++ 7.0 (_MSC_VER == 1300).
+         *
+         * &*f is undefined when the range is empty, so that case returns
+         * a default-constructed value.
          */
 #if defined(STLSOFT_COMPILER_IS_MWERKS) || \
     (   (   defined(STLSOFT_COMPILER_IS_INTEL) || \
-            defined(STLSOFT_COMPILER_IS_MSVC) && \
-        _MSC_VER == 1300))
+            defined(STLSOFT_COMPILER_IS_MSVC)) && \
+        _MSC_VER == 1300)
 
         /// The size type
-        typedef ss_typename_type_k S::size_type         size_type;
+        typedef ss_typename_type_k S::size_type             size_type_;
 
-        return tokeniser_value_type(&*f, static_cast<size_type>(t - f));
+        if (f == t)
+        {
+            return tokeniser_value_type();
+        }
+        else
+        {
+            return tokeniser_value_type(&*f, static_cast<size_type_>(t - f));
+        }
 #else /* ? compiler */
 
         return tokeniser_value_type(f, t);
