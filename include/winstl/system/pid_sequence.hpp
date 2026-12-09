@@ -4,7 +4,7 @@
  * Purpose: Process Id sequence class.
  *
  * Created: 24th June 2005
- * Updated: 13th November 2026
+ * Updated: 9th December 2026
  *
  * Thanks:  Adi Shavit for spotting a small inefficiency in the
  *          resize()-ing, during the review of Extended STL volume 1
@@ -56,9 +56,9 @@
 
 #ifndef STLSOFT_DOCUMENTATION_SKIP_SECTION
 # define WINSTL_VER_WINSTL_SYSTEM_HPP_PID_SEQUENCE_MAJOR    2
-# define WINSTL_VER_WINSTL_SYSTEM_HPP_PID_SEQUENCE_MINOR    4
+# define WINSTL_VER_WINSTL_SYSTEM_HPP_PID_SEQUENCE_MINOR    5
 # define WINSTL_VER_WINSTL_SYSTEM_HPP_PID_SEQUENCE_REVISION 1
-# define WINSTL_VER_WINSTL_SYSTEM_HPP_PID_SEQUENCE_EDIT     80
+# define WINSTL_VER_WINSTL_SYSTEM_HPP_PID_SEQUENCE_EDIT     82
 #endif /* !STLSOFT_DOCUMENTATION_SKIP_SECTION */
 
 
@@ -230,6 +230,12 @@ public:
     ///
     /// \return An iterator representing the end of the reverse sequence
     const_reverse_iterator  rend() const;
+
+    /// Non-mutating iterator at the start of the reverse sequence.
+    const_reverse_iterator  crbegin() const;
+
+    /// Non-mutating iterator at the end of the reverse sequence.
+    const_reverse_iterator  crend() const;
 #endif /* STLSOFT_LF_BIDIRECTIONAL_ITERATOR_SUPPORT */
 /// @}
 
@@ -455,6 +461,20 @@ pid_sequence::const_reverse_iterator
 pid_sequence::rend() const
 {
     return const_reverse_iterator(begin());
+}
+
+inline
+pid_sequence::const_reverse_iterator
+pid_sequence::crbegin() const
+{
+    return rbegin();
+}
+
+inline
+pid_sequence::const_reverse_iterator
+pid_sequence::crend() const
+{
+    return rend();
 }
 #endif /* STLSOFT_LF_BIDIRECTIONAL_ITERATOR_SUPPORT */
 

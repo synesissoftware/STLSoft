@@ -4,7 +4,7 @@
  * Purpose: Enumerator classes.
  *
  * Created: 11th November 1998
- * Updated: 12th November 2026
+ * Updated: 9th December 2026
  *
  * Home:    http://stlsoft.org/
  *
@@ -55,9 +55,9 @@
 
 #ifndef STLSOFT_DOCUMENTATION_SKIP_SECTION
 # define ATLSTL_VER_ATLSTL_AUTOMATION_HPP_ENUMERATORS_MAJOR     4
-# define ATLSTL_VER_ATLSTL_AUTOMATION_HPP_ENUMERATORS_MINOR     0
-# define ATLSTL_VER_ATLSTL_AUTOMATION_HPP_ENUMERATORS_REVISION  13
-# define ATLSTL_VER_ATLSTL_AUTOMATION_HPP_ENUMERATORS_EDIT      90
+# define ATLSTL_VER_ATLSTL_AUTOMATION_HPP_ENUMERATORS_MINOR     1
+# define ATLSTL_VER_ATLSTL_AUTOMATION_HPP_ENUMERATORS_REVISION  1
+# define ATLSTL_VER_ATLSTL_AUTOMATION_HPP_ENUMERATORS_EDIT      93
 #endif /* !STLSOFT_DOCUMENTATION_SKIP_SECTION */
 
 
@@ -312,6 +312,12 @@ public:
     iterator        begin();
 
     const_iterator  end() const;
+
+    /// Non-mutating iterator at the start of the sequence.
+    const_iterator  cbegin() const;
+
+    /// Non-mutating iterator at the end of the sequence.
+    const_iterator  cend() const;
     iterator        end();
 /// @}
 
@@ -613,6 +619,34 @@ template<   ss_typename_param_k I
 inline ss_typename_type_ret_k copy_enumerator_impl<I, piid, V, IV, I2ETx>::const_iterator copy_enumerator_impl<I, piid, V, IV, I2ETx>::end() const
 {
     return m_values.end();
+}
+
+template<
+    ss_typename_param_k I
+,   IID const*          piid
+,   ss_typename_param_k V
+,   ss_typename_param_k IV
+,   ss_typename_param_k I2ETx
+>
+inline
+ss_typename_type_ret_k copy_enumerator_impl<I, piid, V, IV, I2ETx>::const_iterator
+copy_enumerator_impl<I, piid, V, IV, I2ETx>::cbegin() const
+{
+    return begin();
+}
+
+template<
+    ss_typename_param_k I
+,   IID const*          piid
+,   ss_typename_param_k V
+,   ss_typename_param_k IV
+,   ss_typename_param_k I2ETx
+>
+inline
+ss_typename_type_ret_k copy_enumerator_impl<I, piid, V, IV, I2ETx>::const_iterator
+copy_enumerator_impl<I, piid, V, IV, I2ETx>::cend() const
+{
+    return end();
 }
 
 template<   ss_typename_param_k I

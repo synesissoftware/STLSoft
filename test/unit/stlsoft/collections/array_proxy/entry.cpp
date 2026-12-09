@@ -4,7 +4,7 @@
  * Purpose: Unit-tests for `stlsoft/collections/array_proxy`.
  *
  * Created: 9th August 2026
- * Updated: 14th November 2026
+ * Updated: 9th December 2026
  * Note:    Auto-generated on 9th August 2026 (test initiative); regenerate via test/scripts/ rather than hand-editing layout.
  *
  * ////////////////////////////////////////////////////////////////////// */
@@ -71,6 +71,13 @@ static void TEST_array_proxy()
     TEST_INTEGER_EQUAL(6, proxy[1]);
     proxy[1] = 99;
     TEST_INTEGER_EQUAL(99, arr[1]);
+
+    stlsoft::array_proxy<int> const& cproxy = proxy;
+
+    TEST_BOOLEAN_TRUE(cproxy.cbegin() == cproxy.begin());
+    TEST_BOOLEAN_TRUE(cproxy.cend() == cproxy.end());
+    TEST_INTEGER_EQUAL(5, *cproxy.cbegin());
+    TEST_INTEGER_EQUAL(7, *(cproxy.cend() - 1));
 }
 } // anonymous namespace
 

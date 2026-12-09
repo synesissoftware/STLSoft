@@ -4,7 +4,7 @@
  * Purpose: Contains the definition of the CComBSTR_veneer template.
  *
  * Created: 1st October 2002
- * Updated: 15th November 2026
+ * Updated: 9th December 2026
  *
  * Home:    http://stlsoft.org/
  *
@@ -52,9 +52,9 @@
 
 #ifndef STLSOFT_DOCUMENTATION_SKIP_SECTION
 # define ATLSTL_VER_ATLSTL_STRING_HPP_CCOMBSTR_VENEER_MAJOR     5
-# define ATLSTL_VER_ATLSTL_STRING_HPP_CCOMBSTR_VENEER_MINOR     3
-# define ATLSTL_VER_ATLSTL_STRING_HPP_CCOMBSTR_VENEER_REVISION  11
-# define ATLSTL_VER_ATLSTL_STRING_HPP_CCOMBSTR_VENEER_EDIT      99
+# define ATLSTL_VER_ATLSTL_STRING_HPP_CCOMBSTR_VENEER_MINOR     4
+# define ATLSTL_VER_ATLSTL_STRING_HPP_CCOMBSTR_VENEER_REVISION  1
+# define ATLSTL_VER_ATLSTL_STRING_HPP_CCOMBSTR_VENEER_EDIT      101
 #endif /* !STLSOFT_DOCUMENTATION_SKIP_SECTION */
 
 
@@ -219,6 +219,12 @@ public:
     /// \return An iterator representing the end of the sequence
     const_iterator end() const;
 
+    /// Non-mutating iterator at the start of the sequence.
+    const_iterator cbegin() const;
+
+    /// Non-mutating iterator at the end of the sequence.
+    const_iterator cend() const;
+
 #if defined(STLSOFT_LF_BIDIRECTIONAL_ITERATOR_SUPPORT)
     /// Begins the reverse iteration
     ///
@@ -228,6 +234,12 @@ public:
     ///
     /// \return A non-mutable (const) iterator representing the end of the reverse sequence
     const_reverse_iterator rend() const;
+
+    /// Non-mutating iterator at the start of the reverse sequence.
+    const_reverse_iterator crbegin() const;
+
+    /// Non-mutating iterator at the end of the reverse sequence.
+    const_reverse_iterator crend() const;
 #endif /* STLSOFT_LF_BIDIRECTIONAL_ITERATOR_SUPPORT */
 
 // Access
@@ -663,6 +675,16 @@ inline CComBSTR_veneer::const_iterator CComBSTR_veneer::end() const
     return begin() + Length();
 }
 
+inline CComBSTR_veneer::const_iterator CComBSTR_veneer::cbegin() const
+{
+    return begin();
+}
+
+inline CComBSTR_veneer::const_iterator CComBSTR_veneer::cend() const
+{
+    return end();
+}
+
 #if defined(STLSOFT_LF_BIDIRECTIONAL_ITERATOR_SUPPORT)
 inline CComBSTR_veneer::const_reverse_iterator CComBSTR_veneer::rbegin() const
 {
@@ -672,6 +694,16 @@ inline CComBSTR_veneer::const_reverse_iterator CComBSTR_veneer::rbegin() const
 inline CComBSTR_veneer::const_reverse_iterator CComBSTR_veneer::rend() const
 {
     return const_reverse_iterator(begin());
+}
+
+inline CComBSTR_veneer::const_reverse_iterator CComBSTR_veneer::crbegin() const
+{
+    return rbegin();
+}
+
+inline CComBSTR_veneer::const_reverse_iterator CComBSTR_veneer::crend() const
+{
+    return rend();
 }
 #endif /* STLSOFT_LF_BIDIRECTIONAL_ITERATOR_SUPPORT */
 
