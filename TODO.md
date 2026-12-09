@@ -147,7 +147,7 @@ The enumerator-comma fix, the CMake program-name generator, the secure-CRT worke
 * [ ] `stlsoft::string_tokeniser<>` fixes:
   * [x] ~~~end-bounded delimiter compare; value-initialised default iterators; empty string delimiter as one token; mutable `operator*`; `create()` empty-range / Intel `#if` precedence~~~ - ✅;
   * [x] ~~~charset comparator coverage beyond smoke~~~ - ✅;
-  * [ ] unfinished string-view `\note` in the header;
+  * [x] ~~~unfinished string-view `\note` in the header~~~ - ✅ (complete; documents view-valued tokens over an owning sequence copy);
   * [x] ~~~naive string-delimiter search (quadratic)~~~ - ✅ (`find_delimiter` / `std::search` for multi-char; unit-length keeps one-step `not_equal` walk; single-pass end-bounded `is_equal_`);
   * [ ] `find_next_token` integration / deferred walk;
 * [x] ~~~`stlsoft::fast_strftime()` / `fast_wcsftime()` defect hardening~~~ - ✅ (unsupported/unknown conversion state; `%#%`; `%#j` day 10; `cchDest == 0`; years ≥ 10000; hashed exact-fit sizing; latent `finish_three_digit` `v >= 10`. Remaining missing features → **1.12**);
