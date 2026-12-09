@@ -54,8 +54,8 @@
 #ifndef STLSOFT_DOCUMENTATION_SKIP_SECTION
 # define STLSOFT_VER_STLSOFT_STRING_HPP_STRING_TOKENISER_MAJOR      5
 # define STLSOFT_VER_STLSOFT_STRING_HPP_STRING_TOKENISER_MINOR      1
-# define STLSOFT_VER_STLSOFT_STRING_HPP_STRING_TOKENISER_REVISION   20
-# define STLSOFT_VER_STLSOFT_STRING_HPP_STRING_TOKENISER_EDIT       251
+# define STLSOFT_VER_STLSOFT_STRING_HPP_STRING_TOKENISER_REVISION   21
+# define STLSOFT_VER_STLSOFT_STRING_HPP_STRING_TOKENISER_EDIT       252
 #endif /* !STLSOFT_DOCUMENTATION_SKIP_SECTION */
 
 
@@ -938,10 +938,10 @@ public:
     public:
         /// Default constructor.
         const_iterator()
-            : m_find0(NULL)
-            , m_find1(NULL)
-            , m_next(NULL)
-            , m_end(NULL)
+            : m_find0()
+            , m_find1()
+            , m_next()
+            , m_end()
             , m_delimiter(delimiter_ref_type())
             , m_cchDelimiter(0)
         {}
