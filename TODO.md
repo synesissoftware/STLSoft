@@ -150,7 +150,7 @@ The enumerator-comma fix, the CMake program-name generator, the secure-CRT worke
   * [x] ~~~unfinished string-view `\note` in the header~~~ - ✅ (complete; documents view-valued tokens over an owning sequence copy);
   * [x] ~~~naive string-delimiter search (quadratic)~~~ - ✅ (`find_delimiter` / `std::search` for multi-char; unit-length keeps one-step `not_equal` walk; single-pass end-bounded `is_equal_`);
   * [ ] `find_next_token` integration / deferred walk;
-* [x] ~~~`stlsoft::fast_strftime()` / `fast_wcsftime()` defect hardening~~~ - ✅ (unsupported/unknown conversion state; `%#%`; `%#j` day 10; `cchDest == 0`; years ≥ 10000; hashed exact-fit sizing; latent `finish_three_digit` `v >= 10`. Remaining missing features → **1.12**);
+* [x] ~~~`stlsoft::fast_strftime()` / `fast_wcsftime()` defect hardening~~~ - ✅ (unsupported/unknown codes consume only the specifier; `%#%`; `%#j` day 10; `cchDest == 0`; years ≥ 10000; hashed exact-fit sizing; latent `finish_three_digit` `v >= 10`. Remaining missing features → **1.12**);
 * [ ] Review the relationship between **include/\*stl\*/error** and **include/\*stl\*/diagnostics**, and retain or consolidate only distinct responsibilities;
 * [ ] Make **include/stlsoft/api/external** the lowest layer of abstraction: no `STLSOFT_API_EXTERNAL_*` alias may be implemented in terms of an `stlsoft_C_*` function (e.g. `STLSOFT_API_EXTERNAL_string_strnicmp` / `STLSOFT_API_EXTERNAL_string_wcsnicmp` currently fall back to `stlsoft_C_strnicmp` / `stlsoft_C_wcsnicmp`, which inverts the layering). Where the platform lacks a function, leave the alias undefined and put the portable fallback in **include/stlsoft/api/internal**, then fix the consumers (`stricmp` / `wcsicmp` have no portable fallback at all, and the `lstrcmpiA` / `lstrcmpiW` fallbacks need `<windows.h>`) - ⏸️ deferred;
 * [ ] **include/stlsoft/conversion/byte_format_functions.hpp** known / suspected issues in `format_bytes()` (unit tests landed in **test.unit.stlsoft.conversion.byte_format_functions**; none of these is pinned by a test yet):
@@ -307,7 +307,7 @@ From **1.12** onwards, every new component or feature must ship with an **exampl
     * [ ] `%z` / `%Z` — UTC offset and timezone abbreviation (may need `tm_gmtoff` / `tm_zone` / platform facilities; document when unavailable);
     * [ ] `%c` / `%x` / `%X` — locale-oriented date/time composites (define concrete English or documented formats if locale-independent);
     * [ ] `%V` / `%G` / `%g` — ISO 8601 week number and week-based year;
-    * [ ] Unit lock-ins for each newly implemented code (normative values + buffer exact-fit / one-too-small); ensure following literals still work (stubs already restore `state_literal`);
+    * [ ] Unit lock-ins for each newly implemented code (normative values + buffer exact-fit / one-too-small); ensure following literals still work (an unknown or unsupported specifier consumes only itself);
     * [ ] Update the public “not supported” / “supported” Doxygen lists and any performance-suite format samples as codes land;
 * [ ] Remove defunct / outmoded components;
 * [ ] New Website (contemporaneous with 1.12);
