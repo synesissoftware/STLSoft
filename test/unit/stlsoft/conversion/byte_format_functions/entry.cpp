@@ -4,7 +4,7 @@
  * Purpose: Unit-tests for `stlsoft::format_bytes()`.
  *
  * Created: 12th September 2019
- * Updated: 14th November 2026
+ * Updated: 10th December 2026
  *
  * ////////////////////////////////////////////////////////////////////// */
 
@@ -81,6 +81,8 @@ namespace {
     static void TEST_format_bytes_LINES__ONE__GROUP__PER__LINE();
     static void TEST_format_bytes_LINES__MORE__GROUPS__PER__LINE__THAN__GROUPS();
     static void TEST_format_bytes_LINES__NONPOSITIVE__groupsPerLine();
+    static void TEST_format_bytes_LINES__NULL__LINE__SEPARATOR__KEEPS__GROUP__SEPARATOR();
+    static void TEST_format_bytes_LINES__EMPTY__LINE__SEPARATOR__KEEPS__GROUP__SEPARATOR();
     static void TEST_format_bytes_LINES_32__BYTE__GROUPS();
     static void TEST_format_bytes__BUFFER__EXACT__PLUS__NUL();
     static void TEST_format_bytes__BUFFER__EXACT__NO__NUL();
@@ -152,6 +154,8 @@ int main(int argc, char *argv[])
         XTESTS_RUN_CASE(TEST_format_bytes_LINES__ONE__GROUP__PER__LINE);
         XTESTS_RUN_CASE(TEST_format_bytes_LINES__MORE__GROUPS__PER__LINE__THAN__GROUPS);
         XTESTS_RUN_CASE(TEST_format_bytes_LINES__NONPOSITIVE__groupsPerLine);
+        XTESTS_RUN_CASE(TEST_format_bytes_LINES__NULL__LINE__SEPARATOR__KEEPS__GROUP__SEPARATOR);
+        XTESTS_RUN_CASE(TEST_format_bytes_LINES__EMPTY__LINE__SEPARATOR__KEEPS__GROUP__SEPARATOR);
         XTESTS_RUN_CASE(TEST_format_bytes_LINES_32__BYTE__GROUPS);
         XTESTS_RUN_CASE(TEST_format_bytes__BUFFER__EXACT__PLUS__NUL);
         XTESTS_RUN_CASE(TEST_format_bytes__BUFFER__EXACT__NO__NUL);
@@ -505,6 +509,48 @@ static void TEST_format_bytes_LINES__NONPOSITIVE__groupsPerLine()
     stlsoft::byte_t const   bytes2[] = { 0x01, 0x02, 0x03, 0x04, 0x05, 0x06, 0x07, 0x08 };
 
     FORMAT_BYTES_EXPECT_(bytes2, 1, " ", -1, "\n",
+        "01 02 03 04 05 06 07 08");
+}
+
+/* A null lineSeparator means no line breaks are inserted. Group separators
+ * must still appear between every pair of groups — including at what would
+ * have been a wrap point — otherwise the last group of a "line" runs into
+ * the first of the next (e.g. "03" + "04" => "0304").
+ */
+static void TEST_format_bytes_LINES__NULL__LINE__SEPARATOR__KEEPS__GROUP__SEPARATOR()
+{
+    stlsoft::byte_t const   bytes[] = { 0x01, 0x02, 0x03, 0x04, 0x05, 0x06, 0x07, 0x08 };
+
+    FORMAT_BYTES_EXPECT_(bytes, 1, " ", 3, NULL,
+        "01 02 03 04 05 06 07 08");
+
+    FORMAT_BYTES_EXPECT_(bytes, 1, "::", 3, NULL,
+        "01::02::03::04::05::06::07::08");
+
+    FORMAT_BYTES_EXPECT_(bytes, 2, " ", 2, NULL,
+        "0201 0403 0605 0807");
+
+    TEST_INT_EQ(
+        23
+    ,   static_cast<int>(stlsoft::format_bytes(
+                &bytes[0], sizeof(bytes)
+            ,   NULL, 0
+            ,   1
+            ,   " "
+            ,   3
+            ,   NULL
+            ))
+    );
+}
+
+/* An empty lineSeparator is the same length as a null one (0). Group
+ * separators must still be written at wrap points.
+ */
+static void TEST_format_bytes_LINES__EMPTY__LINE__SEPARATOR__KEEPS__GROUP__SEPARATOR()
+{
+    stlsoft::byte_t const   bytes[] = { 0x01, 0x02, 0x03, 0x04, 0x05, 0x06, 0x07, 0x08 };
+
+    FORMAT_BYTES_EXPECT_(bytes, 1, " ", 3, "",
         "01 02 03 04 05 06 07 08");
 }
 
