@@ -139,8 +139,7 @@ typedef stlsoft::string_tokeniser<
  * source is empty). It must not advance by zero and hang.
  *
  * TEST_operator_star_returns_mutable_value expects decltype(*it) to be
- * V, not const V, so tokens can be moved from. Today operator* returns
- * const V and this case fails.
+ * V, not const V, so tokens can be moved from.
  */
 
 #define EXPECT_CHAR_TOKENS_(tokens, ...) \
@@ -694,8 +693,8 @@ static void TEST_operator_star_returns_mutable_value()
     skip_char_tokeniser_t const tokens("a:b", ':');
     skip_char_tokeniser_t::const_iterator const it = tokens.begin();
 
-    /* operator* must return V by value, not const V, so the caller can
-     * move the token. The current signature returns const V.
+    /* operator* returns V by value, not const V, so the caller can move
+     * the token.
      */
     TEST_BOOLEAN_EQ(true, (std::is_same<string_t, decltype(*it)>::value));
 }

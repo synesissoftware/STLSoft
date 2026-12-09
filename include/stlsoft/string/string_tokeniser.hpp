@@ -4,7 +4,7 @@
  * Purpose: String token parsing class.
  *
  * Created: 6th January 2001
- * Updated: 9th December 2026
+ * Updated: 10th December 2026
  *
  * Home:    http://stlsoft.org/
  *
@@ -54,8 +54,8 @@
 #ifndef STLSOFT_DOCUMENTATION_SKIP_SECTION
 # define STLSOFT_VER_STLSOFT_STRING_HPP_STRING_TOKENISER_MAJOR      5
 # define STLSOFT_VER_STLSOFT_STRING_HPP_STRING_TOKENISER_MINOR      1
-# define STLSOFT_VER_STLSOFT_STRING_HPP_STRING_TOKENISER_REVISION   22
-# define STLSOFT_VER_STLSOFT_STRING_HPP_STRING_TOKENISER_EDIT       253
+# define STLSOFT_VER_STLSOFT_STRING_HPP_STRING_TOKENISER_REVISION   23
+# define STLSOFT_VER_STLSOFT_STRING_HPP_STRING_TOKENISER_EDIT       254
 #endif /* !STLSOFT_DOCUMENTATION_SKIP_SECTION */
 
 
@@ -995,20 +995,8 @@ public:
         //
         // This has to be V, rather than value_type, because Visual C++
         // thinks that S is the value_type!!
-        const V operator *() const
+        V operator *() const
         {
-#if 0
-            auto v = traits_type::create(m_find0, m_find1);
-
-            fprintf(stderr, "%s:%d:%s: v.data()=%p, v.size()=%lu [v='%.*s'] [%c ... %c]\n", __STLSOFT_FILE_LINE_FUNCTION__
-            ,   static_cast<void const*>(v.data())
-            ,   v.size()
-            ,   int(v.size()), v.data()
-            ,   v.data()[0]
-            ,   v.data()[v.size() - 1]
-            );
-#endif
-
             return traits_type::create(m_find0, m_find1);
         }
 
