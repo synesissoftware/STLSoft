@@ -57,7 +57,7 @@
 # define ATLSTL_VER_ATLSTL_AUTOMATION_HPP_ENUMERATORS_MAJOR     4
 # define ATLSTL_VER_ATLSTL_AUTOMATION_HPP_ENUMERATORS_MINOR     1
 # define ATLSTL_VER_ATLSTL_AUTOMATION_HPP_ENUMERATORS_REVISION  1
-# define ATLSTL_VER_ATLSTL_AUTOMATION_HPP_ENUMERATORS_EDIT      92
+# define ATLSTL_VER_ATLSTL_AUTOMATION_HPP_ENUMERATORS_EDIT      93
 #endif /* !STLSOFT_DOCUMENTATION_SKIP_SECTION */
 
 
@@ -313,8 +313,10 @@ public:
 
     const_iterator  end() const;
 
+    /// Non-mutating iterator at the start of the sequence.
     const_iterator  cbegin() const;
 
+    /// Non-mutating iterator at the end of the sequence.
     const_iterator  cend() const;
     iterator        end();
 /// @}

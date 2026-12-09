@@ -55,7 +55,7 @@
 # define WINSTL_VER_WINSTL_CONTROLS_HPP_EDIT_LINE_SEQUENCE_MAJOR    1
 # define WINSTL_VER_WINSTL_CONTROLS_HPP_EDIT_LINE_SEQUENCE_MINOR    1
 # define WINSTL_VER_WINSTL_CONTROLS_HPP_EDIT_LINE_SEQUENCE_REVISION 1
-# define WINSTL_VER_WINSTL_CONTROLS_HPP_EDIT_LINE_SEQUENCE_EDIT     38
+# define WINSTL_VER_WINSTL_CONTROLS_HPP_EDIT_LINE_SEQUENCE_EDIT     39
 #endif /* !STLSOFT_DOCUMENTATION_SKIP_SECTION */
 
 
@@ -174,14 +174,18 @@ public:
     const_iterator          begin() const;
     const_iterator          end() const;
 
+    /// Non-mutating iterator at the start of the sequence.
     const_iterator          cbegin() const;
 
+    /// Non-mutating iterator at the end of the sequence.
     const_iterator          cend() const;
     const_reverse_iterator  rbegin() const;
     const_reverse_iterator  rend() const;
 
+    /// Non-mutating iterator at the start of the reverse sequence.
     const_reverse_iterator  crbegin() const;
 
+    /// Non-mutating iterator at the end of the reverse sequence.
     const_reverse_iterator  crend() const;
 /// @}
 

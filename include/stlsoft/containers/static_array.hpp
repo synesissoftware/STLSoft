@@ -58,7 +58,7 @@
 # define STLSOFT_VER_STLSOFT_CONTAINERS_HPP_STATIC_ARRAY_MAJOR      4
 # define STLSOFT_VER_STLSOFT_CONTAINERS_HPP_STATIC_ARRAY_MINOR      6
 # define STLSOFT_VER_STLSOFT_CONTAINERS_HPP_STATIC_ARRAY_REVISION   2
-# define STLSOFT_VER_STLSOFT_CONTAINERS_HPP_STATIC_ARRAY_EDIT       214
+# define STLSOFT_VER_STLSOFT_CONTAINERS_HPP_STATIC_ARRAY_EDIT       215
 #endif /* !STLSOFT_DOCUMENTATION_SKIP_SECTION */
 
 
@@ -293,8 +293,10 @@ public:
     const_iterator          begin() const;
     const_iterator          end() const;
 
+    /// Non-mutating iterator at the start of the sequence.
     const_iterator          cbegin() const;
 
+    /// Non-mutating iterator at the end of the sequence.
     const_iterator          cend() const;
 
 #ifdef STLSOFT_LF_BIDIRECTIONAL_ITERATOR_SUPPORT
@@ -303,8 +305,10 @@ public:
     const_reverse_iterator  rbegin() const;
     const_reverse_iterator  rend() const;
 
+    /// Non-mutating iterator at the start of the reverse sequence.
     const_reverse_iterator  crbegin() const;
 
+    /// Non-mutating iterator at the end of the reverse sequence.
     const_reverse_iterator  crend() const;
 #endif /* STLSOFT_LF_BIDIRECTIONAL_ITERATOR_SUPPORT */
 
@@ -445,8 +449,10 @@ public:
     const_iterator          begin() const;
     const_iterator          end() const;
 
+    /// Non-mutating iterator at the start of the sequence.
     const_iterator          cbegin() const;
 
+    /// Non-mutating iterator at the end of the sequence.
     const_iterator          cend() const;
 
 #ifdef STLSOFT_LF_BIDIRECTIONAL_ITERATOR_SUPPORT
@@ -455,8 +461,10 @@ public:
     const_reverse_iterator  rbegin() const;
     const_reverse_iterator  rend() const;
 
+    /// Non-mutating iterator at the start of the reverse sequence.
     const_reverse_iterator  crbegin() const;
 
+    /// Non-mutating iterator at the end of the reverse sequence.
     const_reverse_iterator  crend() const;
 #endif /* STLSOFT_LF_BIDIRECTIONAL_ITERATOR_SUPPORT */
 
@@ -601,8 +609,10 @@ public:
     const_iterator          begin() const;
     const_iterator          end() const;
 
+    /// Non-mutating iterator at the start of the sequence.
     const_iterator          cbegin() const;
 
+    /// Non-mutating iterator at the end of the sequence.
     const_iterator          cend() const;
 
 #ifdef STLSOFT_LF_BIDIRECTIONAL_ITERATOR_SUPPORT
@@ -611,8 +621,10 @@ public:
     const_reverse_iterator  rbegin() const;
     const_reverse_iterator  rend() const;
 
+    /// Non-mutating iterator at the start of the reverse sequence.
     const_reverse_iterator  crbegin() const;
 
+    /// Non-mutating iterator at the end of the reverse sequence.
     const_reverse_iterator  crend() const;
 #endif /* STLSOFT_LF_BIDIRECTIONAL_ITERATOR_SUPPORT */
 
@@ -760,8 +772,10 @@ public:
     const_iterator          begin() const;
     const_iterator          end() const;
 
+    /// Non-mutating iterator at the start of the sequence.
     const_iterator          cbegin() const;
 
+    /// Non-mutating iterator at the end of the sequence.
     const_iterator          cend() const;
 
 #ifdef STLSOFT_LF_BIDIRECTIONAL_ITERATOR_SUPPORT
@@ -770,8 +784,10 @@ public:
     const_reverse_iterator  rbegin() const;
     const_reverse_iterator  rend() const;
 
+    /// Non-mutating iterator at the start of the reverse sequence.
     const_reverse_iterator  crbegin() const;
 
+    /// Non-mutating iterator at the end of the reverse sequence.
     const_reverse_iterator  crend() const;
 #endif /* STLSOFT_LF_BIDIRECTIONAL_ITERATOR_SUPPORT */
 

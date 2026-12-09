@@ -55,7 +55,7 @@
 # define WINSTL_VER_WINSTL_CONTROLS_HPP_LISTBOX_DATA_SEQUENCE_MAJOR     1
 # define WINSTL_VER_WINSTL_CONTROLS_HPP_LISTBOX_DATA_SEQUENCE_MINOR     3
 # define WINSTL_VER_WINSTL_CONTROLS_HPP_LISTBOX_DATA_SEQUENCE_REVISION  1
-# define WINSTL_VER_WINSTL_CONTROLS_HPP_LISTBOX_DATA_SEQUENCE_EDIT      28
+# define WINSTL_VER_WINSTL_CONTROLS_HPP_LISTBOX_DATA_SEQUENCE_EDIT      29
 #endif /* !STLSOFT_DOCUMENTATION_SKIP_SECTION */
 
 
@@ -210,11 +210,13 @@ public:
         return const_iterator(m_hwnd, static_cast<int>(size()));
     }
 
+    /// Non-mutating iterator at the start of the sequence.
     const_iterator  cbegin() const
     {
         return begin();
     }
 
+    /// Non-mutating iterator at the end of the sequence.
     const_iterator  cend() const
     {
         return end();
@@ -236,11 +238,13 @@ public:
         return const_reverse_iterator(begin());
     }
 
+    /// Non-mutating iterator at the start of the reverse sequence.
     const_reverse_iterator crbegin() const
     {
         return rbegin();
     }
 
+    /// Non-mutating iterator at the end of the reverse sequence.
     const_reverse_iterator crend() const
     {
         return rend();

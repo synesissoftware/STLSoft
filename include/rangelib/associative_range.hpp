@@ -50,7 +50,7 @@
 # define RANGELIB_VER_RANGELIB_HPP_ASSOCIATIVE_RANGE_MAJOR      1
 # define RANGELIB_VER_RANGELIB_HPP_ASSOCIATIVE_RANGE_MINOR      5
 # define RANGELIB_VER_RANGELIB_HPP_ASSOCIATIVE_RANGE_REVISION   1
-# define RANGELIB_VER_RANGELIB_HPP_ASSOCIATIVE_RANGE_EDIT       53
+# define RANGELIB_VER_RANGELIB_HPP_ASSOCIATIVE_RANGE_EDIT       54
 #endif /* !STLSOFT_DOCUMENTATION_SKIP_SECTION */
 
 
@@ -478,11 +478,13 @@ public:
         return m_last;
     }
 
+    /// Non-mutating iterator at the start of the sequence.
     const_iterator cbegin() const
     {
         return begin();
     }
 
+    /// Non-mutating iterator at the end of the sequence.
     const_iterator cend() const
     {
         return end();

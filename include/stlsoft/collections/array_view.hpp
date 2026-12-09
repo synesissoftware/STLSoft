@@ -57,7 +57,7 @@
 # define STLSOFT_VER_STLSOFT_COLLECTIONS_HPP_ARRAY_VIEW_MAJOR       4
 # define STLSOFT_VER_STLSOFT_COLLECTIONS_HPP_ARRAY_VIEW_MINOR       3
 # define STLSOFT_VER_STLSOFT_COLLECTIONS_HPP_ARRAY_VIEW_REVISION    1
-# define STLSOFT_VER_STLSOFT_COLLECTIONS_HPP_ARRAY_VIEW_EDIT        94
+# define STLSOFT_VER_STLSOFT_COLLECTIONS_HPP_ARRAY_VIEW_EDIT        95
 #endif /* !STLSOFT_DOCUMENTATION_SKIP_SECTION */
 
 
@@ -372,11 +372,13 @@ public:
         return begin() + size();
     }
 
+    /// Non-mutating iterator at the start of the sequence.
     const_iterator cbegin() const
     {
         return begin();
     }
 
+    /// Non-mutating iterator at the end of the sequence.
     const_iterator cend() const
     {
         return end();
@@ -398,11 +400,13 @@ public:
         return const_reverse_iterator(begin());
     }
 
+    /// Non-mutating iterator at the start of the reverse sequence.
     const_reverse_iterator crbegin() const
     {
         return rbegin();
     }
 
+    /// Non-mutating iterator at the end of the reverse sequence.
     const_reverse_iterator crend() const
     {
         return rend();

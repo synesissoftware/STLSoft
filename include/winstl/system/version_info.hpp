@@ -55,7 +55,7 @@
 # define WINSTL_VER_WINSTL_SYSTEM_HPP_VERSION_INFO_MAJOR    5
 # define WINSTL_VER_WINSTL_SYSTEM_HPP_VERSION_INFO_MINOR    5
 # define WINSTL_VER_WINSTL_SYSTEM_HPP_VERSION_INFO_REVISION 1
-# define WINSTL_VER_WINSTL_SYSTEM_HPP_VERSION_INFO_EDIT     164
+# define WINSTL_VER_WINSTL_SYSTEM_HPP_VERSION_INFO_EDIT     165
 #endif /* !STLSOFT_DOCUMENTATION_SKIP_SECTION */
 
 
@@ -475,8 +475,10 @@ public: // construction
 
     const_iterator end() const;
 
+    /// Non-mutating iterator at the start of the sequence.
     const_iterator cbegin() const;
 
+    /// Non-mutating iterator at the end of the sequence.
     const_iterator cend() const;
 
 private: // fields
@@ -552,8 +554,10 @@ public: // construction
 
     const_iterator end() const;
 
+    /// Non-mutating iterator at the start of the sequence.
     const_iterator cbegin() const;
 
+    /// Non-mutating iterator at the end of the sequence.
     const_iterator cend() const;
 
 private: // fields
@@ -633,8 +637,10 @@ public: // construction
 
     const_iterator end() const;
 
+    /// Non-mutating iterator at the start of the sequence.
     const_iterator cbegin() const;
 
+    /// Non-mutating iterator at the end of the sequence.
     const_iterator cend() const;
 
 private: // fields

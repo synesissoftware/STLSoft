@@ -56,7 +56,7 @@
 # define WINSTL_VER_WINSTL_CONTROLS_HPP_LISTVIEW_SEQUENCE_MAJOR     4
 # define WINSTL_VER_WINSTL_CONTROLS_HPP_LISTVIEW_SEQUENCE_MINOR     4
 # define WINSTL_VER_WINSTL_CONTROLS_HPP_LISTVIEW_SEQUENCE_REVISION  1
-# define WINSTL_VER_WINSTL_CONTROLS_HPP_LISTVIEW_SEQUENCE_EDIT      100
+# define WINSTL_VER_WINSTL_CONTROLS_HPP_LISTVIEW_SEQUENCE_EDIT      101
 #endif /* !STLSOFT_DOCUMENTATION_SKIP_SECTION */
 
 
@@ -465,11 +465,13 @@ public:
         return const_iterator(m_hwndListView, static_cast<int>(size()));
     }
 
+    /// Non-mutating iterator at the start of the sequence.
     const_iterator  cbegin() const
     {
         return begin();
     }
 
+    /// Non-mutating iterator at the end of the sequence.
     const_iterator  cend() const
     {
         return end();
@@ -491,11 +493,13 @@ public:
         return const_reverse_iterator(begin());
     }
 
+    /// Non-mutating iterator at the start of the reverse sequence.
     const_reverse_iterator crbegin() const
     {
         return rbegin();
     }
 
+    /// Non-mutating iterator at the end of the reverse sequence.
     const_reverse_iterator crend() const
     {
         return rend();

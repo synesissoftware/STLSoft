@@ -56,7 +56,7 @@
 # define INETSTL_VER_INETSTL_FILESYSTEM_HPP_FTPDIR_SEQUENCE_MAJOR       2
 # define INETSTL_VER_INETSTL_FILESYSTEM_HPP_FTPDIR_SEQUENCE_MINOR       2
 # define INETSTL_VER_INETSTL_FILESYSTEM_HPP_FTPDIR_SEQUENCE_REVISION    1
-# define INETSTL_VER_INETSTL_FILESYSTEM_HPP_FTPDIR_SEQUENCE_EDIT        49
+# define INETSTL_VER_INETSTL_FILESYSTEM_HPP_FTPDIR_SEQUENCE_EDIT        50
 #endif /* !STLSOFT_DOCUMENTATION_SKIP_SECTION */
 
 
@@ -249,11 +249,13 @@ public:
         return m_values.end();
     }
 
+    /// Non-mutating iterator at the start of the sequence.
     const_iterator          cbegin() const
     {
         return begin();
     }
 
+    /// Non-mutating iterator at the end of the sequence.
     const_iterator          cend() const
     {
         return end();
@@ -267,11 +269,13 @@ public:
         return m_values.rend();
     }
 
+    /// Non-mutating iterator at the start of the reverse sequence.
     const_reverse_iterator  crbegin() const
     {
         return rbegin();
     }
 
+    /// Non-mutating iterator at the end of the reverse sequence.
     const_reverse_iterator  crend() const
     {
         return rend();

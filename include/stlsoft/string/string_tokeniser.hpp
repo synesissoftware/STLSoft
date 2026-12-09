@@ -55,7 +55,7 @@
 # define STLSOFT_VER_STLSOFT_STRING_HPP_STRING_TOKENISER_MAJOR      5
 # define STLSOFT_VER_STLSOFT_STRING_HPP_STRING_TOKENISER_MINOR      2
 # define STLSOFT_VER_STLSOFT_STRING_HPP_STRING_TOKENISER_REVISION   1
-# define STLSOFT_VER_STLSOFT_STRING_HPP_STRING_TOKENISER_EDIT       249
+# define STLSOFT_VER_STLSOFT_STRING_HPP_STRING_TOKENISER_EDIT       250
 #endif /* !STLSOFT_DOCUMENTATION_SKIP_SECTION */
 
 
@@ -1047,11 +1047,13 @@ public:
         return const_iterator(traits_type::end(m_str), traits_type::end(m_str), m_delimiter);
     }
 
+    /// Non-mutating iterator at the start of the sequence.
     const_iterator cbegin() const
     {
         return begin();
     }
 
+    /// Non-mutating iterator at the end of the sequence.
     const_iterator cend() const
     {
         return end();

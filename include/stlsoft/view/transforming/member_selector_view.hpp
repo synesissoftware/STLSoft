@@ -54,7 +54,7 @@
 # define STLSOFT_VER_STLSOFT_VIEW_TRANSFORMING_HPP_MEMBER_SELECTOR_VIEW_MAJOR       0
 # define STLSOFT_VER_STLSOFT_VIEW_TRANSFORMING_HPP_MEMBER_SELECTOR_VIEW_MINOR       1
 # define STLSOFT_VER_STLSOFT_VIEW_TRANSFORMING_HPP_MEMBER_SELECTOR_VIEW_REVISION    1
-# define STLSOFT_VER_STLSOFT_VIEW_TRANSFORMING_HPP_MEMBER_SELECTOR_VIEW_EDIT        3
+# define STLSOFT_VER_STLSOFT_VIEW_TRANSFORMING_HPP_MEMBER_SELECTOR_VIEW_EDIT        4
 #endif /* !STLSOFT_DOCUMENTATION_SKIP_SECTION */
 
 
@@ -147,11 +147,13 @@ public: // iteration
         return const_iterator_type(m_to, m_member);
     }
 
+    /// Non-mutating iterator at the start of the sequence.
     const_iterator_type cbegin() const
     {
         return begin();
     }
 
+    /// Non-mutating iterator at the end of the sequence.
     const_iterator_type cend() const
     {
         return end();

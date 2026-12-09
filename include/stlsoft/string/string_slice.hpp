@@ -54,7 +54,7 @@
 # define STLSOFT_VER_STLSOFT_STRING_HPP_STRING_SLICE_MAJOR      1
 # define STLSOFT_VER_STLSOFT_STRING_HPP_STRING_SLICE_MINOR      7
 # define STLSOFT_VER_STLSOFT_STRING_HPP_STRING_SLICE_REVISION   1
-# define STLSOFT_VER_STLSOFT_STRING_HPP_STRING_SLICE_EDIT       39
+# define STLSOFT_VER_STLSOFT_STRING_HPP_STRING_SLICE_EDIT       40
 #endif /* !STLSOFT_DOCUMENTATION_SKIP_SECTION */
 
 
@@ -241,11 +241,13 @@ public: // iteration
         return this->ptr + this->len;
     }
 
+    /// Non-mutating iterator at the start of the sequence.
     const_iterator          cbegin() const STLSOFT_NOEXCEPT
     {
         return begin();
     }
 
+    /// Non-mutating iterator at the end of the sequence.
     const_iterator          cend() const STLSOFT_NOEXCEPT
     {
         return end();

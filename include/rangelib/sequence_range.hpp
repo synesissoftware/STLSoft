@@ -53,7 +53,7 @@
 # define RANGELIB_VER_RANGELIB_HPP_SEQUENCE_RANGE_MAJOR     2
 # define RANGELIB_VER_RANGELIB_HPP_SEQUENCE_RANGE_MINOR     13
 # define RANGELIB_VER_RANGELIB_HPP_SEQUENCE_RANGE_REVISION  1
-# define RANGELIB_VER_RANGELIB_HPP_SEQUENCE_RANGE_EDIT      82
+# define RANGELIB_VER_RANGELIB_HPP_SEQUENCE_RANGE_EDIT      83
 #endif /* !STLSOFT_DOCUMENTATION_SKIP_SECTION */
 
 
@@ -455,11 +455,13 @@ public:
         return m_last;
     }
 
+    /// Non-mutating iterator at the start of the sequence.
     const_iterator cbegin() const
     {
         return begin();
     }
 
+    /// Non-mutating iterator at the end of the sequence.
     const_iterator cend() const
     {
         return end();

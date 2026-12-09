@@ -55,7 +55,7 @@
 # define STLSOFT_VER_STLSOFT_STRING_HPP_SIMPLE_STRING_MAJOR     5
 # define STLSOFT_VER_STLSOFT_STRING_HPP_SIMPLE_STRING_MINOR     2
 # define STLSOFT_VER_STLSOFT_STRING_HPP_SIMPLE_STRING_REVISION  1
-# define STLSOFT_VER_STLSOFT_STRING_HPP_SIMPLE_STRING_EDIT      298
+# define STLSOFT_VER_STLSOFT_STRING_HPP_SIMPLE_STRING_EDIT      299
 #endif /* !STLSOFT_DOCUMENTATION_SKIP_SECTION */
 
 
@@ -552,11 +552,13 @@ public:
         return const_cast<class_type*>(this)->end_();
     }
 
+    /// Non-mutating iterator at the start of the sequence.
     const_iterator          cbegin() const STLSOFT_NOEXCEPT
     {
         return begin();
     }
 
+    /// Non-mutating iterator at the end of the sequence.
     const_iterator          cend() const STLSOFT_NOEXCEPT
     {
         return end();
@@ -564,8 +566,10 @@ public:
 #else /* ? STLSOFT_SIMPLE_STRING_ITERATOR_METHODS_INLINE */
     const_iterator          end() const STLSOFT_NOEXCEPT;
 
+    /// Non-mutating iterator at the start of the sequence.
     const_iterator          cbegin() const STLSOFT_NOEXCEPT;
 
+    /// Non-mutating iterator at the end of the sequence.
     const_iterator          cend() const STLSOFT_NOEXCEPT;
 #endif /* STLSOFT_SIMPLE_STRING_ITERATOR_METHODS_INLINE */
     /// Begins the iteration
