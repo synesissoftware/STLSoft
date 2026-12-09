@@ -56,7 +56,7 @@
 # define WINSTL_VER_WINSTL_SHELL_HPP_DROPHANDLE_SEQUENCE_MAJOR      4
 # define WINSTL_VER_WINSTL_SHELL_HPP_DROPHANDLE_SEQUENCE_MINOR      2
 # define WINSTL_VER_WINSTL_SHELL_HPP_DROPHANDLE_SEQUENCE_REVISION   1
-# define WINSTL_VER_WINSTL_SHELL_HPP_DROPHANDLE_SEQUENCE_EDIT       124
+# define WINSTL_VER_WINSTL_SHELL_HPP_DROPHANDLE_SEQUENCE_EDIT       125
 #endif /* !STLSOFT_DOCUMENTATION_SKIP_SECTION */
 
 
@@ -671,7 +671,6 @@ inline ss_typename_type_ret_k basic_drophandle_sequence<C, T>::const_reverse_ite
     return const_reverse_iterator(begin());
 }
 
-    !defined(STLSOFT_COMPILER_IS_BORLAND)
 template<
     ss_typename_param_k C
 ,   ss_typename_param_k T
