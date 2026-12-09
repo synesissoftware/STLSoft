@@ -41,6 +41,7 @@ namespace {
     static void TEST_EMPTY_INPUT();
     static void TEST_string_tokeniser_ignore_blanks();
     static void TEST_ITERATORS();
+    static void TEST_ITERATORS_default_constructed();
     static void TEST_string_AND_prefix_at_end();
     static void TEST_string_AND_PRESERVE_BLANKS();
     static void TEST_string_AND_skip_blank_tokens();
@@ -69,6 +70,7 @@ int main(int argc, char* argv[])
         XTESTS_RUN_CASE(TEST_EMPTY_INPUT);
         XTESTS_RUN_CASE(TEST_string_tokeniser_ignore_blanks);
         XTESTS_RUN_CASE(TEST_ITERATORS);
+        XTESTS_RUN_CASE(TEST_ITERATORS_default_constructed);
         XTESTS_RUN_CASE(TEST_string_AND_prefix_at_end);
         XTESTS_RUN_CASE(TEST_string_AND_PRESERVE_BLANKS);
         XTESTS_RUN_CASE(TEST_string_AND_skip_blank_tokens);
@@ -121,6 +123,11 @@ typedef stlsoft::string_tokeniser<
  * characters of a longer buffer, built with the (pointer, length) constructor
  * so the neighbour past end is under the test's control. The end-bounded
  * comparator must not treat that neighbour as completing the delimiter.
+ *
+ * TEST_ITERATORS_default_constructed requires a default-constructed
+ * const_iterator for string_tokeniser<std::string, char>. Underlying
+ * iterators are value-initialised so class iterators (e.g. libc++
+ * __wrap_iter) are well-formed.
  */
 
 #define EXPECT_CHAR_TOKENS_(tokens, ...) \
@@ -573,6 +580,63 @@ static void TEST_ITERATORS()
         }}
 
         TEST_INT_EQ(3, static_cast<int>(std::distance(tokens.begin(), tokens.end())));
+    }
+}
+
+static void TEST_ITERATORS_default_constructed()
+{
+    /* Default construction value-initialises the underlying iterators. */
+    {
+        skip_char_tokeniser_t::const_iterator it;
+        skip_char_tokeniser_t::const_iterator it2;
+
+        TEST_BOOLEAN_EQ(true, it == it2);
+
+        skip_char_tokeniser_t const tokens("a:b", ':');
+        it = tokens.begin();
+
+        TEST_MS_EQ("a", (*it).c_str());
+        TEST_BOOLEAN_EQ(true, it == tokens.begin());
+    }
+
+    /* Pointer-iterator sequence types lock the same post-conditions. */
+    {
+        typedef stlsoft::basic_simple_string<char>          simple_t;
+        typedef stlsoft::string_tokeniser<
+            simple_t
+        ,   char
+        >                                                   tokeniser_t;
+
+        tokeniser_t::const_iterator it;
+        tokeniser_t::const_iterator it2;
+
+        TEST_BOOLEAN_EQ(true, it == it2);
+
+        tokeniser_t const tokens(simple_t("x:y"), ':');
+        it = tokens.begin();
+
+        TEST_MS_EQ("x", (*it).c_str());
+    }
+
+    {
+        typedef stlsoft::basic_string_view<char>            view_t;
+        typedef stlsoft::string_tokeniser<
+            view_t
+        ,   char
+        ,   stlsoft::skip_blank_tokens<true>
+        ,   string_t
+        >                                                   tokeniser_t;
+
+        tokeniser_t::const_iterator it;
+        tokeniser_t::const_iterator it2;
+
+        TEST_BOOLEAN_EQ(true, it == it2);
+
+        char const buf[] = { 'p', ':', 'q' };
+        tokeniser_t const tokens(buf, 3u, ':');
+        it = tokens.begin();
+
+        TEST_MS_EQ("p", (*it).c_str());
     }
 }
 
