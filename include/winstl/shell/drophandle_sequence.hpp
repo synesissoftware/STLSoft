@@ -5,7 +5,7 @@
  *          and Unicode specialisations thereof.
  *
  * Created: 13th November 2002
- * Updated: 9th November 2026
+ * Updated: 9th December 2026
  *
  * Home:    http://stlsoft.org/
  *
@@ -54,9 +54,9 @@
 
 #ifndef STLSOFT_DOCUMENTATION_SKIP_SECTION
 # define WINSTL_VER_WINSTL_SHELL_HPP_DROPHANDLE_SEQUENCE_MAJOR      4
-# define WINSTL_VER_WINSTL_SHELL_HPP_DROPHANDLE_SEQUENCE_MINOR      1
-# define WINSTL_VER_WINSTL_SHELL_HPP_DROPHANDLE_SEQUENCE_REVISION   16
-# define WINSTL_VER_WINSTL_SHELL_HPP_DROPHANDLE_SEQUENCE_EDIT       121
+# define WINSTL_VER_WINSTL_SHELL_HPP_DROPHANDLE_SEQUENCE_MINOR      2
+# define WINSTL_VER_WINSTL_SHELL_HPP_DROPHANDLE_SEQUENCE_REVISION   1
+# define WINSTL_VER_WINSTL_SHELL_HPP_DROPHANDLE_SEQUENCE_EDIT       125
 #endif /* !STLSOFT_DOCUMENTATION_SKIP_SECTION */
 
 
@@ -364,6 +364,12 @@ public:
     /// \return An iterator representing the end of the sequence
     const_iterator  end() const;
 
+    /// Non-mutating iterator at the start of the sequence.
+    const_iterator  cbegin() const;
+
+    /// Non-mutating iterator at the end of the sequence.
+    const_iterator  cend() const;
+
 #if defined(STLSOFT_LF_BIDIRECTIONAL_ITERATOR_SUPPORT) && \
     !defined(STLSOFT_COMPILER_IS_BORLAND)
     /// Begins the reverse iteration
@@ -374,6 +380,12 @@ public:
     ///
     /// \return An iterator representing the end of the reverse sequence
     const_reverse_iterator  rend() const;
+
+    /// Non-mutating iterator at the start of the reverse sequence.
+    const_reverse_iterator  crbegin() const;
+
+    /// Non-mutating iterator at the end of the reverse sequence.
+    const_reverse_iterator  crend() const;
 #endif /* STLSOFT_LF_BIDIRECTIONAL_ITERATOR_SUPPORT */
 
 // Members
@@ -623,6 +635,28 @@ inline ss_typename_type_ret_k basic_drophandle_sequence<C, T>::const_iterator ba
     return const_iterator(m_hdrop, const_iterator::sentinel_());
 }
 
+template<
+    ss_typename_param_k C
+,   ss_typename_param_k T
+>
+inline
+ss_typename_type_ret_k basic_drophandle_sequence<C, T>::const_iterator
+basic_drophandle_sequence<C, T>::cbegin() const
+{
+    return begin();
+}
+
+template<
+    ss_typename_param_k C
+,   ss_typename_param_k T
+>
+inline
+ss_typename_type_ret_k basic_drophandle_sequence<C, T>::const_iterator
+basic_drophandle_sequence<C, T>::cend() const
+{
+    return end();
+}
+
 #if defined(STLSOFT_LF_BIDIRECTIONAL_ITERATOR_SUPPORT) && \
     !defined(STLSOFT_COMPILER_IS_BORLAND)
 template <ss_typename_param_k C, ss_typename_param_k T>
@@ -635,6 +669,28 @@ template <ss_typename_param_k C, ss_typename_param_k T>
 inline ss_typename_type_ret_k basic_drophandle_sequence<C, T>::const_reverse_iterator basic_drophandle_sequence<C, T>::rend() const
 {
     return const_reverse_iterator(begin());
+}
+
+template<
+    ss_typename_param_k C
+,   ss_typename_param_k T
+>
+inline
+ss_typename_type_ret_k basic_drophandle_sequence<C, T>::const_reverse_iterator
+basic_drophandle_sequence<C, T>::crbegin() const
+{
+    return rbegin();
+}
+
+template<
+    ss_typename_param_k C
+,   ss_typename_param_k T
+>
+inline
+ss_typename_type_ret_k basic_drophandle_sequence<C, T>::const_reverse_iterator
+basic_drophandle_sequence<C, T>::crend() const
+{
+    return rend();
 }
 #endif /* STLSOFT_LF_BIDIRECTIONAL_ITERATOR_SUPPORT */
 

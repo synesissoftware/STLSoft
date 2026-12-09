@@ -137,35 +137,32 @@ The enumerator-comma fix, the CMake program-name generator, the secure-CRT worke
 
 ### 1.11.11
 
+Landing 10th December 2026. Unmet items moved to **1.11.12** and **1.12**.
 
-* [ ] Terminology (further house-form sweeps);
-* [ ] Update COMPONENTS-INVENTORY.md and README.md;
-* [ ] `cbegin()` / `cend()` / `crbegin()` / `crend()`:
-  * [ ] wherever missing;
-  * [ ] `basic_environment_block`: `begin()` / `end()` / `cbegin()` / `cend()` over the environment entries (`char_type const*`), excluding the terminating null that `base()` keeps. `value_type` is the character type and must match the entry iterator. Unit tests for an empty block, one entry, and several entries - ⏸️ deferred;
-* [ ] Correct/ensure (and write coding guidelines for) test-function naming;
-* [ ] `stlsoft::string_tokeniser<>` fixes;
-* [ ] `stlsoft::fast_strftime()` fixes;
-* [ ] Review the relationship between **include/\*stl\*/error** and **include/\*stl\*/diagnostics**, and retain or consolidate only distinct responsibilities;
-* [ ] Make **include/stlsoft/api/external** the lowest layer of abstraction: no `STLSOFT_API_EXTERNAL_*` alias may be implemented in terms of an `stlsoft_C_*` function (e.g. `STLSOFT_API_EXTERNAL_string_strnicmp` / `STLSOFT_API_EXTERNAL_string_wcsnicmp` currently fall back to `stlsoft_C_strnicmp` / `stlsoft_C_wcsnicmp`, which inverts the layering). Where the platform lacks a function, leave the alias undefined and put the portable fallback in **include/stlsoft/api/internal**, then fix the consumers (`stricmp` / `wcsicmp` have no portable fallback at all, and the `lstrcmpiA` / `lstrcmpiW` fallbacks need `<windows.h>`) - ⏸️ deferred;
-* [ ] **include/stlsoft/conversion/byte_format_functions.hpp** known / suspected issues in `format_bytes()` (unit tests landed in **test.unit.stlsoft.conversion.byte_format_functions**; none of these is pinned by a test yet):
+* [x] ~~~`cbegin()` / `cend()` / `crbegin()` / `crend()` wherever missing on components that already provide const `begin()` / `end()`~~~ - ✅ (`cbegin()` / `cend()` forward to those overloads; `crbegin()` / `crend()` where const reverse iteration already exists. Mutable-only sequences, such as `basic_reg_key_sequence` and `basic_reg_value_sequence`, are unchanged. Portable unit suites lock the new accessors. `basic_environment_block` entry iterators → **1.12**);
+* [x] ~~~`stlsoft::string_tokeniser<>` fixes~~~ - ✅ (end-bounded delimiter compare; value-initialised default iterators; empty string delimiter as one token; mutable `operator*`; `create()` empty-range / Intel `#if` precedence; charset comparator coverage; string-view `\note`; hybrid multi-char `find_delimiter` / `std::search` with unit-length one-step walk. `find_next_token` integration / deferred walk → **1.12**);
+* [x] ~~~`stlsoft::fast_strftime()` / `fast_wcsftime()` defect hardening and internal refactor~~~ - ✅ (unsupported/unknown codes consume only the specifier; `%#%`; `%#j` day 10; `cchDest == 0`; years ≥ 10000; hashed exact-fit sizing; latent `finish_three_digit` `v >= 10`; scan until the format NUL; one dispatch per conversion; unhashed `%Y-%m-%d` / `%H:%M:%S` fused to `%F` / `%T`; performance suite rows for hashed leading-zero, year ≥ 10000, and a 120-character literal. Remaining missing features → **1.12**);
+* [x] ~~~**include/stlsoft/conversion/byte_format_functions.hpp** `format_bytes()` known / suspected issues (majority)~~~ - ✅ (unit tests landed in **test.unit.stlsoft.conversion.byte_format_functions**; line-separator wrap behaviour and size-arithmetic overflow guard → **1.11.12**):
   * [x] ~~~the line-separator copy uses `STLSOFT_API_EXTERNAL_memfns_memcpy()` rather than `STLSOFT_API_INTERNAL_memfns_memcpy()`, so a `nullptr` `lineSeparator` with `groupsPerLine > 0` calls `memcpy(buff, nullptr, 0)` (the case the internal adaptation exists for)~~~ - ✅;
-  * a `nullptr` `lineSeparator` with `groupsPerLine > 0` drops the group separator at each wrap point, so the last group of a line runs into the first of the next; the documented "no line separation is done" does not state this, so decide the intended behaviour, document it, and add tests;
   * [x] ~~~`cb == 0` returns 0 without writing a terminating NUL (in `STLSOFT_DEBUG` builds the buffer is left filled with `'~'`), whereas every other sufficient-buffer path terminates; decide and document the contract, then test it~~~ - ✅ (now terminates when `cchBuff != 0`; documented; tested);
   * [x] ~~~`format_hex_uint256()` and `format_hex_uint128()` declare `char buff[16]` (documentation only, but wrong: 64 and 32 characters are written)~~~ - ✅;
   * [x] ~~~the `STLSOFT_CONVERSION_BYTE_FORMAT_FUNCTIONS_USE_SPRINTF` path is untested, as are the `requestUppercaseAlpha` / `highByteFirst` variants, which `format_bytes()` hard-codes to `false`~~~ - ✅ (**test.unit.stlsoft.conversion.byte_format_functions.sprintf**; `impl::format_hex_uint8()` to `format_hex_uint64()` with both flags, and `impl::format_hex_uint128()` / `impl::format_hex_uint256()` with `highByteFirst == false`);
   * [x] ~~~`impl::format_hex_uint128()` and `impl::format_hex_uint256()` swap their halves when `highByteFirst` is `true`, so the output is not in byte order, unlike `format_hex_uint16()` to `format_hex_uint64()`~~~ - ✅ (fixed; **test.unit.stlsoft.conversion.byte_format_functions** covers both orders);
   * [x] ~~~the exact-fit case (`size == cchBuff`) writes no terminating NUL, so the size-query idiom (query with `nullptr`, allocate `n`, call again) yields an unterminated string; decide and document the contract (document that a C string needs `size + 1`, or make success strict), then update the exact-fit test accordingly;~~~ - ✅ (contract documented — NUL written only when `size < cchBuff`; tests **test_format_bytes_BUFFER_EXACT_PLUS_NUL** / **test_format_bytes_BUFFER_EXACT_NO_NUL**);
   * [x] ~~~**suspected one-byte overflow** in the `STLSOFT_CONVERSION_BYTE_FORMAT_FUNCTIONS_USE_SPRINTF` path: each `stlsoft_C_snprintf()` is passed `cchBuff` rather than the remaining capacity, so for the last group the terminating NUL is written at `buff[size]`, which is `buff[cchBuff]` on an exact fit. Found by reading, not yet reproduced; confirm with an AddressSanitizer run of **test.unit.stlsoft.conversion.byte_format_functions.sprintf** (the exact-fit test should trip it), then pass the remaining capacity;~~~ - ✅ (obviated: `snprintf` now formats into a local `hex_[65]` scratch and the digits are copied into the caller buffer, so no NUL is ever written into it);
-  * the `size` arithmetic mixes `int` `groupsPerLine` with `ss_size_t` operands (safe as written, since every use is guarded by `groupsPerLine >= 1` and `-1` deliberately never matches `groupIndex`; comment the convention), and `numGroups * (…)` can overflow on 32-bit for very large `cb`; add an overflow guard;
+* [x] ~~~C-API rename follow-up fixes noticed while checking retained wrappers~~~ - ✅ (`BSTR_compare()` equality wording; `comstl_C_olestring_create_w()` via `stlsoft_C_wcscpy()`; **font_functions.h** purpose line; no other Synesis project still calls the obsolete `<subproject>__` / `_c_` spellings. Remaining C-API defect clusters → **1.11.12**; generated-docs `\deprecated` decision → **1.11.12**);
+
+
+### 1.11.12
+
+* [ ] **include/stlsoft/conversion/byte_format_functions.hpp** `format_bytes()` residuals:
+  * [ ] a `nullptr` `lineSeparator` with `groupsPerLine > 0` drops the group separator at each wrap point, so the last group of a line runs into the first of the next; the documented "no line separation is done" does not state this, so decide the intended behaviour, document it, and add tests;
+  * [ ] the `size` arithmetic mixes `int` `groupsPerLine` with `ss_size_t` operands (safe as written, since every use is guarded by `groupsPerLine >= 1` and `-1` deliberately never matches `groupIndex`; comment the convention), and `numGroups * (…)` can overflow on 32-bit for very large `cb`; add an overflow guard;
 * [ ] C-API prefix follow-ups noticed while checking retained wrappers:
   * [ ] Generated docs omit the retained `comstl__*` / `winstl__*` function wrappers because they sit in `STLSOFT_DOCUMENTATION_SKIP_SECTION`. The compiler message names the `*_C_*` successor. Decide whether a documentation-only `\deprecated` declaration should appear in the generated API;
-  * [x] ~~~`BSTR_compare()` documents equality as "lexicographically equal than"~~~ - ✅;
-  * [x] ~~~Search the other Synesis projects for calls to the deprecated STLSoft C API spellings (`comstl__*`, `winstl__*`, `inetstl_c_*`, and the other `<subproject>__` / `<subproject>_c_` function names retained until 1.13) and retarget them to the `*_C_*` successors. Record any obsolete `#define` aliases separately; those stay until their own pass~~~ - ✅ (no other project uses the obsolete macros; **cstring** calls `comstl_C_CoTaskMemGetSize`, **recls** calls `inetstl_C_sockaddr_un_init_from_path`);
 * [ ] OLE-string C API, noticed while renaming `comstl_C_olestring_*`:
   * [ ] `comstl_C_olestring_create_a()` sizes the buffer as `cch + 1` after `MultiByteToWideChar` has already included the NUL in `cch`, so it allocates one extra character compared with `comstl_C_olestring_create_w()`. If the second conversion returns 0 it still returns that buffer with a leading NUL rather than freeing it and returning NULL;
   * [ ] `comstl_C_olestring_destroy()` asserts `CoTaskMemDidAlloc` and therefore rejects NULL, while `CoTaskMemFree(NULL)` is a no-op. The assert text says "non-COM string";
-  * [x] ~~~`comstl_C_olestring_create_w()` calls `stlsoft_C_wcscpy()` rather than branching on `STLSOFT_USING_SAFE_STR_FUNCTIONS`~~~ - ✅;
 * [ ] Error-info C API, noticed while renaming `comstl_C_set_error_info_*`:
   * [ ] `comstl_C_set_error_info_w_()` stores each `ICreateErrorInfo` setter's `HRESULT` over the previous one. A later success hides an earlier failure, and `SetErrorInfo` then publishes the partial object;
   * [ ] `comstl_C_set_error_info_a_helper_()` leaves its `CoTaskMemAlloc` block allocated when `MultiByteToWideChar` fails. `comstl_C_set_error_info_a_()` frees it; any other caller would leak;
@@ -198,7 +195,6 @@ The enumerator-comma fix, the CMake program-name generator, the secure-CRT worke
 * [ ] Window message and creation C API, noticed while renaming `winstl_C_SendMessage*` and `winstl_C_CreateWindow*`:
   * [ ] None of `winstl_C_SendMessage()`, `winstl_C_SendMessageA()`, or `winstl_C_SendMessageW()` has a documentation comment. The C++ `SendMessageA` and `SendMessageW` overloads are compiled only when the namespace is enabled and the compiler is not Borland. There is no C++ unsuffixed `SendMessage`;
   * [ ] None of the `winstl_C_CreateWindow*` functions has a documentation comment. The file brief says "Control creation functions"; the purpose line says window creation. The C++ `CreateWindowA`, `CreateWindowW`, `CreateWindow`, and `CreateWindowEx` overloads are commented out; only `CreateWindowExA` and `CreateWindowExW` are compiled;
-  * [x] ~~~**font_functions.h** said its purpose was "Error functions"~~~ - ✅ (now "Window font functions");
 * [ ] Font, GDI, menu, scale, and text-metrics C API, noticed while renaming:
   * [ ] `winstl_C_get_LOGBRUSH()` names its brush `hpal`. `winstl_C_get_LOGFONT()` names its font `hpal`;
   * [ ] The six `winstl_C_get_*` GDI functions, the three menu functions, the four `winstl_C_calc_*` functions, and the three `winstl_C_get_textmetrics*` functions have no documentation comments. `get_object_helper()` turns a zero `GetObject` result into a value-initialised description, so failure looks like an empty object;
@@ -206,11 +202,6 @@ The enumerator-comma fix, the CMake program-name generator, the secure-CRT worke
   * [ ] `winstl_C_get_textmetrics_a()` and `winstl_C_get_textmetrics_w()` return a zero `TEXTMETRIC` when `GetTextMetrics` fails. The contract does not say so;
   * [ ] `winstl_C_calc_RECT_width()` and `winstl_C_calc_RECT_height()` return `right - left` and `bottom - top`, which are negative when the rectangle is inverted;
   * [ ] The C++ `treeview_getchilditem`, `treeview_getrootitem`, and `treeview_getcaretitem` call `winstl_C_treeview_getnextitem` directly, rather than the C functions of the same role;
-* [ ] bring in some essential unit-tests from internal repo;
-
-
-### 1.11.12
-
 * [ ] Resizeable Buffer — follow-ups deferred from the **1.11.1** concept/implementation lock (do **not** reopen C1–C5, D1–D4, G2, G3, G5–G7 without cause; gold contract is **CONCEPTS.md** — *The Resizeable Buffer concept* and *Contract for traits overloads that take an `rb`*; helper **stlsoft/util/resizeable_buffer_helpers.hpp**; exemplar `rb` overloads include `get_current_process_path(rb)` and winstl `get_module_directory(rb)`):
   * [ ] **G1** — unixstl `system_traits::expand_environment_strings` is **declare-only** (ANSI + wide; both the C-string `(src, buffer, cch)` and `rb` overloads have no definitions in **include/unixstl/system/system_traits.hpp**); WinSTL already implements both (incl. an `rb` overload); callers such as **include/platformstl/filesystem/cwd_stack.hpp** invoke it and will fail to link on UNIX if used — **either** implement (gold probe-then-fill; env/expansion demand must account for trailing NUL; resize failure → `ENOMEM`; unit/component tests) **or** undeclare/remove the stubs and fix/guard callers; same gap is noted under **1.11.6**;
   * [ ] **G4** — settle **caller empty-`rb` policy**: whether traits `rb` overloads require / document that callers always pass an empty buffer (`0 == rb.size()`) versus allowing a pre-sized/`capacity`-bearing `rb` (today gold probes with a null buffer + zero capacity and only resizes when `rb.size() < cchRequired`; some older `rb` overloads still probe via `0 == rb.size() ? NULL : &rb[0]`) — record the decision in **CONCEPTS.md** and align overload docs/impls/tests to it;
@@ -224,6 +215,10 @@ The enumerator-comma fix, the CMake program-name generator, the secure-CRT worke
 ### 1.11.13
 
 * [ ] Deeper API documentation on top of the Doxygen build that landed in **1.11.1** (**Doxyfile**, **generate_doxygen.sh**, **doc/mainpage.md**) — see also [**KNOWN_ISSUES.md**](./KNOWN_ISSUES.md);
+* [ ] bring in some essential unit-tests from internal repo;
+* [ ] Terminology (further house-form sweeps);
+* [ ] Update **COMPONENTS-INVENTORY.md** and **README.md**;
+* [ ] Correct/ensure (and write coding guidelines for) test-function naming;
 
 
 ### 1.11.14
@@ -270,6 +265,12 @@ From **1.12** onwards, every new component or feature must ship with an **exampl
 
 * [ ] Take down https://github.com/synesissoftware/STLSoft-1.10-delta;
 * [ ] Bring in **include/stlsoft/string/trim_functions.h** and **test/unit/stlsoft/string/trim_functions** from `mwsis/trim_functions` (on the **STLSoft** clone);
+* [ ] `basic_environment_block`: `begin()` / `end()` / `cbegin()` / `cend()` over the environment entries (`char_type const*`), excluding the terminating null that `base()` keeps. `value_type` is the character type and must match the entry iterator. Unit tests for an empty block, one entry, and several entries;
+* [ ] `stlsoft::string_tokeniser<>` **1.12** follow-ups (defect hardening landed in **1.11** on the `str-tok` line). Per **1.12** feature completeness: ship **example(s)**, **unit tests**, and a **blog entry** with each landed feature:
+  * [ ] `find_next_token` integration — use the `tokeniser_functions.hpp` char-delimiter walk (or the same shape) inside `string_tokeniser` for unit-length delimiters to close the remaining gap vs the free function;
+  * [ ] Deferred / lighter walk — reduce eager sequence-copy and general-iterator cost so char tokenisation can behave more like the restartable pointer walk;
+* [ ] Make **include/stlsoft/api/external** the lowest layer of abstraction: no `STLSOFT_API_EXTERNAL_*` alias may be implemented in terms of an `stlsoft_C_*` function (e.g. `STLSOFT_API_EXTERNAL_string_strnicmp` / `STLSOFT_API_EXTERNAL_string_wcsnicmp` currently fall back to `stlsoft_C_strnicmp` / `stlsoft_C_wcsnicmp`, which inverts the layering). Where the platform lacks a function, leave the alias undefined and put the portable fallback in **include/stlsoft/api/internal**, then fix the consumers (`stricmp` / `wcsicmp` have no portable fallback at all, and the `lstrcmpiA` / `lstrcmpiW` fallbacks need `<windows.h>`);
+* [ ] Review the relationship between **include/\*stl\*/error** and **include/\*stl\*/diagnostics**, and retain or consolidate only distinct responsibilities (physical rename → **1.13**);
 * [ ] Assess all **1.12** (separate internal repository) contents for inclusion, component by component;
 * [ ] Inventory remaining C++11/14/17/20/23/26 gaps and record concrete per-standard fixes (see NOTE above);
 * [ ] Further `system_traits` structural refactoring (CRTP common code; string abstraction into `stlsoft::`; safe-string sorting; `#make_writeable()` / `#make_readonly()`);
@@ -290,6 +291,20 @@ From **1.12** onwards, every new component or feature must ship with an **exampl
 * [ ] Memory-mapped-file class minor issues;
 * [ ] Deprecate various iterator types;
 * [ ] Standard names of integer-to-string and string-to-integer (for multiple bases; may already be done — verify);
+* [ ] `stlsoft::fast_strftime()` / `fast_wcsftime()` missing features (partial `strftime` drop-in; defect hardening landed in **1.11** on the `fast_strftime` line). Per **1.12** feature completeness: ship **example(s)**, **unit tests**, and a **blog entry** with each landed feature:
+  * [ ] GNU `%-` as an unpadded alias of MSVC `#` (same codes `#` already modifies: `C`, `d`, `e`, `F`, `H`, `I`, `j`, `m`, `M`, `R`, `S`, `T`, `U`, `W`, `y`). Scope:
+    * [ ] Parser: accept `%-` in the same role as `%#` (including combinations such as `%-%` vs `%#%` policy — match `#` behaviour unless a documented difference is required);
+    * [ ] Emit unpadded forms identical to the corresponding `%#…` results for the codes above; codes unmodified by `#` stay unmodified under `-`;
+    * [ ] Unit lock-ins: parity of `%-X` vs `%#X` for each modified code (narrow + wide); exact-fit buffer cases where `-` shortens the field (same class as hashed exact-fit);
+    * [ ] Doxygen: document `-` alongside `#`; note GNU affinity and that this is an extension beyond ISO C `strftime`;
+  * [ ] Implement the remaining recognised-but-stubbed (and any still-absent) conversion codes currently listed as unsupported — at least `%c`, `%g`, `%G`, `%p`, `%r`, `%V`, `%x`, `%X`, `%z`, `%Z`. Scope:
+    * [ ] Decide locale policy per code: keep English fixed tables where that matches the existing `fast_strftime` model, or document a deliberate locale/`setlocale` boundary; do not silently claim full libc locale fidelity without tests;
+    * [ ] `%p` / `%r` — AM/PM and 12-hour clock composite (depends on `%p` / time fields already present);
+    * [ ] `%z` / `%Z` — UTC offset and timezone abbreviation (may need `tm_gmtoff` / `tm_zone` / platform facilities; document when unavailable);
+    * [ ] `%c` / `%x` / `%X` — locale-oriented date/time composites (define concrete English or documented formats if locale-independent);
+    * [ ] `%V` / `%G` / `%g` — ISO 8601 week number and week-based year;
+    * [ ] Unit lock-ins for each newly implemented code (normative values + buffer exact-fit / one-too-small); ensure following literals still work (an unknown or unsupported specifier consumes only itself);
+    * [ ] Update the public “not supported” / “supported” Doxygen lists and any performance-suite format samples as codes land;
 * [ ] Remove defunct / outmoded components;
 * [ ] New Website (contemporaneous with 1.12);
 * [ ] STLSoft-related blog posts on the new Website (focusing on new components);
@@ -304,7 +319,7 @@ From **1.12** onwards, every new component or feature must ship with an **exampl
 * [ ] Work out how to provide compiler/language-dialect compatibility reporting in an automated or semi-automated manner henceforth (replaces the retired manual matrix);
 
 * [ ] Flesh out declared-but-undefined `unixstl::system_traits` methods (Linux system calls; emulations/workarounds elsewhere) — see also [**KNOWN_ISSUES.md**](./KNOWN_ISSUES.md):
-  * [ ] `expand_environment_strings` (ANSI + wide; C-string and `rb` overloads) — implement or undeclare; full pickup brief under **1.11.4** Resizeable Buffer **G1**;
+  * [ ] `expand_environment_strings` (ANSI + wide; C-string and `rb` overloads) — implement or undeclare; full pickup brief under **1.11.12** Resizeable Buffer **G1**;
 
 * [ ] **Build helper scripts:** Thorough review of the build helper scripts (especially the run scripts) and the means by which executable files are identified; separate those aspects correctly and clearly. Same concern applies across other SIS freelib projects. Scope includes discovery globs, execute-bit / artifact restore, zero-match failure, verbosity, and CI wiring for **run_all_unit_tests.sh**, **run_all_scratch_tests.sh**, **run_all_examples.sh**, **execute_performance_tests.sh**, and Windows `.cmd` counterparts;
 * [ ] **CMake scripts:** Diff all CMake script files (**CMakeLists.txt**, **\*.cmake**) since **1.11.1-rc4**; discuss each change — likely adding comments in the scripts and/or notes in the project documentation guidelines — so the newer techniques are clearly explained;
@@ -328,7 +343,7 @@ From **1.12** onwards, every new component or feature must ship with an **exampl
 * [ ] Recognise the Tiny C Compiler for C translation units (**include/stlsoft/internal/cccap/tinycc.h**). Cherry the recognition from `ss/tcc`; the rest of that branch predates **1.11.1**;
 * [ ] Remove **WTL**;
 * [ ] Remove defunct compilers;
-* [ ] Rename `include/*stl*/error` → `include/*stl*/diagnostics` (with deprecation aliases as needed);
+* [ ] Rename `include/*stl*/error` → `include/*stl*/diagnostics` (with deprecation aliases as needed; responsibility review under **1.12**);
 
 
 ## Requires clarification by project maintainers
