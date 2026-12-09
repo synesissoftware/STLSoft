@@ -4,7 +4,7 @@
  * Purpose: Unit-tests for `stlsoft::basic_simple_string`.
  *
  * Created: 4th November 2008
- * Updated: 14th November 2026
+ * Updated: 9th December 2026
  *
  * ////////////////////////////////////////////////////////////////////// */
 
@@ -221,6 +221,9 @@ namespace {
     // shims : sas
 
     static void TEST_STRING_ACCESS_SHIMS();
+#ifndef USE_std_string
+    static void TEST_CONST_ITERATORS();
+#endif /* !USE_std_string */
 } // anonymous namespace
 
 
@@ -395,6 +398,9 @@ int main(int argc, char* argv[])
         // shims : sas
 
         XTESTS_RUN_CASE(TEST_STRING_ACCESS_SHIMS);
+#ifndef USE_std_string
+        XTESTS_RUN_CASE(TEST_CONST_ITERATORS);
+#endif /* !USE_std_string */
 
 
         XTESTS_PRINT_RESULTS();
@@ -4192,6 +4198,39 @@ static void TEST_STRING_ACCESS_SHIMS()
     }
 
 }
+
+#ifndef USE_std_string
+static void TEST_CONST_ITERATORS()
+{
+    {
+        string_t const empty;
+
+        TEST_BOOLEAN_TRUE(empty.cbegin() == empty.begin());
+        TEST_BOOLEAN_TRUE(empty.cend() == empty.end());
+        TEST_BOOLEAN_TRUE(empty.cbegin() == empty.cend());
+#ifdef STLSOFT_LF_BIDIRECTIONAL_ITERATOR_SUPPORT
+        TEST_BOOLEAN_TRUE(empty.crbegin() == empty.rbegin());
+        TEST_BOOLEAN_TRUE(empty.crend() == empty.rend());
+        TEST_BOOLEAN_TRUE(empty.crbegin() == empty.crend());
+#endif /* STLSOFT_LF_BIDIRECTIONAL_ITERATOR_SUPPORT */
+    }
+
+    {
+        string_t const s("abcd");
+
+        TEST_BOOLEAN_TRUE(s.cbegin() == s.begin());
+        TEST_BOOLEAN_TRUE(s.cend() == s.end());
+        TEST_CHAR_EQ('a', *s.cbegin());
+        TEST_CHAR_EQ('d', *(s.cend() - 1));
+#ifdef STLSOFT_LF_BIDIRECTIONAL_ITERATOR_SUPPORT
+        TEST_BOOLEAN_TRUE(s.crbegin() == s.rbegin());
+        TEST_BOOLEAN_TRUE(s.crend() == s.rend());
+        TEST_CHAR_EQ('d', *s.crbegin());
+        TEST_CHAR_EQ('a', *(s.crend() - 1));
+#endif /* STLSOFT_LF_BIDIRECTIONAL_ITERATOR_SUPPORT */
+    }
+}
+#endif /* !USE_std_string */
 } // anonymous namespace
 
 

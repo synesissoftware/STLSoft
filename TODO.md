@@ -141,7 +141,7 @@ The enumerator-comma fix, the CMake program-name generator, the secure-CRT worke
 * [ ] Terminology (further house-form sweeps);
 * [ ] Update COMPONENTS-INVENTORY.md and README.md;
 * [ ] `cbegin()` / `cend()` / `crbegin()` / `crend()`:
-  * [ ] wherever missing;
+  * [x] ~~~wherever missing on components that already provide const `begin()` / `end()`~~~ - ✅ (`cbegin()` / `cend()` forward to those overloads; `crbegin()` / `crend()` where const reverse iteration already exists. Mutable-only sequences, such as `basic_reg_key_sequence` and `basic_reg_value_sequence`, are unchanged. Portable unit suites lock the new accessors);
   * [ ] `basic_environment_block`: `begin()` / `end()` / `cbegin()` / `cend()` over the environment entries (`char_type const*`), excluding the terminating null that `base()` keeps. `value_type` is the character type and must match the entry iterator. Unit tests for an empty block, one entry, and several entries - ⏸️ deferred;
 * [ ] Correct/ensure (and write coding guidelines for) test-function naming;
 * [ ] `stlsoft::string_tokeniser<>` fixes;
