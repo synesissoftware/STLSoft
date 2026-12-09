@@ -146,7 +146,7 @@ The enumerator-comma fix, the CMake program-name generator, the secure-CRT worke
 * [ ] Correct/ensure (and write coding guidelines for) test-function naming;
 * [ ] `stlsoft::string_tokeniser<>` fixes:
   * [x] ~~~end-bounded delimiter compare; value-initialised default iterators; empty string delimiter as one token; mutable `operator*`; `create()` empty-range / Intel `#if` precedence~~~ - ✅;
-  * [ ] charset comparator coverage beyond smoke;
+  * [x] ~~~charset comparator coverage beyond smoke~~~ - ✅;
   * [ ] unfinished string-view `\note` in the header;
   * [ ] naive string-delimiter search (quadratic);
   * [ ] `find_next_token` integration / deferred walk;
