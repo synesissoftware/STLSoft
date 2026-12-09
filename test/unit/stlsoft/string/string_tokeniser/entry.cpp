@@ -4,7 +4,7 @@
  * Purpose: Unit tests for stlsoft::string_tokeniser.
  *
  * Created: 9th August 2026
- * Updated: 9th December 2026
+ * Updated: 10th December 2026
  *
  * ////////////////////////////////////////////////////////////////////// */
 
@@ -22,6 +22,7 @@
 
 #include <iterator>
 #include <string>
+#include <type_traits>
 #include <vector>
 
 #include <stddef.h>
@@ -43,6 +44,7 @@ namespace {
     static void TEST_string_tokeniser_ignore_blanks();
     static void TEST_ITERATORS();
     static void TEST_ITERATORS_default_constructed();
+    static void TEST_operator_star_returns_mutable_value();
     static void TEST_string_AND_prefix_at_end();
     static void TEST_string_AND_PRESERVE_BLANKS();
     static void TEST_string_AND_skip_blank_tokens();
@@ -73,6 +75,7 @@ int main(int argc, char* argv[])
         XTESTS_RUN_CASE(TEST_string_tokeniser_ignore_blanks);
         XTESTS_RUN_CASE(TEST_ITERATORS);
         XTESTS_RUN_CASE(TEST_ITERATORS_default_constructed);
+        XTESTS_RUN_CASE(TEST_operator_star_returns_mutable_value);
         XTESTS_RUN_CASE(TEST_string_AND_prefix_at_end);
         XTESTS_RUN_CASE(TEST_string_AND_PRESERVE_BLANKS);
         XTESTS_RUN_CASE(TEST_string_AND_skip_blank_tokens);
@@ -134,6 +137,10 @@ typedef stlsoft::string_tokeniser<
  * TEST_EMPTY_DELIMITER: a zero-length string delimiter yields a single
  * token spanning the whole sequence (or an empty sequence when the
  * source is empty). It must not advance by zero and hang.
+ *
+ * TEST_operator_star_returns_mutable_value expects decltype(*it) to be
+ * V, not const V, so tokens can be moved from. Today operator* returns
+ * const V and this case fails.
  */
 
 #define EXPECT_CHAR_TOKENS_(tokens, ...) \
@@ -680,6 +687,17 @@ static void TEST_ITERATORS_default_constructed()
 
         TEST_MS_EQ("p", (*it).c_str());
     }
+}
+
+static void TEST_operator_star_returns_mutable_value()
+{
+    skip_char_tokeniser_t const tokens("a:b", ':');
+    skip_char_tokeniser_t::const_iterator const it = tokens.begin();
+
+    /* operator* must return V by value, not const V, so the caller can
+     * move the token. The current signature returns const V.
+     */
+    TEST_BOOLEAN_EQ(true, (std::is_same<string_t, decltype(*it)>::value));
 }
 
 static void TEST_string_tokeniser_ignore_blanks()
