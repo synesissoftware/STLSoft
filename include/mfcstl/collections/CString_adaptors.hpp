@@ -56,7 +56,7 @@
 # define MFCSTL_VER_MFCSTL_COLLECTIONS_HPP_CSTRING_ADAPTORS_MAJOR       4
 # define MFCSTL_VER_MFCSTL_COLLECTIONS_HPP_CSTRING_ADAPTORS_MINOR       2
 # define MFCSTL_VER_MFCSTL_COLLECTIONS_HPP_CSTRING_ADAPTORS_REVISION    1
-# define MFCSTL_VER_MFCSTL_COLLECTIONS_HPP_CSTRING_ADAPTORS_EDIT        114
+# define MFCSTL_VER_MFCSTL_COLLECTIONS_HPP_CSTRING_ADAPTORS_EDIT        115
 #endif /* !STLSOFT_DOCUMENTATION_SKIP_SECTION */
 
 
@@ -271,10 +271,10 @@ public:
     /// \return A non-mutating (const) iterator representing the end of the sequence
     const_iterator          end() const;
 
-    /// Non-mutating iterator at the start of the sequence
+    /// Non-mutating iterator at the start of the sequence.
     const_iterator          cbegin() const;
 
-    /// Non-mutating iterator at the end of the sequence
+    /// Non-mutating iterator at the end of the sequence.
     const_iterator          cend() const;
 #ifdef STLSOFT_LF_BIDIRECTIONAL_ITERATOR_SUPPORT
     /// Begins the iteration
@@ -294,10 +294,10 @@ public:
     /// \return A non-mutating (const) reverse iterator representing the end of the sequence
     const_reverse_iterator  rend() const;
 
-    /// Non-mutating iterator at the start of the reverse sequence
+    /// Non-mutating iterator at the start of the reverse sequence.
     const_reverse_iterator  crbegin() const;
 
-    /// Non-mutating iterator at the end of the reverse sequence
+    /// Non-mutating iterator at the end of the reverse sequence.
     const_reverse_iterator  crend() const;
 #endif /* STLSOFT_LF_BIDIRECTIONAL_ITERATOR_SUPPORT */
 /// @}

@@ -53,7 +53,7 @@
 # define UNIXSTL_VER_UNIXSTL_SYSTEM_HPP_PID_SEQUENCE_MAJOR      0
 # define UNIXSTL_VER_UNIXSTL_SYSTEM_HPP_PID_SEQUENCE_MINOR      2
 # define UNIXSTL_VER_UNIXSTL_SYSTEM_HPP_PID_SEQUENCE_REVISION   1
-# define UNIXSTL_VER_UNIXSTL_SYSTEM_HPP_PID_SEQUENCE_EDIT       7
+# define UNIXSTL_VER_UNIXSTL_SYSTEM_HPP_PID_SEQUENCE_EDIT       8
 #endif /* !STLSOFT_DOCUMENTATION_SKIP_SECTION */
 
 
@@ -255,10 +255,10 @@ public:
     /// \return An iterator representing the end of the reverse sequence
     const_reverse_iterator  rend() const;
 
-    /// Non-mutating iterator at the start of the reverse sequence
+    /// Non-mutating iterator at the start of the reverse sequence.
     const_reverse_iterator  crbegin() const;
 
-    /// Non-mutating iterator at the end of the reverse sequence
+    /// Non-mutating iterator at the end of the reverse sequence.
     const_reverse_iterator  crend() const;
 #endif /* STLSOFT_LF_BIDIRECTIONAL_ITERATOR_SUPPORT */
 /// @}

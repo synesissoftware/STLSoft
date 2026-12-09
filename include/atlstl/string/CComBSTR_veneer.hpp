@@ -54,7 +54,7 @@
 # define ATLSTL_VER_ATLSTL_STRING_HPP_CCOMBSTR_VENEER_MAJOR     5
 # define ATLSTL_VER_ATLSTL_STRING_HPP_CCOMBSTR_VENEER_MINOR     4
 # define ATLSTL_VER_ATLSTL_STRING_HPP_CCOMBSTR_VENEER_REVISION  1
-# define ATLSTL_VER_ATLSTL_STRING_HPP_CCOMBSTR_VENEER_EDIT      100
+# define ATLSTL_VER_ATLSTL_STRING_HPP_CCOMBSTR_VENEER_EDIT      101
 #endif /* !STLSOFT_DOCUMENTATION_SKIP_SECTION */
 
 
@@ -219,10 +219,10 @@ public:
     /// \return An iterator representing the end of the sequence
     const_iterator end() const;
 
-    /// Non-mutating iterator at the start of the sequence
+    /// Non-mutating iterator at the start of the sequence.
     const_iterator cbegin() const;
 
-    /// Non-mutating iterator at the end of the sequence
+    /// Non-mutating iterator at the end of the sequence.
     const_iterator cend() const;
 
 #if defined(STLSOFT_LF_BIDIRECTIONAL_ITERATOR_SUPPORT)
@@ -235,10 +235,10 @@ public:
     /// \return A non-mutable (const) iterator representing the end of the reverse sequence
     const_reverse_iterator rend() const;
 
-    /// Non-mutating iterator at the start of the reverse sequence
+    /// Non-mutating iterator at the start of the reverse sequence.
     const_reverse_iterator crbegin() const;
 
-    /// Non-mutating iterator at the end of the reverse sequence
+    /// Non-mutating iterator at the end of the reverse sequence.
     const_reverse_iterator crend() const;
 #endif /* STLSOFT_LF_BIDIRECTIONAL_ITERATOR_SUPPORT */
 

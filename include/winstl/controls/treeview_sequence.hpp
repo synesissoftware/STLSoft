@@ -56,7 +56,7 @@
 # define WINSTL_VER_WINSTL_CONTROLS_HPP_TREEVIEW_SEQUENCE_MAJOR     4
 # define WINSTL_VER_WINSTL_CONTROLS_HPP_TREEVIEW_SEQUENCE_MINOR     1
 # define WINSTL_VER_WINSTL_CONTROLS_HPP_TREEVIEW_SEQUENCE_REVISION  1
-# define WINSTL_VER_WINSTL_CONTROLS_HPP_TREEVIEW_SEQUENCE_EDIT      95
+# define WINSTL_VER_WINSTL_CONTROLS_HPP_TREEVIEW_SEQUENCE_EDIT      96
 #endif /* !STLSOFT_DOCUMENTATION_SKIP_SECTION */
 
 
@@ -223,10 +223,10 @@ public:
     /// \return An iterator representing the end of the sequence
     const_iterator end() const;
 
-    /// Non-mutating iterator at the start of the sequence
+    /// Non-mutating iterator at the start of the sequence.
     const_iterator cbegin() const;
 
-    /// Non-mutating iterator at the end of the sequence
+    /// Non-mutating iterator at the end of the sequence.
     const_iterator cend() const;
 /// @}
 

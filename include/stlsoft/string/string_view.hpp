@@ -59,7 +59,7 @@
 # define STLSOFT_VER_STLSOFT_STRING_HPP_STRING_VIEW_MAJOR       4
 # define STLSOFT_VER_STLSOFT_STRING_HPP_STRING_VIEW_MINOR       1
 # define STLSOFT_VER_STLSOFT_STRING_HPP_STRING_VIEW_REVISION    1
-# define STLSOFT_VER_STLSOFT_STRING_HPP_STRING_VIEW_EDIT        131
+# define STLSOFT_VER_STLSOFT_STRING_HPP_STRING_VIEW_EDIT        132
 #endif /* !STLSOFT_DOCUMENTATION_SKIP_SECTION */
 
 
@@ -430,10 +430,10 @@ public:
     ///   sequence
     const_iterator          end() const;
 
-    /// Non-mutating iterator at the start of the sequence
+    /// Non-mutating iterator at the start of the sequence.
     const_iterator          cbegin() const;
 
-    /// Non-mutating iterator at the end of the sequence
+    /// Non-mutating iterator at the end of the sequence.
     const_iterator          cend() const;
 #if 0
 
@@ -459,10 +459,10 @@ public:
     ///   reverse sequence
     const_reverse_iterator  rend() const;
 
-    /// Non-mutating iterator at the start of the reverse sequence
+    /// Non-mutating iterator at the start of the reverse sequence.
     const_reverse_iterator  crbegin() const;
 
-    /// Non-mutating iterator at the end of the reverse sequence
+    /// Non-mutating iterator at the end of the reverse sequence.
     const_reverse_iterator  crend() const;
 #if 0
 

@@ -70,7 +70,7 @@
 # define WINSTL_VER_WINSTL_REGISTRY_HPP_REG_VALUE_MAJOR     3
 # define WINSTL_VER_WINSTL_REGISTRY_HPP_REG_VALUE_MINOR     7
 # define WINSTL_VER_WINSTL_REGISTRY_HPP_REG_VALUE_REVISION  1
-# define WINSTL_VER_WINSTL_REGISTRY_HPP_REG_VALUE_EDIT      142
+# define WINSTL_VER_WINSTL_REGISTRY_HPP_REG_VALUE_EDIT      143
 #endif /* !STLSOFT_DOCUMENTATION_SKIP_SECTION */
 
 
@@ -237,10 +237,10 @@ public:
     /// \return An iterator representing the end of the sequence
     const_iterator  end() const;
 
-    /// Non-mutating iterator at the start of the sequence
+    /// Non-mutating iterator at the start of the sequence.
     const_iterator  cbegin() const;
 
-    /// Non-mutating iterator at the end of the sequence
+    /// Non-mutating iterator at the end of the sequence.
     const_iterator  cend() const;
 
 #if defined(STLSOFT_LF_BIDIRECTIONAL_ITERATOR_SUPPORT)
@@ -253,10 +253,10 @@ public:
     /// \return An iterator representing the end of the reverse sequence
     const_reverse_iterator  rend() const;
 
-    /// Non-mutating iterator at the start of the reverse sequence
+    /// Non-mutating iterator at the start of the reverse sequence.
     const_reverse_iterator  crbegin() const;
 
-    /// Non-mutating iterator at the end of the reverse sequence
+    /// Non-mutating iterator at the end of the reverse sequence.
     const_reverse_iterator  crend() const;
 #endif /* STLSOFT_LF_BIDIRECTIONAL_ITERATOR_SUPPORT */
 /// @}

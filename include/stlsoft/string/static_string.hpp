@@ -57,7 +57,7 @@
 # define STLSOFT_VER_STLSOFT_STRING_HPP_STATIC_STRING_MAJOR     5
 # define STLSOFT_VER_STLSOFT_STRING_HPP_STATIC_STRING_MINOR     7
 # define STLSOFT_VER_STLSOFT_STRING_HPP_STATIC_STRING_REVISION  1
-# define STLSOFT_VER_STLSOFT_STRING_HPP_STATIC_STRING_EDIT      242
+# define STLSOFT_VER_STLSOFT_STRING_HPP_STATIC_STRING_EDIT      243
 #endif /* !STLSOFT_DOCUMENTATION_SKIP_SECTION */
 
 
@@ -537,10 +537,10 @@ public:
     /// \return A non-mutable (const) iterator representing the end of the sequence
     const_iterator          end() const STLSOFT_NOEXCEPT;
 
-    /// Non-mutating iterator at the start of the sequence
+    /// Non-mutating iterator at the start of the sequence.
     const_iterator          cbegin() const STLSOFT_NOEXCEPT;
 
-    /// Non-mutating iterator at the end of the sequence
+    /// Non-mutating iterator at the end of the sequence.
     const_iterator          cend() const STLSOFT_NOEXCEPT;
     /// Begins the iteration
     ///
@@ -561,10 +561,10 @@ public:
     /// \return A non-mutable (const) iterator representing the end of the reverse sequence
     const_reverse_iterator  rend() const STLSOFT_NOEXCEPT;
 
-    /// Non-mutating iterator at the start of the reverse sequence
+    /// Non-mutating iterator at the start of the reverse sequence.
     const_reverse_iterator  crbegin() const STLSOFT_NOEXCEPT;
 
-    /// Non-mutating iterator at the end of the reverse sequence
+    /// Non-mutating iterator at the end of the reverse sequence.
     const_reverse_iterator  crend() const STLSOFT_NOEXCEPT;
     /// Begins the reverse iteration
     ///
