@@ -53,9 +53,9 @@
 
 #ifndef STLSOFT_DOCUMENTATION_SKIP_SECTION
 # define STLSOFT_VER_STLSOFT_STRING_HPP_STRING_TOKENISER_MAJOR      5
-# define STLSOFT_VER_STLSOFT_STRING_HPP_STRING_TOKENISER_MINOR      1
-# define STLSOFT_VER_STLSOFT_STRING_HPP_STRING_TOKENISER_REVISION   24
-# define STLSOFT_VER_STLSOFT_STRING_HPP_STRING_TOKENISER_EDIT       255
+# define STLSOFT_VER_STLSOFT_STRING_HPP_STRING_TOKENISER_MINOR      2
+# define STLSOFT_VER_STLSOFT_STRING_HPP_STRING_TOKENISER_REVISION   1
+# define STLSOFT_VER_STLSOFT_STRING_HPP_STRING_TOKENISER_EDIT       256
 #endif /* !STLSOFT_DOCUMENTATION_SKIP_SECTION */
 
 
@@ -1176,6 +1176,18 @@ public:
         STLSOFT_ASSERT(is_valid());
 
         return const_iterator(traits_type::end(m_str), traits_type::end(m_str), m_delimiter);
+    }
+
+    /// Non-mutating iterator at the start of the sequence.
+    const_iterator cbegin() const
+    {
+        return begin();
+    }
+
+    /// Non-mutating iterator at the end of the sequence.
+    const_iterator cend() const
+    {
+        return end();
     }
 /// @}
 

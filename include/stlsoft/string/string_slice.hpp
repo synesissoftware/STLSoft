@@ -4,7 +4,7 @@
  * Purpose: Defines the string_slice class template.
  *
  * Created: 22nd February 2010
- * Updated: 13th November 2026
+ * Updated: 9th December 2026
  *
  * Home:    http://stlsoft.org/
  *
@@ -52,9 +52,9 @@
 
 #ifndef STLSOFT_DOCUMENTATION_SKIP_SECTION
 # define STLSOFT_VER_STLSOFT_STRING_HPP_STRING_SLICE_MAJOR      1
-# define STLSOFT_VER_STLSOFT_STRING_HPP_STRING_SLICE_MINOR      6
-# define STLSOFT_VER_STLSOFT_STRING_HPP_STRING_SLICE_REVISION   2
-# define STLSOFT_VER_STLSOFT_STRING_HPP_STRING_SLICE_EDIT       38
+# define STLSOFT_VER_STLSOFT_STRING_HPP_STRING_SLICE_MINOR      7
+# define STLSOFT_VER_STLSOFT_STRING_HPP_STRING_SLICE_REVISION   1
+# define STLSOFT_VER_STLSOFT_STRING_HPP_STRING_SLICE_EDIT       40
 #endif /* !STLSOFT_DOCUMENTATION_SKIP_SECTION */
 
 
@@ -239,6 +239,18 @@ public: // iteration
     const_iterator          end() const STLSOFT_NOEXCEPT
     {
         return this->ptr + this->len;
+    }
+
+    /// Non-mutating iterator at the start of the sequence.
+    const_iterator          cbegin() const STLSOFT_NOEXCEPT
+    {
+        return begin();
+    }
+
+    /// Non-mutating iterator at the end of the sequence.
+    const_iterator          cend() const STLSOFT_NOEXCEPT
+    {
+        return end();
     }
 };
 

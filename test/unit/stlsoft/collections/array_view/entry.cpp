@@ -4,7 +4,7 @@
  * Purpose: Unit-tests for `stlsoft/collections/array_view`.
  *
  * Created: 9th August 2026
- * Updated: 14th November 2026
+ * Updated: 9th December 2026
  * Note:    Auto-generated on 9th August 2026 (test initiative); regenerate via test/scripts/ rather than hand-editing layout.
  *
  * ////////////////////////////////////////////////////////////////////// */
@@ -70,6 +70,19 @@ static void TEST_array_view()
     stlsoft::array_view<int> view(arr, 3);
     TEST_INTEGER_EQUAL(3, static_cast<int>(view.size()));
     TEST_INTEGER_EQUAL(2, view[1]);
+
+    stlsoft::array_view<int> const& cview = view;
+
+    TEST_BOOLEAN_TRUE(cview.cbegin() == cview.begin());
+    TEST_BOOLEAN_TRUE(cview.cend() == cview.end());
+    TEST_INTEGER_EQUAL(1, *cview.cbegin());
+    TEST_INTEGER_EQUAL(3, *(cview.cend() - 1));
+#ifdef STLSOFT_LF_BIDIRECTIONAL_ITERATOR_SUPPORT
+    TEST_BOOLEAN_TRUE(cview.crbegin() == cview.rbegin());
+    TEST_BOOLEAN_TRUE(cview.crend() == cview.rend());
+    TEST_INTEGER_EQUAL(3, *cview.crbegin());
+    TEST_INTEGER_EQUAL(1, *(cview.crend() - 1));
+#endif /* STLSOFT_LF_BIDIRECTIONAL_ITERATOR_SUPPORT */
 }
 } // anonymous namespace
 

@@ -3,10 +3,13 @@
 
 ## 1.11.11 - 12th December 2026
 
+* enhancements:
+  * Range, container, string, and sequence components that already provide const `begin()` / `end()` now also provide `cbegin()` / `cend()`, forwarding to those overloads; where const reverse iteration already exists, `crbegin()` / `crend()` forward to `rbegin()` / `rend()`. Components that only expose mutable iterators (for example **winstl** `reg_key_sequence` and `reg_value_sequence`) are unchanged. Per-header version quadruples on the touched headers were bumped;
 * fixes:
   * **include/stlsoft/time/fast_strftime.hpp** — `stlsoft::fast_strftime()` / `fast_wcsftime()` defect hardening: unsupported and unknown conversion codes (and `%#%`) restore the literal parser state so following text is emitted; `%#j` formats day-of-year values below 100 correctly (including day 10); `cchDest == 0` returns `0` without writing through `dest` (strftime-style; unlike `snprintf()`, a zero or undersized buffer does not report a required length); years ≥ 10000 use variable-width decimal; MSVC `#` (unpadded) fields size the destination by characters actually written so exact-fit buffers succeed; cautious `v >= 10` on the hashed three-digit day path;
   * **include/stlsoft/time/fast_strftime.hpp** — `finish_one_digit` writes `T_char('0' + v)` so MSVC C4244 (`int` → `T_char`) is not treated as an error under `/WX` (char and `wchar_t` instantiations);
 * testing:
+  * **test.unit.stlsoft.containers.pod_vector**, **test.unit.stlsoft.containers.fixed_array**, **test.unit.stlsoft.containers.static_array**, **test.unit.stlsoft.containers.unsorted_map**, **test.unit.stlsoft.collections.array_view**, **test.unit.stlsoft.collections.array_proxy**, **test.unit.stlsoft.string.string_view**, **test.unit.stlsoft.string.string_slice**, **test.unit.stlsoft.string.simple_string**, and **test.unit.stlsoft.string.static_string** lock `cbegin()` / `cend()` to the const `begin()` / `end()` range, and `crbegin()` / `crend()` where const reverse iteration exists;
   * **test.unit.stlsoft.time.fast_strftime** — unit lock-ins for supported conversion codes and the hardening cases above (narrow + wide where applicable); **TESTING.md** regenerated;
   * **test.performance.stlsoft.time.fast_strftime** — performance comparison against `strftime()` / `wcsftime()`;
 * documentation:

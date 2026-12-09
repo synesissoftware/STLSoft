@@ -4,7 +4,7 @@
  * Purpose: Unit-tests for `stlsoft/containers/static_array`.
  *
  * Created: 9th August 2026
- * Updated: 14th November 2026
+ * Updated: 9th December 2026
  * Note:    Auto-generated on 9th August 2026 (test initiative); regenerate via test/scripts/ rather than hand-editing layout.
  *
  * ////////////////////////////////////////////////////////////////////// */
@@ -70,7 +70,20 @@ static void TEST_STATIC_array_size()
 
     TEST_INTEGER_EQUAL(5, static_cast<int>(arr.size()));
     arr[0] = 99;
+    arr[4] = 11;
     TEST_INTEGER_EQUAL(99, arr[0]);
+
+    stlsoft::static_array_1d<int, 5> const& carr = arr;
+
+    TEST_BOOLEAN_TRUE(carr.cbegin() == carr.begin());
+    TEST_BOOLEAN_TRUE(carr.cend() == carr.end());
+    TEST_INTEGER_EQUAL(99, *carr.cbegin());
+    TEST_INTEGER_EQUAL(11, *(carr.cend() - 1));
+#ifdef STLSOFT_LF_BIDIRECTIONAL_ITERATOR_SUPPORT
+    TEST_BOOLEAN_TRUE(carr.crbegin() == carr.rbegin());
+    TEST_BOOLEAN_TRUE(carr.crend() == carr.rend());
+    TEST_INTEGER_EQUAL(11, *carr.crbegin());
+#endif /* STLSOFT_LF_BIDIRECTIONAL_ITERATOR_SUPPORT */
 }
 } // anonymous namespace
 
