@@ -1,12 +1,14 @@
 /* /////////////////////////////////////////////////////////////////////////
  * File:    test/performance/stlsoft/string/string_tokeniser.comparator/main.cpp
  *
- * Purpose: Perf-test for stlsoft::string_tokeniser_comparator.
+ * Purpose: Perf-test for stlsoft::string_tokeniser_comparator and for the
+ *          string-delimiter search shapes used by string_tokeniser.
  *
  * Created: 18th November 2026
- * Updated: 18th November 2026
+ * Updated: 10th December 2026
  *
  * ////////////////////////////////////////////////////////////////////// */
+
 
 
 /* /////////////////////////////////////////////////////////////////////////
@@ -28,6 +30,7 @@
 #include <stlsoft/string/string_tokeniser.hpp>
 #include <stlsoft/stlsoft.h>
 
+#include <algorithm>
 #include <iomanip>
 #include <iostream>
 #include <utility>
@@ -39,6 +42,7 @@
  * types
  */
 
+using stlsoft::ss_ptrdiff_t;
 using stlsoft::ss_sint64_t;
 using stlsoft::ss_size_t;
 
@@ -188,6 +192,137 @@ time_not_equal_(
     return std::make_pair(sw.get_nanoseconds(), anchor);
 }
 
+/* Mirrors string_tokeniser::const_iterator::determine_end_: advance one
+ * character at a time, calling end-bounded not_equal at each offset,
+ * until the first delimiter hit (or end). On the prefix near-miss buffer
+ * there is no hit, so the whole sequence is scanned.
+ */
+STLSOFT_NOINLINE
+std::pair<interval_type, ss_sint64_t>
+time_naive_first_delim_scan_(
+    string_t const& source
+,   string_t const& delim
+,   ss_size_t       iterations
+)
+{
+    stopwatch_t         sw;
+    ss_sint64_t         anchor = 0;
+    ss_size_t const     cch = delim.length();
+
+    for (int warm = 2; 0 != warm; --warm)
+    {
+        anchor = 0;
+
+        sw.start();
+
+        { for (ss_size_t i = 0; i != iterations; ++i)
+        {
+            char const* const   end = source.data() + source.size();
+            char const*         p = source.data();
+
+            for (; p != end; )
+            {
+                char const* it = p;
+
+                if (string_comparator_t::not_equal(delim, it, end))
+                {
+                    ++p;
+                }
+                else
+                {
+                    p += static_cast<ss_ptrdiff_t>(cch);
+                    break;
+                }
+            }
+
+            anchor += static_cast<ss_sint64_t>(p - source.data());
+        }}
+
+        sw.stop();
+    }
+
+    return std::make_pair(sw.get_nanoseconds(), anchor);
+}
+
+/* Same first-hit scan using std::search (the intended find_delimiter
+ * string path). Safe to time before and after the library change.
+ */
+STLSOFT_NOINLINE
+std::pair<interval_type, ss_sint64_t>
+time_std_search_first_delim_scan_(
+    string_t const& source
+,   string_t const& delim
+,   ss_size_t       iterations
+)
+{
+    stopwatch_t         sw;
+    ss_sint64_t         anchor = 0;
+    ss_size_t const     cch = delim.length();
+
+    for (int warm = 2; 0 != warm; --warm)
+    {
+        anchor = 0;
+
+        sw.start();
+
+        { for (ss_size_t i = 0; i != iterations; ++i)
+        {
+            char const* const   begin = source.data();
+            char const* const   end = begin + source.size();
+            char const* const   hit = std::search(begin, end, delim.begin(), delim.end());
+
+            if (hit != end)
+            {
+                anchor += static_cast<ss_sint64_t>((hit - begin) + static_cast<ss_ptrdiff_t>(cch));
+            }
+            else
+            {
+                anchor += static_cast<ss_sint64_t>(end - begin);
+            }
+        }}
+
+        sw.stop();
+    }
+
+    return std::make_pair(sw.get_nanoseconds(), anchor);
+}
+
+/* Character-delimiter first-hit scan via std::find, for comparison with
+ * the naive not_equal loop and with find_next_token in the tokeniser
+ * harness.
+ */
+STLSOFT_NOINLINE
+std::pair<interval_type, ss_sint64_t>
+time_std_find_first_char_scan_(
+    string_t const& source
+,   char            delim
+,   ss_size_t       iterations
+)
+{
+    stopwatch_t sw;
+    ss_sint64_t anchor = 0;
+
+    for (int warm = 2; 0 != warm; --warm)
+    {
+        anchor = 0;
+
+        sw.start();
+
+        { for (ss_size_t i = 0; i != iterations; ++i)
+        {
+            char const* const   begin = source.data();
+            char const* const   end = begin + source.size();
+            char const* const   hit = std::find(begin, end, delim);
+
+            anchor += static_cast<ss_sint64_t>(hit - begin);
+        }}
+
+        sw.stop();
+    }
+
+    return std::make_pair(sw.get_nanoseconds(), anchor);
+}
+
 void
 display_header_(
     std::ostream& stm
@@ -209,7 +344,10 @@ display_header_(
         << std::endl;
 }
 
-/* ns/step divides the measured pass by the number of not_equal() calls. */
+/* ns/step divides the measured pass by the number of probe steps (for
+ * not_equal rows: one call per character; for first-delim scans: one
+ * character of source per step).
+ */
 
 void
 display_results_(
@@ -292,6 +430,41 @@ int main(int argc, char* argv[])
     ,   n
     ,   full_match.size()
     ,   time_not_equal_(full_match, late_delim, n, string_not_equal_fn_())
+    );
+    display_results_(
+        std::cout
+    ,   "naive scan near-miss"
+    ,   n
+    ,   near_match.size()
+    ,   time_naive_first_delim_scan_(near_match, late_delim, n)
+    );
+    display_results_(
+        std::cout
+    ,   "std::search near-miss"
+    ,   n
+    ,   near_match.size()
+    ,   time_std_search_first_delim_scan_(near_match, late_delim, n)
+    );
+    display_results_(
+        std::cout
+    ,   "naive scan full-match"
+    ,   n
+    ,   full_match.size()
+    ,   time_naive_first_delim_scan_(full_match, late_delim, n)
+    );
+    display_results_(
+        std::cout
+    ,   "std::search full-match"
+    ,   n
+    ,   full_match.size()
+    ,   time_std_search_first_delim_scan_(full_match, late_delim, n)
+    );
+    display_results_(
+        std::cout
+    ,   "std::find char in letters"
+    ,   n
+    ,   letters.size()
+    ,   time_std_find_first_char_scan_(letters, ',', n)
     );
 
     return EXIT_SUCCESS;

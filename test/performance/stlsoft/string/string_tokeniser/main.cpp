@@ -4,7 +4,7 @@
  * Purpose: Perf-test for stlsoft::string_tokeniser.
  *
  * Created: 18th November 2026
- * Updated: 18th November 2026
+ * Updated: 10th December 2026
  *
  * ////////////////////////////////////////////////////////////////////// */
 
@@ -441,7 +441,6 @@ int main(int argc, char* argv[])
     ss_size_t const     prefix_n        =   10u * scale;
     ss_size_t const     char_steps      =   repeat_count_();
     ss_size_t const     crlf_steps      =   repeat_count_();
-    ss_size_t const     prefix_steps    =   1u;
 
     display_header_(std::cout);
 
@@ -486,6 +485,13 @@ int main(int argc, char* argv[])
     ,   view_n
     ,   char_steps
     ,   time_walk_<string_t, char, stlsoft::skip_blank_tokens<true>, view_t>(char_source, ',', view_n)
+    );
+    display_results_(
+        std::cout
+    ,   "char view S=view walk"
+    ,   view_n
+    ,   char_steps
+    ,   time_walk_<view_t, char, stlsoft::skip_blank_tokens<true>, view_t>(char_view, ',', view_n)
     );
     display_results_(
         std::cout
@@ -549,17 +555,59 @@ int main(int argc, char* argv[])
     );
     display_results_(
         std::cout
+    ,   "crlf owning walk"
+    ,   view_n
+    ,   crlf_steps
+    ,   time_walk_<string_t, string_t, stlsoft::skip_blank_tokens<true>, string_t>(crlf_source, crlf_delim, view_n)
+    );
+    display_results_(
+        std::cout
+    ,   "crlf view walk"
+    ,   view_n
+    ,   crlf_steps
+    ,   time_walk_<string_t, string_t, stlsoft::skip_blank_tokens<true>, view_t>(crlf_source, crlf_delim, view_n)
+    );
+    display_results_(
+        std::cout
+    ,   "crlf view S=view walk"
+    ,   view_n
+    ,   crlf_steps
+    ,   time_walk_<view_t, string_t, stlsoft::skip_blank_tokens<true>, view_t>(crlf_view, crlf_delim, view_n)
+    );
+    display_results_(
+        std::cout
     ,   "prefix owning construct+walk"
     ,   prefix_n
-    ,   prefix_steps
+    ,   prefix_source.size()
     ,   time_construct_and_walk_<string_t, string_t, stlsoft::skip_blank_tokens<true>, string_t>(prefix_source, prefix_delim, prefix_n)
     );
     display_results_(
         std::cout
     ,   "prefix owning S=view ctor+walk"
     ,   prefix_n
-    ,   prefix_steps
+    ,   prefix_source.size()
     ,   time_construct_and_walk_<view_t, string_t, stlsoft::skip_blank_tokens<true>, string_t>(prefix_view, prefix_delim, prefix_n)
+    );
+    display_results_(
+        std::cout
+    ,   "prefix owning walk"
+    ,   view_n
+    ,   prefix_source.size()
+    ,   time_walk_<string_t, string_t, stlsoft::skip_blank_tokens<true>, string_t>(prefix_source, prefix_delim, view_n)
+    );
+    display_results_(
+        std::cout
+    ,   "prefix view walk"
+    ,   view_n
+    ,   prefix_source.size()
+    ,   time_walk_<string_t, string_t, stlsoft::skip_blank_tokens<true>, view_t>(prefix_source, prefix_delim, view_n)
+    );
+    display_results_(
+        std::cout
+    ,   "prefix view S=view walk"
+    ,   view_n
+    ,   prefix_source.size()
+    ,   time_walk_<view_t, string_t, stlsoft::skip_blank_tokens<true>, view_t>(prefix_view, prefix_delim, view_n)
     );
 
     return EXIT_SUCCESS;
