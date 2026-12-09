@@ -4,7 +4,7 @@
  * Purpose: Byte formatting functions.
  *
  * Created: 23rd July 2006
- * Updated: 7th December 2026
+ * Updated: 10th December 2026
  *
  * Home:    http://stlsoft.org/
  *
@@ -53,8 +53,8 @@
 #ifndef STLSOFT_DOCUMENTATION_SKIP_SECTION
 # define STLSOFT_VER_STLSOFT_CONVERSION_HPP_BYTE_FORMAT_FUNCTIONS_MAJOR     1
 # define STLSOFT_VER_STLSOFT_CONVERSION_HPP_BYTE_FORMAT_FUNCTIONS_MINOR     1
-# define STLSOFT_VER_STLSOFT_CONVERSION_HPP_BYTE_FORMAT_FUNCTIONS_REVISION  16
-# define STLSOFT_VER_STLSOFT_CONVERSION_HPP_BYTE_FORMAT_FUNCTIONS_EDIT      47
+# define STLSOFT_VER_STLSOFT_CONVERSION_HPP_BYTE_FORMAT_FUNCTIONS_REVISION  17
+# define STLSOFT_VER_STLSOFT_CONVERSION_HPP_BYTE_FORMAT_FUNCTIONS_EDIT      48
 #endif /* !STLSOFT_DOCUMENTATION_SKIP_SECTION */
 
 
@@ -254,9 +254,12 @@ inline void format_hex_uint256(char buff[64], ss_byte_t const* py, bool requestU
  * \param byteGrouping Number of bytes in a group. Must be 0, 1, 2, 4, 8, 16
  *   or 32. If 0, is reevaluated to sizeof(int)
  * \param groupSeparator Group separator. If \c nullptr, defaults to ""
- * \param groupsPerLine Number of groups per line
- * \param lineSeparator Line separator. If \c nullptr, no line separation is
- *   done
+ * \param groupsPerLine Number of groups per line. Ignored when
+ *   \c lineSeparator is \c nullptr or empty (there is then a single logical
+ *   line and group separators are still written between groups);
+ * \param lineSeparator Line separator. If \c nullptr or empty, no line
+ *   separation is done — group separators continue between every pair of
+ *   groups;
  *
  * \note If there is room for it (i.e. the result is shorter than
  *   \c cchBuff, which includes the case of an empty block, \c cb == 0), the
@@ -314,7 +317,13 @@ format_bytes(
         const ss_size_t cchSeparator        =   (NULL == groupSeparator) ? (groupSeparator = "", 0) : ::strlen(groupSeparator);
         const ss_size_t cchLineSeparator    =   (NULL == lineSeparator) ? 0 : ::strlen(lineSeparator);
         const ss_size_t numGroups           =   (cb + (byteGrouping - 1)) / byteGrouping;
-        const ss_size_t numLines            =   (groupsPerLine < 1) ? 1 : (numGroups + (groupsPerLine - 1)) / groupsPerLine;
+        /* A null or empty lineSeparator means no line breaks. Do not wrap
+         * (and therefore do not drop the group separator) at groupsPerLine
+         * boundaries — otherwise the last group of a "line" runs into the
+         * first of the next.
+         */
+        const bool      doLineSeparation    =   groupsPerLine >= 1 && 0 != cchLineSeparator;
+        const ss_size_t numLines            =   !doLineSeparation ? 1 : (numGroups + (groupsPerLine - 1)) / groupsPerLine;
         const ss_size_t numLineSeparators   =   numLines - 1;
         ss_size_t       size                =   (numGroups * (cchSeparator + (2 * byteGrouping))) + (numLineSeparators * cchLineSeparator) - (numLines * cchSeparator);
 
@@ -479,7 +488,7 @@ format_bytes(
                         break;
                 }
 
-                if (static_cast<ss_size_t>(groupsPerLine) == ++groupIndex)
+                if (doLineSeparation && static_cast<ss_size_t>(groupsPerLine) == ++groupIndex)
                 {
                     if (++lineIndex < numLines)
                     {
