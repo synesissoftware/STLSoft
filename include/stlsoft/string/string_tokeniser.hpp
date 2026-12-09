@@ -54,8 +54,8 @@
 #ifndef STLSOFT_DOCUMENTATION_SKIP_SECTION
 # define STLSOFT_VER_STLSOFT_STRING_HPP_STRING_TOKENISER_MAJOR      5
 # define STLSOFT_VER_STLSOFT_STRING_HPP_STRING_TOKENISER_MINOR      1
-# define STLSOFT_VER_STLSOFT_STRING_HPP_STRING_TOKENISER_REVISION   21
-# define STLSOFT_VER_STLSOFT_STRING_HPP_STRING_TOKENISER_EDIT       252
+# define STLSOFT_VER_STLSOFT_STRING_HPP_STRING_TOKENISER_REVISION   22
+# define STLSOFT_VER_STLSOFT_STRING_HPP_STRING_TOKENISER_EDIT       253
 #endif /* !STLSOFT_DOCUMENTATION_SKIP_SECTION */
 
 
@@ -731,7 +731,9 @@ public:
         : m_str(psz)
         , m_delimiter(delim)
     {
-        STLSOFT_MESSAGE_ASSERT("Delimiter of zero-length", 0 != comparator_type::length(m_delimiter));
+        /* A zero-length delimiter yields a single token spanning the
+         * whole sequence (see const_iterator::determine_end_()).
+         */
 
         STLSOFT_ASSERT(is_valid());
     }
@@ -755,7 +757,9 @@ public:
         : m_str(str)
         , m_delimiter(delim)
     {
-        STLSOFT_MESSAGE_ASSERT("Delimiter of zero-length", 0 != comparator_type::length(m_delimiter));
+        /* A zero-length delimiter yields a single token spanning the
+         * whole sequence (see const_iterator::determine_end_()).
+         */
 
         STLSOFT_ASSERT(is_valid());
     }
@@ -779,7 +783,9 @@ public:
         : m_str(c_str_data(str), c_str_len(str))
         , m_delimiter(delim)
     {
-        STLSOFT_MESSAGE_ASSERT("Delimiter of zero-length", 0 != comparator_type::length(m_delimiter));
+        /* A zero-length delimiter yields a single token spanning the
+         * whole sequence (see const_iterator::determine_end_()).
+         */
 
         STLSOFT_ASSERT(is_valid());
     }
@@ -802,7 +808,9 @@ public:
         : m_str(psz, cch)
         , m_delimiter(delim)
     {
-        STLSOFT_MESSAGE_ASSERT("Delimiter of zero-length", 0 != comparator_type::length(m_delimiter));
+        /* A zero-length delimiter yields a single token spanning the
+         * whole sequence (see const_iterator::determine_end_()).
+         */
 
         STLSOFT_ASSERT(is_valid());
     }
@@ -823,7 +831,9 @@ public:
         : m_str(from, to)
         , m_delimiter(delim)
     {
-        STLSOFT_MESSAGE_ASSERT("Delimiter of zero-length", 0 != comparator_type::length(m_delimiter));
+        /* A zero-length delimiter yields a single token spanning the
+         * whole sequence (see const_iterator::determine_end_()).
+         */
 
         STLSOFT_ASSERT(is_valid());
     }
@@ -844,7 +854,9 @@ public:
         : m_str(from, to)
         , m_delimiter(delim)
     {
-        STLSOFT_MESSAGE_ASSERT("Delimiter of zero-length", 0 != comparator_type::length(m_delimiter));
+        /* A zero-length delimiter yields a single token spanning the
+         * whole sequence (see const_iterator::determine_end_()).
+         */
 
         STLSOFT_ASSERT(is_valid());
     }
@@ -1071,7 +1083,16 @@ public:
         void skip_blanks_if_(skip_discriminator_type_<1>)
         {
             // 1. Skip blanks until at start of next item
-            for (m_find0 = m_next; m_find0 != m_end; )
+            m_find0 = m_next;
+
+            if (0 == m_cchDelimiter)
+            {
+                // Empty delimiter: do not advance by zero (would not
+                // terminate). The whole remainder is one token.
+                return;
+            }
+
+            for (; m_find0 != m_end; )
             {
                 if (comparator_type::not_equal(get_delim_ref_(m_delimiter), m_find0, m_end))
                 {
@@ -1092,6 +1113,14 @@ public:
         void determine_end_()
         {
             // 2. Determine the end-of-item (m_find1), starting from m_find0
+            if (0 == m_cchDelimiter)
+            {
+                // Empty delimiter: one token spanning [m_find0, m_end).
+                m_find1 = m_end;
+                m_next = m_end;
+                return;
+            }
+
             for (m_find1 = m_find0; ; )
             {
                 if (m_find1 == m_end)
