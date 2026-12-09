@@ -144,12 +144,7 @@ The enumerator-comma fix, the CMake program-name generator, the secure-CRT worke
   * [x] ~~~wherever missing on components that already provide const `begin()` / `end()`~~~ - ✅ (`cbegin()` / `cend()` forward to those overloads; `crbegin()` / `crend()` where const reverse iteration already exists. Mutable-only sequences, such as `basic_reg_key_sequence` and `basic_reg_value_sequence`, are unchanged. Portable unit suites lock the new accessors);
   * [ ] `basic_environment_block`: `begin()` / `end()` / `cbegin()` / `cend()` over the environment entries (`char_type const*`), excluding the terminating null that `base()` keeps. `value_type` is the character type and must match the entry iterator. Unit tests for an empty block, one entry, and several entries - ⏸️ deferred;
 * [ ] Correct/ensure (and write coding guidelines for) test-function naming;
-* [ ] `stlsoft::string_tokeniser<>` fixes:
-  * [x] ~~~end-bounded delimiter compare; value-initialised default iterators; empty string delimiter as one token; mutable `operator*`; `create()` empty-range / Intel `#if` precedence~~~ - ✅;
-  * [x] ~~~charset comparator coverage beyond smoke~~~ - ✅;
-  * [x] ~~~unfinished string-view `\note` in the header~~~ - ✅ (complete; documents view-valued tokens over an owning sequence copy);
-  * [x] ~~~naive string-delimiter search (quadratic)~~~ - ✅ (`find_delimiter` / `std::search` for multi-char; unit-length keeps one-step `not_equal` walk; single-pass end-bounded `is_equal_`);
-  * [ ] `find_next_token` integration / deferred walk;
+* [x] ~~~`stlsoft::string_tokeniser<>` fixes~~~ - ✅ (end-bounded delimiter compare; value-initialised default iterators; empty string delimiter as one token; mutable `operator*`; `create()` empty-range / Intel `#if` precedence; charset comparator coverage; string-view `\note`; hybrid multi-char `find_delimiter` / `std::search` with unit-length one-step walk. `find_next_token` integration / deferred walk → **1.12**);
 * [x] ~~~`stlsoft::fast_strftime()` / `fast_wcsftime()` defect hardening~~~ - ✅ (unsupported/unknown codes consume only the specifier; `%#%`; `%#j` day 10; `cchDest == 0`; years ≥ 10000; hashed exact-fit sizing; latent `finish_three_digit` `v >= 10`. Remaining missing features → **1.12**);
 * [ ] Review the relationship between **include/\*stl\*/error** and **include/\*stl\*/diagnostics**, and retain or consolidate only distinct responsibilities;
 * [ ] Make **include/stlsoft/api/external** the lowest layer of abstraction: no `STLSOFT_API_EXTERNAL_*` alias may be implemented in terms of an `stlsoft_C_*` function (e.g. `STLSOFT_API_EXTERNAL_string_strnicmp` / `STLSOFT_API_EXTERNAL_string_wcsnicmp` currently fall back to `stlsoft_C_strnicmp` / `stlsoft_C_wcsnicmp`, which inverts the layering). Where the platform lacks a function, leave the alias undefined and put the portable fallback in **include/stlsoft/api/internal**, then fix the consumers (`stricmp` / `wcsicmp` have no portable fallback at all, and the `lstrcmpiA` / `lstrcmpiW` fallbacks need `<windows.h>`) - ⏸️ deferred;
@@ -275,6 +270,9 @@ From **1.12** onwards, every new component or feature must ship with an **exampl
 
 * [ ] Take down https://github.com/synesissoftware/STLSoft-1.10-delta;
 * [ ] Bring in **include/stlsoft/string/trim_functions.h** and **test/unit/stlsoft/string/trim_functions** from `mwsis/trim_functions` (on the **STLSoft** clone);
+* [ ] `stlsoft::string_tokeniser<>` **1.12** follow-ups (defect hardening landed in **1.11** on the `str-tok` line). Per **1.12** feature completeness: ship **example(s)**, **unit tests**, and a **blog entry** with each landed feature:
+  * [ ] `find_next_token` integration — use the `tokeniser_functions.hpp` char-delimiter walk (or the same shape) inside `string_tokeniser` for unit-length delimiters to close the remaining gap vs the free function;
+  * [ ] Deferred / lighter walk — reduce eager sequence-copy and general-iterator cost so char tokenisation can behave more like the restartable pointer walk;
 * [ ] Assess all **1.12** (separate internal repository) contents for inclusion, component by component;
 * [ ] Inventory remaining C++11/14/17/20/23/26 gaps and record concrete per-standard fixes (see NOTE above);
 * [ ] Further `system_traits` structural refactoring (CRTP common code; string abstraction into `stlsoft::`; safe-string sorting; `#make_writeable()` / `#make_readonly()`);
