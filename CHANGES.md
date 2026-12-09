@@ -1,6 +1,15 @@
 # STLSoft - CHANGES <!-- omit in toc -->
 
 
+## 1.11.12 - 12th December 2026
+
+* fixes:
+* enhancement / completeness:
+* documentation:
+* version:
+  * **_STLSOFT_VER** is **1.11.12** (**_STLSOFT_VER_1_11_12** = `0x010B0CFF`); **test.unit.versions** asserts it. No subproject composite version changed;
+
+
 ## 1.11.11 - 10th December 2026
 
 * enhancements:
