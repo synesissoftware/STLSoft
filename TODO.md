@@ -144,7 +144,12 @@ The enumerator-comma fix, the CMake program-name generator, the secure-CRT worke
   * [ ] wherever missing;
   * [ ] `basic_environment_block`: `begin()` / `end()` / `cbegin()` / `cend()` over the environment entries (`char_type const*`), excluding the terminating null that `base()` keeps. `value_type` is the character type and must match the entry iterator. Unit tests for an empty block, one entry, and several entries - ⏸️ deferred;
 * [ ] Correct/ensure (and write coding guidelines for) test-function naming;
-* [ ] `stlsoft::string_tokeniser<>` fixes;
+* [ ] `stlsoft::string_tokeniser<>` fixes:
+  * [ ] ...;
+  * [ ] ...;
+  * [ ] ...;
+  * [ ] ...;
+  * [ ] ...;
 * [x] ~~~`stlsoft::fast_strftime()` / `fast_wcsftime()` defect hardening~~~ - ✅ (unsupported/unknown conversion state; `%#%`; `%#j` day 10; `cchDest == 0`; years ≥ 10000; hashed exact-fit sizing; latent `finish_three_digit` `v >= 10`. Remaining missing features → **1.12**);
 * [ ] Review the relationship between **include/\*stl\*/error** and **include/\*stl\*/diagnostics**, and retain or consolidate only distinct responsibilities;
 * [ ] Make **include/stlsoft/api/external** the lowest layer of abstraction: no `STLSOFT_API_EXTERNAL_*` alias may be implemented in terms of an `stlsoft_C_*` function (e.g. `STLSOFT_API_EXTERNAL_string_strnicmp` / `STLSOFT_API_EXTERNAL_string_wcsnicmp` currently fall back to `stlsoft_C_strnicmp` / `stlsoft_C_wcsnicmp`, which inverts the layering). Where the platform lacks a function, leave the alias undefined and put the portable fallback in **include/stlsoft/api/internal**, then fix the consumers (`stricmp` / `wcsicmp` have no portable fallback at all, and the `lstrcmpiA` / `lstrcmpiW` fallbacks need `<windows.h>`) - ⏸️ deferred;
