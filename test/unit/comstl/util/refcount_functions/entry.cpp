@@ -4,11 +4,9 @@
  * Purpose: Unit-tests for COM reference-count helpers.
  *
  * Created: 9th August 2026
- * Updated: 14th November 2026
- * Note:    Auto-generated on 9th August 2026 (test initiative); regenerate via test/scripts/ rather than hand-editing layout.
+ * Updated: 10th December 2026
  *
  * ////////////////////////////////////////////////////////////////////// */
-
 
 
 /* /////////////////////////////////////////////////////////////////////////
@@ -16,10 +14,14 @@
  */
 
 #include <comstl/util/refcount_functions.h>
+
 #include <xtests/xtests.h>
 #include <xtests/terse-api.h>
+
 #include <stlsoft/stlsoft.h>
+
 #include "../../helpers/mock_unknown.hpp"
+
 #include <stdlib.h>
 
 
@@ -59,6 +61,8 @@ int main(int argc, char* argv[])
         XTESTS_END_RUNNER_UPDATE_EXITCODE(&retCode);
     }
 
+    OleUninitialize();
+
     return retCode;
 }
 
@@ -81,7 +85,7 @@ namespace {
 
 static void TEST_AddRef_Release()
 {
-    mock_unknown*   p = new mock_unknown();
+    mock_unknown* p = new mock_unknown();
 
     TEST_INT_EQ(2u, p->AddRef());
     comstl::comstl_C_release(p);
@@ -91,8 +95,12 @@ static void TEST_AddRef_Release()
 
 static void TEST_safe_addref_Release()
 {
-    mock_unknown*   p = new mock_unknown();
+    mock_unknown* p = new mock_unknown();
 
+    /* safe_* accept NULL; bare release(NULL) currently crashes in release
+     * builds (no assert) — step 25 should add the same MESSAGE_ASSERT as
+     * addref (still "cannot be null"; use safe_release for nullable).
+     */
     comstl::comstl_C_safe_addref(NULL);
     comstl::comstl_C_safe_release(NULL);
 
@@ -104,13 +112,14 @@ static void TEST_safe_addref_Release()
 
 static void TEST_release_set_null()
 {
-    mock_unknown*   p = new mock_unknown();
+    mock_unknown* p = new mock_unknown();
 
     comstl::release_set_null(p);
     TEST_PTR_EQ(NULL, p);
 
     comstl::release_set_null(p);
 }
+
 } // anonymous namespace
 
 
