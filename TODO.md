@@ -161,8 +161,8 @@ Landing 12th December 2026. Scope: `format_bytes()` residuals; Resizeable Buffer
   * [x] ~~~a `nullptr` (or empty) `lineSeparator` with `groupsPerLine > 0` drops the group separator at each wrap point~~~ - ✅ (no line separation ⇒ single logical line; group separators kept; docs + **test.unit.stlsoft.conversion.byte_format_functions**);
   * [x] ~~~the `size` arithmetic mixes `int` `groupsPerLine` with `ss_size_t` operands; `numGroups * (…)` can overflow for very large `cb`~~~ - ✅ (`groupsPerLine` convention commented; checked arithmetic returns `ss_size_t` max; unit lock-ins);
 
-* [ ] C-API prefix follow-ups noticed while checking retained wrappers:
-  * [ ] Generated docs omit the retained `comstl__*` / `winstl__*` function wrappers because they sit in `STLSOFT_DOCUMENTATION_SKIP_SECTION`. The compiler message names the `*_C_*` successor. Decide whether a documentation-only `\deprecated` declaration should appear in the generated API;
+* [x] ~~~C-API prefix follow-ups noticed while checking retained wrappers~~~ - ✅:
+  * [x] ~~~Generated docs omit the retained `comstl__*` / `winstl__*` function wrappers because they sit in `STLSOFT_DOCUMENTATION_SKIP_SECTION`. The compiler message names the `*_C_*` successor. Decide whether a documentation-only `\deprecated` declaration should appear in the generated API~~~ - ✅ (keep excluded from generated docs; deprecation stays compile-time / successor-named only until removal in **1.13**);
 * [ ] OLE-string C API, noticed while renaming `comstl_C_olestring_*`:
   * [ ] `comstl_C_olestring_create_a()` sizes the buffer as `cch + 1` after `MultiByteToWideChar` has already included the NUL in `cch`, so it allocates one extra character compared with `comstl_C_olestring_create_w()`. If the second conversion returns 0 it still returns that buffer with a leading NUL rather than freeing it and returning NULL;
   * [ ] `comstl_C_olestring_destroy()` asserts `CoTaskMemDidAlloc` and therefore rejects NULL, while `CoTaskMemFree(NULL)` is a no-op. The assert text says "non-COM string";
