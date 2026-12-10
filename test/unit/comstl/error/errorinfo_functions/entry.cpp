@@ -150,11 +150,8 @@ static void TEST_set_error_info_DESCRIPTION_AND_SOURCE()
 
 static void TEST_set_error_info_DESCRIPTION_SOURCE_GUID()
 {
-    /* C++ three-arg overload calls comstl_C_set_error_info_w_ / _a_ with a
-     * NULL help file. There is no matching public C five-arg-free API yet
-     * (step 23). Also locks that SetErrorInfo publishes only after the
-     * setters; step 23 must preserve the first failing setter HRESULT rather
-     * than letting a later success hide it.
+    /* C++ three-arg overload forwards to
+     * comstl_C_set_error_info_description_source_and_guid_*.
      */
     GUID const guid = IID_IErrorInfo;
 

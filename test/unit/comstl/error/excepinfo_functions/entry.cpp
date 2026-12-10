@@ -88,7 +88,6 @@ static void TEST_EXCEPINFO_free()
 
 static void TEST_EXCEPINFO_free_NULL()
 {
-    /* Desired: NULL is a no-op. Expect red until step 23. */
     comstl::EXCEPINFO_free(NULL);
 }
 

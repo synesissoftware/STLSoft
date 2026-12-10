@@ -4,7 +4,7 @@
  * Purpose: Error info functions.
  *
  * Created: 5th February 2004
- * Updated: 14th November 2026
+ * Updated: 10th December 2026
  *
  * Home:    http://stlsoft.org/
  *
@@ -52,9 +52,9 @@
 
 #ifndef STLSOFT_DOCUMENTATION_SKIP_SECTION
 # define COMSTL_VER_COMSTL_ERROR_H_ERRORINFO_FUNCTIONS_MAJOR    4
-# define COMSTL_VER_COMSTL_ERROR_H_ERRORINFO_FUNCTIONS_MINOR    2
-# define COMSTL_VER_COMSTL_ERROR_H_ERRORINFO_FUNCTIONS_REVISION 15
-# define COMSTL_VER_COMSTL_ERROR_H_ERRORINFO_FUNCTIONS_EDIT     67
+# define COMSTL_VER_COMSTL_ERROR_H_ERRORINFO_FUNCTIONS_MINOR    3
+# define COMSTL_VER_COMSTL_ERROR_H_ERRORINFO_FUNCTIONS_REVISION 1
+# define COMSTL_VER_COMSTL_ERROR_H_ERRORINFO_FUNCTIONS_EDIT     68
 #endif /* !STLSOFT_DOCUMENTATION_SKIP_SECTION */
 
 
@@ -142,27 +142,35 @@ comstl_C_set_error_info_w_(
 
         if (SUCCEEDED(hr))
         {
-            if (NULL != description)
+            /* Preserve the first failing setter HRESULT; do not publish a
+             * partial object when a later setter would have succeeded.
+             */
+            if (SUCCEEDED(hr) &&
+                NULL != description)
             {
                 hr = COMSTL_ITF_CALL(pCEI)->SetDescription(COMSTL_ITF_THIS(pCEI) stlsoft_const_cast(LPOLESTR, description));
             }
 
-            if (NULL != source)
+            if (SUCCEEDED(hr) &&
+                NULL != source)
             {
                 hr = COMSTL_ITF_CALL(pCEI)->SetSource(COMSTL_ITF_THIS(pCEI) stlsoft_const_cast(LPOLESTR, source));
             }
 
-            if (NULL != guid)
+            if (SUCCEEDED(hr) &&
+                NULL != guid)
             {
                 hr = COMSTL_ITF_CALL(pCEI)->SetGUID(COMSTL_ITF_THIS(pCEI) COMSTL_IID_2_REF(*guid));
             }
 
-            if (NULL != helpFile)
+            if (SUCCEEDED(hr) &&
+                NULL != helpFile)
             {
                 hr = COMSTL_ITF_CALL(pCEI)->SetHelpFile(COMSTL_ITF_THIS(pCEI) stlsoft_const_cast(LPOLESTR, helpFile));
             }
 
-            if (NULL != helpContext)
+            if (SUCCEEDED(hr) &&
+                NULL != helpContext)
             {
                 hr = COMSTL_ITF_CALL(pCEI)->SetHelpContext(COMSTL_ITF_THIS(pCEI) *helpContext);
             }
@@ -208,7 +216,12 @@ comstl_C_set_error_info_a_helper_(
 
             if (0 == n)
             {
-                return HRESULT_FROM_WIN32(WINSTL_API_EXTERNAL_ErrorHandling_GetLastError());
+                HRESULT const hrConv = HRESULT_FROM_WIN32(WINSTL_API_EXTERNAL_ErrorHandling_GetLastError());
+
+                STLSOFT_NS_GLOBAL(CoTaskMemFree)(*ps_w);
+                *ps_w = NULL;
+
+                return hrConv;
             }
             else
             {
@@ -330,6 +343,48 @@ comstl_C_set_error_info_description_and_source_a(
     COMSTL_MESSAGE_ASSERT("error info source string cannot be NULL", NULL != source);
 
     return comstl_C_set_error_info_a_(description, source, NULL, NULL, NULL);
+}
+
+/** [C] Sets the description, source, and interface ID of the current error
+ * object (Unicode; no help file)
+ *
+ * \ingroup group__library__Error
+ *
+ * \see comstl::set_error_info
+ */
+STLSOFT_INLINE
+HRESULT
+comstl_C_set_error_info_description_source_and_guid_w(
+    cs_char_w_t const*  description
+,   cs_char_w_t const*  source
+,   REFGUID             guid
+)
+{
+    COMSTL_MESSAGE_ASSERT("error info description string cannot be NULL", NULL != description);
+    COMSTL_MESSAGE_ASSERT("error info source string cannot be NULL", NULL != source);
+
+    return comstl_C_set_error_info_w_(description, source, COMSTL_REF_2_PTR(guid), NULL, NULL);
+}
+
+/** [C] Sets the description, source, and interface ID of the current error
+ * object (ANSI; no help file)
+ *
+ * \ingroup group__library__Error
+ *
+ * \see comstl::set_error_info
+ */
+STLSOFT_INLINE
+HRESULT
+comstl_C_set_error_info_description_source_and_guid_a(
+    cs_char_a_t const*  description
+,   cs_char_a_t const*  source
+,   REFGUID             guid
+)
+{
+    COMSTL_MESSAGE_ASSERT("error info description string cannot be NULL", NULL != description);
+    COMSTL_MESSAGE_ASSERT("error info source string cannot be NULL", NULL != source);
+
+    return comstl_C_set_error_info_a_(description, source, COMSTL_REF_2_PTR(guid), NULL, NULL);
 }
 
 /** [C] Sets the description, source, interface ID and help information of the current error object
@@ -469,7 +524,7 @@ set_error_info(
 ,   REFGUID             guid
 )
 {
-    return comstl_C_set_error_info_a_(description, source, &guid, NULL, NULL);
+    return comstl_C_set_error_info_description_source_and_guid_a(description, source, guid);
 }
 
 /** Sets the description, source and GUID of the current error object to the given Unicode string
@@ -488,7 +543,7 @@ set_error_info(
 ,   REFGUID             guid
 )
 {
-    return comstl_C_set_error_info_w_(description, source, &guid, NULL, NULL);
+    return comstl_C_set_error_info_description_source_and_guid_w(description, source, guid);
 }
 #endif /* __cplusplus */
 

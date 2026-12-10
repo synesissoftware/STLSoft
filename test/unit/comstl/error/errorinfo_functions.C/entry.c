@@ -32,6 +32,7 @@
 static void TEST_set_error_info_description_w(void);
 static void TEST_set_error_info_description_a(void);
 static void TEST_set_error_info_description_and_source_w(void);
+static void TEST_set_error_info_description_source_and_guid_w(void);
 static void TEST_set_error_info_w_WITH_HELP(void);
 
 
@@ -53,6 +54,7 @@ int main(int argc, char* argv[])
         XTESTS_RUN_CASE(TEST_set_error_info_description_w);
         XTESTS_RUN_CASE(TEST_set_error_info_description_a);
         XTESTS_RUN_CASE(TEST_set_error_info_description_and_source_w);
+        XTESTS_RUN_CASE(TEST_set_error_info_description_source_and_guid_w);
         XTESTS_RUN_CASE(TEST_set_error_info_w_WITH_HELP);
 
         XTESTS_PRINT_RESULTS();
@@ -166,12 +168,46 @@ static void TEST_set_error_info_description_and_source_w(void)
     clear_error_info_();
 }
 
+static void TEST_set_error_info_description_source_and_guid_w(void)
+{
+    GUID const guid = IID_IErrorInfo;
+
+    clear_error_info_();
+
+    TEST_INT_EQ(
+        (int)S_OK
+    ,   (int)comstl_C_set_error_info_description_source_and_guid_w(
+            L"c-guid-desc"
+        ,   L"c-guid-src"
+        ,   guid
+        )
+    );
+
+    {
+        IErrorInfo* const pei = get_error_info_();
+        BSTR description = NULL;
+        BSTR source = NULL;
+        GUID got = GUID_NULL;
+
+        TEST_INT_EQ((int)S_OK, (int)pei->lpVtbl->GetDescription(pei, &description));
+        TEST_INT_EQ((int)S_OK, (int)pei->lpVtbl->GetSource(pei, &source));
+        TEST_INT_EQ((int)S_OK, (int)pei->lpVtbl->GetGUID(pei, &got));
+
+        TEST_WS_EQ(L"c-guid-desc", description);
+        TEST_WS_EQ(L"c-guid-src", source);
+        TEST_BOOLEAN_TRUE(InlineIsEqualGUID(&guid, &got));
+
+        SysFreeString(description);
+        SysFreeString(source);
+        pei->lpVtbl->Release(pei);
+    }
+
+    clear_error_info_();
+}
+
 static void TEST_set_error_info_w_WITH_HELP(void)
 {
-    /* Public C five-arg form requires a non-NULL help file today; lock the
-     * normative path. Description+source+GUID without help is C++-only until
-     * step 23 adds a public C equivalent (or allows NULL helpFile).
-     */
+    /* Public C five-arg form requires a non-NULL help file. */
     GUID const guid = IID_IUnknown;
 
     clear_error_info_();

@@ -88,9 +88,6 @@ static void TEST_EXCEPINFO_free_POPULATED(void)
 
 static void TEST_EXCEPINFO_free_NULL(void)
 {
-    /* Desired: NULL is a no-op (release-safe). Today COMSTL_ASSERT rejects
-     * NULL and a release build would dereference — expect red until step 23.
-     */
     comstl_C_EXCEPINFO_free(NULL);
 }
 
