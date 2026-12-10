@@ -87,7 +87,6 @@ static void TEST_get_stream_size(void)
 
 static void TEST_get_stream_size_NULL_PSTM(void)
 {
-    /* Desired (step 25): E_POINTER, *psize unchanged. */
     ULARGE_INTEGER size;
 
     size.QuadPart = 0xAABBCCDDEEFFULL;

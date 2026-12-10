@@ -86,9 +86,8 @@ static void TEST_CoTaskMemGetSize()
 
 static void TEST_CoTaskMemGetSize_ZERO_LENGTH()
 {
-    /* A zero-length task block reports size 0 — the same numeric value
-     * returned today when CoGetMalloc fails (step 25 should distinguish
-     * allocator failure from a real zero-sized block).
+    /* A zero-length task block reports size 0; CoGetMalloc failure returns
+     * (cs_size_t)-1 with last-error set.
      */
     void* pv = ::CoTaskMemAlloc(0);
 
@@ -110,9 +109,9 @@ static void TEST_CoTaskMemDidAlloc()
 
 static void TEST_CoTaskMemDidAlloc_NULL()
 {
-    /* IMalloc::DidAlloc(NULL) is "cannot determine" (−1). The same −1 is
-     * returned when CoGetMalloc fails (step 25 should distinguish those).
-     * olestring_destroy must not treat −1 as proof of task ownership.
+    /* IMalloc::DidAlloc(NULL) is "cannot determine" (−1). CoGetMalloc
+     * failure also yields −1 (with last-error set). Destroy/free paths
+     * require DidAlloc == 1.
      */
     TEST_INT_EQ(-1, comstl::CoTaskMemDidAlloc(NULL));
 }

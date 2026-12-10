@@ -97,10 +97,7 @@ static void TEST_safe_addref_Release()
 {
     mock_unknown* p = new mock_unknown();
 
-    /* safe_* accept NULL; bare release(NULL) currently crashes in release
-     * builds (no assert) — step 25 should add the same MESSAGE_ASSERT as
-     * addref (still "cannot be null"; use safe_release for nullable).
-     */
+    /* safe_* accept NULL; bare release/addref require non-NULL (assert). */
     comstl::comstl_C_safe_addref(NULL);
     comstl::comstl_C_safe_release(NULL);
 

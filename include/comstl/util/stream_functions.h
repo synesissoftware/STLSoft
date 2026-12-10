@@ -4,7 +4,7 @@
  * Purpose: Stream functions.
  *
  * Created: 22nd October 2005
- * Updated: 9th November 2026
+ * Updated: 10th December 2026
  *
  * Home:    http://stlsoft.org/
  *
@@ -43,7 +43,7 @@
 
 /** \file comstl/util/stream_functions.h
  *
- * \brief [C++; requires COM] COM stream functions
+ * \brief [C, C++; requires COM] COM stream functions
  *   (\ref group__library__COM_Utility "COM Utility" Library).
  */
 
@@ -52,9 +52,9 @@
 
 #ifndef STLSOFT_DOCUMENTATION_SKIP_SECTION
 # define COMSTL_VER_COMSTL_UTIL_H_STREAM_FUNCTIONS_MAJOR    2
-# define COMSTL_VER_COMSTL_UTIL_H_STREAM_FUNCTIONS_MINOR    1
-# define COMSTL_VER_COMSTL_UTIL_H_STREAM_FUNCTIONS_REVISION 9
-# define COMSTL_VER_COMSTL_UTIL_H_STREAM_FUNCTIONS_EDIT     33
+# define COMSTL_VER_COMSTL_UTIL_H_STREAM_FUNCTIONS_MINOR    2
+# define COMSTL_VER_COMSTL_UTIL_H_STREAM_FUNCTIONS_REVISION 1
+# define COMSTL_VER_COMSTL_UTIL_H_STREAM_FUNCTIONS_EDIT     34
 #endif /* !STLSOFT_DOCUMENTATION_SKIP_SECTION */
 
 
@@ -98,6 +98,17 @@ namespace comstl_project
  *
  * \ingroup group__library__COM_Utility
  *
+ * \param pstm The stream; may not be \c NULL
+ * \param psize Receives the stream size on success; may not be \c NULL.
+ *   Unchanged when <code>Stat</code> fails or when either pointer is null
+ *
+ * \return <code>S_OK</code> on success; <code>E_POINTER</code> if
+ *   \c pstm or \c psize is \c NULL; otherwise the failure from
+ *   <code>IStream::Stat</code>
+ *
+ * \pre nullptr != pstm
+ * \pre nullptr != psize
+ *
  * \see comstl::get_stream_size
  */
 STLSOFT_INLINE
@@ -107,15 +118,23 @@ comstl_C_get_stream_size(
 ,   ULARGE_INTEGER* psize
 )
 {
-    STATSTG statstg;
-    HRESULT hr  =   COMSTL_ITF_CALL(pstm)->Stat(COMSTL_ITF_THIS(pstm) &statstg, STATFLAG_NONAME);
-
-    if (SUCCEEDED(hr))
+    if (NULL == pstm ||
+        NULL == psize)
     {
-        *psize = statstg.cbSize;
+        return E_POINTER;
     }
+    else
+    {
+        STATSTG statstg;
+        HRESULT hr = COMSTL_ITF_CALL(pstm)->Stat(COMSTL_ITF_THIS(pstm) &statstg, STATFLAG_NONAME);
 
-    return hr;
+        if (SUCCEEDED(hr))
+        {
+            *psize = statstg.cbSize;
+        }
+
+        return hr;
+    }
 }
 
 

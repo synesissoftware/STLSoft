@@ -53,8 +53,8 @@
 #ifndef STLSOFT_DOCUMENTATION_SKIP_SECTION
 # define COMSTL_VER_COMSTL_STRING_H_OLESTRING_FUNCTIONS_MAJOR       5
 # define COMSTL_VER_COMSTL_STRING_H_OLESTRING_FUNCTIONS_MINOR       1
-# define COMSTL_VER_COMSTL_STRING_H_OLESTRING_FUNCTIONS_REVISION    15
-# define COMSTL_VER_COMSTL_STRING_H_OLESTRING_FUNCTIONS_EDIT        180
+# define COMSTL_VER_COMSTL_STRING_H_OLESTRING_FUNCTIONS_REVISION    16
+# define COMSTL_VER_COMSTL_STRING_H_OLESTRING_FUNCTIONS_EDIT        181
 #endif /* !STLSOFT_DOCUMENTATION_SKIP_SECTION */
 
 
@@ -211,7 +211,10 @@ comstl_C_olestring_destroy(LPOLESTR posz)
         return;
     }
 
-    COMSTL_MESSAGE_ASSERT("Invalid request to destroy non-COM string", 0 != comstl_C_CoTaskMemDidAlloc(posz));
+    /* Require DidAlloc == 1. A result of -1 ("cannot determine" / CoGetMalloc
+     * failure) must not be treated as task ownership.
+     */
+    COMSTL_MESSAGE_ASSERT("Invalid request to destroy non-COM string", 1 == comstl_C_CoTaskMemDidAlloc(posz));
 
     STLSOFT_NS_GLOBAL(CoTaskMemFree)(stlsoft_static_cast(LPVOID, posz));
 }

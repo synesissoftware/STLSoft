@@ -172,9 +172,6 @@ static void TEST_get_stream_size_FAILED_STAT_LEAVES_SIZE()
 
 static void TEST_get_stream_size_NULL_PSTM()
 {
-    /* Desired (step 25): E_POINTER, *psize unchanged. Today dereferences
-     * NULL and crashes — expect red until fixed.
-     */
     ULARGE_INTEGER size;
 
     size.QuadPart = 0xAABBCCDDEEFFULL;
@@ -185,8 +182,6 @@ static void TEST_get_stream_size_NULL_PSTM()
 
 static void TEST_get_stream_size_NULL_PSIZE()
 {
-    /* Desired (step 25): E_POINTER without writing through a null out-param.
-     */
     IStream* pstm = NULL;
 
     TEST_INT_EQ((int)S_OK, (int)::CreateStreamOnHGlobal(NULL, TRUE, &pstm));
