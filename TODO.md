@@ -163,7 +163,7 @@ Landing 12th December 2026. Scope: `format_bytes()` residuals; Resizeable Buffer
 
 * [x] ~~~C-API prefix follow-ups noticed while checking retained wrappers~~~ - ✅:
   * [x] ~~~Generated docs omit the retained `comstl__*` / `winstl__*` function wrappers because they sit in `STLSOFT_DOCUMENTATION_SKIP_SECTION`. The compiler message names the `*_C_*` successor. Decide whether a documentation-only `\deprecated` declaration should appear in the generated API~~~ - ✅ (keep excluded from generated docs; deprecation stays compile-time / successor-named only until removal in **1.13**);
-* [ ] OLE-string C API, noticed while renaming `comstl_C_olestring_*`:
+* [ ] OLE-string C API, noticed while renaming `comstl_C_olestring_*` (lock-ins in **test.unit.comstl.string.olestring_functions.C**; expect **TEST_create_a_ALLOC_SIZE_MATCHES_create_w** red until fixed):
   * [ ] `comstl_C_olestring_create_a()` sizes the buffer as `cch + 1` after `MultiByteToWideChar` has already included the NUL in `cch`, so it allocates one extra character compared with `comstl_C_olestring_create_w()`. If the second conversion returns 0 it still returns that buffer with a leading NUL rather than freeing it and returning NULL;
   * [ ] `comstl_C_olestring_destroy()` asserts `CoTaskMemDidAlloc` and therefore rejects NULL, while `CoTaskMemFree(NULL)` is a no-op. The assert text says "non-COM string";
 * [ ] Error-info C API, noticed while renaming `comstl_C_set_error_info_*`:
