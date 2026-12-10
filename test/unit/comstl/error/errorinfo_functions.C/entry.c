@@ -179,7 +179,7 @@ static void TEST_set_error_info_description_source_and_guid_w(void)
     ,   (int)comstl_C_set_error_info_description_source_and_guid_w(
             L"c-guid-desc"
         ,   L"c-guid-src"
-        ,   guid
+        ,   &guid
         )
     );
 
@@ -217,7 +217,7 @@ static void TEST_set_error_info_w_WITH_HELP(void)
     ,   (int)comstl_C_set_error_info_w(
             L"full-desc"
         ,   L"full-src"
-        ,   guid
+        ,   &guid
         ,   L"help.chm"
         ,   42
         )

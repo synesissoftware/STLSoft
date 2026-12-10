@@ -190,7 +190,7 @@ static void TEST_set_error_info_a_helper_NULL_INPUT()
      * alloc must free in step 23 (not synthetically forced here while
      * MultiByteToWideChar uses flags 0).
      */
-    cs_char_w_t* pw = NULL;
+    wchar_t* pw = NULL;
 
     TEST_INT_EQ(
         (int)S_FALSE
