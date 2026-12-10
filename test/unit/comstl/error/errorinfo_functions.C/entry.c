@@ -45,7 +45,7 @@ int main(int argc, char* argv[])
     int retCode = EXIT_SUCCESS;
     int verbosity = 2;
 
-    ::OleInitialize(NULL);
+    OleInitialize(NULL);
 
     XTESTS_COMMANDLINE_PARSEVERBOSITY(argc, argv, &verbosity);
 
@@ -62,7 +62,7 @@ int main(int argc, char* argv[])
         XTESTS_END_RUNNER_UPDATE_EXITCODE(&retCode);
     }
 
-    ::OleUninitialize();
+    OleUninitialize();
 
     return retCode;
 }
