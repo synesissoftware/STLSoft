@@ -6,7 +6,10 @@
 * fixes:
   * **include/stlsoft/conversion/byte_format_functions.hpp** — `format_bytes()`: a null or empty `lineSeparator` disables line wrapping so group separators are still written between every pair of groups (previously the wrap path dropped the group separator and ran groups together, e.g. `"03"`+`"04"` → `"0304"`); docs and unit lock-ins (**test.unit.stlsoft.conversion.byte_format_functions**);
   * **include/stlsoft/conversion/byte_format_functions.hpp** — `format_bytes()` size arithmetic uses checked multiplies/adds and returns the maximum `ss_size_t` on overflow; documents the `groupsPerLine` `< 1` / default `-1` convention versus the unsigned wrap check;
+  * **include/comstl/string/olestring_functions.h** — `comstl_C_olestring_create_a()` allocates `cch` OLECHARs after a `MultiByteToWideChar(-1)` size query (that count already includes the NUL), matching `comstl_C_olestring_create_w()`; a failed second conversion frees the buffer and returns NULL instead of a leading-NUL stub; `comstl_C_olestring_destroy(NULL)` is a no-op like `CoTaskMemFree(NULL)`;
 * enhancement / completeness:
+* testing:
+  * **test.unit.comstl.string.olestring_functions.C** — behavioural lock-ins for ANSI/wide create content, `create_a` vs `create_w` allocation-size parity, dup parity, and `destroy(NULL)`;
 * documentation:
   * Retained deprecated C-API wrappers (`comstl__*`, `winstl__*`, and kin) stay in `STLSOFT_DOCUMENTATION_SKIP_SECTION` and are **not** surfaced in generated Doxygen with a documentation-only `\deprecated`; the compiler deprecation message continues to name the `*_C_*` successor; removal remains **1.13**;
   * Current-release stamps moved to **1.11.12** (12th December 2026): **INSTALL.md** archive and install paths, **README.md** “current release”, **Doxyfile** `PROJECT_NUMBER`;
