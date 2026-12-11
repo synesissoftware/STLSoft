@@ -6,8 +6,20 @@
 * fixes:
   * **include/stlsoft/conversion/byte_format_functions.hpp** — `format_bytes()`: a null or empty `lineSeparator` disables line wrapping so group separators are still written between every pair of groups (previously the wrap path dropped the group separator and ran groups together, e.g. `"03"`+`"04"` → `"0304"`); docs and unit lock-ins (**test.unit.stlsoft.conversion.byte_format_functions**);
   * **include/stlsoft/conversion/byte_format_functions.hpp** — `format_bytes()` size arithmetic uses checked multiplies/adds and returns the maximum `ss_size_t` on overflow; documents the `groupsPerLine` `< 1` / default `-1` convention versus the unsigned wrap check;
+  * **include/comstl/string/olestring_functions.h** — `comstl_C_olestring_create_a()` allocates `cch` OLECHARs after a `MultiByteToWideChar(-1)` size query (that count already includes the NUL), matching `comstl_C_olestring_create_w()`; a failed second conversion frees the buffer and returns NULL instead of a leading-NUL stub; `comstl_C_olestring_destroy(NULL)` is a no-op like `CoTaskMemFree(NULL)`; destroy requires `CoTaskMemDidAlloc == 1` (does not treat −1 as ownership);
+  * **include/comstl/error/errorinfo_functions.h** — `comstl_C_set_error_info_w_()` keeps the first failing setter `HRESULT` and does not `SetErrorInfo` a partial object; `comstl_C_set_error_info_a_helper_()` frees the `CoTaskMemAlloc` block when `MultiByteToWideChar` fails; added `comstl_C_set_error_info_description_source_and_guid_{a,w}` (C++ three-arg `set_error_info` forwards);
+  * **include/comstl/error/excepinfo_functions.h** — `comstl_C_EXCEPINFO_free(NULL)` is a no-op;
+  * **include/comstl/memory/functions.h** — `comstl_C_CoTaskMemGetSize()` returns `(cs_size_t)-1` (and sets last-error) when `CoGetMalloc` fails, distinct from a zero-length block; `CoTaskMemDidAlloc` docs require `1` before free/destroy;
+  * **include/comstl/util/refcount_functions.h** — `comstl_C_release()` asserts non-NULL like `addref`; file brief is C/C++;
+  * **include/comstl/util/stream_functions.h** — `comstl_C_get_stream_size()` returns `E_POINTER` for null `pstm`/`psize` without writing `*psize`; documents pointers; failed `Stat` still leaves `*psize`; file brief is C/C++;
 * enhancement / completeness:
+* testing:
+  * **test.unit.comstl.string.olestring_functions.C** — behavioural lock-ins for ANSI/wide create content, `create_a` vs `create_w` allocation-size parity, dup parity, and `destroy(NULL)`;
+  * **test.unit.comstl.error.errorinfo_functions** / **.C** and **excepinfo_functions** / **.C** — description/source/GUID/help paths, helper NULL input, `description_source_and_guid`, and `EXCEPINFO_free(NULL)`;
+  * **test.unit.comstl.memory.functions**, **util/refcount_functions** / **.C**, **util/stream_functions** / **.C** — zero-length/`DidAlloc(NULL)`, C refcount via `IStream`, `get_stream_size` success/failed-`Stat`/NULL contracts;
 * documentation:
+  * Retained deprecated C-API wrappers (`comstl__*`, `winstl__*`, and kin) stay in `STLSOFT_DOCUMENTATION_SKIP_SECTION` and are **not** surfaced in generated Doxygen with a documentation-only `\deprecated`; the compiler deprecation message continues to name the `*_C_*` successor; removal remains **1.13**;
+  * Current-release stamps moved to **1.11.12** (12th December 2026): **INSTALL.md** archive and install paths, **README.md** “current release”, **Doxyfile** `PROJECT_NUMBER`;
 * version:
   * **_STLSOFT_VER** is **1.11.12** (**_STLSOFT_VER_1_11_12** = `0x010B0CFF`); **test.unit.versions** asserts it. No subproject composite version changed;
 
