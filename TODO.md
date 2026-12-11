@@ -155,9 +155,12 @@ Landing 10th December 2026. Unmet items moved to **1.11.12** and **1.12**.
 
 ### 1.11.12
 
-* [ ] **include/stlsoft/conversion/byte_format_functions.hpp** `format_bytes()` residuals:
-  * [ ] a `nullptr` `lineSeparator` with `groupsPerLine > 0` drops the group separator at each wrap point, so the last group of a line runs into the first of the next; the documented "no line separation is done" does not state this, so decide the intended behaviour, document it, and add tests;
-  * [ ] the `size` arithmetic mixes `int` `groupsPerLine` with `ss_size_t` operands (safe as written, since every use is guarded by `groupsPerLine >= 1` and `-1` deliberately never matches `groupIndex`; comment the convention), and `numGroups * (…)` can overflow on 32-bit for very large `cb`; add an overflow guard;
+Landing 12th December 2026. Scope: `format_bytes()` residuals; Resizeable Buffer **G1**/**G4**/**C6**/**C7**/**P1**–**P3**; C-API defect clusters (COM / InetSTL UDS / WinSTL). Unmet items move to **1.11.13**.
+
+* [x] ~~~**include/stlsoft/conversion/byte_format_functions.hpp** `format_bytes()` residuals~~~ - ✅:
+  * [x] ~~~a `nullptr` (or empty) `lineSeparator` with `groupsPerLine > 0` drops the group separator at each wrap point~~~ - ✅ (no line separation ⇒ single logical line; group separators kept; docs + **test.unit.stlsoft.conversion.byte_format_functions**);
+  * [x] ~~~the `size` arithmetic mixes `int` `groupsPerLine` with `ss_size_t` operands; `numGroups * (…)` can overflow for very large `cb`~~~ - ✅ (`groupsPerLine` convention commented; checked arithmetic returns `ss_size_t` max; unit lock-ins);
+
 * [ ] C-API prefix follow-ups noticed while checking retained wrappers:
   * [ ] Generated docs omit the retained `comstl__*` / `winstl__*` function wrappers because they sit in `STLSOFT_DOCUMENTATION_SKIP_SECTION`. The compiler message names the `*_C_*` successor. Decide whether a documentation-only `\deprecated` declaration should appear in the generated API;
 * [ ] OLE-string C API, noticed while renaming `comstl_C_olestring_*`:
