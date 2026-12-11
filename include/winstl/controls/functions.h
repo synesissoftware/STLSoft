@@ -53,8 +53,8 @@
 #ifndef STLSOFT_DOCUMENTATION_SKIP_SECTION
 # define WINSTL_VER_WINSTL_CONTROLS_H_FUNCTIONS_MAJOR       4
 # define WINSTL_VER_WINSTL_CONTROLS_H_FUNCTIONS_MINOR       2
-# define WINSTL_VER_WINSTL_CONTROLS_H_FUNCTIONS_REVISION    11
-# define WINSTL_VER_WINSTL_CONTROLS_H_FUNCTIONS_EDIT        70
+# define WINSTL_VER_WINSTL_CONTROLS_H_FUNCTIONS_REVISION    12
+# define WINSTL_VER_WINSTL_CONTROLS_H_FUNCTIONS_EDIT        71
 #endif /* !STLSOFT_DOCUMENTATION_SKIP_SECTION */
 
 
@@ -230,13 +230,16 @@ winstl_C_combobox_gettext_w(
 /** Gets the text (in the ambient char-encoding) of an item in a combo-box
  *
  * \ingroup group__library__Windows_Control
+ *
+ * \param s Writable buffer that receives the item text; must not be
+ *   \c NULL;
  */
 STLSOFT_INLINE
 ws_int_t
 winstl_C_combobox_gettext(
     HWND        hwnd
 ,   ws_int_t    index
-,   LPCSTR      s
+,   LPTSTR      s
 )
 {
     return stlsoft_static_cast(ws_int_t, winstl_C_SendMessage(hwnd, CB_GETLBTEXT, stlsoft_static_cast(WPARAM, index), stlsoft_reinterpret_cast(LPARAM, s)));
@@ -245,6 +248,11 @@ winstl_C_combobox_gettext(
 /** Gets the data value associated with an item in a combo-box
  *
  * \ingroup group__library__Windows_Control
+ *
+ * \return The item data, or \c CB_ERR when the index is invalid.
+ * \note A stored value of \c 0xFFFFFFFF is indistinguishable from
+ *   \c CB_ERR. Validate the index (for example with
+ *   winstl_C_combobox_getcount()) before treating the result as data.
  */
 STLSOFT_INLINE
 ws_dword_t
@@ -399,13 +407,16 @@ winstl_C_listbox_gettext_w(
 /** Gets the text (in the ambient char-encoding) of an item in a list-box
  *
  * \ingroup group__library__Windows_Control
+ *
+ * \param s Writable buffer that receives the item text; must not be
+ *   \c NULL;
  */
 STLSOFT_INLINE
 ws_int_t
 winstl_C_listbox_gettext(
     HWND        hwnd
 ,   ws_int_t    index
-,   LPCSTR      s
+,   LPTSTR      s
 )
 {
     return stlsoft_static_cast(ws_int_t, winstl_C_SendMessage(hwnd, LB_GETTEXT, stlsoft_static_cast(WPARAM, index), stlsoft_reinterpret_cast(LPARAM, s)));
@@ -414,6 +425,11 @@ winstl_C_listbox_gettext(
 /** Gets the data value associated with an item in a list-box
  *
  * \ingroup group__library__Windows_Control
+ *
+ * \return The item data, or \c LB_ERR when the index is invalid.
+ * \note A stored value of \c 0xFFFFFFFF is indistinguishable from
+ *   \c LB_ERR. Validate the index (for example with
+ *   winstl_C_listbox_getcount()) before treating the result as data.
  */
 STLSOFT_INLINE
 ws_dword_t
@@ -461,9 +477,22 @@ winstl_C_edit_linelength(
     return stlsoft_static_cast(ws_int_t, winstl_C_SendMessage(hwnd, EM_LINELENGTH, stlsoft_static_cast(WPARAM, charIndex), 0L));
 }
 
-/** Gets a copy of the text of the given line.
+/** Gets a copy of the text of the given line (ANSI).
  *
  * \ingroup group__library__Windows_Control
+ *
+ * Implements the \c EM_GETLINE contract: the first \c sizeof(int) bytes
+ * of \c buffer are overwritten with \c cchBuffer before the message is
+ * sent. The control does not NUL-terminate the copied characters; the
+ * caller must terminate using the returned length when a C string is
+ * required.
+ *
+ * \param buffer Destination buffer; must not be \c NULL;
+ * \param cchBuffer Capacity of \c buffer in characters; must be large
+ *   enough that <code>cchBuffer * sizeof(ws_char_a_t) >= sizeof(int)</code>;
+ *
+ * \pre NULL != buffer
+ * \pre cchBuffer * sizeof(ws_char_a_t) >= sizeof(int)
  */
 STLSOFT_INLINE
 ws_int_t
@@ -475,15 +504,29 @@ winstl_C_edit_getline_a(
 )
 {
     WINSTL_ASSERT(NULL != buffer);
+    WINSTL_ASSERT(cchBuffer * sizeof(ws_char_a_t) >= sizeof(int));
 
     *stlsoft_reinterpret_cast(int*, buffer) = stlsoft_static_cast(int, cchBuffer);
 
     return stlsoft_static_cast(ws_int_t, winstl_C_SendMessageA(hwnd, EM_GETLINE, stlsoft_static_cast(WPARAM, lineIndex), stlsoft_reinterpret_cast(LPARAM, buffer)));
 }
 
-/** Gets a copy of the text of the given line.
+/** Gets a copy of the text of the given line (Unicode).
  *
  * \ingroup group__library__Windows_Control
+ *
+ * Implements the \c EM_GETLINE contract: the first \c sizeof(int) bytes
+ * of \c buffer are overwritten with \c cchBuffer before the message is
+ * sent. The control does not NUL-terminate the copied characters; the
+ * caller must terminate using the returned length when a C string is
+ * required.
+ *
+ * \param buffer Destination buffer; must not be \c NULL;
+ * \param cchBuffer Capacity of \c buffer in characters; must be large
+ *   enough that <code>cchBuffer * sizeof(ws_char_w_t) >= sizeof(int)</code>;
+ *
+ * \pre NULL != buffer
+ * \pre cchBuffer * sizeof(ws_char_w_t) >= sizeof(int)
  */
 STLSOFT_INLINE
 ws_int_t
@@ -495,6 +538,7 @@ winstl_C_edit_getline_w(
 )
 {
     WINSTL_ASSERT(NULL != buffer);
+    WINSTL_ASSERT(cchBuffer * sizeof(ws_char_w_t) >= sizeof(int));
 
     *stlsoft_reinterpret_cast(int*, buffer) = stlsoft_static_cast(int, cchBuffer);
 
@@ -1202,7 +1246,7 @@ ws_int_t
 winstl__combobox_gettext(
     HWND        hwnd
 ,   ws_int_t    index
-,   LPCSTR      s
+,   LPTSTR      s
 )
 {
     return winstl_C_combobox_gettext(hwnd, index, s);
@@ -1361,7 +1405,7 @@ ws_int_t
 winstl__listbox_gettext(
     HWND        hwnd
 ,   ws_int_t    index
-,   LPCSTR      s
+,   LPTSTR      s
 )
 {
     return winstl_C_listbox_gettext(hwnd, index, s);

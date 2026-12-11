@@ -236,7 +236,8 @@ static void TEST_CreateStaticFrame_default_id_is_not_0xFFFF()
 
     id = ::GetDlgCtrlID(frame);
 
-    /* Desired: default id means "no id", not the 0xFFFF from (HMENU)-1. */
+    /* Default id is 0 ("no id"), not the 0xFFFF from (HMENU)-1. */
+    TEST_INT_EQ(0, id);
     TEST_INT_NE(0xFFFF, id);
 
     destroy_pair_(frame, parent);
