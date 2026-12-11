@@ -4,7 +4,7 @@
  * Purpose: Byte formatting functions.
  *
  * Created: 23rd July 2006
- * Updated: 10th December 2026}
+ * Updated: 10th December 2026
  *
  * Home:    http://stlsoft.org/
  *
