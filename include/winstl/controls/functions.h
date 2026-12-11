@@ -4,7 +4,7 @@
  * Purpose: Various Windows control functions.
  *
  * Created: 13th November 2002
- * Updated: 9th November 2026
+ * Updated: 11th December 2026
  *
  * Home:    http://stlsoft.org/
  *
@@ -53,8 +53,8 @@
 #ifndef STLSOFT_DOCUMENTATION_SKIP_SECTION
 # define WINSTL_VER_WINSTL_CONTROLS_H_FUNCTIONS_MAJOR       4
 # define WINSTL_VER_WINSTL_CONTROLS_H_FUNCTIONS_MINOR       2
-# define WINSTL_VER_WINSTL_CONTROLS_H_FUNCTIONS_REVISION    10
-# define WINSTL_VER_WINSTL_CONTROLS_H_FUNCTIONS_EDIT        69
+# define WINSTL_VER_WINSTL_CONTROLS_H_FUNCTIONS_REVISION    11
+# define WINSTL_VER_WINSTL_CONTROLS_H_FUNCTIONS_EDIT        70
 #endif /* !STLSOFT_DOCUMENTATION_SKIP_SECTION */
 
 
@@ -661,7 +661,7 @@ combobox_insertstring(
 ,   int         index
 )
 {
-    return combobox_insertstring_a(hwnd, STLSOFT_NS_QUAL(c_str_ptr)(s), index);
+    return combobox_insertstring(hwnd, STLSOFT_NS_QUAL(c_str_ptr)(s), index);
 }
 
 /** Gets the text length of an item in a combo-box
@@ -904,7 +904,7 @@ listbox_insertstring(
 ,   int         index
 )
 {
-    return listbox_insertstring_a(hwnd, STLSOFT_NS_QUAL(c_str_ptr)(s), index);
+    return listbox_insertstring(hwnd, STLSOFT_NS_QUAL(c_str_ptr)(s), index);
 }
 
 /** Gets the text length of an item in a list-box
