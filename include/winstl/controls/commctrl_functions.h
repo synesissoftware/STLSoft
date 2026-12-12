@@ -53,8 +53,8 @@
 #ifndef STLSOFT_DOCUMENTATION_SKIP_SECTION
 # define WINSTL_VER_WINSTL_CONTROLS_H_COMMCTRL_FUNCTIONS_MAJOR      4
 # define WINSTL_VER_WINSTL_CONTROLS_H_COMMCTRL_FUNCTIONS_MINOR      0
-# define WINSTL_VER_WINSTL_CONTROLS_H_COMMCTRL_FUNCTIONS_REVISION   10
-# define WINSTL_VER_WINSTL_CONTROLS_H_COMMCTRL_FUNCTIONS_EDIT       62
+# define WINSTL_VER_WINSTL_CONTROLS_H_COMMCTRL_FUNCTIONS_REVISION   11
+# define WINSTL_VER_WINSTL_CONTROLS_H_COMMCTRL_FUNCTIONS_EDIT       63
 #endif /* !STLSOFT_DOCUMENTATION_SKIP_SECTION */
 
 
@@ -133,8 +133,7 @@ winstl_C_treeview_getnextitem(
  *
  * \return The first child item, or \c nullptr if none.
  *
- * \note [C++] Prefer winstl::treeview_getchilditem(), which should call
- *   this C function.
+ * \note [C++] This function is wrapped by winstl::treeview_getchilditem().
  */
 STLSOFT_INLINE
 HTREEITEM
@@ -154,8 +153,7 @@ winstl_C_treeview_getchilditem(
  *
  * \return The root item, or \c nullptr if none.
  *
- * \note [C++] Prefer winstl::treeview_getrootitem(), which should call
- *   this C function.
+ * \note [C++] This function is wrapped by winstl::treeview_getrootitem().
  */
 STLSOFT_INLINE
 HTREEITEM
@@ -172,8 +170,7 @@ winstl_C_treeview_getrootitem(HWND hwnd)
  *
  * \return The caret (selected) item, or \c nullptr if none.
  *
- * \note [C++] Prefer winstl::treeview_getcaretitem(), which should call
- *   this C function.
+ * \note [C++] This function is wrapped by winstl::treeview_getcaretitem().
  */
 STLSOFT_INLINE
 HTREEITEM
@@ -240,7 +237,7 @@ treeview_getchilditem(
 ,   HTREEITEM   hitem
 )
 {
-    return winstl_C_treeview_getnextitem(hwnd, hitem, TVGN_CHILD);
+    return winstl_C_treeview_getchilditem(hwnd, hitem);
 }
 
 /** Gets the tree view root item.
@@ -257,7 +254,7 @@ inline
 HTREEITEM
 treeview_getrootitem(HWND hwnd)
 {
-    return winstl_C_treeview_getnextitem(hwnd, 0, TVGN_ROOT);
+    return winstl_C_treeview_getrootitem(hwnd);
 }
 
 /** Gets the tree view caret item.
@@ -274,7 +271,7 @@ inline
 HTREEITEM
 treeview_getcaretitem(HWND hwnd)
 {
-    return winstl_C_treeview_getnextitem(hwnd, 0, TVGN_CARET);
+    return winstl_C_treeview_getcaretitem(hwnd);
 }
 #endif /* __cplusplus */
 

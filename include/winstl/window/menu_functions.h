@@ -53,8 +53,8 @@
 #ifndef STLSOFT_DOCUMENTATION_SKIP_SECTION
 # define WINSTL_VER_WINSTL_WINDOW_H_MENU_FUNCTIONS_MAJOR    3
 # define WINSTL_VER_WINSTL_WINDOW_H_MENU_FUNCTIONS_MINOR    0
-# define WINSTL_VER_WINSTL_WINDOW_H_MENU_FUNCTIONS_REVISION 7
-# define WINSTL_VER_WINSTL_WINDOW_H_MENU_FUNCTIONS_EDIT     142
+# define WINSTL_VER_WINSTL_WINDOW_H_MENU_FUNCTIONS_REVISION 8
+# define WINSTL_VER_WINSTL_WINDOW_H_MENU_FUNCTIONS_EDIT     143
 #endif /* !STLSOFT_DOCUMENTATION_SKIP_SECTION */
 
 
@@ -105,6 +105,9 @@ namespace winstl_project
  *   if \c GetMenuItemInfo fails (in which case the Win32 last-error is
  *   set).
  *
+ * \note The \c MENUITEMINFO used for the query is value-initialised before
+ *   \c cbSize and \c fMask are set.
+ *
  * \note [C++] This function is wrapped by winstl::IsMenuItemChecked().
  */
 STLSOFT_INLINE
@@ -114,7 +117,7 @@ winstl_C_IsMenuItemChecked(
 ,   WORD    wID
 )
 {
-    MENUITEMINFO    mii;
+    MENUITEMINFO    mii = { 0 };
 
     mii.cbSize  =   sizeof(mii);
     mii.fMask   =   MIIM_STATE;
@@ -151,7 +154,7 @@ winstl_C_SetMenuItemStateByIndex(
 ,   UINT    state
 )
 {
-    MENUITEMINFO    mii;
+    MENUITEMINFO    mii = { 0 };
 
     mii.cbSize  =   sizeof(mii);
     mii.fMask   =   MIIM_STATE;
@@ -180,7 +183,7 @@ winstl_C_SetMenuItemStateById(
 ,   UINT    state
 )
 {
-    MENUITEMINFO    mii;
+    MENUITEMINFO    mii = { 0 };
 
     mii.cbSize  =   sizeof(mii);
     mii.fMask   =   MIIM_STATE;

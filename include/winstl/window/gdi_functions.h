@@ -53,8 +53,8 @@
 #ifndef STLSOFT_DOCUMENTATION_SKIP_SECTION
 # define WINSTL_VER_WINSTL_WINDOW_H_GDI_FUNCTIONS_MAJOR     4
 # define WINSTL_VER_WINSTL_WINDOW_H_GDI_FUNCTIONS_MINOR     0
-# define WINSTL_VER_WINSTL_WINDOW_H_GDI_FUNCTIONS_REVISION  9
-# define WINSTL_VER_WINSTL_WINDOW_H_GDI_FUNCTIONS_EDIT      153
+# define WINSTL_VER_WINSTL_WINDOW_H_GDI_FUNCTIONS_REVISION  10
+# define WINSTL_VER_WINSTL_WINDOW_H_GDI_FUNCTIONS_EDIT      154
 #endif /* !STLSOFT_DOCUMENTATION_SKIP_SECTION */
 
 
@@ -194,13 +194,11 @@ winstl_C_get_EXTLOGPEN(
  *
  * \ingroup group__library__Windows_Window
  *
- * \param hpal Handle to the brush;
+ * \param hbr Handle to the brush;
  * \param pbr Receives the \c LOGBRUSH description;
  *
  * \return The number of bytes copied into \c *pbr, or \c 0 if the query
  *   failed.
- *
- * \note The parameter name \c hpal is historical (brush, not palette).
  *
  * \note [C++] This function is wrapped by winstl::get_object() and
  *   winstl::get_LOGBRUSH().
@@ -208,24 +206,22 @@ winstl_C_get_EXTLOGPEN(
 STLSOFT_INLINE
 ws_size_t
 winstl_C_get_LOGBRUSH(
-    HBRUSH      hpal
+    HBRUSH      hbr
 ,   LOGBRUSH*   pbr
 )
 {
-    return stlsoft_static_cast(ws_size_t, WINSTL_API_EXTERNAL_DeviceContext_GetObject(hpal, sizeof(LOGBRUSH), pbr));
+    return stlsoft_static_cast(ws_size_t, WINSTL_API_EXTERNAL_DeviceContext_GetObject(hbr, sizeof(LOGBRUSH), pbr));
 }
 
 /** [C] Retrieves a \c LOGFONT description of a font object.
  *
  * \ingroup group__library__Windows_Window
  *
- * \param hpal Handle to the font;
+ * \param hfont Handle to the font;
  * \param pfnt Receives the \c LOGFONT description;
  *
  * \return The number of bytes copied into \c *pfnt, or \c 0 if the
  *   query failed.
- *
- * \note The parameter name \c hpal is historical (font, not palette).
  *
  * \note [C++] This function is wrapped by winstl::get_object() and
  *   winstl::get_LOGFONT().
@@ -233,11 +229,11 @@ winstl_C_get_LOGBRUSH(
 STLSOFT_INLINE
 ws_size_t
 winstl_C_get_LOGFONT(
-    HFONT       hpal
+    HFONT       hfont
 ,   LOGFONT*    pfnt
 )
 {
-    return stlsoft_static_cast(ws_size_t, WINSTL_API_EXTERNAL_DeviceContext_GetObject(hpal, sizeof(LOGFONT), pfnt));
+    return stlsoft_static_cast(ws_size_t, WINSTL_API_EXTERNAL_DeviceContext_GetObject(hfont, sizeof(LOGFONT), pfnt));
 }
 
 
@@ -500,11 +496,11 @@ STLSOFT_DECLARE_FUNCTION_DEPRECATION_IN_FAVOUR_OF(winstl__get_LOGBRUSH, winstl_C
 STLSOFT_INLINE
 ws_size_t
 winstl__get_LOGBRUSH(
-    HBRUSH      hpal
+    HBRUSH      hbr
 ,   LOGBRUSH*   pbr
 )
 {
-    return winstl_C_get_LOGBRUSH(hpal, pbr);
+    return winstl_C_get_LOGBRUSH(hbr, pbr);
 }
 
 /** \deprecated Use winstl_C_get_LOGFONT
@@ -513,11 +509,11 @@ STLSOFT_DECLARE_FUNCTION_DEPRECATION_IN_FAVOUR_OF(winstl__get_LOGFONT, winstl_C_
 STLSOFT_INLINE
 ws_size_t
 winstl__get_LOGFONT(
-    HFONT       hpal
+    HFONT       hfont
 ,   LOGFONT*    pfnt
 )
 {
-    return winstl_C_get_LOGFONT(hpal, pfnt);
+    return winstl_C_get_LOGFONT(hfont, pfnt);
 }
 
 #endif /* !STLSOFT_DOCUMENTATION_SKIP_SECTION */
