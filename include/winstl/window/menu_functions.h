@@ -4,7 +4,7 @@
  * Purpose: Menu functions.
  *
  * Created: 20th October 1994
- * Updated: 9th November 2026
+ * Updated: 12th December 2026
  *
  * Home:    http://stlsoft.org/
  *
@@ -53,8 +53,8 @@
 #ifndef STLSOFT_DOCUMENTATION_SKIP_SECTION
 # define WINSTL_VER_WINSTL_WINDOW_H_MENU_FUNCTIONS_MAJOR    3
 # define WINSTL_VER_WINSTL_WINDOW_H_MENU_FUNCTIONS_MINOR    0
-# define WINSTL_VER_WINSTL_WINDOW_H_MENU_FUNCTIONS_REVISION 6
-# define WINSTL_VER_WINSTL_WINDOW_H_MENU_FUNCTIONS_EDIT     141
+# define WINSTL_VER_WINSTL_WINDOW_H_MENU_FUNCTIONS_REVISION 7
+# define WINSTL_VER_WINSTL_WINDOW_H_MENU_FUNCTIONS_EDIT     142
 #endif /* !STLSOFT_DOCUMENTATION_SKIP_SECTION */
 
 
@@ -94,6 +94,19 @@ namespace winstl_project
  * C functions
  */
 
+/** [C] Determines whether a menu item is checked.
+ *
+ * \ingroup group__library__Windows_Window
+ *
+ * \param hmenu Handle to the menu;
+ * \param wID Command identifier of the item;
+ *
+ * \return \c TRUE if the item is checked; \c FALSE if it is unchecked or
+ *   if \c GetMenuItemInfo fails (in which case the Win32 last-error is
+ *   set).
+ *
+ * \note [C++] This function is wrapped by winstl::IsMenuItemChecked().
+ */
 STLSOFT_INLINE
 BOOL
 winstl_C_IsMenuItemChecked(
@@ -117,6 +130,19 @@ winstl_C_IsMenuItemChecked(
     return FALSE;
 }
 
+/** [C] Sets the state of a menu item identified by position.
+ *
+ * \ingroup group__library__Windows_Window
+ *
+ * \param hmenu Handle to the menu;
+ * \param i Zero-based position of the item;
+ * \param state New item state flags (for example \c MFS_CHECKED);
+ *
+ * \return Non-zero if the item state was set; \c FALSE otherwise.
+ *
+ * \note [C++] This function is wrapped by
+ *   winstl::SetMenuItemStateByIndex().
+ */
 STLSOFT_INLINE
 BOOL
 winstl_C_SetMenuItemStateByIndex(
@@ -134,6 +160,18 @@ winstl_C_SetMenuItemStateByIndex(
     return STLSOFT_NS_GLOBAL(SetMenuItemInfo)(hmenu, stlsoft_static_cast(UINT, i), TRUE, &mii);
 }
 
+/** [C] Sets the state of a menu item identified by command id.
+ *
+ * \ingroup group__library__Windows_Window
+ *
+ * \param hmenu Handle to the menu;
+ * \param id Command identifier of the item;
+ * \param state New item state flags (for example \c MFS_CHECKED);
+ *
+ * \return Non-zero if the item state was set; \c FALSE otherwise.
+ *
+ * \note [C++] This function is wrapped by winstl::SetMenuItemStateById().
+ */
 STLSOFT_INLINE
 BOOL
 winstl_C_SetMenuItemStateById(
@@ -158,6 +196,12 @@ winstl_C_SetMenuItemStateById(
 
 #ifdef __cplusplus
 
+/** Determines whether a menu item is checked.
+ *
+ * \ingroup group__library__Windows_Window
+ *
+ * This function is a wrapper for winstl_C_IsMenuItemChecked().
+ */
 inline
 BOOL
 IsMenuItemChecked(
@@ -168,6 +212,12 @@ IsMenuItemChecked(
     return winstl_C_IsMenuItemChecked(hmenu, wID);
 }
 
+/** Sets the state of a menu item identified by position.
+ *
+ * \ingroup group__library__Windows_Window
+ *
+ * This function is a wrapper for winstl_C_SetMenuItemStateByIndex().
+ */
 inline
 BOOL
 SetMenuItemStateByIndex(
@@ -179,6 +229,12 @@ SetMenuItemStateByIndex(
     return winstl_C_SetMenuItemStateByIndex(hmenu, i, state);
 }
 
+/** Sets the state of a menu item identified by command id.
+ *
+ * \ingroup group__library__Windows_Window
+ *
+ * This function is a wrapper for winstl_C_SetMenuItemStateById().
+ */
 inline
 BOOL
 SetMenuItemStateById(

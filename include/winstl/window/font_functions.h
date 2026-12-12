@@ -4,7 +4,7 @@
  * Purpose: Window font functions.
  *
  * Created: 20th October 1994
- * Updated: 9th November 2026
+ * Updated: 12th December 2026
  *
  * Home:    http://stlsoft.org/
  *
@@ -53,8 +53,8 @@
 #ifndef STLSOFT_DOCUMENTATION_SKIP_SECTION
 # define WINSTL_VER_WINSTL_WINDOW_H_FONT_FUNCTIONS_MAJOR    4
 # define WINSTL_VER_WINSTL_WINDOW_H_FONT_FUNCTIONS_MINOR    0
-# define WINSTL_VER_WINSTL_WINDOW_H_FONT_FUNCTIONS_REVISION 6
-# define WINSTL_VER_WINSTL_WINDOW_H_FONT_FUNCTIONS_EDIT     153
+# define WINSTL_VER_WINSTL_WINDOW_H_FONT_FUNCTIONS_REVISION 7
+# define WINSTL_VER_WINSTL_WINDOW_H_FONT_FUNCTIONS_EDIT     154
 #endif /* !STLSOFT_DOCUMENTATION_SKIP_SECTION */
 
 
@@ -98,9 +98,15 @@ namespace winstl_project
  * functions
  */
 
-/** Gets the font associated with the window.
+/** [C] Gets the font associated with the window.
  *
  * \ingroup group__library__Windows_Window
+ *
+ * \param hwnd Handle to the window;
+ *
+ * \return The window font handle, or \c nullptr if none is set.
+ *
+ * \note [C++] This function is wrapped by winstl::get_window_font().
  */
 STLSOFT_INLINE
 HFONT
@@ -109,9 +115,15 @@ winstl_C_get_window_font(HWND hwnd)
     return stlsoft_reinterpret_cast(HFONT, winstl_C_SendMessage(hwnd, WM_GETFONT, 0, 0L));
 }
 
-/** Sets the window's font.
+/** [C] Sets the window's font.
  *
  * \ingroup group__library__Windows_Window
+ *
+ * \param hwnd Handle to the window;
+ * \param hfont Handle to the font, or \c nullptr for the default;
+ * \param bRedraw Non-zero to redraw the window after the change;
+ *
+ * \note [C++] This function is wrapped by winstl::set_window_font().
  */
 STLSOFT_INLINE
 void
@@ -144,6 +156,8 @@ namespace winstl
 /** Gets the font associated with the window.
  *
  * \ingroup group__library__Windows_Window
+ *
+ * This function is a wrapper for winstl_C_get_window_font().
  */
 inline
 HFONT
@@ -155,6 +169,8 @@ get_window_font(HWND hwnd)
 /** Sets the window's font.
  *
  * \ingroup group__library__Windows_Window
+ *
+ * This function is a wrapper for winstl_C_set_window_font().
  */
 inline
 void
