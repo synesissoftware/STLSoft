@@ -53,8 +53,8 @@
 #ifndef STLSOFT_DOCUMENTATION_SKIP_SECTION
 # define WINSTL_VER_WINSTL_SHELL_MEMORY_H_FUNCTIONS_MAJOR       6
 # define WINSTL_VER_WINSTL_SHELL_MEMORY_H_FUNCTIONS_MINOR       0
-# define WINSTL_VER_WINSTL_SHELL_MEMORY_H_FUNCTIONS_REVISION    12
-# define WINSTL_VER_WINSTL_SHELL_MEMORY_H_FUNCTIONS_EDIT        74
+# define WINSTL_VER_WINSTL_SHELL_MEMORY_H_FUNCTIONS_REVISION    13
+# define WINSTL_VER_WINSTL_SHELL_MEMORY_H_FUNCTIONS_EDIT        75
 #endif /* !STLSOFT_DOCUMENTATION_SKIP_SECTION */
 
 
@@ -271,15 +271,19 @@ winstl_C_SHMemRealloc(
     return pvNew;
 }
 
-/** [C] Gives the size of a memory block
+/** [C] Gives the size of a memory block.
  *
  * \ingroup group__library__Memory
  *
- * This function returns the size of a memory block relative to the COM task
- * alloctor, as per <code>IMalloc::GetSize()</code>
+ * This function returns the size of a memory block relative to the shell
+ * allocator, as per <code>IMalloc::GetSize()</code>.
  *
- * \param pv Pointer to the memory block
- * \return The size of the memory block (in bytes)
+ * \param pv Pointer to the memory block;
+ *
+ * \return The size of the memory block (in bytes). A zero-length block
+ *   returns \c 0. If <code>SHGetMalloc</code> fails, returns
+ *   <code>(ws_size_t)-1</code> and sets the last-error to the failure
+ *   <code>HRESULT</code> (distinct from a zero-sized block).
  *
  * \note [C++] This function is wrapped by the winstl::SHMemGetSize()
  *   function.
@@ -300,26 +304,31 @@ winstl_C_SHMemGetSize(void* pv)
     else
     {
         WINSTL_API_EXTERNAL_ErrorHandling_SetLastError(stlsoft_static_cast(DWORD, hr));
-        ulRet = 0;
+        ulRet = stlsoft_static_cast(ws_size_t, -1);
     }
 
     return ulRet;
 }
 
-/** [C] Determines allocation ownership of a memory block
+/** [C] Determines allocation ownership of a memory block.
  *
  * \ingroup group__library__Memory
  *
  * This function returns a value indicating whether a memory block was
- * allocated by the COM task allocator, as per
- * <code>IMalloc::DidAlloc()</code>
+ * allocated by the shell allocator, as per
+ * <code>IMalloc::DidAlloc()</code>.
  *
- * \param pv Pointer to the memory block
+ * \param pv Pointer to the memory block;
+ *
  * \return Result indicating ownership
- * \retval 1 The memory block was allocated by the task allocator
- * \retval 0 The memory block was <i>not</i> allocated by the task allocator
- * \retval -1 SHMemDidAlloc() cannot determine whether the memory block was
- *   allocated by the task allocator
+ * \retval 1 The memory block was allocated by the shell allocator;
+ * \retval 0 The memory block was <i>not</i> allocated by the shell
+ *   allocator;
+ * \retval -1 Ownership cannot be determined (including when
+ *   <code>SHGetMalloc</code> fails). On <code>SHGetMalloc</code> failure
+ *   the last-error is set to the failure <code>HRESULT</code>; treat
+ *   \c -1 as non-ownership for free decisions (require \c 1 before
+ *   freeing);
  *
  * \note [C++] This function is wrapped by the winstl::SHMemDidAlloc()
  *   function.
@@ -448,14 +457,17 @@ SHMemRealloc(
     return winstl_C_SHMemRealloc(pv, cb);
 }
 
-/** Gives the size of a memory block
+/** Gives the size of a memory block.
  *
  * \ingroup group__library__Memory
  *
  * This function is a wrapper for winstl_C_SHMemGetSize().
  *
- * \param pv Pointer to the memory block
- * \return The size of the memory block (in bytes)
+ * \param pv Pointer to the memory block;
+ *
+ * \return The size of the memory block (in bytes). See
+ *   winstl_C_SHMemGetSize() for the <code>SHGetMalloc</code>-failure
+ *   sentinel.
  */
 inline
 ws_size_t
@@ -464,18 +476,20 @@ SHMemGetSize(void* pv)
     return winstl_C_SHMemGetSize(pv);
 }
 
-/** Determines allocation ownership of a memory block
+/** Determines allocation ownership of a memory block.
  *
  * \ingroup group__library__Memory
  *
  * This function is a wrapper for winstl_C_SHMemDidAlloc().
  *
- * \param pv Pointer to the memory block
+ * \param pv Pointer to the memory block;
+ *
  * \return Result indicating ownership
- * \retval 1 The memory block was allocated by the task allocator
- * \retval 0 The memory block was <i>not</i> allocated by the task allocator
- * \retval -1 SHMemDidAlloc() cannot determine whether the memory block was
- *   allocated by the task allocator
+ * \retval 1 The memory block was allocated by the shell allocator;
+ * \retval 0 The memory block was <i>not</i> allocated by the shell
+ *   allocator;
+ * \retval -1 Ownership cannot be determined (including when
+ *   <code>SHGetMalloc</code> fails);
  */
 inline
 ws_sint_t
