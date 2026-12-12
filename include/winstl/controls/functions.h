@@ -250,6 +250,7 @@ winstl_C_combobox_gettext(
  * \ingroup group__library__Windows_Control
  *
  * \return The item data, or \c CB_ERR when the index is invalid.
+ *
  * \note A stored value of \c 0xFFFFFFFF is indistinguishable from
  *   \c CB_ERR. Validate the index (for example with
  *   winstl_C_combobox_getcount()) before treating the result as data.
@@ -427,6 +428,7 @@ winstl_C_listbox_gettext(
  * \ingroup group__library__Windows_Control
  *
  * \return The item data, or \c LB_ERR when the index is invalid.
+ *
  * \note A stored value of \c 0xFFFFFFFF is indistinguishable from
  *   \c LB_ERR. Validate the index (for example with
  *   winstl_C_listbox_getcount()) before treating the result as data.
