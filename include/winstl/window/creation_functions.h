@@ -475,7 +475,6 @@ CreateWindowExW(
 {
     return winstl_C_CreateWindowExW(dwExStyle, lpClassName, lpWindowName, dwStyle, X, Y, nWidth, nHeight, hWndParent, hMenu, hInstance, lpParam);
 }
-
 # endif /* !WINSTL_NO_NAMESPACE */
 #endif /* __cplusplus */
 
@@ -623,8 +622,8 @@ winstl__CreateWindowEx(
 {
     return winstl_C_CreateWindowEx(dwExStyle, lpClassName, lpWindowName, dwStyle, X, Y, nWidth, nHeight, hWndParent, hMenu, hInstance, lpParam);
 }
-
 #endif /* !STLSOFT_DOCUMENTATION_SKIP_SECTION */
+
 
 /* /////////////////////////////////////////////////////////////////////////
  * namespace
