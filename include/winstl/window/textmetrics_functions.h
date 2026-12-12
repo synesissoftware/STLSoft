@@ -4,7 +4,7 @@
  * Purpose: TEXTMETRICS functions.
  *
  * Created: 20th October 1994
- * Updated: 9th November 2026
+ * Updated: 12th December 2026
  *
  * Home:    http://stlsoft.org/
  *
@@ -53,8 +53,8 @@
 #ifndef STLSOFT_DOCUMENTATION_SKIP_SECTION
 # define WINSTL_VER_WINSTL_WINDOW_H_TEXTMETRICS_FUNCTIONS_MAJOR     3
 # define WINSTL_VER_WINSTL_WINDOW_H_TEXTMETRICS_FUNCTIONS_MINOR     0
-# define WINSTL_VER_WINSTL_WINDOW_H_TEXTMETRICS_FUNCTIONS_REVISION  6
-# define WINSTL_VER_WINSTL_WINDOW_H_TEXTMETRICS_FUNCTIONS_EDIT      52
+# define WINSTL_VER_WINSTL_WINDOW_H_TEXTMETRICS_FUNCTIONS_REVISION  7
+# define WINSTL_VER_WINSTL_WINDOW_H_TEXTMETRICS_FUNCTIONS_EDIT      53
 #endif /* !STLSOFT_DOCUMENTATION_SKIP_SECTION */
 
 
@@ -100,6 +100,17 @@ namespace winstl_project
  * C functions
  */
 
+/** [C] Retrieves ANSI text metrics for a device context.
+ *
+ * \ingroup group__library__Windows_Window
+ *
+ * \param hdc Handle to the device context;
+ *
+ * \return The \c TEXTMETRICA for \c hdc. If \c GetTextMetricsA fails,
+ *   returns a zero-initialised \c TEXTMETRICA.
+ *
+ * \note [C++] This function is wrapped by winstl::get_textmetrics_a().
+ */
 STLSOFT_INLINE
 TEXTMETRICA
 winstl_C_get_textmetrics_a(HDC hdc)
@@ -110,6 +121,17 @@ winstl_C_get_textmetrics_a(HDC hdc)
     return STLSOFT_NS_GLOBAL(GetTextMetricsA)(hdc, &tm) ? tm : s_tm;
 }
 
+/** [C] Retrieves Unicode text metrics for a device context.
+ *
+ * \ingroup group__library__Windows_Window
+ *
+ * \param hdc Handle to the device context;
+ *
+ * \return The \c TEXTMETRICW for \c hdc. If \c GetTextMetricsW fails,
+ *   returns a zero-initialised \c TEXTMETRICW.
+ *
+ * \note [C++] This function is wrapped by winstl::get_textmetrics_w().
+ */
 STLSOFT_INLINE
 TEXTMETRICW
 winstl_C_get_textmetrics_w(HDC hdc)
@@ -120,6 +142,17 @@ winstl_C_get_textmetrics_w(HDC hdc)
     return STLSOFT_NS_GLOBAL(GetTextMetricsW)(hdc, &tm) ? tm : s_tm;
 }
 
+/** [C] Retrieves ambient text metrics for a device context.
+ *
+ * \ingroup group__library__Windows_Window
+ *
+ * \param hdc Handle to the device context;
+ *
+ * \return The ambient \c TEXTMETRIC for \c hdc. On failure returns a
+ *   zero-initialised \c TEXTMETRIC (see the \c _a / \c _w forms).
+ *
+ * \note [C++] This function is wrapped by winstl::get_textmetrics().
+ */
 STLSOFT_INLINE
 TEXTMETRIC
 winstl_C_get_textmetrics(HDC hdc)
@@ -138,6 +171,12 @@ winstl_C_get_textmetrics(HDC hdc)
 
 #ifdef __cplusplus
 
+/** Retrieves text metrics for a device context.
+ *
+ * \ingroup group__library__Windows_Window
+ *
+ * This function is a wrapper for winstl_C_get_textmetrics_a().
+ */
 inline
 TEXTMETRICA
 get_textmetrics_a(HDC hdc)
@@ -145,6 +184,12 @@ get_textmetrics_a(HDC hdc)
     return winstl_C_get_textmetrics_a(hdc);
 }
 
+/** Retrieves text metrics for a device context.
+ *
+ * \ingroup group__library__Windows_Window
+ *
+ * This function is a wrapper for winstl_C_get_textmetrics_w().
+ */
 inline
 TEXTMETRICW
 get_textmetrics_w(HDC hdc)
@@ -152,6 +197,12 @@ get_textmetrics_w(HDC hdc)
     return winstl_C_get_textmetrics_w(hdc);
 }
 
+/** Retrieves text metrics for a device context.
+ *
+ * \ingroup group__library__Windows_Window
+ *
+ * This function is a wrapper for winstl_C_get_textmetrics().
+ */
 inline
 TEXTMETRIC
 get_textmetrics(HDC hdc)
@@ -159,6 +210,15 @@ get_textmetrics(HDC hdc)
     return winstl_C_get_textmetrics(hdc);
 }
 
+/** Retrieves text metrics from a window's window DC (ANSI).
+ *
+ * \ingroup group__library__Windows_Window
+ *
+ * \param hwnd Handle to the window;
+ *
+ * \return Text metrics for the selected DC. On failure the underlying
+ *   C helper returns a zero-initialised metric block.
+ */
 inline
 TEXTMETRICA
 get_window_textmetrics_a(HWND hwnd)
@@ -168,6 +228,15 @@ get_window_textmetrics_a(HWND hwnd)
     return winstl_C_get_textmetrics_a(hdc.get_hdc());
 }
 
+/** Retrieves text metrics from a window's window DC (Unicode).
+ *
+ * \ingroup group__library__Windows_Window
+ *
+ * \param hwnd Handle to the window;
+ *
+ * \return Text metrics for the selected DC. On failure the underlying
+ *   C helper returns a zero-initialised metric block.
+ */
 inline
 TEXTMETRICW
 get_window_textmetrics_w(HWND hwnd)
@@ -177,6 +246,15 @@ get_window_textmetrics_w(HWND hwnd)
     return winstl_C_get_textmetrics_w(hdc.get_hdc());
 }
 
+/** Retrieves text metrics from a window's window DC (ambient).
+ *
+ * \ingroup group__library__Windows_Window
+ *
+ * \param hwnd Handle to the window;
+ *
+ * \return Text metrics for the selected DC. On failure the underlying
+ *   C helper returns a zero-initialised metric block.
+ */
 inline
 TEXTMETRIC
 get_window_textmetrics(HWND hwnd)
@@ -188,6 +266,15 @@ get_window_textmetrics(HWND hwnd)
 # endif /* UNICODE */
 }
 
+/** Retrieves text metrics from a window's client DC (ANSI).
+ *
+ * \ingroup group__library__Windows_Window
+ *
+ * \param hwnd Handle to the window;
+ *
+ * \return Text metrics for the selected DC. On failure the underlying
+ *   C helper returns a zero-initialised metric block.
+ */
 inline
 TEXTMETRICA
 get_client_textmetrics_a(HWND hwnd)
@@ -197,6 +284,15 @@ get_client_textmetrics_a(HWND hwnd)
     return winstl_C_get_textmetrics_a(hdc.get_hdc());
 }
 
+/** Retrieves text metrics from a window's client DC (Unicode).
+ *
+ * \ingroup group__library__Windows_Window
+ *
+ * \param hwnd Handle to the window;
+ *
+ * \return Text metrics for the selected DC. On failure the underlying
+ *   C helper returns a zero-initialised metric block.
+ */
 inline
 TEXTMETRICW
 get_client_textmetrics_w(HWND hwnd)
@@ -206,6 +302,15 @@ get_client_textmetrics_w(HWND hwnd)
     return winstl_C_get_textmetrics_w(hdc.get_hdc());
 }
 
+/** Retrieves text metrics from a window's client DC (ambient).
+ *
+ * \ingroup group__library__Windows_Window
+ *
+ * \param hwnd Handle to the window;
+ *
+ * \return Text metrics for the selected DC. On failure the underlying
+ *   C helper returns a zero-initialised metric block.
+ */
 inline
 TEXTMETRIC
 get_client_textmetrics(HWND hwnd)

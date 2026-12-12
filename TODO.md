@@ -197,13 +197,13 @@ Landing 12th December 2026. Scope: `format_bytes()` residuals; Resizeable Buffer
 * [x] ~~~Window message and creation C API, noticed while renaming `winstl_C_SendMessage*` and `winstl_C_CreateWindow*`~~~ - ✅ (#30–#31):
   * [x] ~~~None of `winstl_C_SendMessage()`, `winstl_C_SendMessageA()`, or `winstl_C_SendMessageW()` has a documentation comment. The C++ `SendMessageA` and `SendMessageW` overloads are compiled only when the namespace is enabled and the compiler is not Borland. There is no C++ unsuffixed `SendMessage`~~~ - ✅ (C + C++ A/W docs; gate + TCHAR-macro note; no unsuffixed C++ by design; 🧪 `test.unit.winstl.window.message_functions.C`);
   * [x] ~~~None of the `winstl_C_CreateWindow*` functions has a documentation comment. The file brief says "Control creation functions"; the purpose line says window creation. The C++ `CreateWindowA`, `CreateWindowW`, `CreateWindow`, and `CreateWindowEx` overloads are commented out; only `CreateWindowExA` and `CreateWindowExW` are compiled~~~ - ✅ (`\\brief` → window creation; C docs for all six; C++ ExA/ExW only — `CreateWindowA`/`CreateWindowW` are Win32 macros to `CreateWindowEx*`; unsuffixed omitted; 🧪 `test.unit.winstl.window.creation_functions.C`);
-* [ ] Font, GDI, menu, scale, and text-metrics C API, noticed while renaming:
-  * [ ] `winstl_C_get_LOGBRUSH()` names its brush `hpal`. `winstl_C_get_LOGFONT()` names its font `hpal`;
-  * [ ] The six `winstl_C_get_*` GDI functions, the three menu functions, the four `winstl_C_calc_*` functions, and the three `winstl_C_get_textmetrics*` functions have no documentation comments. `get_object_helper()` turns a zero `GetObject` result into a value-initialised description, so failure looks like an empty object;
-  * [ ] `winstl_C_IsMenuItemChecked()` returns FALSE when `GetMenuItemInfo` fails, the same result as an unchecked item. None of the three menu functions zeroes `MENUITEMINFO` before use;
-  * [ ] `winstl_C_get_textmetrics_a()` and `winstl_C_get_textmetrics_w()` return a zero `TEXTMETRIC` when `GetTextMetrics` fails. The contract does not say so;
-  * [ ] `winstl_C_calc_RECT_width()` and `winstl_C_calc_RECT_height()` return `right - left` and `bottom - top`, which are negative when the rectangle is inverted;
-  * [ ] The C++ `treeview_getchilditem`, `treeview_getrootitem`, and `treeview_getcaretitem` call `winstl_C_treeview_getnextitem` directly, rather than the C functions of the same role;
+* [x] ~~~Font, GDI, menu, scale, and text-metrics C API, noticed while renaming~~~ - ✅:
+  * [x] ~~~`winstl_C_get_LOGBRUSH()` names its brush `hpal`. `winstl_C_get_LOGFONT()` names its font `hpal`~~~ - ✅ (`hbr` / `hfont`);
+  * [x] ~~~The six `winstl_C_get_*` GDI functions, the three menu functions, the four `winstl_C_calc_*` functions, and the three `winstl_C_get_textmetrics*` functions have no documentation comments. `get_object_helper()` turns a zero `GetObject` result into a value-initialised description, so failure looks like an empty object~~~ - ✅ (docs + failure contracts; 🧪 `gdi_functions[.C]`, `menu_functions.C`, `scale_functions[.C]`, `textmetrics_functions.C`, `font_functions.C`);
+  * [x] ~~~`winstl_C_IsMenuItemChecked()` returns FALSE when `GetMenuItemInfo` fails, the same result as an unchecked item. None of the three menu functions zeroes `MENUITEMINFO` before use~~~ - ✅ (docs FALSE-on-failure; `MENUITEMINFO mii = { 0 }`; 🧪 `menu_functions.C`);
+  * [x] ~~~`winstl_C_get_textmetrics_a()` and `winstl_C_get_textmetrics_w()` return a zero `TEXTMETRIC` when `GetTextMetrics` fails. The contract does not say so~~~ - ✅ (documented; 🧪 `textmetrics_functions.C`);
+  * [x] ~~~`winstl_C_calc_RECT_width()` and `winstl_C_calc_RECT_height()` return `right - left` and `bottom - top`, which are negative when the rectangle is inverted~~~ - ✅ (documented; 🧪 `scale_functions[.C]`);
+  * [x] ~~~The C++ `treeview_getchilditem`, `treeview_getrootitem`, and `treeview_getcaretitem` call `winstl_C_treeview_getnextitem` directly, rather than the C functions of the same role~~~ - ✅ (forward to matching `winstl_C_treeview_get*`; 🧪 `commctrl_functions[.C]`);
 
 
 ### 1.11.13

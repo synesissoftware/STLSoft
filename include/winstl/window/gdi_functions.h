@@ -1,10 +1,10 @@
 /* /////////////////////////////////////////////////////////////////////////
  * File:    winstl/window/gdi_functions.h (originally MWGdi.h / MWWinCmn, ::SynesisWin)
  *
- * Purpose: Error functions.
+ * Purpose: GDI functions.
  *
  * Created: 20th October 1994
- * Updated: 9th November 2026
+ * Updated: 12th December 2026
  *
  * Home:    http://stlsoft.org/
  *
@@ -53,8 +53,8 @@
 #ifndef STLSOFT_DOCUMENTATION_SKIP_SECTION
 # define WINSTL_VER_WINSTL_WINDOW_H_GDI_FUNCTIONS_MAJOR     4
 # define WINSTL_VER_WINSTL_WINDOW_H_GDI_FUNCTIONS_MINOR     0
-# define WINSTL_VER_WINSTL_WINDOW_H_GDI_FUNCTIONS_REVISION  8
-# define WINSTL_VER_WINSTL_WINDOW_H_GDI_FUNCTIONS_EDIT      151
+# define WINSTL_VER_WINSTL_WINDOW_H_GDI_FUNCTIONS_REVISION  10
+# define WINSTL_VER_WINSTL_WINDOW_H_GDI_FUNCTIONS_EDIT      154
 #endif /* !STLSOFT_DOCUMENTATION_SKIP_SECTION */
 
 
@@ -98,6 +98,19 @@ namespace winstl_project
  * C functions
  */
 
+/** [C] Retrieves a \c BITMAP description of a bitmap object.
+ *
+ * \ingroup group__library__Windows_Window
+ *
+ * \param hbmp Handle to the bitmap;
+ * \param pbmp Receives the \c BITMAP description;
+ *
+ * \return The number of bytes copied into \c *pbmp, or \c 0 if the
+ *   query failed.
+ *
+ * \note [C++] This function is wrapped by winstl::get_object() and
+ *   winstl::get_BITMAP().
+ */
 STLSOFT_INLINE
 ws_size_t
 winstl_C_get_BITMAP(
@@ -108,6 +121,19 @@ winstl_C_get_BITMAP(
     return stlsoft_static_cast(ws_size_t, WINSTL_API_EXTERNAL_DeviceContext_GetObject(hbmp, sizeof(BITMAP), pbmp));
 }
 
+/** [C] Retrieves a \c DIBSECTION description of a DIB section bitmap.
+ *
+ * \ingroup group__library__Windows_Window
+ *
+ * \param hbmp Handle to the DIB section bitmap;
+ * \param pds Receives the \c DIBSECTION description;
+ *
+ * \return The number of bytes copied into \c *pds, or \c 0 if the query
+ *   failed.
+ *
+ * \note [C++] This function is wrapped by winstl::get_object() and
+ *   winstl::get_DIBSECTION().
+ */
 STLSOFT_INLINE
 ws_size_t
 winstl_C_get_DIBSECTION(
@@ -118,6 +144,19 @@ winstl_C_get_DIBSECTION(
     return stlsoft_static_cast(ws_size_t, WINSTL_API_EXTERNAL_DeviceContext_GetObject(hbmp, sizeof(DIBSECTION), pds));
 }
 
+/** [C] Retrieves a \c LOGPEN description of a pen object.
+ *
+ * \ingroup group__library__Windows_Window
+ *
+ * \param hpen Handle to the pen;
+ * \param plp Receives the \c LOGPEN description;
+ *
+ * \return The number of bytes copied into \c *plp, or \c 0 if the query
+ *   failed.
+ *
+ * \note [C++] This function is wrapped by winstl::get_object() and
+ *   winstl::get_LOGPEN().
+ */
 STLSOFT_INLINE
 ws_size_t
 winstl_C_get_LOGPEN(
@@ -128,6 +167,19 @@ winstl_C_get_LOGPEN(
     return stlsoft_static_cast(ws_size_t, WINSTL_API_EXTERNAL_DeviceContext_GetObject(hpen, sizeof(LOGPEN), plp));
 }
 
+/** [C] Retrieves an \c EXTLOGPEN description of an extended pen.
+ *
+ * \ingroup group__library__Windows_Window
+ *
+ * \param hpen Handle to the extended pen;
+ * \param pxlp Receives the \c EXTLOGPEN description;
+ *
+ * \return The number of bytes copied into \c *pxlp, or \c 0 if the
+ *   query failed.
+ *
+ * \note [C++] This function is wrapped by winstl::get_object() and
+ *   winstl::get_EXTLOGPEN().
+ */
 STLSOFT_INLINE
 ws_size_t
 winstl_C_get_EXTLOGPEN(
@@ -138,24 +190,50 @@ winstl_C_get_EXTLOGPEN(
     return stlsoft_static_cast(ws_size_t, WINSTL_API_EXTERNAL_DeviceContext_GetObject(hpen, sizeof(EXTLOGPEN), pxlp));
 }
 
+/** [C] Retrieves a \c LOGBRUSH description of a brush object.
+ *
+ * \ingroup group__library__Windows_Window
+ *
+ * \param hbr Handle to the brush;
+ * \param pbr Receives the \c LOGBRUSH description;
+ *
+ * \return The number of bytes copied into \c *pbr, or \c 0 if the query
+ *   failed.
+ *
+ * \note [C++] This function is wrapped by winstl::get_object() and
+ *   winstl::get_LOGBRUSH().
+ */
 STLSOFT_INLINE
 ws_size_t
 winstl_C_get_LOGBRUSH(
-    HBRUSH      hpal
+    HBRUSH      hbr
 ,   LOGBRUSH*   pbr
 )
 {
-    return stlsoft_static_cast(ws_size_t, WINSTL_API_EXTERNAL_DeviceContext_GetObject(hpal, sizeof(LOGBRUSH), pbr));
+    return stlsoft_static_cast(ws_size_t, WINSTL_API_EXTERNAL_DeviceContext_GetObject(hbr, sizeof(LOGBRUSH), pbr));
 }
 
+/** [C] Retrieves a \c LOGFONT description of a font object.
+ *
+ * \ingroup group__library__Windows_Window
+ *
+ * \param hfont Handle to the font;
+ * \param pfnt Receives the \c LOGFONT description;
+ *
+ * \return The number of bytes copied into \c *pfnt, or \c 0 if the
+ *   query failed.
+ *
+ * \note [C++] This function is wrapped by winstl::get_object() and
+ *   winstl::get_LOGFONT().
+ */
 STLSOFT_INLINE
 ws_size_t
 winstl_C_get_LOGFONT(
-    HFONT       hpal
+    HFONT       hfont
 ,   LOGFONT*    pfnt
 )
 {
-    return stlsoft_static_cast(ws_size_t, WINSTL_API_EXTERNAL_DeviceContext_GetObject(hpal, sizeof(LOGFONT), pfnt));
+    return stlsoft_static_cast(ws_size_t, WINSTL_API_EXTERNAL_DeviceContext_GetObject(hfont, sizeof(LOGFONT), pfnt));
 }
 
 
@@ -175,6 +253,18 @@ namespace winstl
 
 #if defined(__cplusplus)
 
+/** Fills a GDI object description from a handle.
+ *
+ * \ingroup group__library__Windows_Window
+ *
+ * \param h Handle to the GDI object;
+ * \param desc Receives the object description;
+ *
+ * \return The number of bytes copied into \c desc, or \c 0 if the query
+ *   failed.
+ *
+ * \note Overloads wrap the corresponding \c winstl_C_get_* functions.
+ */
 inline
 ws_size_t
 get_object(
@@ -185,6 +275,8 @@ get_object(
     return winstl_C_get_BITMAP(h, &desc);
 }
 
+/** \copydoc get_object(HBITMAP, BITMAP&)
+ */
 inline
 ws_size_t
 get_object(
@@ -195,6 +287,8 @@ get_object(
     return winstl_C_get_DIBSECTION(h, &desc);
 }
 
+/** \copydoc get_object(HBITMAP, BITMAP&)
+ */
 inline
 ws_size_t
 get_object(
@@ -205,6 +299,8 @@ get_object(
     return winstl_C_get_EXTLOGPEN(h, &desc);
 }
 
+/** \copydoc get_object(HBITMAP, BITMAP&)
+ */
 inline
 ws_size_t
 get_object(
@@ -215,6 +311,8 @@ get_object(
     return winstl_C_get_LOGPEN(h, &desc);
 }
 
+/** \copydoc get_object(HBITMAP, BITMAP&)
+ */
 inline
 ws_size_t
 get_object(
@@ -225,6 +323,8 @@ get_object(
     return winstl_C_get_LOGBRUSH(h, &desc);
 }
 
+/** \copydoc get_object(HBITMAP, BITMAP&)
+ */
 inline
 ws_size_t
 get_object(
@@ -235,6 +335,14 @@ get_object(
     return winstl_C_get_LOGFONT(h, &desc);
 }
 
+/** Returns a GDI object description, or a value-initialised \c D on
+ * failure.
+ *
+ * \ingroup group__library__Windows_Window
+ *
+ * \note When \c get_object() returns \c 0, this helper returns \c D(),
+ *   so failure is indistinguishable from a zeroed description.
+ */
 template<   ss_typename_param_k D
         ,   ss_typename_param_k H
         >
@@ -247,6 +355,11 @@ get_object_helper(H h)
     return get_object(h, d) ? d : D();
 }
 
+/** Returns a \c BITMAP for \c h, or a value-initialised \c BITMAP on
+ * failure.
+ *
+ * \ingroup group__library__Windows_Window
+ */
 inline
 BITMAP
 get_BITMAP(HBITMAP h)
@@ -254,6 +367,11 @@ get_BITMAP(HBITMAP h)
     return get_object_helper<BITMAP>(h);
 }
 
+/** Returns a \c DIBSECTION for \c h, or a value-initialised
+ * \c DIBSECTION on failure.
+ *
+ * \ingroup group__library__Windows_Window
+ */
 inline
 DIBSECTION
 get_DIBSECTION(HBITMAP h)
@@ -261,6 +379,11 @@ get_DIBSECTION(HBITMAP h)
     return get_object_helper<DIBSECTION>(h);
 }
 
+/** Returns an \c EXTLOGPEN for \c h, or a value-initialised
+ * \c EXTLOGPEN on failure.
+ *
+ * \ingroup group__library__Windows_Window
+ */
 inline
 EXTLOGPEN
 get_EXTLOGPEN(HPEN h)
@@ -268,6 +391,11 @@ get_EXTLOGPEN(HPEN h)
     return get_object_helper<EXTLOGPEN>(h);
 }
 
+/** Returns a \c LOGPEN for \c h, or a value-initialised \c LOGPEN on
+ * failure.
+ *
+ * \ingroup group__library__Windows_Window
+ */
 inline
 LOGPEN
 get_LOGPEN(HPEN h)
@@ -275,6 +403,11 @@ get_LOGPEN(HPEN h)
     return get_object_helper<LOGPEN>(h);
 }
 
+/** Returns a \c LOGBRUSH for \c h, or a value-initialised \c LOGBRUSH
+ * on failure.
+ *
+ * \ingroup group__library__Windows_Window
+ */
 inline
 LOGBRUSH
 get_LOGBRUSH(HBRUSH h)
@@ -282,6 +415,11 @@ get_LOGBRUSH(HBRUSH h)
     return get_object_helper<LOGBRUSH>(h);
 }
 
+/** Returns a \c LOGFONT for \c h, or a value-initialised \c LOGFONT on
+ * failure.
+ *
+ * \ingroup group__library__Windows_Window
+ */
 inline
 LOGFONT
 get_LOGFONT(HFONT h)
@@ -358,11 +496,11 @@ STLSOFT_DECLARE_FUNCTION_DEPRECATION_IN_FAVOUR_OF(winstl__get_LOGBRUSH, winstl_C
 STLSOFT_INLINE
 ws_size_t
 winstl__get_LOGBRUSH(
-    HBRUSH      hpal
+    HBRUSH      hbr
 ,   LOGBRUSH*   pbr
 )
 {
-    return winstl_C_get_LOGBRUSH(hpal, pbr);
+    return winstl_C_get_LOGBRUSH(hbr, pbr);
 }
 
 /** \deprecated Use winstl_C_get_LOGFONT
@@ -371,11 +509,11 @@ STLSOFT_DECLARE_FUNCTION_DEPRECATION_IN_FAVOUR_OF(winstl__get_LOGFONT, winstl_C_
 STLSOFT_INLINE
 ws_size_t
 winstl__get_LOGFONT(
-    HFONT       hpal
+    HFONT       hfont
 ,   LOGFONT*    pfnt
 )
 {
-    return winstl_C_get_LOGFONT(hpal, pfnt);
+    return winstl_C_get_LOGFONT(hfont, pfnt);
 }
 
 #endif /* !STLSOFT_DOCUMENTATION_SKIP_SECTION */
