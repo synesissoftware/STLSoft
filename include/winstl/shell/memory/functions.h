@@ -4,7 +4,7 @@
  * Purpose: Shell memory functions.
  *
  * Created: 2nd March 1996
- * Updated: 9th November 2026
+ * Updated: 12th December 2026
  *
  * Home:    http://stlsoft.org/
  *
@@ -54,7 +54,7 @@
 # define WINSTL_VER_WINSTL_SHELL_MEMORY_H_FUNCTIONS_MAJOR       6
 # define WINSTL_VER_WINSTL_SHELL_MEMORY_H_FUNCTIONS_MINOR       0
 # define WINSTL_VER_WINSTL_SHELL_MEMORY_H_FUNCTIONS_REVISION    12
-# define WINSTL_VER_WINSTL_SHELL_MEMORY_H_FUNCTIONS_EDIT        73
+# define WINSTL_VER_WINSTL_SHELL_MEMORY_H_FUNCTIONS_EDIT        74
 #endif /* !STLSOFT_DOCUMENTATION_SKIP_SECTION */
 
 
@@ -154,13 +154,13 @@ winstl_C_SHMemAlloc(ws_size_t cb)
  *
  * \ingroup group__library__Memory
  *
- * This function uses the shell allocator to allocate a memory block.
+ * This function uses the shell allocator to free a memory block.
  *
- * \param pv Pointer to the memory block to be deallocated
+ * \param pv Pointer to the memory block to be deallocated;
  *
  * \note On failure, the function will set the thread error information,
  *   which may be retrieved by the Win32 API function
- *   <code>::GetLastError()</code>
+ *   <code>::GetLastError()</code>.
  *
  * \note [C++] This function is wrapped by the winstl::SHMemFree() function.
  */
@@ -214,19 +214,19 @@ DECLARE_INTERFACE_(IMallocGcc32,IUnknown)
  *
  * \ingroup group__library__Memory
  *
- * This function uses the shell allocator to allocate a memory block.
+ * This function uses the shell allocator to reallocate a memory block.
  *
  * \param pv Pointer to the memory block to be reallocated. Can be
- *   \c nullptr, in which case the function acts like SHMemAlloc()
+ *   \c nullptr, in which case the function acts like SHMemAlloc();
  * \param cb The size, in bytes, of the memory block to be reallocated. Can
  *   be 0, in which case the function acts like SHMemFree() (if pv is not
- *   \c nullptr), or like SHMemAlloc() (if pv is \c nullptr).
+ *   \c nullptr), or like SHMemAlloc() (if pv is \c nullptr);
  * \return Pointer to the allocated memory block, or \c nullptr if the
  *   request failed or cb is 0 and pv is not \c nullptr.
  *
  * \note On failure, the function will set the thread error information,
  *   which may be retrieved by the Win32 API function
- *   <code>::GetLastError()</code>
+ *   <code>::GetLastError()</code>.
  *
  * \note [C++] This function is wrapped by the winstl::SHMemRealloc()
  *   function.
