@@ -54,7 +54,7 @@
 # define WINSTL_VER_WINSTL_SHELL_MEMORY_H_FUNCTIONS_MAJOR       6
 # define WINSTL_VER_WINSTL_SHELL_MEMORY_H_FUNCTIONS_MINOR       0
 # define WINSTL_VER_WINSTL_SHELL_MEMORY_H_FUNCTIONS_REVISION    13
-# define WINSTL_VER_WINSTL_SHELL_MEMORY_H_FUNCTIONS_EDIT        75
+# define WINSTL_VER_WINSTL_SHELL_MEMORY_H_FUNCTIONS_EDIT        76
 #endif /* !STLSOFT_DOCUMENTATION_SKIP_SECTION */
 
 
@@ -355,13 +355,14 @@ winstl_C_SHMemDidAlloc(void* pv)
     return iRet;
 }
 
-/** [C] Minimises the heap
+/** [C] Minimises the heap.
  *
  * \ingroup group__library__Memory
  *
- * This function minimises the heap as much as possible by releasing unused
- * memory to the operating system, coalescing adjacent free blocks and
- * committing free pages, as as per <code>IMalloc::HeapMinimize()</code>.
+ * This function uses the shell allocator (from <code>SHGetMalloc()</code>)
+ * to minimise the heap as much as possible by releasing unused memory to
+ * the operating system, coalescing adjacent free blocks and committing free
+ * pages, as per <code>IMalloc::HeapMinimize()</code>.
  *
  * \note [C++] This function is wrapped by the winstl::SHMemHeapMinimise()
  *   function.
