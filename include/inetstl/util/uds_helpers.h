@@ -52,8 +52,8 @@
 #ifndef STLSOFT_DOCUMENTATION_SKIP_SECTION
 # define INETSTL_VER_INETSTL_UTIL_H_UDS_HELPERS_MAJOR       1
 # define INETSTL_VER_INETSTL_UTIL_H_UDS_HELPERS_MINOR       0
-# define INETSTL_VER_INETSTL_UTIL_H_UDS_HELPERS_REVISION    5
-# define INETSTL_VER_INETSTL_UTIL_H_UDS_HELPERS_EDIT        11
+# define INETSTL_VER_INETSTL_UTIL_H_UDS_HELPERS_REVISION    6
+# define INETSTL_VER_INETSTL_UTIL_H_UDS_HELPERS_EDIT        12
 #endif /* !STLSOFT_DOCUMENTATION_SKIP_SECTION */
 
 
@@ -139,10 +139,19 @@
  *
  * \note A null \c path is accepted and behaves as if \c "" were passed.
  *
+ * \note When the path length is strictly less than the fixed size of
+ *   \c sun_path, a terminating NUL is stored and included in
+ *   \c *pcb_actual. When the path length equals that fixed size, the
+ *   path fills \c sun_path with no terminating NUL; that case still
+ *   succeeds. Only a longer path yields \c EINVAL for the fixed-size
+ *   check.
+ *
  * errno values set in the current conditions:
- *  -# `EINVAL` — path cannot fit into fixed size of `sockaddr_un#sun_path`;
- *  -# `EINVAL` — cb_sa_un is smaller than 1 + offsetof(struct sockaddr_un, sun_path);
- *  -# `EINVAL` — path cannot fit into given storage size;
+ *  -# `EINVAL` — path length exceeds the fixed size of
+ *    `sockaddr_un::sun_path`;
+ *  -# `EINVAL` — `cb_sa_un` is smaller than
+ *    `1 + offsetof(struct sockaddr_un, sun_path)`;
+ *  -# `EINVAL` — path cannot fit into the given storage size;
  */
 STLSOFT_INLINE
 int

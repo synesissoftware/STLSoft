@@ -177,7 +177,7 @@ Landing 12th December 2026. Scope: `format_bytes()` residuals; Resizeable Buffer
   * [x] ~~~`comstl_C_get_stream_size()` does not document its pointers. A failed `Stat` leaves `*psize` unchanged. **refcount_functions.h** and **stream_functions.h** describe themselves as C++ only, while both publish a C API~~~ - ✅ (NULL → `E_POINTER`; briefs say C/C++; failed `Stat` still leaves `*psize`);
 * [ ] Unix-domain socket helper, noticed while renaming `inetstl_C_sockaddr_un_init_from_path`:
   * [x] ~~~A NULL `path` is treated as `""`. The contract does not say so~~~ - ✅ (documented on `\param path` + `\note`);
-  * [ ] A path that exactly fills `sun_path` is stored without a terminating NUL. The public text only lists the too-long `EINVAL` cases, and the first `EINVAL` line has an unclosed backtick;
+  * [x] ~~~A path that exactly fills `sun_path` is stored without a terminating NUL. The public text only lists the too-long `EINVAL` cases, and the first `EINVAL` line has an unclosed backtick~~~ - ✅ (`\note` exact-fill / no-NUL; `EINVAL` “exceeds” + `::sun_path` markup);
   * [ ] The function documentation uses `@param` while the file block uses `\brief`;
 * [x] ~~~Combo-box, list-box, and edit C API, noticed while renaming `winstl_C_combobox_*`, `winstl_C_listbox_*`, and `winstl_C_edit_*`~~~:
   * [x] ~~~`winstl_C_combobox_gettext()` and `winstl_C_listbox_gettext()` are documented as the ambient encoding, but the buffer parameter is `LPCSTR`. `CB_GETLBTEXT` and `LB_GETTEXT` write through that pointer. The `_a` and `_w` forms take a non-const `ws_char_*_t*`~~~ - ✅ (`LPTSTR`; 🧪 `test.unit.winstl.controls.functions[.C]`);
