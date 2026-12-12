@@ -53,8 +53,8 @@
 #ifndef STLSOFT_DOCUMENTATION_SKIP_SECTION
 # define WINSTL_VER_WINSTL_WINDOW_H_CREATION_FUNCTIONS_MAJOR    2
 # define WINSTL_VER_WINSTL_WINDOW_H_CREATION_FUNCTIONS_MINOR    0
-# define WINSTL_VER_WINSTL_WINDOW_H_CREATION_FUNCTIONS_REVISION 9
-# define WINSTL_VER_WINSTL_WINDOW_H_CREATION_FUNCTIONS_EDIT     33
+# define WINSTL_VER_WINSTL_WINDOW_H_CREATION_FUNCTIONS_REVISION 10
+# define WINSTL_VER_WINSTL_WINDOW_H_CREATION_FUNCTIONS_EDIT     34
 #endif /* !STLSOFT_DOCUMENTATION_SKIP_SECTION */
 
 
@@ -120,8 +120,10 @@ namespace winstl_project
  *
  * \return Handle to the new window, or \c nullptr if the create failed.
  *
- * \note [C++] Wrapped by winstl::CreateWindowA() when the winstl namespace
- *   is enabled.
+ * \note [C++] No winstl::CreateWindowA() wrapper exists: the Win32 macro
+ *   \c CreateWindowA expands to \c CreateWindowExA and would rewrite that
+ *   declarator. Call winstl::CreateWindowExA() with \c dwExStyle of \c 0,
+ *   or this C function.
  */
 STLSOFT_INLINE
 HWND
@@ -162,8 +164,10 @@ winstl_C_CreateWindowA(
  *
  * \return Handle to the new window, or \c nullptr if the create failed.
  *
- * \note [C++] Wrapped by winstl::CreateWindowW() when the winstl namespace
- *   is enabled.
+ * \note [C++] No winstl::CreateWindowW() wrapper exists: the Win32 macro
+ *   \c CreateWindowW expands to \c CreateWindowExW and would rewrite that
+ *   declarator. Call winstl::CreateWindowExW() with \c dwExStyle of \c 0,
+ *   or this C function.
  */
 STLSOFT_INLINE
 HWND
@@ -207,7 +211,9 @@ winstl_C_CreateWindowW(
  *
  * \note [C++] No winstl::CreateWindow() wrapper exists: the Win32 TCHAR
  *   macro \c CreateWindow would rewrite that declarator. Call
- *   winstl::CreateWindowA(), winstl::CreateWindowW(), or this C function.
+ *   winstl_C_CreateWindowA() / winstl_C_CreateWindowW(),
+ *   winstl::CreateWindowExA() / winstl::CreateWindowExW() with
+ *   \c dwExStyle of \c 0, or this C function.
  */
 STLSOFT_INLINE
 HWND
@@ -377,93 +383,14 @@ namespace winstl
 /* /////////////////////////////////////////////////////////////////////////
  * C++ functions
  *
- * A/W wrappers only: unsuffixed CreateWindow / CreateWindowEx would be
- * rewritten by the Win32 TCHAR macros. Suppressed when WINSTL_NO_NAMESPACE
- * (would collide at global scope).
+ * CreateWindowEx A/W only: CreateWindowA / CreateWindowW / CreateWindow /
+ * CreateWindowEx are Win32 macros (A/W expand to CreateWindowEx*). Those
+ * tokens cannot name C++ functions while the macros remain defined.
+ * Suppressed when WINSTL_NO_NAMESPACE (would collide at global scope).
  */
 
 #ifdef __cplusplus
 # ifndef WINSTL_NO_NAMESPACE
-
-/** Creates a window (ANSI).
- *
- * \ingroup group__library__Windows_Window
- *
- * This function is a wrapper for winstl_C_CreateWindowA(). It is compiled
- * only when the winstl namespace is enabled.
- *
- * \param lpClassName Name of, or atom for, the window class;
- * \param lpWindowName The window name, or \c nullptr;
- * \param dwStyle The style of the window being created;
- * \param X The initial horizontal position of the window;
- * \param Y The initial vertical position of the window;
- * \param nWidth The width of the window, in device units;
- * \param nHeight The height of the window, in device units;
- * \param hWndParent Handle to the parent or owner window, or \c nullptr;
- * \param hMenu Handle to a menu, or a child-window identifier;
- * \param hInstance Module-instance handle associated with the window;
- * \param lpParam CREATESTRUCT data for \c WM_CREATE, or \c nullptr;
- *
- * \return Handle to the new window, or \c nullptr if the create failed.
- */
-inline
-HWND
-CreateWindowA(
-    LPCSTR      lpClassName
-,   LPCSTR      lpWindowName
-,   DWORD       dwStyle
-,   int         X
-,   int         Y
-,   int         nWidth
-,   int         nHeight
-,   HWND        hWndParent
-,   HMENU       hMenu
-,   HINSTANCE   hInstance
-,   LPVOID      lpParam
-)
-{
-    return winstl_C_CreateWindowA(lpClassName, lpWindowName, dwStyle, X, Y, nWidth, nHeight, hWndParent, hMenu, hInstance, lpParam);
-}
-
-/** Creates a window (Unicode).
- *
- * \ingroup group__library__Windows_Window
- *
- * This function is a wrapper for winstl_C_CreateWindowW(). It is compiled
- * only when the winstl namespace is enabled.
- *
- * \param lpClassName Name of, or atom for, the window class;
- * \param lpWindowName The window name, or \c nullptr;
- * \param dwStyle The style of the window being created;
- * \param X The initial horizontal position of the window;
- * \param Y The initial vertical position of the window;
- * \param nWidth The width of the window, in device units;
- * \param nHeight The height of the window, in device units;
- * \param hWndParent Handle to the parent or owner window, or \c nullptr;
- * \param hMenu Handle to a menu, or a child-window identifier;
- * \param hInstance Module-instance handle associated with the window;
- * \param lpParam CREATESTRUCT data for \c WM_CREATE, or \c nullptr;
- *
- * \return Handle to the new window, or \c nullptr if the create failed.
- */
-inline
-HWND
-CreateWindowW(
-    LPCWSTR     lpClassName
-,   LPCWSTR     lpWindowName
-,   DWORD       dwStyle
-,   int         X
-,   int         Y
-,   int         nWidth
-,   int         nHeight
-,   HWND        hWndParent
-,   HMENU       hMenu
-,   HINSTANCE   hInstance
-,   LPVOID      lpParam
-)
-{
-    return winstl_C_CreateWindowW(lpClassName, lpWindowName, dwStyle, X, Y, nWidth, nHeight, hWndParent, hMenu, hInstance, lpParam);
-}
 
 /** Creates a window with extended style (ANSI).
  *
@@ -548,7 +475,6 @@ CreateWindowExW(
 {
     return winstl_C_CreateWindowExW(dwExStyle, lpClassName, lpWindowName, dwStyle, X, Y, nWidth, nHeight, hWndParent, hMenu, hInstance, lpParam);
 }
-
 # endif /* !WINSTL_NO_NAMESPACE */
 #endif /* __cplusplus */
 
@@ -696,8 +622,8 @@ winstl__CreateWindowEx(
 {
     return winstl_C_CreateWindowEx(dwExStyle, lpClassName, lpWindowName, dwStyle, X, Y, nWidth, nHeight, hWndParent, hMenu, hInstance, lpParam);
 }
-
 #endif /* !STLSOFT_DOCUMENTATION_SKIP_SECTION */
+
 
 /* /////////////////////////////////////////////////////////////////////////
  * namespace
