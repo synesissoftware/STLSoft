@@ -190,11 +190,11 @@ Landing 12th December 2026. Scope: `format_bytes()` residuals; Resizeable Buffer
   * [x] ~~~Every function's documentation comment is an empty brief plus `\ingroup`~~~ - ✅ (briefs filled);
   * [x] ~~~The first `CreateEdit` template is missing the `(` after the function name, so that overload is ill-formed~~~ - ✅ (`CreateEdit(` restored; 🧪 `test.unit.winstl.controls.creation_functions`);
   * [x] ~~~The C++ `CreateStaticFrame` overloads default `id` to `-1`. `winstl_C_control_creation_functions_Id2HMENU_()` then passes that as `HMENU`, so the control id is `0xFFFF` rather than "no id"~~~ - ✅ (default `id` is `0`; 🧪 `test.unit.winstl.controls.creation_functions`);
-* [ ] Shell-memory C API, noticed while renaming `winstl_C_SHMem*`:
+* [x] ~~~Shell-memory C API, noticed while renaming `winstl_C_SHMem*`~~~ - ✅ (#26–#29):
   * [x] ~~~`winstl_C_SHMemFree()` and `winstl_C_SHMemRealloc()` say they use the shell allocator to allocate a block~~~ - ✅ (Free → free; Realloc → reallocate);
   * [x] ~~~`winstl_C_SHMemGetSize()` returns 0 when `SHGetMalloc` fails, the same value as a zero-length block. `winstl_C_SHMemDidAlloc()` returns -1 in that case~~~ - ✅ (GetSize → `(ws_size_t)-1` + last-error; DidAlloc docs require `1` before free; 🧪 `test.unit.winstl.shell.memory.functions`);
   * [x] ~~~`HeapMinimise` still says "COM task allocator" / "as as per"; any leftover "alloctor" / allocator-name drift vs `SHGetMalloc`~~~ - ✅ (shell allocator + `SHGetMalloc`; "as as per" → "as per"; no "alloctor" remains);
-  * [ ] When `winstl_C_SHMemRealloc()` fails it returns NULL and the original block is still allocated. The contract does not say so;
+  * [x] ~~~When `winstl_C_SHMemRealloc()` fails it returns NULL and the original block is still allocated. The contract does not say so~~~ - ✅ (`\return` / `\note` + C++ wrapper cross-ref);
 * [ ] Window message and creation C API, noticed while renaming `winstl_C_SendMessage*` and `winstl_C_CreateWindow*`:
   * [ ] None of `winstl_C_SendMessage()`, `winstl_C_SendMessageA()`, or `winstl_C_SendMessageW()` has a documentation comment. The C++ `SendMessageA` and `SendMessageW` overloads are compiled only when the namespace is enabled and the compiler is not Borland. There is no C++ unsuffixed `SendMessage`;
   * [ ] None of the `winstl_C_CreateWindow*` functions has a documentation comment. The file brief says "Control creation functions"; the purpose line says window creation. The C++ `CreateWindowA`, `CreateWindowW`, `CreateWindow`, and `CreateWindowEx` overloads are commented out; only `CreateWindowExA` and `CreateWindowExW` are compiled;
