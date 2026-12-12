@@ -5,7 +5,7 @@
  *          (`winstl/controls/functions.h`).
  *
  * Created: 11th December 2026
- * Updated: 11th December 2026
+ * Updated: 12th December 2026
  *
  * ////////////////////////////////////////////////////////////////////// */
 
@@ -202,8 +202,8 @@ static void TEST_combobox_gettext_writes_through_buffer()
         ::memset(buffer, 'Z', sizeof(buffer));
         buffer[sizeof(buffer) - 1] = '\0';
 
-        /* C ambient gettext is typed LPCSTR but must write through the pointer. */
-        TEST_INT_EQ(5, winstl_C_combobox_gettext(combo, 0, buffer));
+        /* C ambient gettext is typed LPTSTR and must write through the pointer. */
+        TEST_INT_EQ(5, winstl::winstl_C_combobox_gettext(combo, 0, buffer));
         buffer[5] = '\0';
         TEST_MS_EQ("alpha", buffer);
     }
@@ -232,7 +232,7 @@ static void TEST_listbox_gettext_writes_through_buffer()
 
         ::memset(buffer, 'Z', sizeof(buffer));
 
-        TEST_INT_EQ(4, winstl_C_listbox_gettext(listbox, 0, buffer));
+        TEST_INT_EQ(4, winstl::winstl_C_listbox_gettext(listbox, 0, buffer));
         buffer[4] = '\0';
         TEST_MS_EQ("beta", buffer);
     }

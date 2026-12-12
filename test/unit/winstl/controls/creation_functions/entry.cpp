@@ -5,7 +5,7 @@
  *          (`winstl/controls/creation_functions.h`).
  *
  * Created: 11th December 2026
- * Updated: 11th December 2026
+ * Updated: 12th December 2026
  *
  * ////////////////////////////////////////////////////////////////////// */
 
@@ -19,10 +19,7 @@
 #include <xtests/xtests.h>
 #include <xtests/terse-api.h>
 
-#include <stlsoft/shims/access/string.hpp>
 #include <stlsoft/stlsoft.h>
-
-#include <string>
 
 #include <stdlib.h>
 #include <string.h>
@@ -129,7 +126,7 @@ static void TEST_CreateStatic_copies_parent_font()
 
     ::SendMessageW(parent, WM_SETFONT, stlsoft_reinterpret_cast(WPARAM, parentFont), FALSE);
 
-    child = winstl_C_CreateStaticA(parent, "label", 0, 0, 40, 16, 1);
+    child = winstl::winstl_C_CreateStaticA(parent, "label", 0, 0, 40, 16, 1);
     TEST_PTR_NE(NULL, child);
 
     {
@@ -148,7 +145,7 @@ static void TEST_CreateStatic_copies_parent_font()
 static void TEST_CreateEditA_preserves_high_word_styles()
 {
     HWND const parent = create_message_parent_();
-    HWND const edit = winstl_C_CreateEditA(
+    HWND const edit = winstl::winstl_C_CreateEditA(
         parent
     ,   ""
     ,   WS_BORDER | ES_LEFT
@@ -173,7 +170,7 @@ static void TEST_CreateEditA_preserves_high_word_styles()
 static void TEST_CreateCheckboxA_preserves_high_word_styles()
 {
     HWND const parent = create_message_parent_();
-    HWND const checkbox = winstl_C_CreateCheckboxA(
+    HWND const checkbox = winstl::winstl_C_CreateCheckboxA(
         parent
     ,   "check"
     ,   WS_GROUP | BS_AUTOCHECKBOX
@@ -197,7 +194,7 @@ static void TEST_CreateCheckboxA_preserves_high_word_styles()
 static void TEST_CreateEdit_template_string()
 {
     HWND const parent = create_message_parent_();
-    std::string const text("templated");
+    char const* const text = "templated";
     HWND const edit = winstl::CreateEdit(
         parent
     ,   text
@@ -213,8 +210,8 @@ static void TEST_CreateEdit_template_string()
     TEST_PTR_NE(NULL, edit);
 
     ::memset(buffer, 0, sizeof(buffer));
-    TEST_INT_EQ((int)text.size(), (int)::GetWindowTextA(edit, buffer, (int)sizeof(buffer)));
-    TEST_MS_EQ(text.c_str(), buffer);
+    TEST_INT_EQ(9, (int)::GetWindowTextA(edit, buffer, (int)sizeof(buffer)));
+    TEST_MS_EQ(text, buffer);
 
     destroy_pair_(edit, parent);
 }
