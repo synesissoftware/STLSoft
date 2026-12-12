@@ -4,7 +4,7 @@
  * Purpose: Unix Domain Sockets helper functions
  *
  * Created: 21st February 2025
- * Updated: 15th November 2026
+ * Updated: 12th December 2026
  *
  * Home:    http://stlsoft.org/
  *
@@ -52,8 +52,8 @@
 #ifndef STLSOFT_DOCUMENTATION_SKIP_SECTION
 # define INETSTL_VER_INETSTL_UTIL_H_UDS_HELPERS_MAJOR       1
 # define INETSTL_VER_INETSTL_UTIL_H_UDS_HELPERS_MINOR       0
-# define INETSTL_VER_INETSTL_UTIL_H_UDS_HELPERS_REVISION    4
-# define INETSTL_VER_INETSTL_UTIL_H_UDS_HELPERS_EDIT        10
+# define INETSTL_VER_INETSTL_UTIL_H_UDS_HELPERS_REVISION    5
+# define INETSTL_VER_INETSTL_UTIL_H_UDS_HELPERS_EDIT        11
 #endif /* !STLSOFT_DOCUMENTATION_SKIP_SECTION */
 
 
@@ -124,7 +124,8 @@
  *  that will be interpreted as such). May not be NULL;
  * \param cb_sa_un Number of accessible bytes in sa_un, which must be at
  *  least 1 + offsetof(struct sockaddr_un, sun_path);
- * \param path Path to be written into `sa_un`;
+ * \param path Path to be written into `sa_un`. A null pointer is treated
+ *   as the empty string `""`;
  * \param pcb_actual Pointer to variable to obtain the actual size of the
  *  path-initialised. May not be NULL;
  *
@@ -135,6 +136,8 @@
  *
  * \pre NULL != sa_un
  * \pre NULL != pcb_actual
+ *
+ * \note A null \c path is accepted and behaves as if \c "" were passed.
  *
  * errno values set in the current conditions:
  *  -# `EINVAL` — path cannot fit into fixed size of `sockaddr_un#sun_path`;

@@ -176,7 +176,7 @@ Landing 12th December 2026. Scope: `format_bytes()` residuals; Resizeable Buffer
   * [x] ~~~`comstl_C_addref()` asserts a non-null pointer and documents `\pre`. `comstl_C_release()` says the pointer cannot be null and does not assert, so a null pointer is a release-build crash~~~ - ✅ (`release` matches `addref` with `MESSAGE_ASSERT` + `\pre`);
   * [x] ~~~`comstl_C_get_stream_size()` does not document its pointers. A failed `Stat` leaves `*psize` unchanged. **refcount_functions.h** and **stream_functions.h** describe themselves as C++ only, while both publish a C API~~~ - ✅ (NULL → `E_POINTER`; briefs say C/C++; failed `Stat` still leaves `*psize`);
 * [ ] Unix-domain socket helper, noticed while renaming `inetstl_C_sockaddr_un_init_from_path`:
-  * [ ] A NULL `path` is treated as `""`. The contract does not say so;
+  * [x] ~~~A NULL `path` is treated as `""`. The contract does not say so~~~ - ✅ (documented on `\param path` + `\note`);
   * [ ] A path that exactly fills `sun_path` is stored without a terminating NUL. The public text only lists the too-long `EINVAL` cases, and the first `EINVAL` line has an unclosed backtick;
   * [ ] The function documentation uses `@param` while the file block uses `\brief`;
 * [x] ~~~Combo-box, list-box, and edit C API, noticed while renaming `winstl_C_combobox_*`, `winstl_C_listbox_*`, and `winstl_C_edit_*`~~~:
