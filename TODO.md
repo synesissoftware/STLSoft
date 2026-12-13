@@ -155,7 +155,7 @@ Landing 10th December 2026. Unmet items moved to **1.11.12** and **1.12**.
 
 ### 1.11.12
 
-Landed 13th December 2026. Scope: `format_bytes()` residuals; C-API defect clusters (**COMSTL**, **InetSTL** UDS docs, **WinSTL** controls / SHMem / window / GDI). Resizeable Buffer **G1**/**G4**/**C6**/**C7**/**P1**–**P3** deferred to **1.11.13**.
+Landed 14th December 2026. Scope: `format_bytes()` residuals; C-API defect clusters (**COMSTL**, **InetSTL** UDS docs, **WinSTL** controls / SHMem / window / GDI). Resizeable Buffer **G1**/**G4**/**C6**/**C7**/**P1**–**P3** deferred to **1.11.13**.
 
 * [x] ~~~**include/stlsoft/conversion/byte_format_functions.hpp** `format_bytes()` residuals~~~ - ✅:
   * [x] ~~~a `nullptr` (or empty) `lineSeparator` with `groupsPerLine > 0` drops the group separator at each wrap point~~~ - ✅ (no line separation ⇒ single logical line; group separators kept; docs + **test.unit.stlsoft.conversion.byte_format_functions**);

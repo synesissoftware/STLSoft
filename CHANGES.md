@@ -1,7 +1,7 @@
 # STLSoft - CHANGES <!-- omit in toc -->
 
 
-## 1.11.12 - 13th December 2026
+## 1.11.12 - 14th December 2026
 
 * fixes:
   * **include/stlsoft/conversion/byte_format_functions.hpp** — `format_bytes()`: a null or empty `lineSeparator` disables line wrapping so group separators are still written between every pair of groups (previously the wrap path dropped the group separator and ran groups together, e.g. `"03"`+`"04"` → `"0304"`); size arithmetic uses checked multiplies/adds and returns the maximum `ss_size_t` on overflow; documents the `groupsPerLine` `< 1` / default `-1` convention versus the unsigned wrap check;
@@ -23,7 +23,7 @@
   * **include/winstl/window/message_functions.h** — Doxygen for `winstl_C_SendMessage{,A,W}` and namespaced A/W wrappers; no unsuffixed C++ `SendMessage` (Win32 `TCHAR` macro);
   * **include/winstl/window/creation_functions.h** — file brief is window creation; C docs for all six `CreateWindow*` wrappers; C++ keeps `CreateWindowExA` / `CreateWindowExW` only (`CreateWindowA` / `CreateWindowW` are Win32 macros);
   * **include/winstl/window/font_functions.h**, **gdi_functions.h**, **menu_functions.h**, **scale_functions.h**, **textmetrics_functions.h** — Doxygen for helpers and failure contracts (zero metrics, value-initialised `get_object_helper`, signed inverted `RECT`s, `FALSE` on menu-query failure);
-  * Current-release stamps moved to **1.11.12** (13th December 2026): **INSTALL.md** archive and install paths, **README.md** “current release”, **Doxyfile** `PROJECT_NUMBER`;
+  * Current-release stamps moved to **1.11.12** (14th December 2026): **INSTALL.md** archive and install paths, **README.md** “current release”, **Doxyfile** `PROJECT_NUMBER`;
 * testing:
   * **test.unit.stlsoft.conversion.byte_format_functions** — line-separator wrap and overflow lock-ins;
   * **test.unit.comstl.string.olestring_functions.C** — ANSI/wide create content, `create_a` vs `create_w` allocation-size parity, dup parity, and `destroy(NULL)`;

@@ -5,7 +5,7 @@
  *          platform discriminations, and definitions of types.
  *
  * Created: 15th January 2002
- * Updated: 13th December 2026
+ * Updated: 14th December 2026
  *
  * Home:    http://stlsoft.org/
  *
