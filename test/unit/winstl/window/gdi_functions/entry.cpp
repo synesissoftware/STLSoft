@@ -4,7 +4,7 @@
  * Purpose: Unit-tests for C++ GDI `get_object` / `get_object_helper`.
  *
  * Created: 12th December 2026
- * Updated: 12th December 2026
+ * Updated: 13th December 2026
  *
  * ////////////////////////////////////////////////////////////////////// */
 
@@ -68,7 +68,7 @@ namespace {
 
 static void TEST_get_LOGBRUSH_helper()
 {
-    HBRUSH const hbr = GetStockObject(WHITE_BRUSH);
+    HBRUSH const hbr = stlsoft_reinterpret_cast(HBRUSH, ::GetStockObject(WHITE_BRUSH));
     LOGBRUSH     lb = winstl::get_LOGBRUSH(hbr);
 
     TEST_INT_EQ(BS_SOLID, lb.lbStyle);
