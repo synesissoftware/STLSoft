@@ -4,7 +4,7 @@
  * Purpose: COM memory functions.
  *
  * Created: 2nd March 1996
- * Updated: 9th November 2026
+ * Updated: 10th December 2026
  *
  * Home:    http://stlsoft.org/
  *
@@ -52,9 +52,9 @@
 
 #ifndef STLSOFT_DOCUMENTATION_SKIP_SECTION
 # define COMSTL_VER_COMSTL_MEMORY_H_FUNCTIONS_MAJOR     4
-# define COMSTL_VER_COMSTL_MEMORY_H_FUNCTIONS_MINOR     1
-# define COMSTL_VER_COMSTL_MEMORY_H_FUNCTIONS_REVISION  11
-# define COMSTL_VER_COMSTL_MEMORY_H_FUNCTIONS_EDIT      66
+# define COMSTL_VER_COMSTL_MEMORY_H_FUNCTIONS_MINOR     2
+# define COMSTL_VER_COMSTL_MEMORY_H_FUNCTIONS_REVISION  1
+# define COMSTL_VER_COMSTL_MEMORY_H_FUNCTIONS_EDIT      67
 #endif /* !STLSOFT_DOCUMENTATION_SKIP_SECTION */
 
 
@@ -98,15 +98,18 @@ namespace comstl_project
  * C functions
  */
 
-/** [C] Gives the size of a memory block
+/** [C] Gives the size of a memory block.
  *
  * \ingroup group__library__Memory
  *
  * This function returns the size of a memory block relative to the COM task
- * alloctor, as per <code>IMalloc::GetSize()</code>
+ * allocator, as per <code>IMalloc::GetSize()</code>.
  *
  * \param pv Pointer to the memory block
- * \return The size of the memory block (in bytes)
+ * \return The size of the memory block (in bytes). A zero-length block
+ *   returns \c 0. If <code>CoGetMalloc</code> fails, returns
+ *   <code>(cs_size_t)-1</code> and sets the last-error to the failure
+ *   <code>HRESULT</code> (distinct from a zero-sized block).
  *
  * \note [C++] This function is wrapped by the comstl::CoTaskMemGetSize()
  *   function.
@@ -127,24 +130,28 @@ comstl_C_CoTaskMemGetSize(void* pv)
     else
     {
         WINSTL_API_EXTERNAL_ErrorHandling_SetLastError(stlsoft_static_cast(DWORD, hr));
-        ulRet = 0;
+        ulRet = stlsoft_static_cast(cs_size_t, -1);
     }
 
     return ulRet;
 }
 
-/** [C] Determines allocation ownership of a memory block
+/** [C] Determines allocation ownership of a memory block.
  *
  * \ingroup group__library__Memory
  *
- * This function returns a value indicating whether a memory block was allocated
- * by the COM task allocator, as per <code>IMalloc::DidAlloc()</code>
+ * This function returns a value indicating whether a memory block was
+ * allocated by the COM task allocator, as per
+ * <code>IMalloc::DidAlloc()</code>.
  *
  * \param pv Pointer to the memory block
  * \return Result indicating ownership
  * \retval 1 The memory block was allocated by the task allocator
  * \retval 0 The memory block was <i>not</i> allocated by the task allocator
- * \retval -1 CoTaskMemDidAlloc() cannot determine whether the memory block was allocated by the task allocator
+ * \retval -1 Ownership cannot be determined (including when
+ *   <code>CoGetMalloc</code> fails). On <code>CoGetMalloc</code> failure the
+ *   last-error is set to the failure <code>HRESULT</code>; treat \c -1 as
+ *   non-ownership for free/destroy decisions (require \c 1 before freeing).
  *
  * \note [C++] This function is wrapped by the comstl::CoTaskMemDidAlloc()
  *   function.

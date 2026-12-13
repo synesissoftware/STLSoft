@@ -4,7 +4,7 @@
  * Purpose: Contains scale functions.
  *
  * Created: 7th February 2002
- * Updated: 9th November 2026
+ * Updated: 12th December 2026
  *
  * Home:    http://stlsoft.org/
  *
@@ -53,8 +53,8 @@
 #ifndef STLSOFT_DOCUMENTATION_SKIP_SECTION
 # define WINSTL_VER_WINSTL_WINDOW_H_SCALE_FUNCTIONS_MAJOR       4
 # define WINSTL_VER_WINSTL_WINDOW_H_SCALE_FUNCTIONS_MINOR       0
-# define WINSTL_VER_WINSTL_WINDOW_H_SCALE_FUNCTIONS_REVISION    7
-# define WINSTL_VER_WINSTL_WINDOW_H_SCALE_FUNCTIONS_EDIT        59
+# define WINSTL_VER_WINSTL_WINDOW_H_SCALE_FUNCTIONS_REVISION    8
+# define WINSTL_VER_WINSTL_WINDOW_H_SCALE_FUNCTIONS_EDIT        60
 #endif /* !STLSOFT_DOCUMENTATION_SKIP_SECTION */
 
 
@@ -94,6 +94,16 @@ namespace winstl_project
  * C functions
  */
 
+/** [C] Returns the width component of a \c SIZE.
+ *
+ * \ingroup group__library__Windows_Window
+ *
+ * \param size Pointer to the \c SIZE; must not be \c nullptr;
+ *
+ * \return The \c cx member of \c *size.
+ *
+ * \note [C++] This function is wrapped by winstl::calc_width().
+ */
 STLSOFT_INLINE
 ws_sint_t
 winstl_C_calc_SIZE_width(SIZE const* size)
@@ -103,6 +113,16 @@ winstl_C_calc_SIZE_width(SIZE const* size)
     return size->cx;
 }
 
+/** [C] Returns the height component of a \c SIZE.
+ *
+ * \ingroup group__library__Windows_Window
+ *
+ * \param size Pointer to the \c SIZE; must not be \c nullptr;
+ *
+ * \return The \c cy member of \c *size.
+ *
+ * \note [C++] This function is wrapped by winstl::calc_height().
+ */
 STLSOFT_INLINE
 ws_sint_t
 winstl_C_calc_SIZE_height(SIZE const* size)
@@ -112,6 +132,17 @@ winstl_C_calc_SIZE_height(SIZE const* size)
     return size->cy;
 }
 
+/** [C] Returns the signed width of a \c RECT.
+ *
+ * \ingroup group__library__Windows_Window
+ *
+ * \param rect Pointer to the \c RECT; must not be \c nullptr;
+ *
+ * \return \c right - \c left. The result is negative when the rectangle
+ *   is inverted (\c right < \c left).
+ *
+ * \note [C++] This function is wrapped by winstl::calc_width().
+ */
 STLSOFT_INLINE
 ws_sint_t
 winstl_C_calc_RECT_width(RECT const* rect)
@@ -121,6 +152,17 @@ winstl_C_calc_RECT_width(RECT const* rect)
     return rect->right - rect->left;
 }
 
+/** [C] Returns the signed height of a \c RECT.
+ *
+ * \ingroup group__library__Windows_Window
+ *
+ * \param rect Pointer to the \c RECT; must not be \c nullptr;
+ *
+ * \return \c bottom - \c top. The result is negative when the rectangle
+ *   is inverted (\c bottom < \c top).
+ *
+ * \note [C++] This function is wrapped by winstl::calc_height().
+ */
 STLSOFT_INLINE
 ws_sint_t
 winstl_C_calc_RECT_height(RECT const* rect)
@@ -143,7 +185,7 @@ winstl_C_calc_RECT_height(RECT const* rect)
  * This attribute shim calculates the width of an entity.
  */
 
-/** Calculates the width of a \c SIZE instance
+/** Calculates the width of a \c SIZE instance.
  *
  * \ingroup group__library__Windows_Window
  */
@@ -154,9 +196,11 @@ calc_width(SIZE const& size)
     return winstl_C_calc_SIZE_width(&size);
 }
 
-/** Calculates the width of a \c RECT instance
+/** Calculates the width of a \c RECT instance.
  *
  * \ingroup group__library__Windows_Window
+ *
+ * \return \c right - \c left; negative when the rectangle is inverted.
  */
 inline
 ws_sint_t
@@ -172,7 +216,7 @@ calc_width(RECT const& rc)
  * This attribute shim calculates the height of an entity.
  */
 
-/** Calculates the height of a \c SIZE instance
+/** Calculates the height of a \c SIZE instance.
  *
  * \ingroup group__library__Windows_Window
  */
@@ -183,9 +227,11 @@ calc_height(SIZE const& size)
     return winstl_C_calc_SIZE_height(&size);
 }
 
-/** Calculates the height of a \c RECT instance
+/** Calculates the height of a \c RECT instance.
  *
  * \ingroup group__library__Windows_Window
+ *
+ * \return \c bottom - \c top; negative when the rectangle is inverted.
  */
 inline
 ws_sint_t

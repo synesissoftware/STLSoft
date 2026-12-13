@@ -4,7 +4,7 @@
  * Purpose: Message functions.
  *
  * Created: 7th May 2000
- * Updated: 9th November 2026
+ * Updated: 12th December 2026
  *
  * Home:    http://stlsoft.org/
  *
@@ -54,7 +54,7 @@
 # define WINSTL_VER_WINSTL_WINDOW_H_MESSAGE_FUNCTIONS_MAJOR     4
 # define WINSTL_VER_WINSTL_WINDOW_H_MESSAGE_FUNCTIONS_MINOR     0
 # define WINSTL_VER_WINSTL_WINDOW_H_MESSAGE_FUNCTIONS_REVISION  9
-# define WINSTL_VER_WINSTL_WINDOW_H_MESSAGE_FUNCTIONS_EDIT      55
+# define WINSTL_VER_WINSTL_WINDOW_H_MESSAGE_FUNCTIONS_EDIT      56
 #endif /* !STLSOFT_DOCUMENTATION_SKIP_SECTION */
 
 
@@ -98,6 +98,22 @@ namespace winstl_project
  * C functions
  */
 
+/** [C] Sends a message to a window (ANSI).
+ *
+ * \ingroup group__library__Windows_Window
+ *
+ * This function is a thin wrapper for the Win32 API \c SendMessageA.
+ *
+ * \param hwnd Handle to the window that will receive the message;
+ * \param uMsg The message to be sent;
+ * \param wParam Additional message-specific information;
+ * \param lParam Additional message-specific information;
+ *
+ * \return The result of message processing. Meaning depends on \c uMsg.
+ *
+ * \note [C++] This function is wrapped by winstl::SendMessageA() when the
+ *   winstl namespace is enabled and the compiler is not Borland.
+ */
 STLSOFT_INLINE
 LRESULT
 winstl_C_SendMessageA(
@@ -110,6 +126,22 @@ winstl_C_SendMessageA(
     return WINSTL_API_EXTERNAL_WindowsAndMessages_SendMessageA(hwnd, uMsg, wParam, lParam);
 }
 
+/** [C] Sends a message to a window (Unicode).
+ *
+ * \ingroup group__library__Windows_Window
+ *
+ * This function is a thin wrapper for the Win32 API \c SendMessageW.
+ *
+ * \param hwnd Handle to the window that will receive the message;
+ * \param uMsg The message to be sent;
+ * \param wParam Additional message-specific information;
+ * \param lParam Additional message-specific information;
+ *
+ * \return The result of message processing. Meaning depends on \c uMsg.
+ *
+ * \note [C++] This function is wrapped by winstl::SendMessageW() when the
+ *   winstl namespace is enabled and the compiler is not Borland.
+ */
 STLSOFT_INLINE
 LRESULT
 winstl_C_SendMessageW(
@@ -122,6 +154,24 @@ winstl_C_SendMessageW(
     return WINSTL_API_EXTERNAL_WindowsAndMessages_SendMessageW(hwnd, uMsg, wParam, lParam);
 }
 
+/** [C] Sends a message to a window (ambient character encoding).
+ *
+ * \ingroup group__library__Windows_Window
+ *
+ * This function is a thin wrapper for the Win32 API \c SendMessage (the
+ * TCHAR form of \c SendMessageA / \c SendMessageW).
+ *
+ * \param hwnd Handle to the window that will receive the message;
+ * \param uMsg The message to be sent;
+ * \param wParam Additional message-specific information;
+ * \param lParam Additional message-specific information;
+ *
+ * \return The result of message processing. Meaning depends on \c uMsg.
+ *
+ * \note [C++] No winstl::SendMessage() wrapper exists: the Win32 TCHAR
+ *   macro \c SendMessage would rewrite that declarator. Call
+ *   winstl::SendMessageA(), winstl::SendMessageW(), or this C function.
+ */
 STLSOFT_INLINE
 LRESULT
 winstl_C_SendMessage(
@@ -137,11 +187,30 @@ winstl_C_SendMessage(
 
 /* /////////////////////////////////////////////////////////////////////////
  * C++ functions
+ *
+ * A/W wrappers only: an unsuffixed SendMessage would be rewritten by the
+ * Win32 TCHAR macro. Suppressed when WINSTL_NO_NAMESPACE (would collide at
+ * global scope) or STLSOFT_COMPILER_IS_BORLAND.
  */
 
 #if !defined(WINSTL_NO_NAMESPACE) &&\
     !defined(STLSOFT_COMPILER_IS_BORLAND)
 
+/** Sends a message to a window (ANSI).
+ *
+ * \ingroup group__library__Windows_Window
+ *
+ * This function is a wrapper for winstl_C_SendMessageA(). It is compiled
+ * only when the winstl namespace is enabled and the compiler is not
+ * Borland.
+ *
+ * \param hwnd Handle to the window that will receive the message;
+ * \param uMsg The message to be sent;
+ * \param wParam Additional message-specific information;
+ * \param lParam Additional message-specific information;
+ *
+ * \return The result of message processing. Meaning depends on \c uMsg.
+ */
 inline
 LRESULT
 SendMessageA(
@@ -154,6 +223,21 @@ SendMessageA(
     return winstl_C_SendMessageA(hwnd, uMsg, wParam, lParam);
 }
 
+/** Sends a message to a window (Unicode).
+ *
+ * \ingroup group__library__Windows_Window
+ *
+ * This function is a wrapper for winstl_C_SendMessageW(). It is compiled
+ * only when the winstl namespace is enabled and the compiler is not
+ * Borland.
+ *
+ * \param hwnd Handle to the window that will receive the message;
+ * \param uMsg The message to be sent;
+ * \param wParam Additional message-specific information;
+ * \param lParam Additional message-specific information;
+ *
+ * \return The result of message processing. Meaning depends on \c uMsg.
+ */
 inline
 LRESULT
 SendMessageW(
@@ -165,7 +249,7 @@ SendMessageW(
 {
     return winstl_C_SendMessageW(hwnd, uMsg, wParam, lParam);
 }
-#endif /* !WINSTL_NO_NAMESPACE */
+#endif /* !WINSTL_NO_NAMESPACE && !STLSOFT_COMPILER_IS_BORLAND */
 
 
 /* /////////////////////////////////////////////////////////////////////////

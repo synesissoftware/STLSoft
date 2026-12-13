@@ -4,7 +4,7 @@
  * Purpose: Unit-tests for versions
  *
  * Created: 23rd August 2025
- * Updated: 8th December 2026
+ * Updated: 14th December 2026
  *
  * ////////////////////////////////////////////////////////////////////// */
 
@@ -134,7 +134,7 @@ namespace {
 
 static void TEST__STLSOFT_VER()
 {
-	TEST_INT_EQ(_STLSOFT_VER_1_11_11, _STLSOFT_VER);
+	TEST_INT_EQ(_STLSOFT_VER_1_11_12, _STLSOFT_VER);
 }
 #ifdef STLSOFT_HAS_ACE
 
@@ -167,12 +167,12 @@ static void TEST__UNIXSTL_VER()
 
 static void TEST__COMSTL_VER()
 {
-	TEST_INT_EQ(_COMSTL_VER_1_10_4, _COMSTL_VER);
+	TEST_INT_EQ(_COMSTL_VER_1_10_5, _COMSTL_VER);
 }
 
 static void TEST__WINSTL_VER()
 {
-	TEST_INT_EQ(_WINSTL_VER_1_13_0, _WINSTL_VER);
+	TEST_INT_EQ(_WINSTL_VER_1_13_1, _WINSTL_VER);
 }
 #endif
 #ifdef STLSOFT_HAS_MFC

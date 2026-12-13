@@ -4,7 +4,7 @@
  * Purpose: Various Windows common control functions.
  *
  * Created: 13th November 2002
- * Updated: 9th November 2026
+ * Updated: 12th December 2026
  *
  * Home:    http://stlsoft.org/
  *
@@ -53,8 +53,8 @@
 #ifndef STLSOFT_DOCUMENTATION_SKIP_SECTION
 # define WINSTL_VER_WINSTL_CONTROLS_H_COMMCTRL_FUNCTIONS_MAJOR      4
 # define WINSTL_VER_WINSTL_CONTROLS_H_COMMCTRL_FUNCTIONS_MINOR      0
-# define WINSTL_VER_WINSTL_CONTROLS_H_COMMCTRL_FUNCTIONS_REVISION   9
-# define WINSTL_VER_WINSTL_CONTROLS_H_COMMCTRL_FUNCTIONS_EDIT       61
+# define WINSTL_VER_WINSTL_CONTROLS_H_COMMCTRL_FUNCTIONS_REVISION   11
+# define WINSTL_VER_WINSTL_CONTROLS_H_COMMCTRL_FUNCTIONS_EDIT       63
 #endif /* !STLSOFT_DOCUMENTATION_SKIP_SECTION */
 
 
@@ -103,13 +103,15 @@ namespace winstl_project
  * C functions
  */
 
-/** Gets the next item in the tree view
+/** Gets the next item in the tree view.
  *
  * \ingroup group__library__Windows_Control
  *
- * \param hwnd The tree view window handle
- * \param hitem The tree view item
- * \param flag One of the <b>TVGN_*</b> search flags
+ * \param hwnd The tree view window handle;
+ * \param hitem The tree view item;
+ * \param flag One of the TVGN_* search flags;
+ *
+ * \return The next item, or \c nullptr if none.
  */
 STLSOFT_INLINE
 HTREEITEM
@@ -122,12 +124,16 @@ winstl_C_treeview_getnextitem(
     return stlsoft_reinterpret_cast(HTREEITEM, winstl_C_SendMessage(hwnd, TVM_GETNEXTITEM, stlsoft_static_cast(WPARAM, flag), stlsoft_reinterpret_cast(LPARAM, hitem)));
 }
 
-/** Gets the tree view child item
+/** Gets the tree view child item.
  *
  * \ingroup group__library__Windows_Control
  *
- * \param hwnd The tree view window handle
- * \param hitem The tree view item whose child is to be retrieved
+ * \param hwnd The tree view window handle;
+ * \param hitem The tree view item whose child is to be retrieved;
+ *
+ * \return The first child item, or \c nullptr if none.
+ *
+ * \note [C++] This function is wrapped by winstl::treeview_getchilditem().
  */
 STLSOFT_INLINE
 HTREEITEM
@@ -139,11 +145,15 @@ winstl_C_treeview_getchilditem(
     return winstl_C_treeview_getnextitem(hwnd, hitem, TVGN_CHILD);
 }
 
-/** Gets the tree view root item
+/** Gets the tree view root item.
  *
  * \ingroup group__library__Windows_Control
  *
- * \param hwnd The tree view window handle
+ * \param hwnd The tree view window handle;
+ *
+ * \return The root item, or \c nullptr if none.
+ *
+ * \note [C++] This function is wrapped by winstl::treeview_getrootitem().
  */
 STLSOFT_INLINE
 HTREEITEM
@@ -152,11 +162,15 @@ winstl_C_treeview_getrootitem(HWND hwnd)
     return winstl_C_treeview_getnextitem(hwnd, 0, TVGN_ROOT);
 }
 
-/** Gets the tree view caret item
+/** Gets the tree view caret item.
  *
  * \ingroup group__library__Windows_Control
  *
- * \param hwnd The tree view window handle
+ * \param hwnd The tree view window handle;
+ *
+ * \return The caret (selected) item, or \c nullptr if none.
+ *
+ * \note [C++] This function is wrapped by winstl::treeview_getcaretitem().
  */
 STLSOFT_INLINE
 HTREEITEM
@@ -182,13 +196,17 @@ namespace winstl
 
 #ifdef __cplusplus
 
-/** Gets the next item in the tree view
+/** Gets the next item in the tree view.
  *
  * \ingroup group__library__Windows_Control
  *
- * \param hwnd The tree view window handle
- * \param hitem The tree view item
- * \param flag One of the <b>TVGN_*</b> search flags
+ * This function is a wrapper for winstl_C_treeview_getnextitem().
+ *
+ * \param hwnd The tree view window handle;
+ * \param hitem The tree view item;
+ * \param flag One of the TVGN_* search flags;
+ *
+ * \return The next item, or \c nullptr if none.
  */
 inline
 HTREEITEM
@@ -201,12 +219,16 @@ treeview_getnextitem(
     return winstl_C_treeview_getnextitem(hwnd, hitem, flag);
 }
 
-/** Gets the tree view child item
+/** Gets the tree view child item.
  *
  * \ingroup group__library__Windows_Control
  *
- * \param hwnd The tree view window handle
- * \param hitem The tree view item whose child is to be retrieved
+ * This function is a wrapper for winstl_C_treeview_getchilditem().
+ *
+ * \param hwnd The tree view window handle;
+ * \param hitem The tree view item whose child is to be retrieved;
+ *
+ * \return The first child item, or \c nullptr if none.
  */
 inline
 HTREEITEM
@@ -215,33 +237,41 @@ treeview_getchilditem(
 ,   HTREEITEM   hitem
 )
 {
-    return winstl_C_treeview_getnextitem(hwnd, hitem, TVGN_CHILD);
+    return winstl_C_treeview_getchilditem(hwnd, hitem);
 }
 
-/** Gets the tree view root item
+/** Gets the tree view root item.
  *
  * \ingroup group__library__Windows_Control
  *
- * \param hwnd The tree view window handle
+ * This function is a wrapper for winstl_C_treeview_getrootitem().
+ *
+ * \param hwnd The tree view window handle;
+ *
+ * \return The root item, or \c nullptr if none.
  */
 inline
 HTREEITEM
 treeview_getrootitem(HWND hwnd)
 {
-    return winstl_C_treeview_getnextitem(hwnd, 0, TVGN_ROOT);
+    return winstl_C_treeview_getrootitem(hwnd);
 }
 
-/** Gets the tree view caret item
+/** Gets the tree view caret item.
  *
  * \ingroup group__library__Windows_Control
  *
- * \param hwnd The tree view window handle
+ * This function is a wrapper for winstl_C_treeview_getcaretitem().
+ *
+ * \param hwnd The tree view window handle;
+ *
+ * \return The caret (selected) item, or \c nullptr if none.
  */
 inline
 HTREEITEM
 treeview_getcaretitem(HWND hwnd)
 {
-    return winstl_C_treeview_getnextitem(hwnd, 0, TVGN_CARET);
+    return winstl_C_treeview_getcaretitem(hwnd);
 }
 #endif /* __cplusplus */
 
