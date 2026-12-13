@@ -5,7 +5,7 @@
  *          platform discriminations, and definitions of types.
  *
  * Created: 15th January 2002
- * Updated: 7th December 2026
+ * Updated: 13th December 2026
  *
  * Home:    http://stlsoft.org/
  *
@@ -50,8 +50,8 @@
 #ifndef STLSOFT_DOCUMENTATION_SKIP_SECTION
 # define WINSTL_VER_WINSTL_H_WINSTL_MAJOR       3
 # define WINSTL_VER_WINSTL_H_WINSTL_MINOR       18
-# define WINSTL_VER_WINSTL_H_WINSTL_REVISION    19
-# define WINSTL_VER_WINSTL_H_WINSTL_EDIT        254
+# define WINSTL_VER_WINSTL_H_WINSTL_REVISION    20
+# define WINSTL_VER_WINSTL_H_WINSTL_EDIT        255
 #endif /* !STLSOFT_DOCUMENTATION_SKIP_SECTION */
 
 /** \file winstl/winstl.h
@@ -187,11 +187,12 @@
 # define _WINSTL_VER_1_13_0_B04 0x010d0084  /*!< Version 1.13.0-beta4 (with STLSoft 1.11.1-rc8) */
 # define _WINSTL_VER_1_13_0_B05 0x010d0085  /*!< Version 1.13.0-beta5 (with STLSoft 1.11.1-rc9) */
 # define _WINSTL_VER_1_13_0     0x010d00FF  /*!< Version 1.13.0 (with STLSoft 1.11.1) */
+# define _WINSTL_VER_1_13_1     0x010D01FF  /*!< Version 1.13.1 (with STLSoft 1.11.12) */
 #endif /* !STLSOFT_DOCUMENTATION_SKIP_SECTION */
 
 #define _WINSTL_VER_MAJOR       1
 #define _WINSTL_VER_MINOR       13
-#define _WINSTL_VER_PATCH       0
+#define _WINSTL_VER_PATCH       1
 #define _WINSTL_VER_RELSTATUS   0xFF
 
 #define _WINSTL_VER \

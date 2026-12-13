@@ -155,7 +155,7 @@ Landing 10th December 2026. Unmet items moved to **1.11.12** and **1.12**.
 
 ### 1.11.12
 
-Landing 12th December 2026. Scope: `format_bytes()` residuals; Resizeable Buffer **G1**/**G4**/**C6**/**C7**/**P1**–**P3**; C-API defect clusters (COM / InetSTL UDS / WinSTL). Unmet items move to **1.11.13**.
+Landed 13th December 2026. Scope: `format_bytes()` residuals; C-API defect clusters (**COMSTL**, **InetSTL** UDS docs, **WinSTL** controls / SHMem / window / GDI). Resizeable Buffer **G1**/**G4**/**C6**/**C7**/**P1**–**P3** deferred to **1.11.13**.
 
 * [x] ~~~**include/stlsoft/conversion/byte_format_functions.hpp** `format_bytes()` residuals~~~ - ✅:
   * [x] ~~~a `nullptr` (or empty) `lineSeparator` with `groupsPerLine > 0` drops the group separator at each wrap point~~~ - ✅ (no line separation ⇒ single logical line; group separators kept; docs + **test.unit.stlsoft.conversion.byte_format_functions**);
@@ -321,7 +321,7 @@ From **1.12** onwards, every new component or feature must ship with an **exampl
 * [ ] Work out how to provide compiler/language-dialect compatibility reporting in an automated or semi-automated manner henceforth (replaces the retired manual matrix);
 
 * [ ] Flesh out declared-but-undefined `unixstl::system_traits` methods (Linux system calls; emulations/workarounds elsewhere) — see also [**KNOWN_ISSUES.md**](./KNOWN_ISSUES.md):
-  * [ ] `expand_environment_strings` (ANSI + wide; C-string and `rb` overloads) — implement or undeclare; full pickup brief under **1.11.12** Resizeable Buffer **G1**;
+  * [ ] `expand_environment_strings` (ANSI + wide; C-string and `rb` overloads) — implement or undeclare; full pickup brief under **1.11.13** Resizeable Buffer **G1**;
 
 * [ ] **Build helper scripts:** Thorough review of the build helper scripts (especially the run scripts) and the means by which executable files are identified; separate those aspects correctly and clearly. Same concern applies across other SIS freelib projects. Scope includes discovery globs, execute-bit / artifact restore, zero-match failure, verbosity, and CI wiring for **run_all_unit_tests.sh**, **run_all_scratch_tests.sh**, **run_all_examples.sh**, **execute_performance_tests.sh**, and Windows `.cmd` counterparts;
 * [ ] **CMake scripts:** Diff all CMake script files (**CMakeLists.txt**, **\*.cmake**) since **1.11.1-rc4**; discuss each change — likely adding comments in the scripts and/or notes in the project documentation guidelines — so the newer techniques are clearly explained;
