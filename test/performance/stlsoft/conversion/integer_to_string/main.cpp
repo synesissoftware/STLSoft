@@ -4,7 +4,7 @@
  * Purpose: Perf-test for `stlsoft::integer_to_string<>`.
  *
  * Created: 29th October 2016
- * Updated: 29th October 2026
+ * Updated: 18th December 2026
  *
  * ////////////////////////////////////////////////////////////////////// */
 
@@ -711,7 +711,6 @@ int main(int argc, char* argv[])
 
     return 0 == total;
 }
-
 
 /* ///////////////////////////// end of file //////////////////////////// */
 

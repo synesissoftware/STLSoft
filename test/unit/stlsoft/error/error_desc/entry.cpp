@@ -4,7 +4,7 @@
  * Purpose: Unit-tests for stlsoft::error_desc.
  *
  * Created: 28th October 2026
- * Updated: 15th November 2026
+ * Updated: 18th December 2026
  *
  * ////////////////////////////////////////////////////////////////////// */
 
@@ -413,3 +413,4 @@ static void TEST_STREAM_INSERTION()
 } // anonymous namespace
 
 /* ///////////////////////////// end of file //////////////////////////// */
+

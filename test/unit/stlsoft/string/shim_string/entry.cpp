@@ -4,7 +4,7 @@
  * Purpose: Unit-tests for `stlsoft::basic_shim_string`.
  *
  * Created: 9th November 2008
- * Updated: 14th November 2026
+ * Updated: 18th December 2026
  *
  * ////////////////////////////////////////////////////////////////////// */
 
@@ -885,7 +885,6 @@ static void TEST_INSERTION_4()
 #endif
 }
 } // anonymous namespace
-
 
 /* ///////////////////////////// end of file //////////////////////////// */
 

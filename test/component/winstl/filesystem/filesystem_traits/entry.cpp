@@ -4,7 +4,7 @@
  * Purpose: Component-tests for `winstl::filesystem_traits`.
  *
  * Created: 31st December 2008
- * Updated: 25th October 2026
+ * Updated: 18th December 2026
  *
  * ////////////////////////////////////////////////////////////////////// */
 
@@ -331,7 +331,6 @@ static void TEST_get_short_path_name_RESIZEABLE_vector()
     }
 }
 } // anonymous namespace
-
 
 /* ///////////////////////////// end of file //////////////////////////// */
 

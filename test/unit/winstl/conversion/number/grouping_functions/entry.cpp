@@ -4,7 +4,7 @@
  * Purpose: Unit-tests for `winstl::format_thousands`.
  *
  * Created: 30th November 2024
- * Updated: 29th October 2026
+ * Updated: 18th December 2026
  *
  * ////////////////////////////////////////////////////////////////////// */
 
@@ -381,7 +381,6 @@ static void TEST_format_thousands_minus9223372036854775808_WITH_DEFAULT_SEPARATO
     s_picture_m = NULL;
 }
 } // anonymous namespace
-
 
 /* ///////////////////////////// end of file //////////////////////////// */
 

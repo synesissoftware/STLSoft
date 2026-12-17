@@ -4,7 +4,7 @@
  * Purpose: Unit-tests for `winstl::global_allocator`.
  *
  * Created: 18th October 2024
- * Updated: 14th November 2026
+ * Updated: 18th December 2026
  *
  * ////////////////////////////////////////////////////////////////////// */
 
@@ -208,7 +208,6 @@ static void TEST_SPECIALISE_VECTOR()
     TEST_INT_EQ(10, v[0]);
 }
 } // anonymous namespace
-
 
 /* ///////////////////////////// end of file //////////////////////////// */
 

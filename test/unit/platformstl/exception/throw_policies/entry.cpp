@@ -25,3 +25,5 @@ static void TEST_POLICY_TYPE_EXISTS()
     TEST_PASSED();
 }
 
+/* ///////////////////////////// end of file //////////////////////////// */
+

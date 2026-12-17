@@ -4,7 +4,7 @@
  * Purpose: Unit-tests for stlsoft::char_traits and char_traits_safe.
  *
  * Created: 29th September 2026
- * Updated: 14th November 2026
+ * Updated: 18th December 2026
  *
  * ////////////////////////////////////////////////////////////////////// */
 
@@ -462,7 +462,6 @@ static void TEST_find_MATCH_AND_MISS()
     TEST_PTR_EQ(whi, w_traits_t::find(whi, 2, whi[0]));
 }
 } // anonymous namespace
-
 
 /* ///////////////////////////// end of file //////////////////////////// */
 

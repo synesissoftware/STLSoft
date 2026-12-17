@@ -4,7 +4,7 @@
  * Purpose: Unit-tests for stlsoft::strcmp and stlsoft::strncmp.
  *
  * Created: 29th September 2026
- * Updated: 14th November 2026
+ * Updated: 18th December 2026
  *
  * ////////////////////////////////////////////////////////////////////// */
 
@@ -211,7 +211,6 @@ static void TEST_strncmp_SHIM()
     TEST_INT_EQ(0, stlsoft::strncmp(wv1, wv2, 3));
 }
 } // anonymous namespace
-
 
 /* ///////////////////////////// end of file //////////////////////////// */
 

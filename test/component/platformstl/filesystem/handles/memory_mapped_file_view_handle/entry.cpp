@@ -34,3 +34,5 @@ static void TEST_MAP_VIEW()
     TEST_BOOLEAN_TRUE(0 == ::memcmp(content, mmf.memory(), sizeof(content) - 1));
 }
 
+/* ///////////////////////////// end of file //////////////////////////// */
+

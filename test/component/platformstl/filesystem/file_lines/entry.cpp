@@ -4,7 +4,7 @@
  * Purpose: Component-tests for `platformstl::file_lines`.
  *
  * Created: 23rd September 2026
- * Updated: 29th October 2026
+ * Updated: 18th December 2026
  *
  * ////////////////////////////////////////////////////////////////////// */
 
@@ -277,7 +277,6 @@ void TEST_FILE_CONTAINING_NUL_CHARACTER_THROWS()
     platformstl::file_lines lines(f.c_str());
 }
 } // anonymous namespace
-
 
 /* ///////////////////////////// end of file //////////////////////////// */
 

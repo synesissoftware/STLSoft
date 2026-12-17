@@ -4,7 +4,7 @@
  * Purpose: Unit-tests for `stlsoft/conversion/integer_to_string/integer_to_decimal_string`.
  *
  * Created: 9th August 2026
- * Updated: 14th November 2026
+ * Updated: 18th December 2026
  * Note:    Auto-generated on 9th August 2026 (test initiative); regenerate via test/scripts/ rather than hand-editing layout.
  *
  * ////////////////////////////////////////////////////////////////////// */
@@ -70,5 +70,5 @@ static void TEST_integer_to_decimal_string()
 }
 } // anonymous namespace
 
-
 /* ///////////////////////////// end of file //////////////////////////// */
+

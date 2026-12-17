@@ -4,7 +4,7 @@
  * Purpose: Unit-tests for stlsoft::c_string::strnicmp() and wcsnicmp().
  *
  * Created: 29th September 2026
- * Updated: 14th November 2026
+ * Updated: 18th December 2026
  *
  * ////////////////////////////////////////////////////////////////////// */
 
@@ -333,7 +333,6 @@ static void TEST_c_string_wcsnicmp_HIGH_BIT()
     TEST_INT_GT(0, wcsnicmp_both_(hi, lo, 1));
 }
 } // anonymous namespace
-
 
 /* ///////////////////////////// end of file //////////////////////////// */
 

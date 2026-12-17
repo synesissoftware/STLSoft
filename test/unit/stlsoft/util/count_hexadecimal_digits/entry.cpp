@@ -4,7 +4,7 @@
  * Purpose: Unit-tests for `stlsoft::count_hexadecimal_digits`.
  *
  * Created: 18th October 2024
- * Updated: 29th October 2026
+ * Updated: 18th December 2026
  *
  * ////////////////////////////////////////////////////////////////////// */
 
@@ -195,7 +195,6 @@ static void TEST_count_hexadecimal_digits_WITH_uint64()
     TEST_INT_EQ(12, stlsoft::count_hexadecimal_digits(uint_t(0xffffffffffff)));
 }
 } // anonymous namespace
-
 
 /* ///////////////////////////// end of file //////////////////////////// */
 

@@ -4,7 +4,7 @@
  * Purpose: Unit-tests for `stlsoft::scoped_handle`.
  *
  * Created: 16th October 2008
- * Updated: 14th November 2026
+ * Updated: 18th December 2026
  *
  * ////////////////////////////////////////////////////////////////////// */
 
@@ -722,7 +722,6 @@ namespace {
     }
 #endif /* compiler */
 } // anonymous namespace
-
 
 /* ///////////////////////////// end of file //////////////////////////// */
 

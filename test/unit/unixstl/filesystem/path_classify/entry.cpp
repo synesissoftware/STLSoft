@@ -5,7 +5,7 @@
  *          rows: portable core, dots/parts, flags).
  *
  * Created: 20th October 2026
- * Updated: 8th November 2026
+ * Updated: 18th December 2026
  *
  * ////////////////////////////////////////////////////////////////////// */
 
@@ -268,5 +268,5 @@ static void TEST_numDotsDirectoryParts_SLASH_ROOTED()
 
 } // anonymous namespace
 
-
 /* ///////////////////////////// end of file //////////////////////////// */
+

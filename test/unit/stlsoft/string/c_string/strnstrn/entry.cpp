@@ -4,7 +4,7 @@
  * Purpose: Unit-tests for stlsoft::c_string::strnstrn() and wcsnstrn().
  *
  * Created: 23rd October 2026
- * Updated: 14th November 2026
+ * Updated: 18th December 2026
  *
  * ////////////////////////////////////////////////////////////////////// */
 
@@ -353,5 +353,5 @@ static void TEST_c_string_wcsnstrn_FULL_SPAN()
 }
 } // anonymous namespace
 
-
 /* ///////////////////////////// end of file //////////////////////////// */
+

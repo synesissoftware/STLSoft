@@ -4,7 +4,7 @@
  * Purpose: Unit-tests for `stlsoft::auto_buffer`.
  *
  * Created: 25th February 2009
- * Updated: 14th November 2026
+ * Updated: 18th December 2026
  *
  * ////////////////////////////////////////////////////////////////////// */
 
@@ -1409,7 +1409,6 @@ static void TEST_RBEGIN_AND_REND()
     TEST_INT_EQ(-9, std::accumulate(cbuff.crbegin() + 1, cbuff.crend() - 0, 0));
 }
 } // anonymous namespace
-
 
 /* ///////////////////////////// end of file //////////////////////////// */
 

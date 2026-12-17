@@ -4,7 +4,7 @@
  * Purpose: Scratch test for `stlsoft_C_itoslice_a()` etc.
  *
  * Created: 18th December 2016
- * Updated: 29th October 2026
+ * Updated: 18th December 2026
  *
  * ////////////////////////////////////////////////////////////////////// */
 
@@ -117,3 +117,4 @@ int main(int argc, char** argv)
 }
 
 /* ///////////////////////////// end of file //////////////////////////// */
+

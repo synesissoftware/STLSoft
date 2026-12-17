@@ -4,7 +4,7 @@
  * Purpose: Unit-tests for stlsoft::c_string::strnpbrkn() and wcsnpbrkn().
  *
  * Created: 23rd October 2026
- * Updated: 29th October 2026
+ * Updated: 18th December 2026
  *
  * ////////////////////////////////////////////////////////////////////// */
 
@@ -341,5 +341,5 @@ static void TEST_c_string_wcsnpbrkn_SET_LONGER_THAN_STRING()
 }
 } // anonymous namespace
 
-
 /* ///////////////////////////// end of file //////////////////////////// */
+

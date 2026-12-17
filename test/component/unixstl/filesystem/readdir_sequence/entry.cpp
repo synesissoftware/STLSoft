@@ -4,7 +4,7 @@
  * Purpose: Component test for `unixstl::readdir_sequence`.
  *
  * Created: sometime in 2010s
- * Updated: 14th November 2026
+ * Updated: 18th December 2026
  *
  * ////////////////////////////////////////////////////////////////////// */
 
@@ -253,7 +253,6 @@ static void TEST_is_socket()
 }
 #endif
 } // anonymous namespace
-
 
 /* ///////////////////////////// end of file //////////////////////////// */
 

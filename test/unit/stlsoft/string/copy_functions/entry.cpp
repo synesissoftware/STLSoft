@@ -4,7 +4,7 @@
  * Purpose: Scratch test for string copy functions.
  *
  * Created: 29th September 2016
- * Updated: 14th November 2026
+ * Updated: 18th December 2026
  *
  * ////////////////////////////////////////////////////////////////////// */
 
@@ -623,7 +623,6 @@ void TEST_string_copy_with_nul_WITH_DIFFERENT_LENGTHS()
     TEST_CHAR_EQ(L'~', dest[8]);
 }
 } // anonymous namespace
-
 
 /* ///////////////////////////// end of file //////////////////////////// */
 

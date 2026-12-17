@@ -4,7 +4,7 @@
  * Purpose: Unit-tests for `winstl_C_get_current_process_id()`.
  *
  * Created: 8th October 2026
- * Updated: 29th October 2026
+ * Updated: 18th December 2026
  *
  * Copyright (c) 2026, Matthew Wilson and Synesis Information Systems
  *
@@ -110,7 +110,6 @@ static void TEST_IS_STABLE(void)
 
     TEST_INT_EQ(first, second);
 }
-
 
 /* ///////////////////////////// end of file //////////////////////////// */
 

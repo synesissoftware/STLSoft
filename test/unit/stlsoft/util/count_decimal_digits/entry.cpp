@@ -4,7 +4,7 @@
  * Purpose: Unit-tests for `stlsoft::count_decimal_digits`.
  *
  * Created: 18th October 2024
- * Updated: 29th October 2026
+ * Updated: 18th December 2026
  *
  * ////////////////////////////////////////////////////////////////////// */
 
@@ -276,7 +276,6 @@ static void TEST_count_decimal_digits_WITH_uint64()
     }
 }
 } // anonymous namespace
-
 
 /* ///////////////////////////// end of file //////////////////////////// */
 

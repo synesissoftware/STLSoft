@@ -4,7 +4,7 @@
  * Purpose: Unit-tests for `stlsoft::try_parse_to`.
  *
  * Created: 18th November 2008
- * Updated: 14th November 2026
+ * Updated: 18th December 2026
  *
  * ////////////////////////////////////////////////////////////////////// */
 
@@ -1292,7 +1292,6 @@ SCENARIO("testing stlsoft/conversion/string_to_integer.hpp - try_parse_to()", "[
     }
 }
 #endif
-
 
 /* ///////////////////////////// end of file //////////////////////////// */
 

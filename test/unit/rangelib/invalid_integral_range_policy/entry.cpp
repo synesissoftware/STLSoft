@@ -4,7 +4,7 @@
  * Purpose: Unit-tests for `rangelib::invalid_integral_range_policy`.
  *
  * Created: 29th October 2026
- * Updated: 14th November 2026
+ * Updated: 18th December 2026
  *
  * ////////////////////////////////////////////////////////////////////// */
 
@@ -244,5 +244,4 @@ static void TEST_RANGE_ACCEPTS_CLOSING()
 } // anonymous namespace
 
 /* ///////////////////////////// end of file //////////////////////////// */
-
 

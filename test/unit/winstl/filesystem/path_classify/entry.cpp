@@ -6,7 +6,7 @@
  *          R10 ASCII drive letters; R11 long-path; R12 device namespaces).
  *
  * Created: 20th October 2026
- * Updated: 8th November 2026
+ * Updated: 18th December 2026
  *
  * ////////////////////////////////////////////////////////////////////// */
 
@@ -400,5 +400,5 @@ static void TEST_numDotsDirectoryParts_DRIVE_ROOTED()
 
 } // anonymous namespace
 
-
 /* ///////////////////////////// end of file //////////////////////////// */
+

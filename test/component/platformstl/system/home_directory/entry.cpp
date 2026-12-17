@@ -26,3 +26,5 @@ static void TEST_NON_EMPTY()
     TEST(0u != stlsoft::c_str_len(dir));
 }
 
+/* ///////////////////////////// end of file //////////////////////////// */
+

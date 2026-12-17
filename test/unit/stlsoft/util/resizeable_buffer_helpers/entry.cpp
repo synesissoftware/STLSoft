@@ -4,7 +4,7 @@
  * Purpose: Unit-tests for `stlsoft::resizeable_buffer_resize`.
  *
  * Created: 15th October 2026
- * Updated: 16th October 2026
+ * Updated: 18th December 2026
  *
  * ////////////////////////////////////////////////////////////////////// */
 
@@ -301,7 +301,6 @@ static void TEST_WITH_void_returning_default_arg_stub_SHRINK()
 }
 
 } // anonymous namespace
-
 
 /* ///////////////////////////// end of file //////////////////////////// */
 

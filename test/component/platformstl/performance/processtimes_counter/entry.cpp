@@ -28,3 +28,5 @@ static void TEST_QUERY()
     TEST_BOOLEAN_TRUE(pc.get_seconds() >= 0);
 }
 
+/* ///////////////////////////// end of file //////////////////////////// */
+

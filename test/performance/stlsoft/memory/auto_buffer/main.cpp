@@ -4,7 +4,7 @@
  * Purpose: Perf-test for `stlsoft::auto_buffer<>`.
  *
  * Created: ... mid 2010s ...
- * Updated: 29th October 2026
+ * Updated: 18th December 2026
  *
  * ////////////////////////////////////////////////////////////////////// */
 
@@ -1321,7 +1321,6 @@ create_integers_lists(
 
     return l;
 }
-
 
 /* ///////////////////////////// end of file //////////////////////////// */
 

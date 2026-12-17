@@ -4,7 +4,7 @@
  * Purpose: Unit-tests for `comstl_C_DECIMAL_compare`.
  *
  * Created: 9th August 2026
- * Updated: 14th November 2026
+ * Updated: 18th December 2026
  * Note:    Auto-generated on 9th August 2026 (test initiative); regenerate via test/scripts/ rather than hand-editing layout.
  *
  * ////////////////////////////////////////////////////////////////////// */
@@ -91,3 +91,4 @@ static void TEST_COMPARE_DIFFERENT_SIGN(void)
 }
 
 /* ///////////////////////////// end of file //////////////////////////// */
+

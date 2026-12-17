@@ -6,7 +6,7 @@
  *          including resizeable-buffer overloads.
  *
  * Created: 15th October 2026
- * Updated: 20th October 2026
+ * Updated: 18th December 2026
  *
  * ////////////////////////////////////////////////////////////////////// */
 
@@ -556,7 +556,6 @@ static void TEST_RESIZEABLE_resize_FAILURE_leaves_rb_untouched()
     errno = priorErrno;
 }
 } // anonymous namespace
-
 
 /* ///////////////////////////// end of file //////////////////////////// */
 

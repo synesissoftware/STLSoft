@@ -4,7 +4,7 @@
  * Purpose: Unit-tests for `stlsoft::format_bytes()`.
  *
  * Created: 12th September 2019
- * Updated: 14th November 2026
+ * Updated: 18th December 2026
  *
  * ////////////////////////////////////////////////////////////////////// */
 
@@ -675,7 +675,6 @@ static void TEST_FORMAT_HEX_IMPL_UINT256__CASE__AND__ORDER()
 
 #undef FORMAT_BYTES_EXPECT_
 } // anonymous namespace
-
 
 /* ///////////////////////////// end of file //////////////////////////// */
 

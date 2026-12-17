@@ -4,7 +4,7 @@
  * Purpose: Unit-tests for `inetstl::throw_internet_exception_policy`.
  *
  * Created: 9th August 2026
- * Updated: 14th November 2026
+ * Updated: 18th December 2026
  * Note:    Auto-generated on 9th August 2026 (test initiative); regenerate via test/scripts/ rather than hand-editing layout.
  *
  * ////////////////////////////////////////////////////////////////////// */
@@ -93,5 +93,5 @@ static void TEST_THROW_REASON_AND_STATUS_CODE()
 }
 } // anonymous namespace
 
-
 /* ///////////////////////////// end of file //////////////////////////// */
+

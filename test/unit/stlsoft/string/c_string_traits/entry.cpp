@@ -4,7 +4,7 @@
  * Purpose: Unit-tests for stlsoft::c_string_traits compare functions.
  *
  * Created: 29th September 2026
- * Updated: 14th November 2026
+ * Updated: 18th December 2026
  *
  * ////////////////////////////////////////////////////////////////////// */
 
@@ -222,7 +222,6 @@ static void TEST_char_copy_n_0_NO_WRITE()
     }
 }
 } // anonymous namespace
-
 
 /* ///////////////////////////// end of file //////////////////////////// */
 

@@ -4,7 +4,7 @@
  * Purpose: Component tests for `inetstl_C_sockaddr_un_init_from_path`.
  *
  * Created: 21st February 2025
- * Updated: 1st November 2026
+ * Updated: 18th December 2026
  *
  * ////////////////////////////////////////////////////////////////////// */
 
@@ -452,7 +452,6 @@ static void TEST_VALID_paths()
     }
 }
 } // anonymous namespace
-
 
 /* ///////////////////////////// end of file //////////////////////////// */
 

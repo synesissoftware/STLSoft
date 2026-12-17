@@ -4,7 +4,7 @@
  * Purpose: Unit-tests for `stlsoft::integer_to_base36_string`.
  *
  * Created: 14th February 2024
- * Updated: 14th November 2026
+ * Updated: 18th December 2026
  *
  * ////////////////////////////////////////////////////////////////////// */
 
@@ -621,7 +621,6 @@ static void TEST_LIMITS()
     }
 }
 } // anonymous namespace
-
 
 /* ///////////////////////////// end of file //////////////////////////// */
 

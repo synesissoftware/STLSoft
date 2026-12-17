@@ -16,3 +16,6 @@ int main(int argc, char* argv[]) {
     return retCode;
 }
 static void TEST_HEADER_COMPILES() { TEST_BOOLEAN_TRUE(true); }
+
+/* ///////////////////////////// end of file //////////////////////////// */
+

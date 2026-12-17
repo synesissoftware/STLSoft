@@ -4,7 +4,7 @@
  * Purpose: Unit-tests for `atlstl::generic_automation_collection`.
  *
  * Created: 9th August 2026
- * Updated: 14th November 2026
+ * Updated: 18th December 2026
  * Note:    Auto-generated on 9th August 2026 (test initiative); regenerate via test/scripts/ rather than hand-editing layout.
  *
  * ////////////////////////////////////////////////////////////////////// */
@@ -222,5 +222,5 @@ static void TEST_get_Count_WITHOUT_SET_COUNT()
 }
 } // anonymous namespace
 
-
 /* ///////////////////////////// end of file //////////////////////////// */
+

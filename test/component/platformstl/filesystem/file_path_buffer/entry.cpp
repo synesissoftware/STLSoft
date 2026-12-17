@@ -44,3 +44,6 @@ static void TEST_DEFAULT_CONSTRUCT()
 #elif defined(__GNUC__)
 # pragma GCC diagnostic pop
 #endif
+
+/* ///////////////////////////// end of file //////////////////////////// */
+

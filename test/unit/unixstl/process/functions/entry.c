@@ -5,7 +5,7 @@
  *          `unixstl_C_get_current_process_path_m()`.
  *
  * Created: 8th October 2026
- * Updated: 2nd November 2026
+ * Updated: 18th December 2026
  *
  * Copyright (c) 2026, Matthew Wilson and Synesis Information Systems
  *
@@ -234,7 +234,6 @@ static void TEST_PATH_SHORT_BUFFER_COPIES_PREFIX(void)
 
     free(full);
 }
-
 
 /* ///////////////////////////// end of file //////////////////////////// */
 

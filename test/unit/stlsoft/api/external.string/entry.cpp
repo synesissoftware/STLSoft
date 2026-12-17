@@ -5,7 +5,7 @@
  *          aliases (`STLSOFT_API_EXTERNAL_string_stricmp` and kin).
  *
  * Created: 17th September 2026
- * Updated: 29th October 2026
+ * Updated: 18th December 2026
  *
  * ////////////////////////////////////////////////////////////////////// */
 
@@ -285,5 +285,5 @@ static void TEST_wcsnicmp_BEHAVIOUR()
 
 } // anonymous namespace
 
-
 /* ///////////////////////////// end of file //////////////////////////// */
+
