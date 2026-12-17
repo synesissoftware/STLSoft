@@ -4,7 +4,7 @@
  * Purpose: Scratch test for GUID functions.
  *
  * Created: 12th May 2010
- * Updated: 8th December 2026
+ * Updated: 18th December 2026
  *
  * ////////////////////////////////////////////////////////////////////// */
 
@@ -149,5 +149,5 @@ static void TEST_from_string(void)
     TEST_BOOLEAN_TRUE(comstl_C_GUID_equal(&guid1, &guid2));
 }
 
-
 /* ///////////////////////////// end of file //////////////////////////// */
+

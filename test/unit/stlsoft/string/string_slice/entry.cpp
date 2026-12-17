@@ -4,7 +4,7 @@
  * Purpose: Unit-tests for `stlsoft::basic_string_slice`.
  *
  * Created: 19th February 2010
- * Updated: 14th November 2026
+ * Updated: 18th December 2026
  *
  * ////////////////////////////////////////////////////////////////////// */
 
@@ -629,7 +629,6 @@ static void TEST_INSERTION_4()
 #endif
 }
 } // anonymous namespace
-
 
 /* ///////////////////////////// end of file //////////////////////////// */
 

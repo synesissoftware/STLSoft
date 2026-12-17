@@ -4,7 +4,7 @@
  * Purpose: Unit-tests for `platformstl::stopwatch`.
  *
  * Created: 19th November 2024
- * Updated: 14th November 2026
+ * Updated: 18th December 2026
  *
  * ////////////////////////////////////////////////////////////////////// */
 
@@ -166,7 +166,6 @@ static void TEST_get_epoch_TWICE()
 #endif
 }
 } // anonymous namespace
-
 
 /* ///////////////////////////// end of file //////////////////////////// */
 

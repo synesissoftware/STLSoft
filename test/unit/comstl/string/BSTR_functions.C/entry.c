@@ -4,7 +4,7 @@
  * Purpose: Scratch test for BSTR functions.
  *
  * Created: 31st May 2010
- * Updated: 14th November 2026
+ * Updated: 18th December 2026
  *
  * ////////////////////////////////////////////////////////////////////// */
 
@@ -290,5 +290,5 @@ static void TEST_comstl_C_BSTR_compare_PREFIX_LENGTH()
     comstl_C_BSTR_destroy(abc_full);
 }
 
-
 /* ///////////////////////////// end of file //////////////////////////// */
+

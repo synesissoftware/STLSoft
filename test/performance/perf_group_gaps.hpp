@@ -6,7 +6,7 @@
  *          a blank line; non-TTY / CI emits a visible `\t----------` rule.
  *
  * Created: 30th September 2026
- * Updated: 30th September 2026
+ * Updated: 18th December 2026
  *
  * ////////////////////////////////////////////////////////////////////// */
 
@@ -210,3 +210,4 @@ perf_maybe_emit_groupgaps_banner(
 #endif /* !STLSOFT_INCL_TEST_PERFORMANCE_HPP_PERF_GROUP_GAPS */
 
 /* ///////////////////////////// end of file //////////////////////////// */
+

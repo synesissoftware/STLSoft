@@ -5,7 +5,7 @@
  * Purpose: Unit-tests for `stlsoft::cmdargs`.
  *
  * Created: 29th December 2024
- * Updated: 29th October 2026
+ * Updated: 18th December 2026
  *
  * ////////////////////////////////////////////////////////////////////// */
 
@@ -355,7 +355,6 @@ static void TEST_DOUBLE_DASH_WITH_VALUES_AND_OPTIONS()
     TEST_INT_EQ(3u, ca.values().size());
 }
 } // anonymous namespace
-
 
 /* ///////////////////////////// end of file //////////////////////////// */
 

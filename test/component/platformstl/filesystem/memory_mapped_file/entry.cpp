@@ -4,7 +4,7 @@
  * Purpose: Component test for `platformstl::memory_mapped_file`.
  *
  * Created: sometime in 2010s
- * Updated: 14th November 2026
+ * Updated: 18th December 2026
  *
  * ////////////////////////////////////////////////////////////////////// */
 
@@ -104,5 +104,5 @@ static void TEST_EXISTING_FILE_WITH_KNOWN_CONTENTS()
 }
 } // anonymous namespace
 
-
 /* ///////////////////////////// end of file //////////////////////////// */
+

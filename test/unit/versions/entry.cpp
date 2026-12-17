@@ -4,7 +4,7 @@
  * Purpose: Unit-tests for versions
  *
  * Created: 23rd August 2025
- * Updated: 8th December 2026
+ * Updated: 18th December 2026
  *
  * ////////////////////////////////////////////////////////////////////// */
 
@@ -184,7 +184,6 @@ static void TEST__MFCSTL_VER()
 #endif
 
 } // anonymous namespace
-
 
 /* ///////////////////////////// end of file //////////////////////////// */
 

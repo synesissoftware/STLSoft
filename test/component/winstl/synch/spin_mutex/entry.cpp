@@ -4,7 +4,7 @@
  * Purpose: Component test for `winstl::spin_mutex`.
  *
  * Created: sometime in 2015
- * Updated: 14th November 2026
+ * Updated: 18th December 2026
  *
  * ////////////////////////////////////////////////////////////////////// */
 
@@ -356,7 +356,6 @@ namespace {
         TEST_PASSED();
     }
 } // anonymous namespace
-
 
 /* ///////////////////////////// end of file //////////////////////////// */
 

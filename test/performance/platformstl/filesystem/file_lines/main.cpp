@@ -5,7 +5,7 @@
  *          std::ifstream + std::getline.
  *
  * Created: 23rd September 2026
- * Updated: 29th October 2026
+ * Updated: 18th December 2026
  *
  * ////////////////////////////////////////////////////////////////////// */
 
@@ -434,7 +434,6 @@ int main(int /*argc*/, char* /*argv*/[])
 
     return EXIT_SUCCESS;
 }
-
 
 /* ///////////////////////////// end of file //////////////////////////// */
 

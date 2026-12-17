@@ -4,7 +4,7 @@
  * Purpose: Unit-tests for stlsoft_C_strnpbrkn() and stlsoft_C_wcsnpbrkn().
  *
  * Created: 23rd October 2026
- * Updated: 29th October 2026
+ * Updated: 18th December 2026
  *
  * ////////////////////////////////////////////////////////////////////// */
 
@@ -321,5 +321,5 @@ static void TEST_stlsoft_C_wcsnpbrkn_SET_LONGER_THAN_STRING(void)
     TEST_PTR_NULL(stlsoft_C_wcsnpbrkn(s, 1, L"xyza", 4));
 }
 
-
 /* ///////////////////////////// end of file //////////////////////////// */
+

@@ -4,7 +4,7 @@
  * Purpose: Component-tests for UnixSTL `unixstl/performance/processtimes_counter.hpp`.
  *
  * Created: 9th August 2026
- * Updated: 14th November 2026
+ * Updated: 18th December 2026
  * Note:    Auto-generated on 9th August 2026 (test initiative); regenerate via test/scripts/ rather than hand-editing layout.
  *
  * ////////////////////////////////////////////////////////////////////// */
@@ -76,5 +76,5 @@ static void TEST_IS_PROCESSTIMES_STOPWATCH_ALIAS()
 }
 } // anonymous namespace
 
-
 /* ///////////////////////////// end of file //////////////////////////// */
+

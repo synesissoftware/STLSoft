@@ -4,7 +4,7 @@
  * Purpose: Unit-tests for `mfcstl::CList_traits`.
  *
  * Created: 9th August 2026
- * Updated: 7th November 2026
+ * Updated: 18th December 2026
  * Note:    Auto-generated on 9th August 2026 (test initiative); regenerate via test/scripts/ rather than hand-editing layout.
  *
  * ////////////////////////////////////////////////////////////////////// */
@@ -100,5 +100,5 @@ static void TEST_CList_specific_traits()
 }
 } // anonymous namespace
 
-
 /* ///////////////////////////// end of file //////////////////////////// */
+

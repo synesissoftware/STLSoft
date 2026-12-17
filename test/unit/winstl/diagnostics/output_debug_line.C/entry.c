@@ -4,7 +4,7 @@
  * Purpose: Unit test for `winstl_C_diagnostics_output_debug_line_1_m()`, etc.
  *
  * Created: 22nd November 2011
- * Updated: 14th November 2026
+ * Updated: 18th December 2026
  *
  * ////////////////////////////////////////////////////////////////////// */
 
@@ -244,7 +244,6 @@ static void TEST_1_11()
         }
     }}
 }
-
 
 /* ///////////////////////////// end of file //////////////////////////// */
 

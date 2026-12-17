@@ -4,7 +4,7 @@
  * Purpose: Component-tests for `diagnostics/stopwatch`.
  *
  * Created: 9th August 2026
- * Updated: 14th November 2026
+ * Updated: 18th December 2026
  * Note:    Auto-generated on 9th August 2026 (test initiative); regenerate via test/scripts/ rather than hand-editing layout.
  *
  * ////////////////////////////////////////////////////////////////////// */
@@ -72,5 +72,5 @@ static void TEST_START_STOP()
 }
 } // anonymous namespace
 
-
 /* ///////////////////////////// end of file //////////////////////////// */
+

@@ -4,7 +4,7 @@
  * Purpose: Unit-tests for stlsoft::string_begins_with.
  *
  * Created: 29th September 2026
- * Updated: 29th October 2026
+ * Updated: 18th December 2026
  *
  * ////////////////////////////////////////////////////////////////////// */
 
@@ -168,7 +168,6 @@ static void TEST_string_begins_with_WCHAR()
     TEST_BOOLEAN_TRUE(begins_case(L"Abc"));
 }
 } // anonymous namespace
-
 
 /* ///////////////////////////// end of file //////////////////////////// */
 

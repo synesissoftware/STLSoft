@@ -4,7 +4,7 @@
  * Purpose: Definition of stlsoft_C_wcscpy()
  *
  * Created: 2nd November 2026
- * Updated: 9th November 2026
+ * Updated: 18th December 2026
  *
  * Home:    http://stlsoft.org/
  *
@@ -53,7 +53,7 @@
 # define STLSOFT_VER_STLSOFT_STRING_C_STRING_H_WCSCPY_MAJOR     1
 # define STLSOFT_VER_STLSOFT_STRING_C_STRING_H_WCSCPY_MINOR     0
 # define STLSOFT_VER_STLSOFT_STRING_C_STRING_H_WCSCPY_REVISION  2
-# define STLSOFT_VER_STLSOFT_STRING_C_STRING_H_WCSCPY_EDIT      2
+# define STLSOFT_VER_STLSOFT_STRING_C_STRING_H_WCSCPY_EDIT      3
 #endif /* !STLSOFT_DOCUMENTATION_SKIP_SECTION */
 
 
@@ -167,3 +167,4 @@ stlsoft_C_wcscpy(
 #endif /* !STLSOFT_INCL_STLSOFT_STRING_C_STRING_H_WCSCPY */
 
 /* ///////////////////////////// end of file //////////////////////////// */
+

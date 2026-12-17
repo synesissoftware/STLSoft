@@ -5,7 +5,7 @@
  *          `stlsoft_C_environment_variable_strtoll_m()`.
  *
  * Created: 28th September 2026
- * Updated: 8th October 2026
+ * Updated: 18th December 2026
  *
  * ////////////////////////////////////////////////////////////////////// */
 
@@ -398,7 +398,6 @@ static void TEST_environment_variable_strtoll_WHEN_EMPTY()
 #undef TEST_READ_PARSED_
 #undef TEST_READ_REJECTED_
 #undef TEST_REJECTED_
-
 
 /* ///////////////////////////// end of file //////////////////////////// */
 

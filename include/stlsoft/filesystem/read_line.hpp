@@ -24,6 +24,5 @@
 
 #endif /* !STLSOFT_INCL_STLSOFT_FILESYSTEM_HPP_READ_LINE */
 
-
 /* ///////////////////////////// end of file //////////////////////////// */
 

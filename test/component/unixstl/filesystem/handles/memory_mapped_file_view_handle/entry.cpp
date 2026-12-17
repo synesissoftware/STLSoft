@@ -4,7 +4,7 @@
  * Purpose: Component-tests for UnixSTL `unixstl/filesystem/handles/memory_mapped_file_view_handle.hpp`.
  *
  * Created: 9th August 2026
- * Updated: 3rd December 2026
+ * Updated: 18th December 2026
  * Note:    Auto-generated on 9th August 2026 (test initiative); regenerate via test/scripts/ rather than hand-editing layout.
  *
  * ////////////////////////////////////////////////////////////////////// */
@@ -107,5 +107,5 @@ static void TEST_VIEW_HANDLE_CREATE_AND_DESTROY()
 }
 } // anonymous namespace
 
-
 /* ///////////////////////////// end of file //////////////////////////// */
+

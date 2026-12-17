@@ -4,7 +4,7 @@
  * Purpose: Unit-tests for `stlsoft::exception_string`.
  *
  * Created: 3rd February 2011
- * Updated: 14th November 2026
+ * Updated: 18th December 2026
  *
  * ////////////////////////////////////////////////////////////////////// */
 
@@ -436,7 +436,6 @@ static void TEST_CTOR_16()
 }
 #endif
 } // anonymous namespace
-
 
 /* ///////////////////////////// end of file //////////////////////////// */
 

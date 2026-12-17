@@ -4,7 +4,7 @@
  * Purpose: Unit-tests for stlsoft_C_wcscpy().
  *
  * Created: 1st November 2026
- * Updated: 1st November 2026
+ * Updated: 18th December 2026
  *
  * ////////////////////////////////////////////////////////////////////// */
 
@@ -391,3 +391,4 @@ static void TEST_CLASSIC_IGNORES_SHORT_CAPACITY()
 } // anonymous namespace
 
 /* ///////////////////////////// end of file //////////////////////////// */
+

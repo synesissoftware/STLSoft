@@ -6,7 +6,7 @@
  *          `get_environment_variable`) and wide home / environment APIs.
  *
  * Created: 15th October 2026
- * Updated: 14th November 2026
+ * Updated: 18th December 2026
  *
  * ////////////////////////////////////////////////////////////////////// */
 
@@ -331,7 +331,6 @@ static void TEST_get_home_directory_W()
     }
 }
 } // anonymous namespace
-
 
 /* ///////////////////////////// end of file //////////////////////////// */
 

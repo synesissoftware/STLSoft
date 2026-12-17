@@ -32,3 +32,6 @@ static void TEST_get_home_directory()
         TEST('\0' != buff[0]);
     }
 }
+
+/* ///////////////////////////// end of file //////////////////////////// */
+

@@ -4,7 +4,7 @@
  * Purpose: Unit-tests for stlsoft_C_strnchr() and stlsoft_C_wcsnchr().
  *
  * Created: 23rd October 2026
- * Updated: 2nd November 2026
+ * Updated: 18th December 2026
  *
  * ////////////////////////////////////////////////////////////////////// */
 
@@ -254,5 +254,5 @@ static void TEST_stlsoft_C_wcsnchr_HIGH_BIT(void)
     TEST_PTR_NULL(stlsoft_C_wcsnchr(s, 3, L'x'));
 }
 
-
 /* ///////////////////////////// end of file //////////////////////////// */
+

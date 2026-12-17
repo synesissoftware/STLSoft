@@ -4,7 +4,7 @@
  * Purpose: Unit-tests for `stlsoft::string_insert`.
  *
  * Created: 14th November 2024
- * Updated: 29th October 2026
+ * Updated: 18th December 2026
  *
  * ////////////////////////////////////////////////////////////////////// */
 
@@ -254,7 +254,6 @@ int main(int argc, char *argv[])
 namespace {
 
 } // anonymous namespace
-
 
 /* ///////////////////////////// end of file //////////////////////////// */
 

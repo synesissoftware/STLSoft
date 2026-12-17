@@ -4,7 +4,7 @@
  * Purpose: Unit-tests for `stlsoft::errno_exception`.
  *
  * Created: 1st November 2026
- * Updated: 1st November 2026
+ * Updated: 18th December 2026
  *
  * ////////////////////////////////////////////////////////////////////// */
 
@@ -406,3 +406,4 @@ static void TEST_CAUGHT_AS_RUNTIME_ERROR()
 } // anonymous namespace
 
 /* ///////////////////////////// end of file //////////////////////////// */
+

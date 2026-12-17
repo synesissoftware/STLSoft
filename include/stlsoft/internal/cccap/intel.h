@@ -4,13 +4,13 @@
  * Purpose: Compiler feature discrimination for Intel C/C++.
  *
  * Created: 7th February 2003
- * Updated: 25th November 2024
+ * Updated: 18th December 2026
  *
  * Thanks:  To Derek Baikie for working on the Win64-compatibility.
  *
  * Home:    http://stlsoft.org/
  *
- * Copyright (c) 2019-2024, Matthew Wilson and Synesis Information Systems
+ * Copyright (c) 2019-2026, Matthew Wilson and Synesis Information Systems
  * Copyright (c) 2003-2019, Matthew Wilson and Synesis Software
  * All rights reserved.
  *
@@ -69,7 +69,7 @@
 # define  STLSOFT_VER_H_STLSOFT_CCCAP_INTEL_MAJOR       3
 # define  STLSOFT_VER_H_STLSOFT_CCCAP_INTEL_MINOR       20
 # define  STLSOFT_VER_H_STLSOFT_CCCAP_INTEL_REVISION    5
-# define  STLSOFT_VER_H_STLSOFT_CCCAP_INTEL_EDIT        94
+# define  STLSOFT_VER_H_STLSOFT_CCCAP_INTEL_EDIT        95
 #endif /* !STLSOFT_DOCUMENTATION_SKIP_SECTION */
 
 
@@ -686,7 +686,6 @@
  */
 
 #include <stlsoft/internal/cccap/obsolete.h>
-
 
 /* ///////////////////////////// end of file //////////////////////////// */
 

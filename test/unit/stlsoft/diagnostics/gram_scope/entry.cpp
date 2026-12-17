@@ -4,7 +4,7 @@
  * Purpose: Unit-tests for `stlsoft::gram_scope`.
  *
  * Created: 15th December 2024
- * Updated: 29th October 2026
+ * Updated: 18th December 2026
  *
  * ////////////////////////////////////////////////////////////////////// */
 
@@ -103,7 +103,6 @@ static void TEST_gram_scope_CONSTRUCT_FROM_INSTANCES()
     TEST_INT_LE(100000000, total_time_ns);
 }
 } // anonymous namespace
-
 
 /* ///////////////////////////// end of file //////////////////////////// */
 

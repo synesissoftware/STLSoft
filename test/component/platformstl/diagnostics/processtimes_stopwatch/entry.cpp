@@ -29,3 +29,5 @@ static void TEST_START_STOP()
     TEST_BOOLEAN_TRUE(sw.get_seconds() >= 0);
 }
 
+/* ///////////////////////////// end of file //////////////////////////// */
+

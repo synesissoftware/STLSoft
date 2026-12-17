@@ -4,7 +4,7 @@
  * Purpose: Scratch test for `STLSOFT_C_AUTO_BUFFER()`, etc.
  *
  * Created: 5th August 2011
- * Updated: 14th November 2026
+ * Updated: 18th December 2026
  *
  * ////////////////////////////////////////////////////////////////////// */
 
@@ -330,7 +330,6 @@ static void TEST_VALUE_TYPE_OF_int_EXTERNAL_1(void)
         STLSOFT_C_AUTO_BUFFER_FREE(buff1);
     }
 }
-
 
 /* ///////////////////////////// end of file //////////////////////////// */
 

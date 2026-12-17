@@ -4,7 +4,7 @@
  * Purpose: Compiler feature discrimination for SunPro C / SunPro C++.
  *
  * Created: 24th April 2008
- * Updated: 2nd November 2026
+ * Updated: 18th December 2026
  *
  * Thanks:  Jonathan Wakely and Lars Ivar Igesund for help with getting
  *          STLSoft (and Pantheios) compatible with Solaris. Austin Ziegler
@@ -67,7 +67,7 @@
 # define STLSOFT_VER_H_STLSOFT_CCCAP_SUNPRO_MAJOR       1
 # define STLSOFT_VER_H_STLSOFT_CCCAP_SUNPRO_MINOR       2
 # define STLSOFT_VER_H_STLSOFT_CCCAP_SUNPRO_REVISION    2
-# define STLSOFT_VER_H_STLSOFT_CCCAP_SUNPRO_EDIT        21
+# define STLSOFT_VER_H_STLSOFT_CCCAP_SUNPRO_EDIT        22
 #endif /* !STLSOFT_DOCUMENTATION_SKIP_SECTION */
 
 
@@ -482,7 +482,6 @@
 #undef _STLSOFT_SUNPRO_VER_
 #undef _STLSOFT_SUNPRO_VER_MAJOR
 #undef _STLSOFT_SUNPRO_VER_MINOR
-
 
 /* ///////////////////////////// end of file //////////////////////////// */
 

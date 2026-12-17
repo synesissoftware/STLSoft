@@ -4,7 +4,7 @@
  * Purpose: Compiler feature discrimination for Borland C/C++.
  *
  * Created: 7th February 2003
- * Updated: 2nd November 2026
+ * Updated: 18th December 2026
  *
  * Thanks:  markitus82 for pointing out overlooking of support for
  *          __FUNCTION__.
@@ -66,7 +66,7 @@
 # define STLSOFT_VER_H_STLSOFT_CCCAP_BORLAND_MAJOR      3
 # define STLSOFT_VER_H_STLSOFT_CCCAP_BORLAND_MINOR      24
 # define STLSOFT_VER_H_STLSOFT_CCCAP_BORLAND_REVISION   1
-# define STLSOFT_VER_H_STLSOFT_CCCAP_BORLAND_EDIT       100
+# define STLSOFT_VER_H_STLSOFT_CCCAP_BORLAND_EDIT       101
 #endif /* !STLSOFT_DOCUMENTATION_SKIP_SECTION */
 
 
@@ -468,7 +468,6 @@
  /* Borland: "Functions containing reserved words are not expanded inline" */
 # pragma warn -8027
 #endif /* compiler */
-
 
 /* ///////////////////////////// end of file //////////////////////////// */
 

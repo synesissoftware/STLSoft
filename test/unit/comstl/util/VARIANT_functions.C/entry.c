@@ -4,7 +4,7 @@
  * Purpose: Scratch test for VARIANT functions.
  *
  * Created: 26th October 2008
- * Updated: 14th November 2026
+ * Updated: 18th December 2026
  *
  * ////////////////////////////////////////////////////////////////////// */
 
@@ -622,7 +622,6 @@ static void TEST__VARIANT__CHANGE_TYPE_VT__BSTR(void)
         release_VARIANTS(&varEMPTY, &varNULL, &varI4, &varBSTR, &varR8, &varDECIMAL, &varDISPATCH, &varUNKNOWN);
     }
 }
-
 
 /* ///////////////////////////// end of file //////////////////////////// */
 

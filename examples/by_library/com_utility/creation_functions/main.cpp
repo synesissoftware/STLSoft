@@ -5,7 +5,7 @@
  *          functions.
  *
  * Created: 13th December 2006
- * Updated: 29th October 2026
+ * Updated: 18th December 2026
  *
  * ////////////////////////////////////////////////////////////////////// */
 
@@ -179,7 +179,6 @@ const CLSID CLSID_LoggerManager = { 0x4E7D5C47, 0x8F96, 0x45DE, { 0x90, 0x5D, 0x
 
 /* ////////////////////////////////////////////////////////////////////// */
 #endif /* !STLSOFT_DOCUMENTATION_SKIP_SECTION */
-
 
 /* ///////////////////////////// end of file //////////////////////////// */
 

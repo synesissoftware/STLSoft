@@ -6,7 +6,7 @@
  *          `rewind_dir()`, and `close_dir()`.
  *
  * Created: 8th October 2026
- * Updated: 29th October 2026
+ * Updated: 18th December 2026
  *
  * ////////////////////////////////////////////////////////////////////// */
 
@@ -443,7 +443,6 @@ static void TEST_rewind_dir_MULTIPLE_times()
     }
 }
 } // anonymous namespace
-
 
 /* ///////////////////////////// end of file //////////////////////////// */
 

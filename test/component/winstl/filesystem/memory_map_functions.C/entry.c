@@ -4,7 +4,7 @@
  * Purpose: Scratch test for memory-map functions.
  *
  * Created: 26th August 2010
- * Updated: 14th November 2026
+ * Updated: 18th December 2026
  *
  * ////////////////////////////////////////////////////////////////////// */
 
@@ -297,7 +297,6 @@ static void TEST_1_3()
         winstl_C_unmap_view_of_file(views[i], 0);
     }}
 }
-
 
 /* ///////////////////////////// end of file //////////////////////////// */
 

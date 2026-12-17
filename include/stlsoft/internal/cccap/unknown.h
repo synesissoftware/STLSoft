@@ -4,7 +4,7 @@
  * Purpose: Compiler feature discrimination for unknown compilers.
  *
  * Created: 7th February 2003
- * Updated: 2nd November 2026
+ * Updated: 18th December 2026
  *
  * Home:    http://stlsoft.org/
  *
@@ -63,7 +63,7 @@
 # define STLSOFT_VER_H_STLSOFT_CCCAP_UNKNOWN_MAJOR      3
 # define STLSOFT_VER_H_STLSOFT_CCCAP_UNKNOWN_MINOR      18
 # define STLSOFT_VER_H_STLSOFT_CCCAP_UNKNOWN_REVISION   2
-# define STLSOFT_VER_H_STLSOFT_CCCAP_UNKNOWN_EDIT       82
+# define STLSOFT_VER_H_STLSOFT_CCCAP_UNKNOWN_EDIT       83
 #endif /* !STLSOFT_DOCUMENTATION_SKIP_SECTION */
 
 
@@ -480,7 +480,6 @@
 /* /////////////////////////////////////////////////////////////////////////
  * compiler warning suppression
  */
-
 
 /* ///////////////////////////// end of file //////////////////////////// */
 

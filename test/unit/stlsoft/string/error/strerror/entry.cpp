@@ -4,7 +4,7 @@
  * Purpose: Unit-tests for stlsoft_C_strerror().
  *
  * Created: 1st November 2026
- * Updated: 1st November 2026
+ * Updated: 18th December 2026
  *
  * ////////////////////////////////////////////////////////////////////// */
 
@@ -336,3 +336,4 @@ static void TEST_SECURE_NULL_REQUIRED_STILL_TRUNCATION()
 } // anonymous namespace
 
 /* ///////////////////////////// end of file //////////////////////////// */
+

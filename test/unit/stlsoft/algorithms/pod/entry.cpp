@@ -4,7 +4,7 @@
  * Purpose: Unit-tests for stlsoft::pod_copy(), pod_move(), and pod_fill_n().
  *
  * Created: 2nd November 2026
- * Updated: 7th November 2026
+ * Updated: 18th December 2026
  *
  * ////////////////////////////////////////////////////////////////////// */
 
@@ -277,7 +277,6 @@ static void TEST_fill_n_SETS_BYTES()
     TEST_INT_EQ(static_cast<int>('Z'), static_cast<int>(ubuf[2]));
 }
 } // anonymous namespace
-
 
 /* ///////////////////////////// end of file //////////////////////////// */
 

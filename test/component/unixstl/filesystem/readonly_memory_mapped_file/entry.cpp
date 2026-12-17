@@ -4,7 +4,7 @@
  * Purpose: Component test for `unixstl::readonly_memory_mapped_file`.
  *
  * Created: sometime in 2010s
- * Updated: 14th November 2026
+ * Updated: 18th December 2026
  *
  * ////////////////////////////////////////////////////////////////////// */
 
@@ -160,7 +160,6 @@ namespace multi_threaded {
     }
 } // namespace multi_threaded
 } // anonymous namespace
-
 
 /* ///////////////////////////// end of file //////////////////////////// */
 

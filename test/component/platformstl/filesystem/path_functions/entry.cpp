@@ -26,3 +26,5 @@ static void TEST_path_squeeze_NULL_BUFFER()
     TEST_INT_EQ(7, cch);
 }
 
+/* ///////////////////////////// end of file //////////////////////////// */
+

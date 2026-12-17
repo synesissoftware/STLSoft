@@ -4,7 +4,7 @@
  * Purpose: Unit-tests for stlsoft_C_strnstrn() and stlsoft_C_wcsnstrn().
  *
  * Created: 23rd October 2026
- * Updated: 29th October 2026
+ * Updated: 18th December 2026
  *
  * ////////////////////////////////////////////////////////////////////// */
 
@@ -333,5 +333,5 @@ static void TEST_stlsoft_C_wcsnstrn_FULL_SPAN(void)
     TEST_PTR_NULL(stlsoft_C_wcsnstrn(s, 4, L"abce", 4));
 }
 
-
 /* ///////////////////////////// end of file //////////////////////////// */
+

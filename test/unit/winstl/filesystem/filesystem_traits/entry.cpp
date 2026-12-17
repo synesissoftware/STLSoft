@@ -5,7 +5,7 @@
  *          classify UNC coarseness).
  *
  * Created: 31st December 2008
- * Updated: 14th November 2026
+ * Updated: 18th December 2026
  *
  * ////////////////////////////////////////////////////////////////////// */
 
@@ -1997,7 +1997,6 @@ static void TEST_str_fs_compare()
     }
 }
 } // anonymous namespace
-
 
 /* ///////////////////////////// end of file //////////////////////////// */
 

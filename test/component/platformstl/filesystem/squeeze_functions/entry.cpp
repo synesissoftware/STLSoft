@@ -4,7 +4,7 @@
  * Purpose: Unit-tests for `platformstl::squeeze_path`.
  *
  * Created: 29th October 2016
- * Updated: 7th November 2026
+ * Updated: 18th December 2026
  *
  * ////////////////////////////////////////////////////////////////////// */
 
@@ -719,7 +719,6 @@ static void TEST_INSUFFICIENT_SPACE()
     }
 }
 } // anonymous namespace
-
 
 /* ///////////////////////////// end of file //////////////////////////// */
 

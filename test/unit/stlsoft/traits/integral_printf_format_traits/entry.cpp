@@ -4,7 +4,7 @@
  * Purpose: Unit-tests for `stlsoft::integral_printf_format_traits`.
  *
  * Created: 20th October 2024
- * Updated: 14th November 2026
+ * Updated: 18th December 2026
  *
  * ////////////////////////////////////////////////////////////////////// */
 
@@ -567,7 +567,6 @@ static void TEST_long_long_unsigned()
 }
 #endif /* STLSOFT_CF_BUILTIN_long_long_SUPPORT */
 } // anonymous namespace
-
 
 /* ///////////////////////////// end of file //////////////////////////// */
 

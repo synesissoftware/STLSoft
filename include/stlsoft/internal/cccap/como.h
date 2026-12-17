@@ -4,7 +4,7 @@
  * Purpose: Compiler feature discrimination for Comeau C/C++.
  *
  * Created: 7th February 2003
- * Updated: 2nd November 2026
+ * Updated: 18th December 2026
  *
  * Home:    http://stlsoft.org/
  *
@@ -62,7 +62,7 @@
 # define STLSOFT_VER_H_STLSOFT_CCCAP_COMO_MAJOR     3
 # define STLSOFT_VER_H_STLSOFT_CCCAP_COMO_MINOR     19
 # define STLSOFT_VER_H_STLSOFT_CCCAP_COMO_REVISION  1
-# define STLSOFT_VER_H_STLSOFT_CCCAP_COMO_EDIT      83
+# define STLSOFT_VER_H_STLSOFT_CCCAP_COMO_EDIT      84
 #endif /* !STLSOFT_DOCUMENTATION_SKIP_SECTION */
 
 
@@ -487,7 +487,6 @@
 /* /////////////////////////////////////////////////////////////////////////
  * compiler warning suppression
  */
-
 
 /* ///////////////////////////// end of file //////////////////////////// */
 

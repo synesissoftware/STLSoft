@@ -30,3 +30,6 @@ static void TEST_QUERY()
     TEST_INT_GE(0, pc.get_seconds());
     TEST_INT_GE(0, pc.get_microseconds());
 }
+
+/* ///////////////////////////// end of file //////////////////////////// */
+

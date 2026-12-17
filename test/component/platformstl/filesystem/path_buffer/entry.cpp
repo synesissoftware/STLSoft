@@ -25,3 +25,6 @@ static void TEST_DEFAULT_CONSTRUCT()
     STLSOFT_SUPPRESS_UNUSED(buf);
     TEST_PASSED();
 }
+
+/* ///////////////////////////// end of file //////////////////////////// */
+

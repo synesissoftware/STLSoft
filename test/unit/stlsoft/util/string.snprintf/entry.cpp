@@ -4,7 +4,7 @@
  * Purpose: Unit-tests for `stlsoft::snprintf`, `stlsoft::snwprintf`.
  *
  * Created: 23rd March 2025
- * Updated: 14th November 2026
+ * Updated: 18th December 2026
  *
  * ////////////////////////////////////////////////////////////////////// */
 
@@ -483,5 +483,5 @@ static void TEST_SNWPRINTF_ARRAY()
 #endif /* STLSOFT_vsnwprintf_SUPPORT */
 } // anonymous namespace
 
-
 /* ///////////////////////////// end of file //////////////////////////// */
+

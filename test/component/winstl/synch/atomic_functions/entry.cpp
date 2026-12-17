@@ -4,7 +4,7 @@
  * Purpose: Component test for WinSTL atomic_functions.
  *
  * Created: sometime in 2015
- * Updated: 14th November 2026
+ * Updated: 18th December 2026
  *
  * ////////////////////////////////////////////////////////////////////// */
 
@@ -962,7 +962,6 @@ namespace {
         }
     } // namespace atomic_preincrement32
 } // anonymous namespace
-
 
 /* ///////////////////////////// end of file //////////////////////////// */
 
