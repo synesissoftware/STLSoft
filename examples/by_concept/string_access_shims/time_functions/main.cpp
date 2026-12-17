@@ -4,7 +4,7 @@
  * Purpose: C++ example program demonstrating use of string access shims.
  *
  * Created: 27th January 2017
- * Updated: 29th October 2026
+ * Updated: 18th December 2026
  *
  * ////////////////////////////////////////////////////////////////////// */
 
@@ -143,7 +143,6 @@ int main()
 
     return EXIT_SUCCESS;
 }
-
 
 /* ///////////////////////////// end of file //////////////////////////// */
 
