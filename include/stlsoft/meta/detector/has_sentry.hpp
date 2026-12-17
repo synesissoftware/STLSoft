@@ -4,7 +4,7 @@
  * Purpose: Definition of the has_sentry member type detector.
  *
  * Created: 16th February 2024
- * Updated: 11th November 2026
+ * Updated: 18th December 2026
  *
  * Home:    http://stlsoft.org/
  *
@@ -54,7 +54,7 @@
 # define STLSOFT_VER_STLSOFT_META_DETECTOR_HPP_HAS_SENTRY_MAJOR     1
 # define STLSOFT_VER_STLSOFT_META_DETECTOR_HPP_HAS_SENTRY_MINOR     0
 # define STLSOFT_VER_STLSOFT_META_DETECTOR_HPP_HAS_SENTRY_REVISION  2
-# define STLSOFT_VER_STLSOFT_META_DETECTOR_HPP_HAS_SENTRY_EDIT      5
+# define STLSOFT_VER_STLSOFT_META_DETECTOR_HPP_HAS_SENTRY_EDIT      6
 #endif /* !STLSOFT_DOCUMENTATION_SKIP_SECTION */
 
 
@@ -143,7 +143,6 @@ struct has_sentry<void>
 #endif /* STLSOFT_PPF_pragma_message_SUPPORT */
 
 #endif /* !STLSOFT_INCL_STLSOFT_META_DETECTOR_HPP_HAS_SENTRY */
-
 
 /* ///////////////////////////// end of file //////////////////////////// */
 

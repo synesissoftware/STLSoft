@@ -4,13 +4,13 @@
  * Purpose: Compiler feature discrimination for Visual C++.
  *
  * Created: 7th February 2003
- * Updated: 2nd September 2024
+ * Updated: 18th December 2026
  *
  * Thanks:  To Cláudio Albuquerque for working on the Win64-compatibility.
  *
  * Home:    http://stlsoft.org/
  *
- * Copyright (c) 2019-2024, Matthew Wilson and Synesis Information Systems
+ * Copyright (c) 2019-2026, Matthew Wilson and Synesis Information Systems
  * Copyright (c) 2003-2019, Matthew Wilson and Synesis Software
  * All rights reserved.
  *
@@ -67,7 +67,7 @@
 # define STLSOFT_VER_H_STLSOFT_CCCAP_MSVC_MAJOR     3
 # define STLSOFT_VER_H_STLSOFT_CCCAP_MSVC_MINOR     38
 # define STLSOFT_VER_H_STLSOFT_CCCAP_MSVC_REVISION  1
-# define STLSOFT_VER_H_STLSOFT_CCCAP_MSVC_EDIT      158
+# define STLSOFT_VER_H_STLSOFT_CCCAP_MSVC_EDIT      159
 #endif /* !STLSOFT_DOCUMENTATION_SKIP_SECTION */
 
 
@@ -1039,7 +1039,6 @@
  */
 
 #include <stlsoft/internal/cccap/obsolete.h>
-
 
 /* ///////////////////////////// end of file //////////////////////////// */
 

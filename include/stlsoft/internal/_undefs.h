@@ -4,11 +4,11 @@
  * Purpose: The #undefs for stlsoft/stlsoft.h.
  *
  * Created: 1st December 2003
- * Updated: 25th November 2024
+ * Updated: 18th December 2026
  *
  * Home:    http://stlsoft.org/
  *
- * Copyright (c) 2019-2024, Matthew Wilson and Synesis Information Systems
+ * Copyright (c) 2019-2026, Matthew Wilson and Synesis Information Systems
  * Copyright (c) 2003-2019, Matthew Wilson and Synesis Software
  * All rights reserved.
  *
@@ -63,7 +63,7 @@
 # define STLSOFT_VER_H_STLSOFT__UNDEFS_MAJOR    2
 # define STLSOFT_VER_H_STLSOFT__UNDEFS_MINOR    9
 # define STLSOFT_VER_H_STLSOFT__UNDEFS_REVISION 2
-# define STLSOFT_VER_H_STLSOFT__UNDEFS_EDIT     35
+# define STLSOFT_VER_H_STLSOFT__UNDEFS_EDIT     36
 #endif /* !STLSOFT_DOCUMENTATION_SKIP_SECTION */
 
 
@@ -494,7 +494,6 @@
 #ifdef STSLSOFT_ASM_IN_INLINE_SUPPORTED
 # undef STSLSOFT_ASM_IN_INLINE_SUPPORTED
 #endif /* STSLSOFT_ASM_IN_INLINE_SUPPORTED */
-
 
 /* ///////////////////////////// end of file //////////////////////////// */
 
