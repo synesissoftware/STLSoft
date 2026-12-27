@@ -1,6 +1,69 @@
 # STLSoft - CHANGES <!-- omit in toc -->
 
 
+## 1.11.13 - 28th December 2026
+
+
+
+## 1.11.12 - 14th December 2026
+
+* fixes:
+  * **include/stlsoft/conversion/byte_format_functions.hpp** — `format_bytes()`: a null or empty `lineSeparator` disables line wrapping so group separators are still written between every pair of groups (previously the wrap path dropped the group separator and ran groups together, e.g. `"03"`+`"04"` → `"0304"`); size arithmetic uses checked multiplies/adds and returns the maximum `ss_size_t` on overflow; documents the `groupsPerLine` `< 1` / default `-1` convention versus the unsigned wrap check;
+  * **include/comstl/string/olestring_functions.h** — `comstl_C_olestring_create_a()` allocates `cch` OLECHARs after a `MultiByteToWideChar(-1)` size query (that count already includes the NUL), matching `comstl_C_olestring_create_w()`; a failed second conversion frees the buffer and returns NULL instead of a leading-NUL stub; `comstl_C_olestring_destroy(NULL)` is a no-op like `CoTaskMemFree(NULL)`; destroy requires `CoTaskMemDidAlloc == 1` (does not treat −1 as ownership);
+  * **include/comstl/error/errorinfo_functions.h** — `comstl_C_set_error_info_w_()` keeps the first failing setter `HRESULT` and does not `SetErrorInfo` a partial object; `comstl_C_set_error_info_a_helper_()` frees the `CoTaskMemAlloc` block when `MultiByteToWideChar` fails; added `comstl_C_set_error_info_description_source_and_guid_{a,w}` (C++ three-arg `set_error_info` forwards);
+  * **include/comstl/error/excepinfo_functions.h** — `comstl_C_EXCEPINFO_free(NULL)` is a no-op;
+  * **include/comstl/memory/functions.h** — `comstl_C_CoTaskMemGetSize()` returns `(cs_size_t)-1` (and sets last-error) when `CoGetMalloc` fails, distinct from a zero-length block; `CoTaskMemDidAlloc` docs require `1` before free/destroy;
+  * **include/comstl/util/refcount_functions.h** — `comstl_C_release()` asserts non-NULL like `addref`; file brief is C/C++;
+  * **include/comstl/util/stream_functions.h** — `comstl_C_get_stream_size()` returns `E_POINTER` for null `pstm`/`psize` without writing `*psize`; documents pointers; failed `Stat` still leaves `*psize`; file brief is C/C++;
+  * **include/winstl/controls/creation_functions.h** — `winstl_C_setchildfont_()` copies the parent font onto the child; `CreateEdit` / `CreateCheckbox` no longer mask styles with `0xFFFF`; C++ `CreateStaticFrame` defaults `id` to `0`; restored the ill-formed `CreateEdit(` overload;
+  * **include/winstl/controls/functions.h** — ambient combo/list `gettext` buffers are `LPTSTR`; `insertstring` templates dispatch like `addstring`; `edit_getline` documents the `EM_GETLINE` size contract with a size assert; `getitemdata` documents the `CB_ERR` / `LB_ERR` collision with a stored `0xFFFFFFFF`;
+  * **include/winstl/shell/memory/functions.h** — `winstl_C_SHMemGetSize()` returns `(ws_size_t)-1` (and sets last-error) when `SHGetMalloc` fails; `SHMemDidAlloc` docs require `1` before free; Free/Realloc/HeapMinimise briefs name the shell allocator; failed `SHMemRealloc` leaves the original block allocated and valid;
+  * **include/winstl/window/gdi_functions.h** — `get_LOGBRUSH` / `get_LOGFONT` parameters are `hbr` / `hfont` (were misnamed `hpal`);
+  * **include/winstl/window/menu_functions.h** — menu helpers value-initialise `MENUITEMINFO` before Get/Set;
+  * **include/winstl/controls/commctrl_functions.h** — C++ `treeview_getchilditem` / `getrootitem` / `getcaretitem` forward to the matching `winstl_C_treeview_get*` helpers;
+* documentation:
+  * Retained deprecated C-API wrappers (`comstl__*`, `winstl__*`, and kin) stay in `STLSOFT_DOCUMENTATION_SKIP_SECTION` and are **not** surfaced in generated Doxygen with a documentation-only `\deprecated`; the compiler deprecation message continues to name the `*_C_*` successor; removal remains **1.13**;
+  * **include/inetstl/util/uds_helpers.h** — null `path` is documented as empty; exact-fill `sun_path` without a terminating NUL is documented; `EINVAL` “exceeds” markup corrected;
+  * **include/winstl/window/message_functions.h** — Doxygen for `winstl_C_SendMessage{,A,W}` and namespaced A/W wrappers; no unsuffixed C++ `SendMessage` (Win32 `TCHAR` macro);
+  * **include/winstl/window/creation_functions.h** — file brief is window creation; C docs for all six `CreateWindow*` wrappers; C++ keeps `CreateWindowExA` / `CreateWindowExW` only (`CreateWindowA` / `CreateWindowW` are Win32 macros);
+  * **include/winstl/window/font_functions.h**, **gdi_functions.h**, **menu_functions.h**, **scale_functions.h**, **textmetrics_functions.h** — Doxygen for helpers and failure contracts (zero metrics, value-initialised `get_object_helper`, signed inverted `RECT`s, `FALSE` on menu-query failure);
+  * Current-release stamps moved to **1.11.12** (14th December 2026): **INSTALL.md** archive and install paths, **README.md** “current release”, **Doxyfile** `PROJECT_NUMBER`;
+* testing:
+  * **test.unit.stlsoft.conversion.byte_format_functions** — line-separator wrap and overflow lock-ins;
+  * **test.unit.comstl.string.olestring_functions.C** — ANSI/wide create content, `create_a` vs `create_w` allocation-size parity, dup parity, and `destroy(NULL)`;
+  * **test.unit.comstl.error.errorinfo_functions** / **.C** and **excepinfo_functions** / **.C** — description/source/GUID/help paths, helper NULL input, `description_source_and_guid`, and `EXCEPINFO_free(NULL)`;
+  * **test.unit.comstl.memory.functions**, **util/refcount_functions** / **.C**, **util/stream_functions** / **.C** — zero-length/`DidAlloc(NULL)`, C refcount via `IStream`, `get_stream_size` success/failed-`Stat`/NULL contracts;
+  * **test.unit.winstl.controls.functions** / **.C**, **creation_functions** / **.C**, **commctrl_functions** / **.C** — combo/list/edit, creation HWND, and treeview lock-ins;
+  * **test.unit.winstl.shell.memory.functions** — `SHMemGetSize` sentinel and DidAlloc contract;
+  * **test.unit.winstl.window.message_functions.C**, **creation_functions.C**, **gdi_functions** / **.C**, **menu_functions.C**, **scale_functions** / **.C**, **textmetrics_functions.C**, **font_functions.C** — SendMessage/CreateWindow smoke and GDI/menu/scale/text-metrics/font coverage;
+* version:
+  * **_STLSOFT_VER** is **1.11.12** (**_STLSOFT_VER_1_11_12** = `0x010B0CFF`); **test.unit.versions** asserts it;
+  * **comstl** — **1.10.5** (**_COMSTL_VER_1_10_5**), with **STLSoft 1.11.12**;
+  * **winstl** — **1.13.1** (**_WINSTL_VER_1_13_1**), with **STLSoft 1.11.12**;
+  * No other subproject composite version changed (**inetstl** UDS work was documentation-only; **unixstl** / **platformstl** / **acestl** / **atlstl** / **mfcstl** unchanged);
+
+
+## 1.11.11 - 10th December 2026
+
+* enhancements:
+  * Range, container, string, and sequence components that already provide const `begin()` / `end()` now also provide `cbegin()` / `cend()`, forwarding to those overloads; where const reverse iteration already exists, `crbegin()` / `crend()` forward to `rbegin()` / `rend()`. Components that only expose mutable iterators (for example **winstl** `reg_key_sequence` and `reg_value_sequence`) are unchanged. Per-header version quadruples on the touched headers were bumped;
+* fixes:
+  * **include/stlsoft/time/fast_strftime.hpp** — `stlsoft::fast_strftime()` / `fast_wcsftime()` defect hardening: unsupported and unknown conversion codes (and `%#%`) consume only the specifier so following text is emitted; `%#j` formats day-of-year values below 100 correctly (including day 10); `cchDest == 0` returns `0` without writing through `dest` (strftime-style; unlike `snprintf()`, a zero or undersized buffer does not report a required length); years ≥ 10000 use variable-width decimal; MSVC `#` (unpadded) fields size the destination by characters actually written so exact-fit buffers succeed; cautious `v >= 10` on the hashed three-digit day path;
+  * **include/stlsoft/time/fast_strftime.hpp** — `finish_one_digit` writes `T_char('0' + v)` so MSVC C4244 (`int` → `T_char`) is not treated as an error under `/WX` (char and `wchar_t` instantiations);
+* refactoring:
+  * **include/stlsoft/time/fast_strftime.hpp** — `stlsoft::fast_strftime()` / `fast_wcsftime()` scans until the format NUL (no length pre-pass) and dispatches each conversion once; unhashed `%Y-%m-%d` is recognised as `%F` and unhashed `%H:%M:%S` as `%T` (a hashed year or hour still formats that field only);
+* testing:
+  * **test.unit.stlsoft.containers.pod_vector**, **test.unit.stlsoft.containers.fixed_array**, **test.unit.stlsoft.containers.static_array**, **test.unit.stlsoft.containers.unsorted_map**, **test.unit.stlsoft.collections.array_view**, **test.unit.stlsoft.collections.array_proxy**, **test.unit.stlsoft.string.string_view**, **test.unit.stlsoft.string.string_slice**, **test.unit.stlsoft.string.simple_string**, and **test.unit.stlsoft.string.static_string** lock `cbegin()` / `cend()` to the const `begin()` / `end()` range, and `crbegin()` / `crend()` where const reverse iteration exists;
+  * **test.unit.stlsoft.time.fast_strftime** — unit lock-ins for supported conversion codes and the hardening cases above (narrow + wide where applicable); **TESTING.md** regenerated;
+  * **test.performance.stlsoft.time.fast_strftime** — performance comparison against `strftime()` / `wcsftime()`, including a hashed leading-zero format, a year ≥ 10000, and a 120-character literal format; under MSVC the year ≥ 10000 row does not call `strftime()` because the UCRT invalid-parameter handler terminates when `tm_year` is outside `[-1900, 8099]`;
+* documentation:
+  * Doxygen for `fast_strftime` / `fast_wcsftime` documents the zero/undersized-buffer return contract versus `snprintf()`, and aligns `#` / `%n` notes with behaviour;
+  * **TODO.md** — 1.11 hardening marked done; **1.12** tracks GNU `%-` and the remaining stubbed conversion codes (`%c`, `%g`, `%G`, `%p`, `%r`, `%V`, `%x`, `%X`, `%z`, `%Z`) with example/unit/blog completeness;
+  * Current-release stamps moved to **1.11.11** (10th December 2026): **INSTALL.md** archive and install paths, **README.md** “current release”, **Doxyfile** `PROJECT_NUMBER`;
+* version:
+  * **_STLSOFT_VER** is **1.11.11** (**_STLSOFT_VER_1_11_11** = `0x010B0BFF`); **test.unit.versions** asserts it. No subproject composite version changed;
+
+
 ## 1.11.10 - 8th December 2026
 
 * build:

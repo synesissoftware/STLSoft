@@ -4,7 +4,7 @@
  * Purpose: Sequence container range adaptor.
  *
  * Created: 4th November 2003
- * Updated: 11th November 2026
+ * Updated: 9th December 2026
  *
  * Thanks:  To Luoyi (whom I could not thank by email), for pointing out
  *          some gaps with the sequence_range
@@ -51,9 +51,9 @@
 
 #ifndef STLSOFT_DOCUMENTATION_SKIP_SECTION
 # define RANGELIB_VER_RANGELIB_HPP_SEQUENCE_RANGE_MAJOR     2
-# define RANGELIB_VER_RANGELIB_HPP_SEQUENCE_RANGE_MINOR     12
-# define RANGELIB_VER_RANGELIB_HPP_SEQUENCE_RANGE_REVISION  7
-# define RANGELIB_VER_RANGELIB_HPP_SEQUENCE_RANGE_EDIT      81
+# define RANGELIB_VER_RANGELIB_HPP_SEQUENCE_RANGE_MINOR     13
+# define RANGELIB_VER_RANGELIB_HPP_SEQUENCE_RANGE_REVISION  1
+# define RANGELIB_VER_RANGELIB_HPP_SEQUENCE_RANGE_EDIT      83
 #endif /* !STLSOFT_DOCUMENTATION_SKIP_SECTION */
 
 
@@ -453,6 +453,18 @@ public:
     const_iterator end() const
     {
         return m_last;
+    }
+
+    /// Non-mutating iterator at the start of the sequence.
+    const_iterator cbegin() const
+    {
+        return begin();
+    }
+
+    /// Non-mutating iterator at the end of the sequence.
+    const_iterator cend() const
+    {
+        return end();
     }
 /// @}
 

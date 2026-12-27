@@ -71,6 +71,13 @@ static void TEST_array_proxy()
     TEST_INTEGER_EQUAL(6, proxy[1]);
     proxy[1] = 99;
     TEST_INTEGER_EQUAL(99, arr[1]);
+
+    stlsoft::array_proxy<int> const& cproxy = proxy;
+
+    TEST_BOOLEAN_TRUE(cproxy.cbegin() == cproxy.begin());
+    TEST_BOOLEAN_TRUE(cproxy.cend() == cproxy.end());
+    TEST_INTEGER_EQUAL(5, *cproxy.cbegin());
+    TEST_INTEGER_EQUAL(7, *(cproxy.cend() - 1));
 }
 } // anonymous namespace
 

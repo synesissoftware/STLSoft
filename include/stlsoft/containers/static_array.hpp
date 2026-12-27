@@ -4,7 +4,7 @@
  * Purpose: Statically sized multidimensional class template.
  *
  * Created: 4th August 1998
- * Updated: 7th December 2026
+ * Updated: 9th December 2026
  *
  * Thanks:  Neal Becker for suggesting the uninitialised mode.
  *
@@ -56,9 +56,9 @@
 
 #ifndef STLSOFT_DOCUMENTATION_SKIP_SECTION
 # define STLSOFT_VER_STLSOFT_CONTAINERS_HPP_STATIC_ARRAY_MAJOR      4
-# define STLSOFT_VER_STLSOFT_CONTAINERS_HPP_STATIC_ARRAY_MINOR      5
-# define STLSOFT_VER_STLSOFT_CONTAINERS_HPP_STATIC_ARRAY_REVISION   1
-# define STLSOFT_VER_STLSOFT_CONTAINERS_HPP_STATIC_ARRAY_EDIT       211
+# define STLSOFT_VER_STLSOFT_CONTAINERS_HPP_STATIC_ARRAY_MINOR      6
+# define STLSOFT_VER_STLSOFT_CONTAINERS_HPP_STATIC_ARRAY_REVISION   2
+# define STLSOFT_VER_STLSOFT_CONTAINERS_HPP_STATIC_ARRAY_EDIT       215
 #endif /* !STLSOFT_DOCUMENTATION_SKIP_SECTION */
 
 
@@ -293,11 +293,23 @@ public:
     const_iterator          begin() const;
     const_iterator          end() const;
 
+    /// Non-mutating iterator at the start of the sequence.
+    const_iterator          cbegin() const;
+
+    /// Non-mutating iterator at the end of the sequence.
+    const_iterator          cend() const;
+
 #ifdef STLSOFT_LF_BIDIRECTIONAL_ITERATOR_SUPPORT
     reverse_iterator        rbegin();
     reverse_iterator        rend();
     const_reverse_iterator  rbegin() const;
     const_reverse_iterator  rend() const;
+
+    /// Non-mutating iterator at the start of the reverse sequence.
+    const_reverse_iterator  crbegin() const;
+
+    /// Non-mutating iterator at the end of the reverse sequence.
+    const_reverse_iterator  crend() const;
 #endif /* STLSOFT_LF_BIDIRECTIONAL_ITERATOR_SUPPORT */
 
 // Access
@@ -437,11 +449,23 @@ public:
     const_iterator          begin() const;
     const_iterator          end() const;
 
+    /// Non-mutating iterator at the start of the sequence.
+    const_iterator          cbegin() const;
+
+    /// Non-mutating iterator at the end of the sequence.
+    const_iterator          cend() const;
+
 #ifdef STLSOFT_LF_BIDIRECTIONAL_ITERATOR_SUPPORT
     reverse_iterator        rbegin();
     reverse_iterator        rend();
     const_reverse_iterator  rbegin() const;
     const_reverse_iterator  rend() const;
+
+    /// Non-mutating iterator at the start of the reverse sequence.
+    const_reverse_iterator  crbegin() const;
+
+    /// Non-mutating iterator at the end of the reverse sequence.
+    const_reverse_iterator  crend() const;
 #endif /* STLSOFT_LF_BIDIRECTIONAL_ITERATOR_SUPPORT */
 
 // Access
@@ -585,11 +609,23 @@ public:
     const_iterator          begin() const;
     const_iterator          end() const;
 
+    /// Non-mutating iterator at the start of the sequence.
+    const_iterator          cbegin() const;
+
+    /// Non-mutating iterator at the end of the sequence.
+    const_iterator          cend() const;
+
 #ifdef STLSOFT_LF_BIDIRECTIONAL_ITERATOR_SUPPORT
     reverse_iterator        rbegin();
     reverse_iterator        rend();
     const_reverse_iterator  rbegin() const;
     const_reverse_iterator  rend() const;
+
+    /// Non-mutating iterator at the start of the reverse sequence.
+    const_reverse_iterator  crbegin() const;
+
+    /// Non-mutating iterator at the end of the reverse sequence.
+    const_reverse_iterator  crend() const;
 #endif /* STLSOFT_LF_BIDIRECTIONAL_ITERATOR_SUPPORT */
 
 // Access
@@ -736,11 +772,23 @@ public:
     const_iterator          begin() const;
     const_iterator          end() const;
 
+    /// Non-mutating iterator at the start of the sequence.
+    const_iterator          cbegin() const;
+
+    /// Non-mutating iterator at the end of the sequence.
+    const_iterator          cend() const;
+
 #ifdef STLSOFT_LF_BIDIRECTIONAL_ITERATOR_SUPPORT
     reverse_iterator        rbegin();
     reverse_iterator        rend();
     const_reverse_iterator  rbegin() const;
     const_reverse_iterator  rend() const;
+
+    /// Non-mutating iterator at the start of the reverse sequence.
+    const_reverse_iterator  crbegin() const;
+
+    /// Non-mutating iterator at the end of the reverse sequence.
+    const_reverse_iterator  crend() const;
 #endif /* STLSOFT_LF_BIDIRECTIONAL_ITERATOR_SUPPORT */
 
 // Access
@@ -954,6 +1002,32 @@ inline ss_typename_type_ret_k static_array_1d<T, N0, P, M>::const_iterator stati
     return m_data + size();
 }
 
+template<
+    ss_typename_param_k T
+,   ss_size_t           N0
+,   ss_typename_param_k P
+,   ss_typename_param_k M
+>
+inline
+ss_typename_type_ret_k static_array_1d<T, N0, P, M>::const_iterator
+static_array_1d<T, N0, P, M>::cbegin() const
+{
+    return begin();
+}
+
+template<
+    ss_typename_param_k T
+,   ss_size_t           N0
+,   ss_typename_param_k P
+,   ss_typename_param_k M
+>
+inline
+ss_typename_type_ret_k static_array_1d<T, N0, P, M>::const_iterator
+static_array_1d<T, N0, P, M>::cend() const
+{
+    return end();
+}
+
 #ifdef STLSOFT_LF_BIDIRECTIONAL_ITERATOR_SUPPORT
 template <ss_typename_param_k T, ss_size_t N0, ss_typename_param_k P, ss_typename_param_k M>
 inline ss_typename_type_ret_k static_array_1d<T, N0, P, M>::reverse_iterator static_array_1d<T, N0, P, M>::rbegin()
@@ -977,6 +1051,32 @@ template <ss_typename_param_k T, ss_size_t N0, ss_typename_param_k P, ss_typenam
 inline ss_typename_type_ret_k static_array_1d<T, N0, P, M>::const_reverse_iterator static_array_1d<T, N0, P, M>::rend() const
 {
     return const_reverse_iterator(begin());
+}
+
+template<
+    ss_typename_param_k T
+,   ss_size_t           N0
+,   ss_typename_param_k P
+,   ss_typename_param_k M
+>
+inline
+ss_typename_type_ret_k static_array_1d<T, N0, P, M>::const_reverse_iterator
+static_array_1d<T, N0, P, M>::crbegin() const
+{
+    return rbegin();
+}
+
+template<
+    ss_typename_param_k T
+,   ss_size_t           N0
+,   ss_typename_param_k P
+,   ss_typename_param_k M
+>
+inline
+ss_typename_type_ret_k static_array_1d<T, N0, P, M>::const_reverse_iterator
+static_array_1d<T, N0, P, M>::crend() const
+{
+    return rend();
 }
 #endif /* STLSOFT_LF_BIDIRECTIONAL_ITERATOR_SUPPORT */
 
@@ -1227,6 +1327,34 @@ inline ss_typename_type_ret_k static_array_2d<T, N0, N1, P, M>::const_iterator s
     return m_data + size();
 }
 
+template<
+    ss_typename_param_k T
+,   ss_size_t           N0
+,   ss_size_t           N1
+,   ss_typename_param_k P
+,   ss_typename_param_k M
+>
+inline
+ss_typename_type_ret_k static_array_2d<T, N0, N1, P, M>::const_iterator
+static_array_2d<T, N0, N1, P, M>::cbegin() const
+{
+    return begin();
+}
+
+template<
+    ss_typename_param_k T
+,   ss_size_t           N0
+,   ss_size_t           N1
+,   ss_typename_param_k P
+,   ss_typename_param_k M
+>
+inline
+ss_typename_type_ret_k static_array_2d<T, N0, N1, P, M>::const_iterator
+static_array_2d<T, N0, N1, P, M>::cend() const
+{
+    return end();
+}
+
 #ifdef STLSOFT_LF_BIDIRECTIONAL_ITERATOR_SUPPORT
 template <ss_typename_param_k T, ss_size_t N0, ss_size_t N1, ss_typename_param_k P, ss_typename_param_k M>
 inline ss_typename_type_ret_k static_array_2d<T, N0, N1, P, M>::reverse_iterator static_array_2d<T, N0, N1, P, M>::rbegin()
@@ -1250,6 +1378,34 @@ template <ss_typename_param_k T, ss_size_t N0, ss_size_t N1, ss_typename_param_k
 inline ss_typename_type_ret_k static_array_2d<T, N0, N1, P, M>::const_reverse_iterator static_array_2d<T, N0, N1, P, M>::rend() const
 {
     return const_reverse_iterator(begin());
+}
+
+template<
+    ss_typename_param_k T
+,   ss_size_t           N0
+,   ss_size_t           N1
+,   ss_typename_param_k P
+,   ss_typename_param_k M
+>
+inline
+ss_typename_type_ret_k static_array_2d<T, N0, N1, P, M>::const_reverse_iterator
+static_array_2d<T, N0, N1, P, M>::crbegin() const
+{
+    return rbegin();
+}
+
+template<
+    ss_typename_param_k T
+,   ss_size_t           N0
+,   ss_size_t           N1
+,   ss_typename_param_k P
+,   ss_typename_param_k M
+>
+inline
+ss_typename_type_ret_k static_array_2d<T, N0, N1, P, M>::const_reverse_iterator
+static_array_2d<T, N0, N1, P, M>::crend() const
+{
+    return rend();
 }
 #endif /* STLSOFT_LF_BIDIRECTIONAL_ITERATOR_SUPPORT */
 
@@ -1507,6 +1663,36 @@ inline ss_typename_type_ret_k static_array_3d<T, N0, N1, N2, P, M>::const_iterat
     return m_data + size();
 }
 
+template<
+    ss_typename_param_k T
+,   ss_size_t           N0
+,   ss_size_t           N1
+,   ss_size_t           N2
+,   ss_typename_param_k P
+,   ss_typename_param_k M
+>
+inline
+ss_typename_type_ret_k static_array_3d<T, N0, N1, N2, P, M>::const_iterator
+static_array_3d<T, N0, N1, N2, P, M>::cbegin() const
+{
+    return begin();
+}
+
+template<
+    ss_typename_param_k T
+,   ss_size_t           N0
+,   ss_size_t           N1
+,   ss_size_t           N2
+,   ss_typename_param_k P
+,   ss_typename_param_k M
+>
+inline
+ss_typename_type_ret_k static_array_3d<T, N0, N1, N2, P, M>::const_iterator
+static_array_3d<T, N0, N1, N2, P, M>::cend() const
+{
+    return end();
+}
+
 #ifdef STLSOFT_LF_BIDIRECTIONAL_ITERATOR_SUPPORT
 template <ss_typename_param_k T, ss_size_t N0, ss_size_t N1, ss_size_t N2, ss_typename_param_k P, ss_typename_param_k M>
 inline ss_typename_type_ret_k static_array_3d<T, N0, N1, N2, P, M>::reverse_iterator static_array_3d<T, N0, N1, N2, P, M>::rbegin()
@@ -1530,6 +1716,36 @@ template <ss_typename_param_k T, ss_size_t N0, ss_size_t N1, ss_size_t N2, ss_ty
 inline ss_typename_type_ret_k static_array_3d<T, N0, N1, N2, P, M>::const_reverse_iterator static_array_3d<T, N0, N1, N2, P, M>::rend() const
 {
     return const_reverse_iterator(begin());
+}
+
+template<
+    ss_typename_param_k T
+,   ss_size_t           N0
+,   ss_size_t           N1
+,   ss_size_t           N2
+,   ss_typename_param_k P
+,   ss_typename_param_k M
+>
+inline
+ss_typename_type_ret_k static_array_3d<T, N0, N1, N2, P, M>::const_reverse_iterator
+static_array_3d<T, N0, N1, N2, P, M>::crbegin() const
+{
+    return rbegin();
+}
+
+template<
+    ss_typename_param_k T
+,   ss_size_t           N0
+,   ss_size_t           N1
+,   ss_size_t           N2
+,   ss_typename_param_k P
+,   ss_typename_param_k M
+>
+inline
+ss_typename_type_ret_k static_array_3d<T, N0, N1, N2, P, M>::const_reverse_iterator
+static_array_3d<T, N0, N1, N2, P, M>::crend() const
+{
+    return rend();
 }
 #endif /* STLSOFT_LF_BIDIRECTIONAL_ITERATOR_SUPPORT */
 
@@ -1798,6 +2014,38 @@ inline ss_typename_type_ret_k static_array_4d<T, N0, N1, N2, N3, P, M>::const_it
     return m_data + size();
 }
 
+template<
+    ss_typename_param_k T
+,   ss_size_t           N0
+,   ss_size_t           N1
+,   ss_size_t           N2
+,   ss_size_t           N3
+,   ss_typename_param_k P
+,   ss_typename_param_k M
+>
+inline
+ss_typename_type_ret_k static_array_4d<T, N0, N1, N2, N3, P, M>::const_iterator
+static_array_4d<T, N0, N1, N2, N3, P, M>::cbegin() const
+{
+    return begin();
+}
+
+template<
+    ss_typename_param_k T
+,   ss_size_t           N0
+,   ss_size_t           N1
+,   ss_size_t           N2
+,   ss_size_t           N3
+,   ss_typename_param_k P
+,   ss_typename_param_k M
+>
+inline
+ss_typename_type_ret_k static_array_4d<T, N0, N1, N2, N3, P, M>::const_iterator
+static_array_4d<T, N0, N1, N2, N3, P, M>::cend() const
+{
+    return end();
+}
+
 #ifdef STLSOFT_LF_BIDIRECTIONAL_ITERATOR_SUPPORT
 template <ss_typename_param_k T, ss_size_t N0, ss_size_t N1, ss_size_t N2, ss_size_t N3, ss_typename_param_k P, ss_typename_param_k M>
 inline ss_typename_type_ret_k static_array_4d<T, N0, N1, N2, N3, P, M>::reverse_iterator static_array_4d<T, N0, N1, N2, N3, P, M>::rbegin()
@@ -1821,6 +2069,38 @@ template <ss_typename_param_k T, ss_size_t N0, ss_size_t N1, ss_size_t N2, ss_si
 inline ss_typename_type_ret_k static_array_4d<T, N0, N1, N2, N3, P, M>::const_reverse_iterator static_array_4d<T, N0, N1, N2, N3, P, M>::rend() const
 {
     return const_reverse_iterator(begin());
+}
+
+template<
+    ss_typename_param_k T
+,   ss_size_t           N0
+,   ss_size_t           N1
+,   ss_size_t           N2
+,   ss_size_t           N3
+,   ss_typename_param_k P
+,   ss_typename_param_k M
+>
+inline
+ss_typename_type_ret_k static_array_4d<T, N0, N1, N2, N3, P, M>::const_reverse_iterator
+static_array_4d<T, N0, N1, N2, N3, P, M>::crbegin() const
+{
+    return rbegin();
+}
+
+template<
+    ss_typename_param_k T
+,   ss_size_t           N0
+,   ss_size_t           N1
+,   ss_size_t           N2
+,   ss_size_t           N3
+,   ss_typename_param_k P
+,   ss_typename_param_k M
+>
+inline
+ss_typename_type_ret_k static_array_4d<T, N0, N1, N2, N3, P, M>::const_reverse_iterator
+static_array_4d<T, N0, N1, N2, N3, P, M>::crend() const
+{
+    return rend();
 }
 #endif /* STLSOFT_LF_BIDIRECTIONAL_ITERATOR_SUPPORT */
 

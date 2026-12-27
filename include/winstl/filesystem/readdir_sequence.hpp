@@ -4,7 +4,7 @@
  * Purpose: Platform header for the readdir_sequence components.
  *
  * Created: 29th April 2006
- * Updated: 13th November 2026
+ * Updated: 9th December 2026
  *
  * Home:    http://stlsoft.org/
  *
@@ -54,9 +54,9 @@
 /* File version */
 #ifndef STLSOFT_DOCUMENTATION_SKIP_SECTION
 # define WINSTL_VER_WINSTL_FILESYSTEM_HPP_READDIR_SEQUENCE_MAJOR    3
-# define WINSTL_VER_WINSTL_FILESYSTEM_HPP_READDIR_SEQUENCE_MINOR    2
-# define WINSTL_VER_WINSTL_FILESYSTEM_HPP_READDIR_SEQUENCE_REVISION 2
-# define WINSTL_VER_WINSTL_FILESYSTEM_HPP_READDIR_SEQUENCE_EDIT     46
+# define WINSTL_VER_WINSTL_FILESYSTEM_HPP_READDIR_SEQUENCE_MINOR    3
+# define WINSTL_VER_WINSTL_FILESYSTEM_HPP_READDIR_SEQUENCE_REVISION 1
+# define WINSTL_VER_WINSTL_FILESYSTEM_HPP_READDIR_SEQUENCE_EDIT     48
 #endif /* !STLSOFT_DOCUMENTATION_SKIP_SECTION */
 
 
@@ -201,6 +201,12 @@ public:
     ///
     /// \return An iterator representing the end of the sequence
     const_iterator  end() const;
+
+    /// Non-mutating iterator at the start of the sequence.
+    const_iterator  cbegin() const;
+
+    /// Non-mutating iterator at the end of the sequence.
+    const_iterator  cend() const;
 /// @}
 
 /// \name Attributes
@@ -441,6 +447,20 @@ readdir_sequence::const_iterator
 readdir_sequence::end() const
 {
     return const_iterator(m_ffs.end(), m_flags);
+}
+
+inline
+readdir_sequence::const_iterator
+readdir_sequence::cbegin() const
+{
+    return begin();
+}
+
+inline
+readdir_sequence::const_iterator
+readdir_sequence::cend() const
+{
+    return end();
 }
 
 inline

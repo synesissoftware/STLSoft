@@ -4,7 +4,7 @@
  * Purpose: Contains the listbox_data_sequence class.
  *
  * Created: 16th March 2008
- * Updated: 12th November 2026
+ * Updated: 9th December 2026
  *
  * Home:    http://stlsoft.org/
  *
@@ -53,9 +53,9 @@
 
 #ifndef STLSOFT_DOCUMENTATION_SKIP_SECTION
 # define WINSTL_VER_WINSTL_CONTROLS_HPP_LISTBOX_DATA_SEQUENCE_MAJOR     1
-# define WINSTL_VER_WINSTL_CONTROLS_HPP_LISTBOX_DATA_SEQUENCE_MINOR     2
-# define WINSTL_VER_WINSTL_CONTROLS_HPP_LISTBOX_DATA_SEQUENCE_REVISION  9
-# define WINSTL_VER_WINSTL_CONTROLS_HPP_LISTBOX_DATA_SEQUENCE_EDIT      27
+# define WINSTL_VER_WINSTL_CONTROLS_HPP_LISTBOX_DATA_SEQUENCE_MINOR     3
+# define WINSTL_VER_WINSTL_CONTROLS_HPP_LISTBOX_DATA_SEQUENCE_REVISION  1
+# define WINSTL_VER_WINSTL_CONTROLS_HPP_LISTBOX_DATA_SEQUENCE_EDIT      29
 #endif /* !STLSOFT_DOCUMENTATION_SKIP_SECTION */
 
 
@@ -210,6 +210,18 @@ public:
         return const_iterator(m_hwnd, static_cast<int>(size()));
     }
 
+    /// Non-mutating iterator at the start of the sequence.
+    const_iterator  cbegin() const
+    {
+        return begin();
+    }
+
+    /// Non-mutating iterator at the end of the sequence.
+    const_iterator  cend() const
+    {
+        return end();
+    }
+
 #if defined(STLSOFT_LF_BIDIRECTIONAL_ITERATOR_SUPPORT)
     /// Begins the reverse iteration
     ///
@@ -224,6 +236,18 @@ public:
     const_reverse_iterator rend() const
     {
         return const_reverse_iterator(begin());
+    }
+
+    /// Non-mutating iterator at the start of the reverse sequence.
+    const_reverse_iterator crbegin() const
+    {
+        return rbegin();
+    }
+
+    /// Non-mutating iterator at the end of the reverse sequence.
+    const_reverse_iterator crend() const
+    {
+        return rend();
     }
 #endif /* STLSOFT_LF_BIDIRECTIONAL_ITERATOR_SUPPORT */
 /// @}

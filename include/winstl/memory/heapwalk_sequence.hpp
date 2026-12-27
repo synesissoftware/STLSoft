@@ -10,7 +10,7 @@
  *          regretably now implemented as independent classes.
  *
  * Created: 15th January 2002
- * Updated: 12th November 2026
+ * Updated: 9th December 2026
  *
  * Home:    http://stlsoft.org/
  *
@@ -58,9 +58,9 @@
 
 #ifndef STLSOFT_DOCUMENTATION_SKIP_SECTION
 # define WINSTL_VER_WINSTL_MEMORY_HPP_HEAPWALK_SEQUENCE_MAJOR       4
-# define WINSTL_VER_WINSTL_MEMORY_HPP_HEAPWALK_SEQUENCE_MINOR       0
-# define WINSTL_VER_WINSTL_MEMORY_HPP_HEAPWALK_SEQUENCE_REVISION    15
-# define WINSTL_VER_WINSTL_MEMORY_HPP_HEAPWALK_SEQUENCE_EDIT        87
+# define WINSTL_VER_WINSTL_MEMORY_HPP_HEAPWALK_SEQUENCE_MINOR       1
+# define WINSTL_VER_WINSTL_MEMORY_HPP_HEAPWALK_SEQUENCE_REVISION    1
+# define WINSTL_VER_WINSTL_MEMORY_HPP_HEAPWALK_SEQUENCE_EDIT        89
 #endif /* !STLSOFT_DOCUMENTATION_SKIP_SECTION */
 
 
@@ -198,6 +198,12 @@ public:
     ///
     /// \return An iterator representing the end of the sequence
     const_iterator  end() const;
+
+    /// Non-mutating iterator at the start of the sequence.
+    const_iterator  cbegin() const;
+
+    /// Non-mutating iterator at the end of the sequence.
+    const_iterator  cend() const;
 /// @}
 
 /// \name Implementation
@@ -325,6 +331,16 @@ inline heapwalk_sequence::const_iterator heapwalk_sequence::begin() const
 inline heapwalk_sequence::const_iterator heapwalk_sequence::end() const
 {
     return const_iterator(*this);
+}
+
+inline heapwalk_sequence::const_iterator heapwalk_sequence::cbegin() const
+{
+    return begin();
+}
+
+inline heapwalk_sequence::const_iterator heapwalk_sequence::cend() const
+{
+    return end();
 }
 
 // heapwalk_sequence_const_iterator

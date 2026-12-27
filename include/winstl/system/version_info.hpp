@@ -4,7 +4,7 @@
  * Purpose: Helper for accessing version information.
  *
  * Created: 16th February 1998
- * Updated: 13th November 2026
+ * Updated: 9th December 2026
  *
  * Home:    http://stlsoft.org/
  *
@@ -53,9 +53,9 @@
 
 #ifndef STLSOFT_DOCUMENTATION_SKIP_SECTION
 # define WINSTL_VER_WINSTL_SYSTEM_HPP_VERSION_INFO_MAJOR    5
-# define WINSTL_VER_WINSTL_SYSTEM_HPP_VERSION_INFO_MINOR    4
+# define WINSTL_VER_WINSTL_SYSTEM_HPP_VERSION_INFO_MINOR    5
 # define WINSTL_VER_WINSTL_SYSTEM_HPP_VERSION_INFO_REVISION 1
-# define WINSTL_VER_WINSTL_SYSTEM_HPP_VERSION_INFO_EDIT     163
+# define WINSTL_VER_WINSTL_SYSTEM_HPP_VERSION_INFO_EDIT     165
 #endif /* !STLSOFT_DOCUMENTATION_SKIP_SECTION */
 
 
@@ -475,6 +475,12 @@ public: // construction
 
     const_iterator end() const;
 
+    /// Non-mutating iterator at the start of the sequence.
+    const_iterator cbegin() const;
+
+    /// Non-mutating iterator at the end of the sequence.
+    const_iterator cend() const;
+
 private: // fields
     resource_type_ const*   m_p;
     void const*             m_strings;
@@ -547,6 +553,12 @@ public: // construction
     const_iterator begin() const;
 
     const_iterator end() const;
+
+    /// Non-mutating iterator at the start of the sequence.
+    const_iterator cbegin() const;
+
+    /// Non-mutating iterator at the end of the sequence.
+    const_iterator cend() const;
 
 private: // fields
     resource_type_ const*   m_p;
@@ -624,6 +636,12 @@ public: // construction
     const_iterator begin() const;
 
     const_iterator end() const;
+
+    /// Non-mutating iterator at the start of the sequence.
+    const_iterator cbegin() const;
+
+    /// Non-mutating iterator at the end of the sequence.
+    const_iterator cend() const;
 
 private: // fields
     resource_type_ const*   m_p;
@@ -1014,6 +1032,20 @@ VsStringTable::end() const
 }
 
 inline
+VsStringTable::const_iterator
+VsStringTable::cbegin() const
+{
+    return begin();
+}
+
+inline
+VsStringTable::const_iterator
+VsStringTable::cend() const
+{
+    return end();
+}
+
+inline
 VsVarFileInfo::VsVarFileInfo(resource_type_ const* p)
     : m_p(p)
 {
@@ -1096,6 +1128,20 @@ VsVarFileInfo::end() const
 }
 
 inline
+VsVarFileInfo::const_iterator
+VsVarFileInfo::cbegin() const
+{
+    return begin();
+}
+
+inline
+VsVarFileInfo::const_iterator
+VsVarFileInfo::cend() const
+{
+    return end();
+}
+
+inline
 VsStringFileInfo::VsStringFileInfo(resource_type_ const* p)
     : m_p(p)
 {
@@ -1175,6 +1221,20 @@ VsStringFileInfo::const_iterator
 VsStringFileInfo::end() const
 {
     return const_iterator(STLSOFT_WORKER_NS_QUAL_(ximpl_winstl_version_info_, rounded_ptr)(m_p, m_p->wLength, 4));
+}
+
+inline
+VsStringFileInfo::const_iterator
+VsStringFileInfo::cbegin() const
+{
+    return begin();
+}
+
+inline
+VsStringFileInfo::const_iterator
+VsStringFileInfo::cend() const
+{
+    return end();
 }
 
 inline

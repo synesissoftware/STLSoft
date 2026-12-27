@@ -4,7 +4,7 @@
  * Purpose: Contains the treeview sequence classes.
  *
  * Created: 1st December 2002
- * Updated: 12th November 2026
+ * Updated: 9th December 2026
  *
  * Home:    http://stlsoft.org/
  *
@@ -54,9 +54,9 @@
 
 #ifndef STLSOFT_DOCUMENTATION_SKIP_SECTION
 # define WINSTL_VER_WINSTL_CONTROLS_HPP_TREEVIEW_SEQUENCE_MAJOR     4
-# define WINSTL_VER_WINSTL_CONTROLS_HPP_TREEVIEW_SEQUENCE_MINOR     0
-# define WINSTL_VER_WINSTL_CONTROLS_HPP_TREEVIEW_SEQUENCE_REVISION  13
-# define WINSTL_VER_WINSTL_CONTROLS_HPP_TREEVIEW_SEQUENCE_EDIT      93
+# define WINSTL_VER_WINSTL_CONTROLS_HPP_TREEVIEW_SEQUENCE_MINOR     1
+# define WINSTL_VER_WINSTL_CONTROLS_HPP_TREEVIEW_SEQUENCE_REVISION  1
+# define WINSTL_VER_WINSTL_CONTROLS_HPP_TREEVIEW_SEQUENCE_EDIT      96
 #endif /* !STLSOFT_DOCUMENTATION_SKIP_SECTION */
 
 
@@ -222,6 +222,12 @@ public:
     ///
     /// \return An iterator representing the end of the sequence
     const_iterator end() const;
+
+    /// Non-mutating iterator at the start of the sequence.
+    const_iterator cbegin() const;
+
+    /// Non-mutating iterator at the end of the sequence.
+    const_iterator cend() const;
 /// @}
 
 /// \name Fields
@@ -420,6 +426,28 @@ template <UINT N, UINT P>
 inline ss_typename_type_ret_k treeview_sequence_base<N, P>::const_iterator treeview_sequence_base<N, P>::end() const
 {
     return const_iterator();
+}
+
+template<
+    UINT N
+,   UINT P
+>
+inline
+ss_typename_type_ret_k treeview_sequence_base<N, P>::const_iterator
+treeview_sequence_base<N, P>::cbegin() const
+{
+    return begin();
+}
+
+template<
+    UINT N
+,   UINT P
+>
+inline
+ss_typename_type_ret_k treeview_sequence_base<N, P>::const_iterator
+treeview_sequence_base<N, P>::cend() const
+{
+    return end();
 }
 
 // treeview_child_sequence
