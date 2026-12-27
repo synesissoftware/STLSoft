@@ -1,6 +1,10 @@
 # STLSoft - CHANGES <!-- omit in toc -->
 
 
+## 1.11.13 - 28th December 2026
+
+
+
 ## 1.11.12 - 14th December 2026
 
 * fixes:
