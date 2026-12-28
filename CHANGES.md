@@ -4,7 +4,21 @@
 ## 1.11.13 - 28th December 2026
 
 * fixes:
-  * **include/stlsoft/string/split_functions.hpp** — annotate the intentional Duff-device fall-through in the vector `split()` overloads with `STLSOFT_FALLTHROUGH()` so GCC `-Wimplicit-fallthrough` is not treated as an error once the restored unit tests instantiate those overloads;
+  * **include/stlsoft/string/split_functions.hpp** — annotated the intentional Duff-device fall-through in the vector `split()` overloads with `STLSOFT_FALLTHROUGH()` so GCC `-Wimplicit-fallthrough` is not treated as an error once the restored unit tests instantiate those overloads;
+* testing:
+  * Restored runtime unit and component coverage from the internal **1.9-rel** / **1.10** / **1.12** archive testers, replacing compile-only, smoke, and numbered `TEST_1_N` scaffolds. Cases use house `TEST_` names. Empty numbered archive stubs were dropped. Dropped APIs stay unrestored (`sorted_eraser()`, `unsorted_eraser()`, `filter_end()`, and archive `util/resource_id` parse / format / compare);
+  * **STLSoft** string — `split()` (including the vector-returning form), `trim_*()`, `left_view` / `right_view` / `mid_view` and `left` / `right` / `mid`, both `find_next_token()` overloads, and `replace()` (`std::string` and `wchar_t`);
+  * **STLSoft** conversion — `string_to_integer_range()` / `try_parse_range_of()` for `int`, `sint64_t`, and `uint64_t`; `integer_to_decimal_string()` / `integer_to_hexadecimal_string()` / `integer_to_octal_string()` / `integer_to_zeropadded_decimal_string()` across native and fixed-width types; `sas_to_string`; `union_cast`;
+  * **STLSoft** iterators — `eraser()`, `assoc_eraser()`, `string_inserter()`, `string_concatenator()`, `transformer()`, associative select, `filter()`, `push_inserter()`, and `FILE_iterator` integer / double / string writes;
+  * **STLSoft** traits, meta, and util — `is_printf_type`, `limit_traits`, `integral_printf_traits`, `integral_format_width_limits`, `must_init`, `std_swap`, `count_decimal_digits()`, and `count_hexadecimal_digits()`;
+  * **STLSoft** string-access shims — `std.time` and `std.exception`;
+  * **COMSTL** — `method_cast` getter casts, and per-`VT_*` VARIANT string-shim cases (DISPATCH / UNKNOWN skipped: optional CoClass);
+  * **WinSTL** — `clipboard_scope` (component: construct, ANSI / Unicode round-trip, counted `set_data`, format availability, `clear()`); `winstl::path` construct / assign / push / pop / canonicalise; `path_squeeze` ladders; memory-mapped-file, readonly map, and view-handle cases; `GetTimeFormat_msA` / `GetTimeFormat_msExA` / `GetTimeFormat_msW`; live-clock SYSTEMTIME / FILETIME elicitation (C and C++); `time_cast` identity, cross-cast, and invalid-value `conversion_error`; `identify_operating_system` mocks plus a live host query (C and C++); `basic_resource_id` integer / `MAKEINTRESOURCE` / name construction; `wait_for_multiple_objects`; FormatMessage-backed `format_message` / `strerror` (C and C++); `findfile_sequence` pattern / files-only / directories-only / multi-pattern against a temporary fixture; FILETIME / SYSTEMTIME string shims;
+  * **UNIXSTL** / **PlatformSTL** — memory-mapped-file equality and swap; **test.unit.platformstl.system.str_set** for `system_traits::str_set`;
+  * New programs wired into CMake: **test.unit.stlsoft.meta.is_printf_type**, **test.unit.comstl.conversion.method_cast**, **test.component.winstl.clipboard.clipboard_scope**, and **test.unit.platformstl.system.str_set**;
+  * Restored programs use the grouped includes layout (component header, **xTests**, **STLSoft**, Standard C++, Standard C);
+* documentation:
+  * **TODO.md** — **1.11.13** internal-repo unit-test item marked done;
 
 
 ## 1.11.12 - 14th December 2026
