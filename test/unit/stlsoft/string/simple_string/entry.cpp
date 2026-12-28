@@ -4,7 +4,7 @@
  * Purpose: Unit-tests for `stlsoft::basic_simple_string`.
  *
  * Created: 4th November 2008
- * Updated: 9th December 2026
+ * Updated: 28th December 2026
  *
  * ////////////////////////////////////////////////////////////////////// */
 
@@ -74,25 +74,25 @@ namespace {
     static void TEST_CTOR_N_CH();
     static void TEST_CTOR_RANGE();
 #ifndef USE_std_string
-    static void TEST_CTOR_RANGE_2();
+    static void TEST_CTOR_RANGE_REVERSE_ITERATORS();
 #endif /* !USE_std_string */
 
 
     // `assign()`
 
-    static void TEST_ASSIGN_1();
-    static void TEST_ASSIGN_2();
-    static void TEST_ASSIGN_3();
+    static void TEST_assign_C_STRING_AND_ASSIGNMENT();
+    static void TEST_assign_COUNTED();
+    static void TEST_assign_SUBSTRING_AND_ITERATOR_RANGE();
 #ifndef USE_std_string
-    static void TEST_ASSIGN_4();
+    static void TEST_CTOR_RANGE_istream_iterator();
 #endif /* !USE_std_string */
 
 
     // `append()`
 
-    static void TEST_APPEND_1();
-    static void TEST_APPEND_2();
-    static void TEST_APPEND_3();
+    static void TEST_append_STRING_POSITION_AND_COUNT();
+    static void TEST_append_C_STRING_COUNTED();
+    static void TEST_append_OUT_OF_RANGE();
 #ifndef USE_std_string
     static void TEST_push_back();
 #endif /* !USE_std_string */
@@ -102,16 +102,16 @@ namespace {
     // modifiers
 
     static void TEST_RESERVE();
-    static void TEST_SWAP_1();
-    static void TEST_SWAP_2();
-    static void TEST_SWAP_3();
+    static void TEST_SWAP_MEMBER();
+    static void TEST_SWAP_FREE();
+    static void TEST_SWAP_std_swap();
     static void TEST_RESIZE();
 #ifndef USE_std_string
     static void TEST_CLEAR();
 #endif /* !USE_std_string */
 #ifdef USE_std_string
-    static void TEST_ERASE_0_PARAM();
-    static void TEST_ERASE_1_POS();
+    static void TEST_erase_NO_ARGS();
+    static void TEST_erase_FROM_POSITION();
     static void TEST_ERASE_POS_AND_CCH();
 #endif
 
@@ -123,17 +123,17 @@ namespace {
 
     // comparison
 
-    static void TEST_COMPARE_1();
-    static void TEST_COMPARE_2();
-    static void TEST_COMPARE_3();
-    static void TEST_COMPARE_4();
+    static void TEST_COMPARE_OPERATORS();
+    static void TEST_compare_STRING_AND_C_STRING();
+    static void TEST_compare_SUBSTRINGS();
+    static void TEST_compare_PREFIX();
     static void TEST_compare_EMPTY();
-    static void TEST_ctor_EMBEDDED_NUL();
+    static void TEST_CTOR_EMBEDDED_NUL();
     static void TEST_append_EMBEDDED_NUL();
     static void TEST_assign_EMBEDDED_NUL();
     static void TEST_compare_EMBEDDED_NUL();
     static void TEST_compare_WCHAR();
-    static void TEST_EQUALITY_OPERATORS_1();
+    static void TEST_EQUALITY_OPERATORS();
 #ifndef USE_std_string
     static void TEST_EQUAL_P_N_CCS_N();
     static void TEST_EQUAL_P_N_CCS();
@@ -144,24 +144,24 @@ namespace {
 #endif /* !USE_std_string */
 #if !defined(USE_std_string) || \
     __cplusplus >= 202002L
-    static void TEST_starts_with_1();
-    static void TEST_starts_with_2();
-    static void TEST_CONTAINS_1();
-    static void TEST_CONTAINS_2();
-    static void TEST_CONTAINS_3();
-    static void TEST_ends_with_1();
-    static void TEST_ends_with_2();
+    static void TEST_starts_with_EMPTY();
+    static void TEST_starts_with_ALPHABET();
+    static void TEST_contains_EMPTY();
+    static void TEST_contains_NONEMPTY();
+    static void TEST_contains_SUBSTRING();
+    static void TEST_ends_with_EMPTY();
+    static void TEST_ends_with_ALPHABET();
 #endif
 
 
     // accessors
 
-    static void TEST_AT_1();
-    static void TEST_AT_2();
-    static void TEST_AT_3();
-    static void TEST_AT_4();
-    static void TEST_INDEX_1();
-    static void TEST_INDEX_2();
+    static void TEST_at_MUTABLE();
+    static void TEST_at_CONST();
+    static void TEST_at_EMPTY_OUT_OF_RANGE();
+    static void TEST_at_NONEMPTY_OUT_OF_RANGE();
+    static void TEST_INDEX_MUTABLE();
+    static void TEST_INDEX_CONST_INCLUDES_NUL();
     static void TEST_COPY();
     static void TEST_SUBSTR();
     static void TEST_SUBSTR_THROW();
@@ -195,27 +195,27 @@ namespace {
 
     static void TEST_STLSOFT_char_TRAITS();
 
-    static void TEST_STRING_TRAITS();
+    static void TEST_string_traits();
 
 
     // operators : concatenation
 
-    static void TEST_CONCATENATION_1();
-    static void TEST_CONCATENATION_2();
+    static void TEST_CONCATENATION_SLICES_INCLUDING_EMBEDDED_NUL();
+    static void TEST_CONCATENATION_SUBSTR();
 #ifdef USE_std_string
-    static void TEST_CONCATENATION_3();
-    static void TEST_CONCATENATION_4();
-    static void TEST_CONCATENATION_5();
+    static void TEST_CONCATENATION_SUBSTR_ERASE();
+    static void TEST_CONCATENATION_SUBSTR_ERASE_RANGE();
+    static void TEST_CONCATENATION_SUBSTR_ERASE_RANGE_C_STR();
 #endif
-    static void TEST_CONCATENATION_6();
+    static void TEST_CONCATENATION_CHAR_AND_C_STRING();
 
 
     // operators : insertion
 
-    static void TEST_INSERTION_1();
-    static void TEST_INSERTION_2();
-    static void TEST_INSERTION_3();
-    static void TEST_INSERTION_4();
+    static void TEST_INSERTION_DEFAULT();
+    static void TEST_INSERTION_WITH_WIDTH();
+    static void TEST_INSERTION_WITH_FILL_AND_WIDTH();
+    static void TEST_INSERTION_FIELD_WIDTH();
 
 
     // shims : sas
@@ -251,25 +251,25 @@ int main(int argc, char* argv[])
         XTESTS_RUN_CASE(TEST_CTOR_N_CH);
         XTESTS_RUN_CASE(TEST_CTOR_RANGE);
 #ifndef USE_std_string
-        XTESTS_RUN_CASE(TEST_CTOR_RANGE_2);
+        XTESTS_RUN_CASE(TEST_CTOR_RANGE_REVERSE_ITERATORS);
 #endif /* !USE_std_string */
 
 
         // `assign()`
 
-        XTESTS_RUN_CASE(TEST_ASSIGN_1);
-        XTESTS_RUN_CASE(TEST_ASSIGN_2);
-        XTESTS_RUN_CASE(TEST_ASSIGN_3);
+        XTESTS_RUN_CASE(TEST_assign_C_STRING_AND_ASSIGNMENT);
+        XTESTS_RUN_CASE(TEST_assign_COUNTED);
+        XTESTS_RUN_CASE(TEST_assign_SUBSTRING_AND_ITERATOR_RANGE);
 #ifndef USE_std_string
-        XTESTS_RUN_CASE(TEST_ASSIGN_4);
+        XTESTS_RUN_CASE(TEST_CTOR_RANGE_istream_iterator);
 #endif /* !USE_std_string */
 
 
         // `append()`
 
-        XTESTS_RUN_CASE(TEST_APPEND_1);
-        XTESTS_RUN_CASE(TEST_APPEND_2);
-        XTESTS_RUN_CASE_THAT_THROWS(TEST_APPEND_3, std::out_of_range);
+        XTESTS_RUN_CASE(TEST_append_STRING_POSITION_AND_COUNT);
+        XTESTS_RUN_CASE(TEST_append_C_STRING_COUNTED);
+        XTESTS_RUN_CASE_THAT_THROWS(TEST_append_OUT_OF_RANGE, std::out_of_range);
 #ifndef USE_std_string
         XTESTS_RUN_CASE(TEST_push_back);
 #endif /* !USE_std_string */
@@ -279,16 +279,16 @@ int main(int argc, char* argv[])
         // modifiers
 
         XTESTS_RUN_CASE(TEST_RESERVE);
-        XTESTS_RUN_CASE(TEST_SWAP_1);
-        XTESTS_RUN_CASE(TEST_SWAP_2);
-        XTESTS_RUN_CASE(TEST_SWAP_3);
+        XTESTS_RUN_CASE(TEST_SWAP_MEMBER);
+        XTESTS_RUN_CASE(TEST_SWAP_FREE);
+        XTESTS_RUN_CASE(TEST_SWAP_std_swap);
         XTESTS_RUN_CASE(TEST_RESIZE);
 #ifndef USE_std_string
         XTESTS_RUN_CASE(TEST_CLEAR);
 #endif /* !USE_std_string */
 #ifdef USE_std_string
-        XTESTS_RUN_CASE(TEST_ERASE_0_PARAM);
-        XTESTS_RUN_CASE(TEST_ERASE_1_POS);
+        XTESTS_RUN_CASE(TEST_erase_NO_ARGS);
+        XTESTS_RUN_CASE(TEST_erase_FROM_POSITION);
         XTESTS_RUN_CASE(TEST_ERASE_POS_AND_CCH);
 #endif
 
@@ -300,17 +300,17 @@ int main(int argc, char* argv[])
 
         // comparison
 
-        XTESTS_RUN_CASE(TEST_COMPARE_1);
-        XTESTS_RUN_CASE(TEST_COMPARE_2);
-        XTESTS_RUN_CASE(TEST_COMPARE_3);
-        XTESTS_RUN_CASE(TEST_COMPARE_4);
+        XTESTS_RUN_CASE(TEST_COMPARE_OPERATORS);
+        XTESTS_RUN_CASE(TEST_compare_STRING_AND_C_STRING);
+        XTESTS_RUN_CASE(TEST_compare_SUBSTRINGS);
+        XTESTS_RUN_CASE(TEST_compare_PREFIX);
         XTESTS_RUN_CASE(TEST_compare_EMPTY);
-        XTESTS_RUN_CASE(TEST_ctor_EMBEDDED_NUL);
+        XTESTS_RUN_CASE(TEST_CTOR_EMBEDDED_NUL);
         XTESTS_RUN_CASE(TEST_append_EMBEDDED_NUL);
         XTESTS_RUN_CASE(TEST_assign_EMBEDDED_NUL);
         XTESTS_RUN_CASE(TEST_compare_EMBEDDED_NUL);
         XTESTS_RUN_CASE(TEST_compare_WCHAR);
-        XTESTS_RUN_CASE(TEST_EQUALITY_OPERATORS_1);
+        XTESTS_RUN_CASE(TEST_EQUALITY_OPERATORS);
 #ifndef USE_std_string
         XTESTS_RUN_CASE(TEST_EQUAL_P_N_CCS_N);
         XTESTS_RUN_CASE(TEST_EQUAL_P_N_CCS);
@@ -322,24 +322,24 @@ int main(int argc, char* argv[])
 
 #if !defined(USE_std_string) || \
     __cplusplus >= 202002L
-        XTESTS_RUN_CASE(TEST_starts_with_1);
-        XTESTS_RUN_CASE(TEST_starts_with_2);
-        XTESTS_RUN_CASE(TEST_CONTAINS_1);
-        XTESTS_RUN_CASE(TEST_CONTAINS_2);
-        XTESTS_RUN_CASE(TEST_CONTAINS_3);
-        XTESTS_RUN_CASE(TEST_ends_with_1);
-        XTESTS_RUN_CASE(TEST_ends_with_2);
+        XTESTS_RUN_CASE(TEST_starts_with_EMPTY);
+        XTESTS_RUN_CASE(TEST_starts_with_ALPHABET);
+        XTESTS_RUN_CASE(TEST_contains_EMPTY);
+        XTESTS_RUN_CASE(TEST_contains_NONEMPTY);
+        XTESTS_RUN_CASE(TEST_contains_SUBSTRING);
+        XTESTS_RUN_CASE(TEST_ends_with_EMPTY);
+        XTESTS_RUN_CASE(TEST_ends_with_ALPHABET);
 #endif
 
 
         // accessors
 
-        XTESTS_RUN_CASE(TEST_AT_1);
-        XTESTS_RUN_CASE(TEST_AT_2);
-        XTESTS_RUN_CASE_THAT_THROWS(TEST_AT_3, std::out_of_range);
-        XTESTS_RUN_CASE_THAT_THROWS(TEST_AT_4, std::out_of_range);
-        XTESTS_RUN_CASE(TEST_INDEX_1);
-        XTESTS_RUN_CASE(TEST_INDEX_2);
+        XTESTS_RUN_CASE(TEST_at_MUTABLE);
+        XTESTS_RUN_CASE(TEST_at_CONST);
+        XTESTS_RUN_CASE_THAT_THROWS(TEST_at_EMPTY_OUT_OF_RANGE, std::out_of_range);
+        XTESTS_RUN_CASE_THAT_THROWS(TEST_at_NONEMPTY_OUT_OF_RANGE, std::out_of_range);
+        XTESTS_RUN_CASE(TEST_INDEX_MUTABLE);
+        XTESTS_RUN_CASE(TEST_INDEX_CONST_INCLUDES_NUL);
         XTESTS_RUN_CASE(TEST_COPY);
         XTESTS_RUN_CASE(TEST_SUBSTR);
         XTESTS_RUN_CASE_THAT_THROWS(TEST_SUBSTR_THROW, std::out_of_range);
@@ -372,27 +372,27 @@ int main(int argc, char* argv[])
 
         XTESTS_RUN_CASE(TEST_STLSOFT_char_TRAITS);
 
-        XTESTS_RUN_CASE(TEST_STRING_TRAITS);
+        XTESTS_RUN_CASE(TEST_string_traits);
 
 
         // operators : concatenation
 
-        XTESTS_RUN_CASE(TEST_CONCATENATION_1);
-        XTESTS_RUN_CASE(TEST_CONCATENATION_2);
+        XTESTS_RUN_CASE(TEST_CONCATENATION_SLICES_INCLUDING_EMBEDDED_NUL);
+        XTESTS_RUN_CASE(TEST_CONCATENATION_SUBSTR);
 #ifdef USE_std_string
-        XTESTS_RUN_CASE(TEST_CONCATENATION_3);
-        XTESTS_RUN_CASE(TEST_CONCATENATION_4);
-        XTESTS_RUN_CASE(TEST_CONCATENATION_5);
+        XTESTS_RUN_CASE(TEST_CONCATENATION_SUBSTR_ERASE);
+        XTESTS_RUN_CASE(TEST_CONCATENATION_SUBSTR_ERASE_RANGE);
+        XTESTS_RUN_CASE(TEST_CONCATENATION_SUBSTR_ERASE_RANGE_C_STR);
 #endif
-        XTESTS_RUN_CASE(TEST_CONCATENATION_6);
+        XTESTS_RUN_CASE(TEST_CONCATENATION_CHAR_AND_C_STRING);
 
 
         // operators : insertion
 
-        XTESTS_RUN_CASE(TEST_INSERTION_1);
-        XTESTS_RUN_CASE(TEST_INSERTION_2);
-        XTESTS_RUN_CASE(TEST_INSERTION_3);
-        XTESTS_RUN_CASE(TEST_INSERTION_4);
+        XTESTS_RUN_CASE(TEST_INSERTION_DEFAULT);
+        XTESTS_RUN_CASE(TEST_INSERTION_WITH_WIDTH);
+        XTESTS_RUN_CASE(TEST_INSERTION_WITH_FILL_AND_WIDTH);
+        XTESTS_RUN_CASE(TEST_INSERTION_FIELD_WIDTH);
 
 
         // shims : sas
@@ -683,7 +683,7 @@ static void TEST_CTOR_RANGE()
 
 #ifndef USE_std_string
 
-static void TEST_CTOR_RANGE_2()
+static void TEST_CTOR_RANGE_REVERSE_ITERATORS()
 {
     string_t        s1(alphabet);
     string_t        s2(&alphabet[0], &alphabet[0] + STLSOFT_NUM_ELEMENTS(alphabet) -1);
@@ -704,7 +704,7 @@ static void TEST_CTOR_RANGE_2()
 
 // `assign()`
 
-static void TEST_ASSIGN_1()
+static void TEST_assign_C_STRING_AND_ASSIGNMENT()
 {
     {
         string_t    s;
@@ -779,7 +779,7 @@ static void TEST_ASSIGN_1()
     }
 }
 
-static void TEST_ASSIGN_2()
+static void TEST_assign_COUNTED()
 {
     {
         string_t    s;
@@ -811,7 +811,7 @@ static void TEST_ASSIGN_2()
     }
 }
 
-static void TEST_ASSIGN_3()
+static void TEST_assign_SUBSTRING_AND_ITERATOR_RANGE()
 {
     string_t const s_alphabet(alphabet);
 
@@ -847,7 +847,7 @@ static void TEST_ASSIGN_3()
 
 #ifndef USE_std_string
 
-static void TEST_ASSIGN_4()
+static void TEST_CTOR_RANGE_istream_iterator()
 {
 # ifdef STLSOFT_CF_MEMBER_TEMPLATE_RANGE_METHOD_SUPPORT
     std::stringstream   ss("abc");
@@ -865,7 +865,7 @@ static void TEST_ASSIGN_4()
 
 // `append()`
 
-static void TEST_APPEND_1()
+static void TEST_append_STRING_POSITION_AND_COUNT()
 {
     string_t        s1;
     string_t const  s2("abc");
@@ -935,7 +935,7 @@ static void TEST_APPEND_1()
 #endif /* !USE_std_string */
 }
 
-static void TEST_APPEND_2()
+static void TEST_append_C_STRING_COUNTED()
 {
     string_t    s1;
     char const  s2[] = "abc";
@@ -967,7 +967,7 @@ static void TEST_APPEND_2()
     TEST_MS_EQ("abc", s1);
 }
 
-static void TEST_APPEND_3()
+static void TEST_append_OUT_OF_RANGE()
 {
     string_t    s1;
 
@@ -1093,7 +1093,7 @@ static void TEST_RESERVE()
     }
 }
 
-static void TEST_SWAP_1()
+static void TEST_SWAP_MEMBER()
 {
     {
         string_t    s1;
@@ -1128,7 +1128,7 @@ static void TEST_SWAP_1()
     }
 }
 
-static void TEST_SWAP_2()
+static void TEST_SWAP_FREE()
 {
     {
         string_t    s1;
@@ -1163,7 +1163,7 @@ static void TEST_SWAP_2()
     }
 }
 
-static void TEST_SWAP_3()
+static void TEST_SWAP_std_swap()
 {
     {
         string_t    s1;
@@ -1282,7 +1282,7 @@ static void TEST_CLEAR()
 
 #ifdef USE_std_string
 
-static void TEST_ERASE_0_PARAM()
+static void TEST_erase_NO_ARGS()
 {
     {
         string_t    s;
@@ -1301,7 +1301,7 @@ static void TEST_ERASE_0_PARAM()
     }
 }
 
-static void TEST_ERASE_1_POS()
+static void TEST_erase_FROM_POSITION()
 {
     {
         string_t    s;
@@ -1370,7 +1370,7 @@ static void TEST_CAPACITY()
 
 // comparison
 
-static void TEST_COMPARE_1()
+static void TEST_COMPARE_OPERATORS()
 {
     string_t    s1("abc");
     string_t    s2("def");
@@ -1406,7 +1406,7 @@ static void TEST_COMPARE_1()
     TEST_BOOLEAN_TRUE("abc" != s2);
 }
 
-static void TEST_COMPARE_2()
+static void TEST_compare_STRING_AND_C_STRING()
 {
     string_t    s1("abc");
     string_t    s2("def");
@@ -1418,7 +1418,7 @@ static void TEST_COMPARE_2()
     TEST_INT_LT(0, s1.compare(0u, 3u, s2.c_str(), s2.size()));
 }
 
-static void TEST_COMPARE_3()
+static void TEST_compare_SUBSTRINGS()
 {
     string_t    s1("def");
 
@@ -1477,7 +1477,7 @@ static void TEST_COMPARE_3()
     TEST_INT_EQ(0, s1.compare(3u, 3u, "fed", 3u, 3u));
 }
 
-static void TEST_COMPARE_4()
+static void TEST_compare_PREFIX()
 {
     {
         string_t    s1("mno");
@@ -1519,7 +1519,7 @@ static void expect_embedded_wchar_(wstring_t const& s)
     TEST_INT_EQ(int(L'x'), int(s.data()[2]));
 }
 
-static void TEST_ctor_EMBEDDED_NUL()
+static void TEST_CTOR_EMBEDDED_NUL()
 {
     char const src[] = { 'a', '\0', 'x' };
     wchar_t const wsrc[] = { L'a', L'\0', L'x' };
@@ -1658,7 +1658,7 @@ static void TEST_compare_WCHAR()
     TEST_INT_LT(0, w_ax.compare(w_ay));
 }
 
-static void TEST_EQUALITY_OPERATORS_1()
+static void TEST_EQUALITY_OPERATORS()
 {
     string_t    s1("abc");
     string_t    s2("def");
@@ -1808,7 +1808,7 @@ static void TEST_EQUAL_SCR()
 #if !defined(USE_std_string) || \
     __cplusplus >= 202002L
 
-static void TEST_starts_with_1()
+static void TEST_starts_with_EMPTY()
 {
     string_t const s;
 
@@ -1879,7 +1879,7 @@ static void TEST_starts_with_1()
     }
 }
 
-static void TEST_starts_with_2()
+static void TEST_starts_with_ALPHABET()
 {
     string_t const s(alphabet);
 
@@ -1950,7 +1950,7 @@ static void TEST_starts_with_2()
     }
 }
 
-static void TEST_CONTAINS_1()
+static void TEST_contains_EMPTY()
 {
     string_t const s;
 
@@ -2021,7 +2021,7 @@ static void TEST_CONTAINS_1()
     }
 }
 
-static void TEST_CONTAINS_2()
+static void TEST_contains_NONEMPTY()
 {
     string_t const s(alphabet);
 
@@ -2095,7 +2095,7 @@ static void TEST_CONTAINS_2()
     }
 }
 
-static void TEST_CONTAINS_3()
+static void TEST_contains_SUBSTRING()
 {
     {
         string_t const s("abdabeabcab");
@@ -2123,7 +2123,7 @@ static void TEST_CONTAINS_3()
     }
 }
 
-static void TEST_ends_with_1()
+static void TEST_ends_with_EMPTY()
 {
     string_t const s;
 
@@ -2195,7 +2195,7 @@ static void TEST_ends_with_1()
     }
 }
 
-static void TEST_ends_with_2()
+static void TEST_ends_with_ALPHABET()
 {
     string_t const s(alphabet);
 
@@ -2271,7 +2271,7 @@ static void TEST_ends_with_2()
 
 // accessors
 
-static void TEST_AT_1()
+static void TEST_at_MUTABLE()
 {
     string_t    s("abc");
 
@@ -2280,7 +2280,7 @@ static void TEST_AT_1()
     TEST_CHAR_EQ('c', s.at(2u));
 }
 
-static void TEST_AT_2()
+static void TEST_at_CONST()
 {
     string_t const s("abc");
 
@@ -2289,21 +2289,21 @@ static void TEST_AT_2()
     TEST_CHAR_EQ('c', s.at(2u));
 }
 
-static void TEST_AT_3()
+static void TEST_at_EMPTY_OUT_OF_RANGE()
 {
     string_t    s;
 
     s.at(0u);
 }
 
-static void TEST_AT_4()
+static void TEST_at_NONEMPTY_OUT_OF_RANGE()
 {
     string_t const s("abc");
 
     s.at(3u);
 }
 
-static void TEST_INDEX_1()
+static void TEST_INDEX_MUTABLE()
 {
     string_t    s("abc");
 
@@ -2312,7 +2312,7 @@ static void TEST_INDEX_1()
     TEST_CHAR_EQ('c', s[2u]);
 }
 
-static void TEST_INDEX_2()
+static void TEST_INDEX_CONST_INCLUDES_NUL()
 {
     string_t const s("abc");
 
@@ -3835,7 +3835,7 @@ static void TEST_STLSOFT_char_TRAITS()
     }
 }
 
-static void TEST_STRING_TRAITS()
+static void TEST_string_traits()
 {
     {
         string_t    s = stlsoft::string_traits<string_t>::empty_string();
@@ -3873,7 +3873,7 @@ static void TEST_STRING_TRAITS()
 
 // operators : concatenation
 
-static void TEST_CONCATENATION_1()
+static void TEST_CONCATENATION_SLICES_INCLUDING_EMBEDDED_NUL()
 {
     {
         string_t    s1(alphabet);
@@ -3904,7 +3904,7 @@ static void TEST_CONCATENATION_1()
     }
 }
 
-static void TEST_CONCATENATION_2()
+static void TEST_CONCATENATION_SUBSTR()
 {
     string_t    s1(alphabet);
     string_t    s2 = s1.substr(0, 10);
@@ -3917,7 +3917,7 @@ static void TEST_CONCATENATION_2()
 
 #ifdef USE_std_string
 
-static void TEST_CONCATENATION_3()
+static void TEST_CONCATENATION_SUBSTR_ERASE()
 {
     string_t    s1(alphabet);
     string_t    s2 = s1.substr(0, 10);
@@ -3930,7 +3930,7 @@ static void TEST_CONCATENATION_3()
     TEST_MS_EQ(s1, s5);
 }
 
-static void TEST_CONCATENATION_4()
+static void TEST_CONCATENATION_SUBSTR_ERASE_RANGE()
 {
     string_t    s1(alphabet);
     string_t    s2 = s1.substr(0, 10);
@@ -3944,7 +3944,7 @@ static void TEST_CONCATENATION_4()
     TEST_MS_EQ(s1, s5);
 }
 
-static void TEST_CONCATENATION_5()
+static void TEST_CONCATENATION_SUBSTR_ERASE_RANGE_C_STR()
 {
     string_t    s1(alphabet);
     string_t    s2 = s1.substr(0, 10);
@@ -3959,7 +3959,7 @@ static void TEST_CONCATENATION_5()
 }
 #endif
 
-static void TEST_CONCATENATION_6()
+static void TEST_CONCATENATION_CHAR_AND_C_STRING()
 {
     string_t    s;
 
@@ -4000,7 +4000,7 @@ static void TEST_CONCATENATION_6()
 
 // operators : insertion
 
-static void TEST_INSERTION_1()
+static void TEST_INSERTION_DEFAULT()
 {
     string_t const  s1;
     string_t const  s2("abc");
@@ -4033,7 +4033,7 @@ static void TEST_INSERTION_1()
     }
 }
 
-static void TEST_INSERTION_2()
+static void TEST_INSERTION_WITH_WIDTH()
 {
     string_t const  s2("abc");
     string_t const  s3("def");
@@ -4053,7 +4053,7 @@ static void TEST_INSERTION_2()
     }
 }
 
-static void TEST_INSERTION_3()
+static void TEST_INSERTION_WITH_FILL_AND_WIDTH()
 {
     string_t const  s1;
     string_t const  s2("abc");
@@ -4076,7 +4076,7 @@ static void TEST_INSERTION_3()
     }
 }
 
-static void TEST_INSERTION_4()
+static void TEST_INSERTION_FIELD_WIDTH()
 {
     const std::size_t FIELD_WIDTH = 2000;
 #if defined(_MSC_VER) &&\
@@ -4232,7 +4232,6 @@ static void TEST_CONST_ITERATORS()
 }
 #endif /* !USE_std_string */
 } // anonymous namespace
-
 
 /* ///////////////////////////// end of file //////////////////////////// */
 

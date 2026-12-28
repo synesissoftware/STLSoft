@@ -2,7 +2,7 @@
 
 PROJECT_NAME           = "STLSoft"
 PROJECT_BRIEF          = "Robust, lightweight, cross-platform, template software"
-PROJECT_NUMBER         = 1.11.12
+PROJECT_NUMBER         = 1.11.13
 
 # Overridden at generation time by generate_doxygen.sh (respects
 # SIS_CMAKE_BUILD_DIR).
@@ -31,6 +31,15 @@ FILE_PATTERNS          = \
   *.h \
   *.hpp \
   *.md \
+  \
+
+
+# Support trees and implementation includes are not part of the public API
+# surface. Deprecated shims remain in the input set.
+EXCLUDE_PATTERNS       = \
+  */api/* \
+  */internal/* \
+  *_X_.h \
   \
 
 
@@ -66,7 +75,7 @@ VERBATIM_HEADERS       = YES
 
 MARKDOWN_SUPPORT       = YES
 JAVADOC_AUTOBRIEF      = YES
-QUIET                  = YES
+QUIET                  = NO
 
 # Map Windows path fragment \UNC to literal text. Inline \noop cannot be
 # used in trailing member briefs (it discards the rest of the line).

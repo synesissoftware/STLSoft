@@ -4,7 +4,7 @@
  * Purpose: Unit-tests for `stlsoft::unicode_point_map`.
  *
  * Created: 5th November 2024
- * Updated: 14th November 2026
+ * Updated: 28th December 2026
  *
  * ////////////////////////////////////////////////////////////////////// */
 
@@ -53,24 +53,24 @@
 
 namespace {
 
-    static void TEST_CTOR_DEFAULT_1();
-    static void TEST_CTOR_DEFAULT_2();
+    static void TEST_CTOR_DEFAULT();
+    static void TEST_CTOR_DEFAULT_WITH_CEILING();
 #if __cplusplus >= 201103L
 
-    static void TEST_CTOR_INITIALIZER_LIST_1();
-    static void TEST_CTOR_INITIALIZER_LIST_2();
+    static void TEST_CTOR_INITIALIZER_LIST();
+    static void TEST_CTOR_INITIALIZER_LIST_WITH_CEILING();
 #endif
-    static void TEST_PUSH_1();
-    static void TEST_PUSH_2();
-    static void TEST_push_n_1();
-    static void TEST_push_n_2();
+    static void TEST_push_DEFAULT();
+    static void TEST_push_WITH_CEILING();
+    static void TEST_push_n_DEFAULT();
+    static void TEST_push_n_WITH_CEILING();
     static void TEST_CLEAR();
 //     static void TEST_MERGE();
 //     static void TEST_OP_ADDASSIGN();
 //     static void TEST_OP_ADD();
     static void TEST_SWAP();
     static void TEST_SWAP_STD();
-    static void TEST_ITERATION_1();
+    static void TEST_ITERATION();
 //     static void TEST_ITERATION_ORDER_1();
 } // anonymous namespace
 
@@ -88,21 +88,21 @@ int main(int argc, char *argv[])
 
     if (XTESTS_START_RUNNER("test.unit.stlsoft.containers.unicode_point_map", verbosity))
     {
-        XTESTS_RUN_CASE(TEST_CTOR_DEFAULT_1);
-        XTESTS_RUN_CASE(TEST_CTOR_DEFAULT_2);
+        XTESTS_RUN_CASE(TEST_CTOR_DEFAULT);
+        XTESTS_RUN_CASE(TEST_CTOR_DEFAULT_WITH_CEILING);
 #if __cplusplus >= 201103L
 
-        XTESTS_RUN_CASE(TEST_CTOR_INITIALIZER_LIST_1);
-        XTESTS_RUN_CASE(TEST_CTOR_INITIALIZER_LIST_2);
+        XTESTS_RUN_CASE(TEST_CTOR_INITIALIZER_LIST);
+        XTESTS_RUN_CASE(TEST_CTOR_INITIALIZER_LIST_WITH_CEILING);
 #endif
-        XTESTS_RUN_CASE(TEST_PUSH_1);
-        XTESTS_RUN_CASE(TEST_PUSH_2);
-        XTESTS_RUN_CASE(TEST_push_n_1);
-        XTESTS_RUN_CASE(TEST_push_n_2);
+        XTESTS_RUN_CASE(TEST_push_DEFAULT);
+        XTESTS_RUN_CASE(TEST_push_WITH_CEILING);
+        XTESTS_RUN_CASE(TEST_push_n_DEFAULT);
+        XTESTS_RUN_CASE(TEST_push_n_WITH_CEILING);
         XTESTS_RUN_CASE(TEST_CLEAR);
         XTESTS_RUN_CASE(TEST_SWAP);
         XTESTS_RUN_CASE(TEST_SWAP_STD);
-        XTESTS_RUN_CASE(TEST_ITERATION_1);
+        XTESTS_RUN_CASE(TEST_ITERATION);
 
         XTESTS_PRINT_RESULTS();
 
@@ -127,7 +127,7 @@ namespace {
     using stlsoft::unicode_point_map;
 
 
-static void TEST_CTOR_DEFAULT_1()
+static void TEST_CTOR_DEFAULT()
 {
     unicode_point_map const upm;
 
@@ -145,7 +145,7 @@ static void TEST_CTOR_DEFAULT_1()
     TEST_INT_EQ(0, upm['f']);
 }
 
-static void TEST_CTOR_DEFAULT_2()
+static void TEST_CTOR_DEFAULT_WITH_CEILING()
 {
     unicode_point_map const upm(0x64); // 'd'
 
@@ -165,7 +165,7 @@ static void TEST_CTOR_DEFAULT_2()
 
 #if __cplusplus >= 201103L
 
-static void TEST_CTOR_INITIALIZER_LIST_1()
+static void TEST_CTOR_INITIALIZER_LIST()
 {
     unicode_point_map upm = { 'a', 'b', 'c', 'd', 'd', 'd', 'a' };
 
@@ -179,7 +179,7 @@ static void TEST_CTOR_INITIALIZER_LIST_1()
     TEST_INT_EQ(0, upm['f']);
 }
 
-static void TEST_CTOR_INITIALIZER_LIST_2()
+static void TEST_CTOR_INITIALIZER_LIST_WITH_CEILING()
 {
     unicode_point_map upm(0x64, { 'a', 'b', 'c', 'd', 'd', 'd', 'a' });
 
@@ -194,7 +194,7 @@ static void TEST_CTOR_INITIALIZER_LIST_2()
 }
 #endif
 
-static void TEST_PUSH_1()
+static void TEST_push_DEFAULT()
 {
     unicode_point_map upm;
 
@@ -220,7 +220,7 @@ static void TEST_PUSH_1()
     TEST_INT_EQ(0, upm['f']);
 }
 
-static void TEST_PUSH_2()
+static void TEST_push_WITH_CEILING()
 {
     unicode_point_map upm(0x64); // 'd'
 
@@ -246,7 +246,7 @@ static void TEST_PUSH_2()
     TEST_INT_EQ(0, upm['f']);
 }
 
-static void TEST_push_n_1()
+static void TEST_push_n_DEFAULT()
 {
     unicode_point_map upm;
 
@@ -272,7 +272,7 @@ static void TEST_push_n_1()
     TEST_INT_EQ(0, upm['f']);
 }
 
-static void TEST_push_n_2()
+static void TEST_push_n_WITH_CEILING()
 {
     unicode_point_map upm(0x64); // 'd'
 
@@ -958,7 +958,7 @@ static void TEST_SWAP_STD()
     }
 }
 
-static void TEST_ITERATION_1()
+static void TEST_ITERATION()
 {
     {
         unicode_point_map const upm;
@@ -1022,7 +1022,6 @@ static void TEST_ITERATION_1()
     }
 }
 } // anonymous namespace
-
 
 /* ///////////////////////////// end of file //////////////////////////// */
 

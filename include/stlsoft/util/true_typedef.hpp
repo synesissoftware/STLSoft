@@ -4,7 +4,7 @@
  * Purpose: Contains the true_typedef class template.
  *
  * Created: 16th January 2002
- * Updated: 9th November 2026
+ * Updated: 28th December 2026
  *
  * Home:    http://stlsoft.org/
  *
@@ -54,7 +54,7 @@
 # define STLSOFT_VER_STLSOFT_UTIL_HPP_TRUE_TYPEDEF_MAJOR    4
 # define STLSOFT_VER_STLSOFT_UTIL_HPP_TRUE_TYPEDEF_MINOR    3
 # define STLSOFT_VER_STLSOFT_UTIL_HPP_TRUE_TYPEDEF_REVISION 2
-# define STLSOFT_VER_STLSOFT_UTIL_HPP_TRUE_TYPEDEF_EDIT     99
+# define STLSOFT_VER_STLSOFT_UTIL_HPP_TRUE_TYPEDEF_EDIT     100
 #endif /* !STLSOFT_DOCUMENTATION_SKIP_SECTION */
 
 
@@ -151,7 +151,7 @@ public: // types
     >                                                       class_type;
     /// The reference type
     typedef T&                                              reference;
-    /// The non-mutating (const) reference type
+    /// The nonmutating (const) reference type.
     typedef T const&                                        const_reference;
 
 public: // construction
@@ -176,7 +176,7 @@ public: // construction
     }
 
 public: // accessors
-    /// Provides non-mutating (const) access to the base type value
+    /// Provides nonmutating (const) access to the base type value.
     const_reference base_type_value() const
     {
         return m_value;

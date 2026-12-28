@@ -4,7 +4,7 @@
  * Purpose: Compiler feature discrimination for GNU C/C++.
  *
  * Created: 7th February 2003
- * Updated: 13th November 2026
+ * Updated: 18th December 2026
  *
  * Thanks:  To Sergey Nikulov, for PowerPC (BSD) compatibility fixes;
  *          wiluite for MinGW 64-bit compatibility.
@@ -64,7 +64,7 @@
 # define STLSOFT_VER_H_STLSOFT_CCCAP_GCC_MAJOR      3
 # define STLSOFT_VER_H_STLSOFT_CCCAP_GCC_MINOR      34
 # define STLSOFT_VER_H_STLSOFT_CCCAP_GCC_REVISION   4
-# define STLSOFT_VER_H_STLSOFT_CCCAP_GCC_EDIT       122
+# define STLSOFT_VER_H_STLSOFT_CCCAP_GCC_EDIT       123
 #endif /* !STLSOFT_DOCUMENTATION_SKIP_SECTION */
 
 
@@ -757,7 +757,6 @@
  */
 
 #include <stlsoft/internal/cccap/obsolete.h>
-
 
 /* ///////////////////////////// end of file //////////////////////////// */
 

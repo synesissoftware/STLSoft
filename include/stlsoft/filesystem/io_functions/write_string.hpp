@@ -4,7 +4,7 @@
  * Purpose: Definition of stlsoft::write_string<>() function template.
  *
  * Created: 22nd February 2024
- * Updated: 9th November 2026
+ * Updated: 28th December 2026
  *
  * Home:    http://stlsoft.org/
  *
@@ -44,7 +44,7 @@
  *
  * \brief [C++] Definition of the stlsoft::write_string() function
  *   template
- *   (\ref group__library__FileSystem "File System" Library).
+ *   (\ref group__library__FileSystem "Filesystem" Library).
  */
 
 #ifndef STLSOFT_INCL_STLSOFT_FILESYSTEM_IO_FUNCTIONS_HPP_WRITE_STRING
@@ -54,7 +54,7 @@
 # define STLSOFT_VER_STLSOFT_FILESYSTEM_IO_FUNCTIONS_HPP_WRITE_STRING_MAJOR     1
 # define STLSOFT_VER_STLSOFT_FILESYSTEM_IO_FUNCTIONS_HPP_WRITE_STRING_MINOR     0
 # define STLSOFT_VER_STLSOFT_FILESYSTEM_IO_FUNCTIONS_HPP_WRITE_STRING_REVISION  3
-# define STLSOFT_VER_STLSOFT_FILESYSTEM_IO_FUNCTIONS_HPP_WRITE_STRING_EDIT      5
+# define STLSOFT_VER_STLSOFT_FILESYSTEM_IO_FUNCTIONS_HPP_WRITE_STRING_EDIT      6
 #endif /* !STLSOFT_DOCUMENTATION_SKIP_SECTION */
 
 

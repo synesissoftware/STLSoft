@@ -4,7 +4,7 @@
  * Purpose: Collection of the peers of a given window.
  *
  * Created: 11th July 2005
- * Updated: 9th December 2026
+ * Updated: 28th December 2026
  *
  * Home:    http://stlsoft.org/
  *
@@ -55,7 +55,7 @@
 # define WINSTL_VER_WINSTL_WINDOW_HPP_ZORDER_SEQUENCES_MAJOR    2
 # define WINSTL_VER_WINSTL_WINDOW_HPP_ZORDER_SEQUENCES_MINOR    1
 # define WINSTL_VER_WINSTL_WINDOW_HPP_ZORDER_SEQUENCES_REVISION 1
-# define WINSTL_VER_WINSTL_WINDOW_HPP_ZORDER_SEQUENCES_EDIT     37
+# define WINSTL_VER_WINSTL_WINDOW_HPP_ZORDER_SEQUENCES_EDIT     38
 #endif /* !STLSOFT_DOCUMENTATION_SKIP_SECTION */
 
 
@@ -125,11 +125,11 @@ public: // types
     typedef iterator::size_type                             size_type;
     /// The difference type
     typedef iterator::difference_type                       difference_type;
-    /// The non-mutating (const) iterator type
+    /// The nonmutating (const) iterator type.
     typedef zorder_iterator                                 const_iterator;
     /// The mutating (non-const) reverse iterator type
     typedef iterator::base_iterator_type                    reverse_iterator;
-    /// The non-mutating (const) reverse iterator type
+    /// The nonmutating (const) reverse iterator type.
     typedef const_iterator::base_iterator_type              const_reverse_iterator;
     /// This class
     typedef zorder_sequence_base<B, E>                      class_type;
@@ -147,20 +147,20 @@ public: // iteration
     const_iterator          begin() const;
     const_iterator          end() const;
 
-    /// Non-mutating iterator at the start of the sequence.
+    /// Nonmutating iterator at the start of the sequence.
     const_iterator          cbegin() const;
 
-    /// Non-mutating iterator at the end of the sequence.
+    /// Nonmutating iterator at the end of the sequence.
     const_iterator          cend() const;
     reverse_iterator        rbegin();
     reverse_iterator        rend();
     const_reverse_iterator  rbegin() const;
     const_reverse_iterator  rend() const;
 
-    /// Non-mutating iterator at the start of the reverse sequence.
+    /// Nonmutating iterator at the start of the reverse sequence.
     const_reverse_iterator  crbegin() const;
 
-    /// Non-mutating iterator at the end of the reverse sequence.
+    /// Nonmutating iterator at the end of the reverse sequence.
     const_reverse_iterator  crend() const;
 
 public: // state

@@ -4,7 +4,7 @@
  * Purpose: Internal adaptations for time.h constructs.
  *
  * Created: 11th January 2017
- * Updated: 9th November 2026
+ * Updated: 28th December 2026
  *
  * Home:    http://stlsoft.org/
  *
@@ -101,11 +101,11 @@
  * See the discrimination of API functions in stlsoft/api/external/time.h
  * for more information.
  *
- * \param tm Pointer to calendar time structure. May not be \c nullptr
- * \param t Pointer to the time since epoch. May not be \c nullptr
+ * \param tm Pointer to calendar time structure. May not be \c nullptr;
+ * \param t Pointer to the time since epoch. May not be \c nullptr;
  *
- * \retval 0 if the operation succeeded;
- * \retval an "errno" value if the operation failed;
+ * \return \c 0 if the operation succeeded; otherwise a non-zero \c errno
+ *   value.
  *
  * \note When none of the reentrant or "safe" functions is available, the
  *   implementation falls back to `::gmtime()`, which may not be
@@ -197,11 +197,11 @@ STLSOFT_API_INTERNAL_Time_gmtime(
  * See the discrimination of API functions in stlsoft/api/external/time.h
  * for more information.
  *
- * \param tm Pointer to calendar time structure. May not be \c nullptr
- * \param t Pointer to the time since epoch. May not be \c nullptr
+ * \param tm Pointer to calendar time structure. May not be \c nullptr;
+ * \param t Pointer to the time since epoch. May not be \c nullptr;
  *
- * \retval 0 if the operation succeeded;
- * \retval an "errno" value if the operation failed;
+ * \return \c 0 if the operation succeeded; otherwise a non-zero \c errno
+ *   value.
  *
  * \note When none of the reentrant or "safe" functions is available, the
  *   implementation falls back to `::localtime()`, which may not be

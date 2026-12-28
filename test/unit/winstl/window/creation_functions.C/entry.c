@@ -4,7 +4,7 @@
  * Purpose: Unit-tests for `winstl_C_CreateWindow*`.
  *
  * Created: 9th August 2026
- * Updated: 12th December 2026
+ * Updated: 18th December 2026
  *
  * ////////////////////////////////////////////////////////////////////// */
 
@@ -163,5 +163,5 @@ static void TEST_winstl_C_CreateWindowEx_STATIC(void)
     TEST_BOOLEAN_TRUE(DestroyWindow(hwnd));
 }
 
-
 /* ///////////////////////////// end of file //////////////////////////// */
+

@@ -4,7 +4,7 @@
  * Purpose: Contains the treeview sequence classes.
  *
  * Created: 1st December 2002
- * Updated: 9th December 2026
+ * Updated: 28th December 2026
  *
  * Home:    http://stlsoft.org/
  *
@@ -56,7 +56,7 @@
 # define WINSTL_VER_WINSTL_CONTROLS_HPP_TREEVIEW_SEQUENCE_MAJOR     4
 # define WINSTL_VER_WINSTL_CONTROLS_HPP_TREEVIEW_SEQUENCE_MINOR     1
 # define WINSTL_VER_WINSTL_CONTROLS_HPP_TREEVIEW_SEQUENCE_REVISION  1
-# define WINSTL_VER_WINSTL_CONTROLS_HPP_TREEVIEW_SEQUENCE_EDIT      96
+# define WINSTL_VER_WINSTL_CONTROLS_HPP_TREEVIEW_SEQUENCE_EDIT      97
 #endif /* !STLSOFT_DOCUMENTATION_SKIP_SECTION */
 
 
@@ -196,7 +196,7 @@ protected:
 #endif /* __DMC__ < 0x0840 */
     /// This class
     typedef treeview_sequence_base<N, P>                                class_type;
-    /// The non-mutating (const) iterator type
+    /// The nonmutating (const) iterator type.
     typedef treeview_sequence_const_iterator<N, P>                      const_iterator;
     /// The value type
     typedef ss_typename_type_k const_iterator::value_type               value_type;
@@ -223,10 +223,10 @@ public:
     /// \return An iterator representing the end of the sequence
     const_iterator end() const;
 
-    /// Non-mutating iterator at the start of the sequence.
+    /// Nonmutating iterator at the start of the sequence.
     const_iterator cbegin() const;
 
-    /// Non-mutating iterator at the end of the sequence.
+    /// Nonmutating iterator at the end of the sequence.
     const_iterator cend() const;
 /// @}
 
@@ -253,7 +253,7 @@ private:
 public:
     /// This class
     typedef treeview_child_sequence                                     class_type;
-    /// The non-mutating (const) iterator type
+    /// The nonmutating (const) iterator type.
     typedef base_class_type::const_iterator                             const_iterator;
     /// The value type
     typedef base_class_type::value_type                                 value_type;
@@ -286,7 +286,7 @@ private:
 public:
     /// This class
     typedef treeview_child_sequence                                     class_type;
-    /// The non-mutating (const) iterator type
+    /// The nonmutating (const) iterator type.
     typedef base_class_type::const_iterator                             const_iterator;
     /// The value type
     typedef base_class_type::value_type                                 value_type;
@@ -317,7 +317,7 @@ private:
 public:
     /// This class
     typedef treeview_child_sequence                                         class_type;
-    /// The non-mutating (const) iterator type
+    /// The nonmutating (const) iterator type.
     typedef base_class_type::const_iterator                                 const_iterator;
     /// The value type
     typedef base_class_type::value_type                                     value_type;

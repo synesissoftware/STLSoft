@@ -5,7 +5,7 @@
  *          classify UNC coarseness).
  *
  * Created: 31st December 2008
- * Updated: 14th November 2026
+ * Updated: 28th December 2026
  *
  * ////////////////////////////////////////////////////////////////////// */
 
@@ -47,25 +47,25 @@ namespace {
     static void TEST_basename_is_dots(); // => `basename_is_dots()` => `basename_is_dots()`
     static void TEST_starts_with_dots();
 
-    static void TEST_ensure_dir_end_1(); // TODO: rename to `dirname_ensure_pns()`
-    static void TEST_ensure_dir_end_RESIZE_FAILURE_sets_ERROR_OUTOFMEMORY();
+    static void TEST_ensure_dir_end(); // TODO: rename to `dirname_ensure_pns()`
+    static void TEST_ensure_dir_end_RESIZE_FAILURE_SETS_ERROR_OUTOFMEMORY();
 
-    static void TEST_has_dir_end_1();
+    static void TEST_has_dir_end();
 
-    static void TEST_remove_dir_end_1();
+    static void TEST_remove_dir_end();
     static void TEST_REMOVE_THEN_ENSURE_ROUND_TRIP();
 
     static void TEST_find_last_path_name_separator();
     static void TEST_find_next_path_name_separator();
 
-    static void TEST_path_is_rooted_1();
-    static void TEST_path_is_rooted_2();
+    static void TEST_path_is_rooted_C_STRING();
+    static void TEST_path_is_rooted_COUNTED();
     //static void TEST_path_is_rooted_3();
-    static void TEST_path_is_absolute_1();
-    static void TEST_path_is_absolute_2();
-    static void TEST_path_is_UNC_1();
-    static void TEST_path_is_UNC_2();
-    static void TEST_traits_vs_classify_UNC_coarseness();
+    static void TEST_path_is_absolute_C_STRING();
+    static void TEST_path_is_absolute_COUNTED();
+    static void TEST_is_path_UNC_C_STRING();
+    static void TEST_is_path_UNC_COUNTED();
+    static void TEST_TRAITS_VS_CLASSIFY_UNC_COARSENESS();
 
     static void TEST_is_path_name_separator();
     static void TEST_is_root_designator();
@@ -97,26 +97,26 @@ int main(int argc, char *argv[])
         XTESTS_RUN_CASE(TEST_basename_is_dots);
         XTESTS_RUN_CASE(TEST_starts_with_dots);
 
-        XTESTS_RUN_CASE(TEST_ensure_dir_end_1);
-        XTESTS_RUN_CASE(TEST_ensure_dir_end_RESIZE_FAILURE_sets_ERROR_OUTOFMEMORY);
+        XTESTS_RUN_CASE(TEST_ensure_dir_end);
+        XTESTS_RUN_CASE(TEST_ensure_dir_end_RESIZE_FAILURE_SETS_ERROR_OUTOFMEMORY);
 
-        XTESTS_RUN_CASE(TEST_has_dir_end_1);
+        XTESTS_RUN_CASE(TEST_has_dir_end);
 
-        XTESTS_RUN_CASE(TEST_remove_dir_end_1);
+        XTESTS_RUN_CASE(TEST_remove_dir_end);
         XTESTS_RUN_CASE(TEST_REMOVE_THEN_ENSURE_ROUND_TRIP);
 
-        XTESTS_RUN_CASE(TEST_path_is_absolute_1);
-        XTESTS_RUN_CASE(TEST_path_is_absolute_2);
+        XTESTS_RUN_CASE(TEST_path_is_absolute_C_STRING);
+        XTESTS_RUN_CASE(TEST_path_is_absolute_COUNTED);
 
         XTESTS_RUN_CASE(TEST_find_last_path_name_separator);
         XTESTS_RUN_CASE(TEST_find_next_path_name_separator);
 
-        XTESTS_RUN_CASE(TEST_path_is_rooted_1);
-        XTESTS_RUN_CASE(TEST_path_is_rooted_2);
+        XTESTS_RUN_CASE(TEST_path_is_rooted_C_STRING);
+        XTESTS_RUN_CASE(TEST_path_is_rooted_COUNTED);
 
-        XTESTS_RUN_CASE(TEST_path_is_UNC_1);
-        XTESTS_RUN_CASE(TEST_path_is_UNC_2);
-        XTESTS_RUN_CASE(TEST_traits_vs_classify_UNC_coarseness);
+        XTESTS_RUN_CASE(TEST_is_path_UNC_C_STRING);
+        XTESTS_RUN_CASE(TEST_is_path_UNC_COUNTED);
+        XTESTS_RUN_CASE(TEST_TRAITS_VS_CLASSIFY_UNC_COARSENESS);
 
         XTESTS_RUN_CASE(TEST_is_path_name_separator);
         XTESTS_RUN_CASE(TEST_is_root_designator);
@@ -269,7 +269,7 @@ static void TEST_starts_with_dots()
     }
 }
 
-static void TEST_ensure_dir_end_1()
+static void TEST_ensure_dir_end()
 {
     // empty string
     {
@@ -553,7 +553,7 @@ static void TEST_ensure_dir_end_1()
     }
 }
 
-static void TEST_ensure_dir_end_RESIZE_FAILURE_sets_ERROR_OUTOFMEMORY()
+static void TEST_ensure_dir_end_RESIZE_FAILURE_SETS_ERROR_OUTOFMEMORY()
 {
     fail_resize_buffer  rb;
 
@@ -571,7 +571,7 @@ static void TEST_ensure_dir_end_RESIZE_FAILURE_sets_ERROR_OUTOFMEMORY()
     TEST_INT_EQ(ERROR_OUTOFMEMORY, filesystem_traits_m_t::get_last_error());
 }
 
-static void TEST_has_dir_end_1()
+static void TEST_has_dir_end()
 {
     // empty string
     {
@@ -782,7 +782,7 @@ static void TEST_has_dir_end_1()
     }
 }
 
-static void TEST_remove_dir_end_1()
+static void TEST_remove_dir_end()
 {
     // empty string
     {
@@ -1075,7 +1075,7 @@ static void TEST_REMOVE_THEN_ENSURE_ROUND_TRIP()
     TEST_MS_EQ("abc\\", buff.data());
 }
 
-static void TEST_path_is_absolute_1()
+static void TEST_path_is_absolute_C_STRING()
 {
     {
         TEST_BOOLEAN_FALSE(filesystem_traits_m_t::path_is_absolute(""));
@@ -1140,7 +1140,7 @@ static void TEST_path_is_absolute_1()
     }
 }
 
-static void TEST_path_is_absolute_2()
+static void TEST_path_is_absolute_COUNTED()
 {
     {
         TEST_BOOLEAN_FALSE(filesystem_traits_m_t::path_is_absolute("a", 0));
@@ -1537,7 +1537,7 @@ static void TEST_find_next_path_name_separator()
     }
 }
 
-static void TEST_path_is_rooted_1()
+static void TEST_path_is_rooted_C_STRING()
 {
     TEST_BOOLEAN_FALSE(filesystem_traits_m_t::path_is_rooted(""));
     TEST_BOOLEAN_FALSE(filesystem_traits_m_t::path_is_rooted("a"));
@@ -1565,7 +1565,7 @@ static void TEST_path_is_rooted_1()
     TEST_BOOLEAN_TRUE(filesystem_traits_m_t::path_is_rooted("\\\\svr\\share\\./a"));
 }
 
-static void TEST_path_is_rooted_2()
+static void TEST_path_is_rooted_COUNTED()
 {
     TEST_BOOLEAN_FALSE(filesystem_traits_m_t::path_is_rooted("a", 0));
     TEST_BOOLEAN_FALSE(filesystem_traits_m_t::path_is_rooted("a", 1));
@@ -1628,7 +1628,7 @@ static void TEST_path_is_rooted_2()
     TEST_BOOLEAN_TRUE(filesystem_traits_m_t::path_is_rooted("\\\\svr\\share\\./a", 3));
 }
 
-static void TEST_path_is_UNC_1()
+static void TEST_is_path_UNC_C_STRING()
 {
     {
         TEST_BOOLEAN_FALSE(filesystem_traits_m_t::is_path_UNC(""));
@@ -1658,7 +1658,7 @@ static void TEST_path_is_UNC_1()
     }
 }
 
-static void TEST_path_is_UNC_2()
+static void TEST_is_path_UNC_COUNTED()
 {
     {
         TEST_BOOLEAN_FALSE(filesystem_traits_m_t::is_path_UNC("a", 0));
@@ -1726,7 +1726,7 @@ static void TEST_path_is_UNC_2()
 /* R9: string predicates stay coarse; classify lattice is authoritative for
  * incompleteness. Complete UNC roots agree on both surfaces.
  */
-static void TEST_traits_vs_classify_UNC_coarseness()
+static void TEST_TRAITS_VS_CLASSIFY_UNC_COARSENESS()
 {
     filesystem_traits_m_t::path_classification_results_type results;
 
@@ -1997,7 +1997,6 @@ static void TEST_str_fs_compare()
     }
 }
 } // anonymous namespace
-
 
 /* ///////////////////////////// end of file //////////////////////////// */
 

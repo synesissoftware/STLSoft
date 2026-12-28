@@ -4,7 +4,7 @@
  * Purpose: Windows readonly (shareable) memory mapped file.
  *
  * Created: 30th August 2010
- * Updated: 13th November 2026
+ * Updated: 28th December 2026
  *
  * Home:    http://stlsoft.org/
  *
@@ -44,7 +44,7 @@
 /** \file winstl/filesystem/readonly_memory_mapped_file.hpp
  *
  * \brief [C++] Definition of the winstl::readonly_memory_mapped_file class
- *   template (\ref group__library__FileSystem "File System" Library).
+ *   template (\ref group__library__FileSystem "Filesystem" Library).
  */
 
 #ifndef WINSTL_INCL_WINSTL_FILESYSTEM_HPP_READONLY_MEMORY_MAPPED_FILE
@@ -54,7 +54,7 @@
 # define WINSTL_VER_WINSTL_FILESYSTEM_HPP_READONLY_MEMORY_MAPPED_FILE_MAJOR     2
 # define WINSTL_VER_WINSTL_FILESYSTEM_HPP_READONLY_MEMORY_MAPPED_FILE_MINOR     1
 # define WINSTL_VER_WINSTL_FILESYSTEM_HPP_READONLY_MEMORY_MAPPED_FILE_REVISION  1
-# define WINSTL_VER_WINSTL_FILESYSTEM_HPP_READONLY_MEMORY_MAPPED_FILE_EDIT      26
+# define WINSTL_VER_WINSTL_FILESYSTEM_HPP_READONLY_MEMORY_MAPPED_FILE_EDIT      27
 #endif /* !STLSOFT_DOCUMENTATION_SKIP_SECTION */
 
 
@@ -293,7 +293,7 @@ public:
     }
 
 public: // accessors
-    /// Non-mutating (const) pointer to the start of the mapped region
+    /// Nonmutating (const) pointer to the start of the mapped region.
     void const* memory() const STLSOFT_NOEXCEPT
     {
         return m_ref->handle.memory;

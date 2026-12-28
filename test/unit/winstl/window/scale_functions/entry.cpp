@@ -4,7 +4,7 @@
  * Purpose: Unit-tests for C++ `calc_width` / `calc_height`.
  *
  * Created: 9th August 2026
- * Updated: 12th December 2026
+ * Updated: 28th December 2026
  *
  * ////////////////////////////////////////////////////////////////////// */
 
@@ -30,8 +30,8 @@
 namespace {
 
     static void TEST_calc_SIZE();
-    static void TEST_calc_RECT_normative();
-    static void TEST_calc_RECT_inverted_negative();
+    static void TEST_calc_RECT_NORMATIVE();
+    static void TEST_calc_RECT_INVERTED_NEGATIVE();
 } // anonymous namespace
 
 
@@ -49,8 +49,8 @@ int main(int argc, char* argv[])
     if (XTESTS_START_RUNNER(__FILE__, verbosity))
     {
         XTESTS_RUN_CASE(TEST_calc_SIZE);
-        XTESTS_RUN_CASE(TEST_calc_RECT_normative);
-        XTESTS_RUN_CASE(TEST_calc_RECT_inverted_negative);
+        XTESTS_RUN_CASE(TEST_calc_RECT_NORMATIVE);
+        XTESTS_RUN_CASE(TEST_calc_RECT_INVERTED_NEGATIVE);
 
         XTESTS_PRINT_RESULTS();
 
@@ -75,7 +75,7 @@ static void TEST_calc_SIZE()
     TEST_INT_EQ(4, winstl::calc_height(sz));
 }
 
-static void TEST_calc_RECT_normative()
+static void TEST_calc_RECT_NORMATIVE()
 {
     RECT rc = { 0, 0, 5, 9 };
 
@@ -83,7 +83,7 @@ static void TEST_calc_RECT_normative()
     TEST_INT_EQ(9, winstl::calc_height(rc));
 }
 
-static void TEST_calc_RECT_inverted_negative()
+static void TEST_calc_RECT_INVERTED_NEGATIVE()
 {
     RECT rc = { 5, 9, 0, 0 };
 
@@ -92,5 +92,5 @@ static void TEST_calc_RECT_inverted_negative()
 }
 } // anonymous namespace
 
-
 /* ///////////////////////////// end of file //////////////////////////// */
+

@@ -4,7 +4,7 @@
  * Purpose: Range-adapted Sequence algorithms.
  *
  * Created: 19th July 2005
- * Updated: 11th November 2026
+ * Updated: 28th December 2026
  *
  * Home:    http://stlsoft.org/
  *
@@ -41,7 +41,10 @@
  * ////////////////////////////////////////////////////////////////////// */
 
 
-/** \file rangelib/salgorithms.hpp Range-adapted Sequence algorithms.
+/** \file rangelib/salgorithms.hpp
+ *
+ * \brief [C++] Range-adapted Sequence algorithms
+ *   (\ref group__library__Range "Range" Library).
  *
  * This file includes the definition of the following algorithms:
  *
@@ -72,7 +75,7 @@
 # define RANGELIB_VER_RANGELIB_HPP_SALGORITHMS_MAJOR    1
 # define RANGELIB_VER_RANGELIB_HPP_SALGORITHMS_MINOR    1
 # define RANGELIB_VER_RANGELIB_HPP_SALGORITHMS_REVISION 7
-# define RANGELIB_VER_RANGELIB_HPP_SALGORITHMS_EDIT     31
+# define RANGELIB_VER_RANGELIB_HPP_SALGORITHMS_EDIT     32
 #endif /* !STLSOFT_DOCUMENTATION_SKIP_SECTION */
 
 

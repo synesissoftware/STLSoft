@@ -37,3 +37,6 @@ static void TEST_file_exists()
 
     TEST_BOOLEAN_FALSE(fs_traits_t::file_exists(missing.c_str()));
 }
+
+/* ///////////////////////////// end of file //////////////////////////// */
+

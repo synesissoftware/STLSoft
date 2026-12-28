@@ -4,7 +4,7 @@
  * Purpose: Internal adaptations for stdio.h constructs.
  *
  * Created: 11th November 2020
- * Updated: 9th November 2026
+ * Updated: 28th December 2026
  *
  * Home:    http://stlsoft.org/
  *
@@ -130,12 +130,12 @@
 /** Opens a file, via fopen_s() when STLSOFT_USING_SAFE_STR_FUNCTIONS is
  * defined and the compiler is Visual C/C++, otherwise via fopen().
  *
- * \param path The path of the file to open. May not be \c nullptr
- * \param mode The open mode. May not be \c nullptr
- * \param ph Pointer to receive the file handle. May not be \c nullptr
+ * \param path The path of the file to open. May not be \c nullptr;
+ * \param mode The open mode. May not be \c nullptr;
+ * \param ph Pointer to receive the file handle. May not be \c nullptr;
  *
- * \retval 0 if the operation succeeded;
- * \retval an "errno" value if the operation failed;
+ * \return \c 0 if the operation succeeded; otherwise a non-zero \c errno
+ *   value.
  *
  * \pre nullptr != path
  * \pre nullptr != mode

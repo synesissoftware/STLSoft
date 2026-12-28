@@ -4,7 +4,7 @@
  * Purpose: Unit-tests for `winstl_C_get_*` GDI helpers.
  *
  * Created: 9th August 2026
- * Updated: 12th December 2026
+ * Updated: 28th December 2026
  *
  * ////////////////////////////////////////////////////////////////////// */
 
@@ -28,11 +28,11 @@
  * forward declarations
  */
 
-static void TEST_get_LOGBRUSH_stock(void);
-static void TEST_get_LOGFONT_stock(void);
-static void TEST_get_BITMAP_stock(void);
-static void TEST_get_LOGPEN_stock(void);
-static void TEST_get_object_failure_returns_zero(void);
+static void TEST_get_LOGBRUSH_STOCK(void);
+static void TEST_get_LOGFONT_STOCK(void);
+static void TEST_get_BITMAP_STOCK(void);
+static void TEST_get_LOGPEN_STOCK(void);
+static void TEST_get_object_FAILURE_RETURNS_ZERO(void);
 
 
 /* /////////////////////////////////////////////////////////////////////////
@@ -48,11 +48,11 @@ int main(int argc, char* argv[])
 
     if (XTESTS_START_RUNNER(__FILE__, verbosity))
     {
-        XTESTS_RUN_CASE(TEST_get_LOGBRUSH_stock);
-        XTESTS_RUN_CASE(TEST_get_LOGFONT_stock);
-        XTESTS_RUN_CASE(TEST_get_BITMAP_stock);
-        XTESTS_RUN_CASE(TEST_get_LOGPEN_stock);
-        XTESTS_RUN_CASE(TEST_get_object_failure_returns_zero);
+        XTESTS_RUN_CASE(TEST_get_LOGBRUSH_STOCK);
+        XTESTS_RUN_CASE(TEST_get_LOGFONT_STOCK);
+        XTESTS_RUN_CASE(TEST_get_BITMAP_STOCK);
+        XTESTS_RUN_CASE(TEST_get_LOGPEN_STOCK);
+        XTESTS_RUN_CASE(TEST_get_object_FAILURE_RETURNS_ZERO);
 
         XTESTS_PRINT_RESULTS();
 
@@ -67,7 +67,7 @@ int main(int argc, char* argv[])
  * test function implementations
  */
 
-static void TEST_get_LOGBRUSH_stock(void)
+static void TEST_get_LOGBRUSH_STOCK(void)
 {
     LOGBRUSH lb;
     HBRUSH   hbr = GetStockObject(BLACK_BRUSH);
@@ -77,7 +77,7 @@ static void TEST_get_LOGBRUSH_stock(void)
     TEST_INT_EQ(BS_SOLID, lb.lbStyle);
 }
 
-static void TEST_get_LOGFONT_stock(void)
+static void TEST_get_LOGFONT_STOCK(void)
 {
     LOGFONT lf;
     HFONT   hfont = GetStockObject(SYSTEM_FONT);
@@ -86,7 +86,7 @@ static void TEST_get_LOGFONT_stock(void)
     TEST_INT_EQ(sizeof(LOGFONT), winstl_C_get_LOGFONT(hfont, &lf));
 }
 
-static void TEST_get_BITMAP_stock(void)
+static void TEST_get_BITMAP_STOCK(void)
 {
     BITMAP  bm;
     HBITMAP hbmp = CreateBitmap(1, 1, 1, 1, NULL);
@@ -99,7 +99,7 @@ static void TEST_get_BITMAP_stock(void)
     DeleteObject(hbmp);
 }
 
-static void TEST_get_LOGPEN_stock(void)
+static void TEST_get_LOGPEN_STOCK(void)
 {
     LOGPEN lp;
     HPEN   hpen = GetStockObject(BLACK_PEN);
@@ -108,7 +108,7 @@ static void TEST_get_LOGPEN_stock(void)
     TEST_INT_EQ(sizeof(LOGPEN), winstl_C_get_LOGPEN(hpen, &lp));
 }
 
-static void TEST_get_object_failure_returns_zero(void)
+static void TEST_get_object_FAILURE_RETURNS_ZERO(void)
 {
     LOGBRUSH lb;
 
@@ -116,5 +116,5 @@ static void TEST_get_object_failure_returns_zero(void)
     TEST_INT_EQ(0u, winstl_C_get_LOGBRUSH(NULL, &lb));
 }
 
-
 /* ///////////////////////////// end of file //////////////////////////// */
+

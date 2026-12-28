@@ -60,7 +60,7 @@ Released 27th October 2026. Coverage, **path-classify**, the CMake / helper-scri
 * [x] ~~~Add **test.performance.stlsoft.util.bit_functions**~~~ - ✅;
 * [x] ~~~`HAS_<Pkg>` / `HAS_<PKG>` for detected Synesis packages; drop `STLSOFT_HAS_CSTRING` and `STLSOFT_HAS_UNIXEM`~~~ - ✅;
 * [x] ~~~Opt-in **woad** (`--use-woad`) and coloured **test.scratch.versions.iostreams**~~~ - ✅;
-* [x] ~~~ASCII case-fold and `memchr` / `memcmp` in the counted-string functions; **strategy/performance/C_STRING.md**~~~ - ✅;
+* [x] ~~~ASCII case-fold and `memchr` / `memcmp` in the counted-string functions (`strnchr`, `strnicmp`, `strnistrn`, `strnstrn`); **test.performance.stlsoft.string.c_string**; **strategy/performance/C_STRING.md**~~~ - ✅;
 * [x] ~~~Subproject root headers require **STLSoft** 1.11.2 or later~~~ - ✅;
 
 
@@ -93,6 +93,24 @@ The enumerator-comma fix, the CMake program-name generator, the secure-CRT worke
 * [x] ~~~`platformstl::FILE_stream` implemented in terms of **stlsoft/api/internal/memfns.h**~~~ - ✅;
 * [x] ~~~Survey and improve API(External) functions~~~ - ✅;
 * [x] ~~~Survey and improve API(Internal) functions~~~ - ✅;
+
+Normalise C API (and related C-facing) identifier prefixes. **House rule**
+(documented in **c-cpp-standards** → *STLSoft C API identifier prefixes*):
+
+* **Functions**, **types**, and **enumerators** — lowercase `<subproject>_C_`;
+* **Macros** — ALL_UPPERCASE (including the project key);
+* Do not introduce mixed forms such as `WinSTL_C_` / `STLSoft_C_`;
+* When renaming, retain older public names (deprecated wrappers or
+  documentation-hidden `#define` aliases) until at least **STLSoft 1.13**.
+
+The **1.11** prefix work is complete. Removal of the deprecated aliases is **1.13**.
+
+* [x] ~~~Establish and document the rule (see **c-cpp-standards**)~~~ - ✅;
+* [x] ~~~Rename `STLSoft_C_string_copy*` / `STLSoft_C_string_copy_with_nul*` → `stlsoft_C_*` in **include/stlsoft/string/copy_functions.h** and all call sites (deprecated wrappers retained until at least **1.13**)~~~ - ✅;
+* [x] ~~~Rename `WinSTL_C_FileInformation_*` → `winstl_C_*` in **include/winstl/filesystem/file_information_functions.h** and call sites (deprecated wrappers retained until at least **1.13**)~~~ - ✅;
+* [x] ~~~Rename path-classify `PathType` enumerators: `WinSTL_C_PathType_*` → `winstl_C_PathType_*`, and `UNIXSTL_C_PathType_*` → `unixstl_C_PathType_*` (legacy names retained as documentation-hidden macros until at least **1.13**)~~~ - ✅;
+* [x] ~~~Rename path-classify impl macros `WINSTL_C_PATH_CLASSIFY_IMPL_*` / `UNIXSTL_C_PATH_CLASSIFY_IMPL_*` to lowercase~~~ - ❌ (ALL_UPPERCASE macros are house style; no rename);
+* [x] ~~~Decide policy for `STLSOFT_C_AUTO_BUFFER_*` / `STLSOFT_C_CAST`~~~ - ❌ (ALL_UPPERCASE is the house form; keep);
 
 
 ### 1.11.6
@@ -155,7 +173,7 @@ Landing 10th December 2026. Unmet items moved to **1.11.12** and **1.12**.
 
 ### 1.11.12
 
-Landed 14th December 2026. Scope: `format_bytes()` residuals; C-API defect clusters (**COMSTL**, **InetSTL** UDS docs, **WinSTL** controls / SHMem / window / GDI). Resizeable Buffer **G1**/**G4**/**C6**/**C7**/**P1**–**P3** deferred to **1.11.13**.
+Landed 14th December 2026. Scope: `format_bytes()` residuals; C-API defect clusters (**COMSTL**, **InetSTL** UDS docs, **WinSTL** controls / SHMem / window / GDI). Resizeable Buffer **G1**/**G4**/**C6**/**C7**/**P1**–**P3** deferred to **1.11.13**, then moved to **1.11.14**.
 
 * [x] ~~~**include/stlsoft/conversion/byte_format_functions.hpp** `format_bytes()` residuals~~~ - ✅:
   * [x] ~~~a `nullptr` (or empty) `lineSeparator` with `groupsPerLine > 0` drops the group separator at each wrap point~~~ - ✅ (no line separation ⇒ single logical line; group separators kept; docs + **test.unit.stlsoft.conversion.byte_format_functions**);
@@ -208,6 +226,23 @@ Landed 14th December 2026. Scope: `format_bytes()` residuals; C-API defect clust
 
 ### 1.11.13
 
+Stamped 28th December 2026 in-tree; not yet tagged (GitHub latest remains **1.11.12**). Remaining items stay on **1.11.13**. Work clone is **STLSoft.b**. Resizeable Buffer follow-ups moved to **1.11.14**.
+
+* [x] ~~~Deeper API documentation on top of the Doxygen build that landed in **1.11.1** (**Doxyfile**, **generate_doxygen.sh**, **doc/mainpage.md**)~~~ - ✅ (**generate_doxygen.sh** scrapes the version from **stlsoft.h** and exits with Doxygen’s status; **Doxyfile** excludes `internal/`, `api/`, and `*_X_.h`; **doc/mainpage.md** links the populated top-level groups; file-level markup on current public headers that lacked it; **RangeLib** file briefs; listed `\retval` / mixed-introducer defects repaired. Exhaustive per-member documentation remains **1.12** — see [**KNOWN_ISSUES.md**](./KNOWN_ISSUES.md));
+* [x] ~~~bring in some essential unit-tests from internal repo~~~ - ✅ (archive runtime cases restored for `split_functions`, `trim_functions`, `string_to_integer_range`, `integer_to_*_string`, iterator suites, `is_printf_type`, `limit_traits`, `integral_printf_traits`, `integral_format_width_limits`, `must_init` / `std_swap`, `slice_functions` / `tokeniser_functions` / `replace_functions`, `count_digits`, `clipboard_scope`, `method_cast`, VARIANT string shims, `winstl::path`, `path_functions`, memory-mapped-file family, `format_functions`, `elicitation_functions`, `time_cast`, `os_version`, `resource_id`, `wait_functions`, `error_functions`, `findfile_sequence`, `FILE_iterator`, `str_set`, FILETIME/SYSTEMTIME shims, `std.time` / `std.exception`, `sas_to_string`, and `union_cast`);
+* [x] ~~~Terminology (further house-form sweeps)~~~ - ✅ (comment and Doxygen prose: two-word **file system** / **File System** → **filesystem**; Doxygen library titles **Filesystem Library**; **non-mutating** → **nonmutating**; identifiers such as `non_mutating_operator_adaptor` and `group__library__FileSystem` unchanged; **README.md** heading **Sub-projects**);
+* [x] ~~~Update **COMPONENTS-INVENTORY.md** and **README.md**~~~ - ✅:
+  * [x] ~~~**strategy/COMPONENTS-INVENTORY.md**~~~ - ✅ (refreshed to **1.11.13**: headers added since **1.11.1-rc9**, sub-project versions, **enhanced** badges, includer counts, and changed library and description cells; the dead **COMPONENTS.md** citation is dropped);
+  * [x] ~~~**README.md**~~~ - ✅ (**Developer Experience** section; component tables aligned with the ledger; current release **1.11.13**);
+* [x] ~~~Correct/ensure (and write coding guidelines for) test-function naming~~~ - ✅;
+* [x] ~~~Normalise `end of file` tails across **include/**, **examples/**, and **test/**~~~ - ✅ (`foss_eof -b 1`: one blank line before and one after the marker);
+* [x] ~~~Remove the `Note: Auto-generated on 9th August 2026` header line from test programs that exercise their component~~~ - ✅ (retained on placeholder and generic scaffold programs);
+
+
+### 1.11.14
+
+Resizeable Buffer is the major concern of **1.11.14**; speeding up the Doxygen generator is its sole minor concern.
+
 * [ ] Resizeable Buffer — follow-ups deferred from the **1.11.1** concept/implementation lock (do **not** reopen C1–C5, D1–D4, G2, G3, G5–G7 without cause; gold contract is **CONCEPTS.md** — *The Resizeable Buffer concept* and *Contract for traits overloads that take an `rb`*; helper **stlsoft/util/resizeable_buffer_helpers.hpp**; exemplar `rb` overloads include `get_current_process_path(rb)` and winstl `get_module_directory(rb)`):
   * [ ] **G1** — unixstl `system_traits::expand_environment_strings` is **declare-only** (ANSI + wide; both the C-string `(src, buffer, cch)` and `rb` overloads have no definitions in **include/unixstl/system/system_traits.hpp**); WinSTL already implements both (incl. an `rb` overload); callers such as **include/platformstl/filesystem/cwd_stack.hpp** invoke it and will fail to link on UNIX if used — **either** implement (gold probe-then-fill; env/expansion demand must account for trailing NUL; resize failure → `ENOMEM`; unit/component tests) **or** undeclare/remove the stubs and fix/guard callers; same gap is noted under **1.11.6**;
   * [ ] **G4** — settle **caller empty-`rb` policy**: whether traits `rb` overloads require / document that callers always pass an empty buffer (`0 == rb.size()`) versus allowing a pre-sized/`capacity`-bearing `rb` (today gold probes with a null buffer + zero capacity and only resizes when `rb.size() < cchRequired`; some older `rb` overloads still probe via `0 == rb.size() ? NULL : &rb[0]`) — record the decision in **CONCEPTS.md** and align overload docs/impls/tests to it;
@@ -216,36 +251,7 @@ Landed 14th December 2026. Scope: `format_bytes()` residuals; C-API defect clust
   * [ ] **P1** — several winstl `system_traits` `rb` overloads (e.g. `get_module_filename`, `get_home_directory`, `expand_environment_strings`) always perform a **second** fill API call even when the first call already succeeded with `rb.size() >= cchRequired`; prefer returning the first-call result when the buffer was already large enough (no behaviour change on the normative path) — measure/guard with existing unit coverage;
   * [ ] **P2** — unixstl `filesystem_traits` `rb` path helpers (notably relative `get_full_path_name(rb)`) **query twice** and/or allocate heavy scratch (`path_max()`-sized `auto_buffer`, large stack cwd) — reduce duplicate work (compute once into scratch then copy, or reuse probe data) without changing the public contract; add/extend component tests under **test/component/unixstl/filesystem/filesystem_traits/**;
   * [ ] **P3** — `ensure_dir_end(rb)` grows by exactly **+1**, which forces a heap realloc when an `auto_buffer` is already on its internal array boundary; internal callers often avoid the `rb` form for this reason — consider amortized growth or document that pointer/`&sz[0]` forms remain preferred for hot paths; cover with unit tests if behaviour changes;
-* [ ] Deeper API documentation on top of the Doxygen build that landed in **1.11.1** (**Doxyfile**, **generate_doxygen.sh**, **doc/mainpage.md**) — see also [**KNOWN_ISSUES.md**](./KNOWN_ISSUES.md);
-* [ ] bring in some essential unit-tests from internal repo;
-* [ ] Terminology (further house-form sweeps);
-* [ ] Update **COMPONENTS-INVENTORY.md** and **README.md**;
-* [ ] Correct/ensure (and write coding guidelines for) test-function naming;
-
-
-### 1.11.14
-
-Misc:
-* [x] ~~~Bring in the `memchr` / `memcmp` and ASCII case-fold performance work for `strnchr`, `strnicmp`, `strnistrn`, and `strnstrn`, plus **test.performance.stlsoft.string.c_string**~~~ - ✅;
-
-Normalise C API (and related C-facing) identifier prefixes. **House rule**
-(documented in **c-cpp-standards** → *STLSoft C API identifier prefixes*):
-
-* **Functions**, **types**, and **enumerators** — lowercase `<subproject>_C_`;
-* **Macros** — ALL_UPPERCASE (including the project key);
-* Do not introduce mixed forms such as `WinSTL_C_` / `STLSoft_C_`;
-* When renaming, retain older public names (deprecated wrappers or
-  documentation-hidden `#define` aliases) until at least **STLSoft 1.13**.
-
-The **1.11** prefix work is complete. Removal of the deprecated aliases is **1.13**.
-
-* [x] ~~~Establish and document the rule (see **c-cpp-standards**)~~~ - ✅;
-* [x] ~~~Rename `STLSoft_C_string_copy*` / `STLSoft_C_string_copy_with_nul*` → `stlsoft_C_*` in **include/stlsoft/string/copy_functions.h** and all call sites (deprecated wrappers retained until at least **1.13**)~~~ - ✅;
-* [x] ~~~Rename `WinSTL_C_FileInformation_*` → `winstl_C_*` in **include/winstl/filesystem/file_information_functions.h** and call sites (deprecated wrappers retained until at least **1.13**)~~~ - ✅;
-* [x] ~~~Rename path-classify `PathType` enumerators: `WinSTL_C_PathType_*` → `winstl_C_PathType_*`, and `UNIXSTL_C_PathType_*` → `unixstl_C_PathType_*` (legacy names retained as documentation-hidden macros until at least **1.13**)~~~ - ✅;
-* [x] ~~~Rename path-classify impl macros `WINSTL_C_PATH_CLASSIFY_IMPL_*` / `UNIXSTL_C_PATH_CLASSIFY_IMPL_*` to lowercase~~~ - ❌ (ALL_UPPERCASE macros are house style; no rename);
-* [x] ~~~Decide policy for `STLSOFT_C_AUTO_BUFFER_*` / `STLSOFT_C_CAST`~~~ - ❌ (ALL_UPPERCASE is the house form; keep);
-
+* [ ] Speed up **generate_doxygen.sh**: the **Doxyfile** `INPUT_FILTER` starts a new Ruby process for **.dev/bin/convert-doxy-groups.rb** twice per input file (about 4½ minutes in total). Convert the whole tree once in a single Ruby process and generate from that copy, preserving line numbers and the stripped include paths; update **strategy/DOXYGEN_GROUPS.md** to match;
 
 
 ### Cross-publish to STLSoft-1.11
@@ -288,6 +294,7 @@ From **1.12** onwards, every new component or feature must ship with an **exampl
   * [ ] Null Object (variable);
   * [ ] Externals (esp. not introducing sub-project's headers proper);
   * [ ] Conformance: Structural, Semantic, Intersecting;
+* [ ] Complete per-member Doxygen API documentation (`\param` / `\return` / `\pre`), populate or retire the empty `group__techniques` group, and consider a CI `documentation` job — see also [**KNOWN_ISSUES.md**](./KNOWN_ISSUES.md);
 * [ ] Bring in **include/stlsoft/diagnostics/par_strip.hpp** (example, unit test, and performance test) from `par_strip`. Cherry the component; that branch predates **1.11.1-rc10**;
 * [ ] `exception_string` `swap()`, ADL `swap` tests, and gated `std::swap` specialisations, from `1_12.std-swap` on the **STLSoft** clone;
 * [ ] Memory-mapped-file class minor issues;
@@ -321,7 +328,7 @@ From **1.12** onwards, every new component or feature must ship with an **exampl
 * [ ] Work out how to provide compiler/language-dialect compatibility reporting in an automated or semi-automated manner henceforth (replaces the retired manual matrix);
 
 * [ ] Flesh out declared-but-undefined `unixstl::system_traits` methods (Linux system calls; emulations/workarounds elsewhere) — see also [**KNOWN_ISSUES.md**](./KNOWN_ISSUES.md):
-  * [ ] `expand_environment_strings` (ANSI + wide; C-string and `rb` overloads) — implement or undeclare; full pickup brief under **1.11.13** Resizeable Buffer **G1**;
+  * [ ] `expand_environment_strings` (ANSI + wide; C-string and `rb` overloads) — implement or undeclare; full pickup brief under **1.11.14** Resizeable Buffer **G1**;
 
 * [ ] **Build helper scripts:** Thorough review of the build helper scripts (especially the run scripts) and the means by which executable files are identified; separate those aspects correctly and clearly. Same concern applies across other SIS freelib projects. Scope includes discovery globs, execute-bit / artifact restore, zero-match failure, verbosity, and CI wiring for **run_all_unit_tests.sh**, **run_all_scratch_tests.sh**, **run_all_examples.sh**, **execute_performance_tests.sh**, and Windows `.cmd` counterparts;
 * [ ] **CMake scripts:** Diff all CMake script files (**CMakeLists.txt**, **\*.cmake**) since **1.11.1-rc4**; discuss each change — likely adding comments in the scripts and/or notes in the project documentation guidelines — so the newer techniques are clearly explained;
@@ -359,6 +366,5 @@ From **1.12** onwards, every new component or feature must ship with an **exampl
 * [x] ~~~SourceSafe-era “do not branch the whole monorepo” note~~~ - ❌ (obsolete under Git; superseded by assessing the separate 1.12 internal repository for inclusion);
 * [x] ~~~Manual C/C++ dialect compatibility matrix in **TODO.md**~~~ - ❌ (CI is the record of actively exercised builds; automated/semi-automated reporting deferred to **1.12**);
 * [x] ~~~Migrate/deprecate **include/stlsoft/std/**`*` in parallel with `*printf.h`~~~ - ❌ (cut);
-
 
 <!-- ########################### end of file ########################### -->

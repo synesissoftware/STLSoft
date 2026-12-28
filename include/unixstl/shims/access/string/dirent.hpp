@@ -4,7 +4,7 @@
  * Purpose: Support for the STLSoft string access shims for UNIX types.
  *
  * Created: 11th January 2003
- * Updated: 9th November 2026
+ * Updated: 28th December 2026
  *
  * Thanks:  To Carlos Santander Bernal, for providing feedback for Mac
  *          builds
@@ -58,7 +58,7 @@
 # define UNIXSTL_VER_UNIXSTL_SHIMS_ACCESS_STRING_HPP_DIRENT_MAJOR       4
 # define UNIXSTL_VER_UNIXSTL_SHIMS_ACCESS_STRING_HPP_DIRENT_MINOR       0
 # define UNIXSTL_VER_UNIXSTL_SHIMS_ACCESS_STRING_HPP_DIRENT_REVISION    7
-# define UNIXSTL_VER_UNIXSTL_SHIMS_ACCESS_STRING_HPP_DIRENT_EDIT        68
+# define UNIXSTL_VER_UNIXSTL_SHIMS_ACCESS_STRING_HPP_DIRENT_EDIT        69
 #endif /* !STLSOFT_DOCUMENTATION_SKIP_SECTION */
 
 
@@ -117,7 +117,7 @@ namespace unixstl_project
  *
  * \ingroup group__concept__Shim__string_access
  *
- * \return None-\c nullptr, non-mutating pointer to a C-style
+ * \return None-\c nullptr, nonmutating pointer to a C-style
  *   string of <code>char</code>.
  */
 inline
@@ -132,7 +132,7 @@ c_str_data_a(struct dirent const* d)
  *
  * \ingroup group__concept__Shim__string_access
  *
- * \return None-\c nullptr, non-mutating pointer to a C-style string.
+ * \return None-\c nullptr, nonmutating pointer to a C-style string.
  */
 inline
 us_char_a_t const*
@@ -147,7 +147,7 @@ c_str_data(struct dirent const* d)
  *
  * \ingroup group__concept__Shim__string_access
  *
- * \return None-\c nullptr, non-mutating pointer to a C-style
+ * \return None-\c nullptr, nonmutating pointer to a C-style
  *   string of <code>char</code>.
  */
 inline
@@ -162,7 +162,7 @@ c_str_data_a(struct dirent const& d)
  *
  * \ingroup group__concept__Shim__string_access
  *
- * \return None-\c nullptr, non-mutating pointer to a C-style string.
+ * \return None-\c nullptr, nonmutating pointer to a C-style string.
  */
 inline
 us_char_a_t const*
@@ -249,7 +249,7 @@ c_str_len(struct dirent const& d)
  *
  * \ingroup group__concept__Shim__string_access
  *
- * \return None-\c nullptr, non-mutating pointer to a nul-terminated C-style
+ * \return None-\c nullptr, nonmutating pointer to a nul-terminated C-style
  *   string of <code>char</code>.
  */
 inline
@@ -264,7 +264,7 @@ c_str_ptr_a(struct dirent const* d)
  *
  * \ingroup group__concept__Shim__string_access
  *
- * \return None-\c nullptr, non-mutating pointer to a nul-terminated C-style
+ * \return None-\c nullptr, nonmutating pointer to a nul-terminated C-style
  *   string.
  */
 inline
@@ -280,7 +280,7 @@ c_str_ptr(struct dirent const* d)
  *
  * \ingroup group__concept__Shim__string_access
  *
- * \return None-\c nullptr, non-mutating pointer to a nul-terminated C-style
+ * \return None-\c nullptr, nonmutating pointer to a nul-terminated C-style
  *   string of <code>char</code>.
  */
 inline
@@ -295,7 +295,7 @@ c_str_ptr_a(struct dirent const& d)
  *
  * \ingroup group__concept__Shim__string_access
  *
- * \return None-\c nullptr, non-mutating pointer to a nul-terminated C-style
+ * \return None-\c nullptr, nonmutating pointer to a nul-terminated C-style
  *   string.
  */
 inline
@@ -318,7 +318,7 @@ c_str_ptr(struct dirent const& d)
  *
  * \ingroup group__concept__Shim__string_access
  *
- * \return Possibly \c nullptr, non-mutating pointer to a nul-terminated
+ * \return Possibly \c nullptr, nonmutating pointer to a nul-terminated
  *   C-style string of <code>char</code>.
  */
 inline
@@ -333,7 +333,7 @@ c_str_ptr_null_a(struct dirent const* d)
  *
  * \ingroup group__concept__Shim__string_access
  *
- * \return Possibly \c nullptr, non-mutating pointer to a nul-terminated
+ * \return Possibly \c nullptr, nonmutating pointer to a nul-terminated
  *   C-style string.
  */
 inline
@@ -349,7 +349,7 @@ c_str_ptr_null(struct dirent const* d)
  *
  * \ingroup group__concept__Shim__string_access
  *
- * \return Possibly \c nullptr, non-mutating pointer to a nul-terminated
+ * \return Possibly \c nullptr, nonmutating pointer to a nul-terminated
  *   C-style string.
  */
 inline
@@ -364,7 +364,7 @@ c_str_ptr_null_a(struct dirent const& d)
  *
  * \ingroup group__concept__Shim__string_access
  *
- * \return Possibly \c nullptr, non-mutating pointer to a nul-terminated
+ * \return Possibly \c nullptr, nonmutating pointer to a nul-terminated
  *   C-style string.
  */
 inline

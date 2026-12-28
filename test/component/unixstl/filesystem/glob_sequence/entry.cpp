@@ -4,7 +4,7 @@
  * Purpose: Component test for `unixstl::glob_sequence`.
  *
  * Created: 24th January 2009
- * Updated: 14th November 2026
+ * Updated: 18th December 2026
  *
  * ////////////////////////////////////////////////////////////////////// */
 
@@ -713,7 +713,6 @@ static void TEST_is_socket()
 }
 #endif
 } // anonymous namespace
-
 
 /* ///////////////////////////// end of file //////////////////////////// */
 

@@ -4,8 +4,7 @@
  * Purpose: Component-tests for UnixSTL `unixstl/system/directory_functions.h`.
  *
  * Created: 9th August 2026
- * Updated: 3rd December 2026
- * Note:    Auto-generated on 9th August 2026 (test initiative); regenerate via test/scripts/ rather than hand-editing layout.
+ * Updated: 28th December 2026
  *
  * ////////////////////////////////////////////////////////////////////// */
 
@@ -77,5 +76,5 @@ static void TEST_get_home_directory()
 }
 } // anonymous namespace
 
-
 /* ///////////////////////////// end of file //////////////////////////// */
+

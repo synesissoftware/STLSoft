@@ -4,7 +4,7 @@
  * Purpose: task_allocator class.
  *
  * Created: 19th January 2002
- * Updated: 13th November 2026
+ * Updated: 28th December 2026
  *
  * Home:    http://stlsoft.org/
  *
@@ -54,7 +54,7 @@
 # define COMSTL_VER_COMSTL_MEMORY_HPP_TASK_ALLOCATOR_MAJOR      4
 # define COMSTL_VER_COMSTL_MEMORY_HPP_TASK_ALLOCATOR_MINOR      0
 # define COMSTL_VER_COMSTL_MEMORY_HPP_TASK_ALLOCATOR_REVISION   11
-# define COMSTL_VER_COMSTL_MEMORY_HPP_TASK_ALLOCATOR_EDIT       107
+# define COMSTL_VER_COMSTL_MEMORY_HPP_TASK_ALLOCATOR_EDIT       108
 #endif /* !STLSOFT_DOCUMENTATION_SKIP_SECTION */
 
 
@@ -122,11 +122,11 @@ public:
     typedef ss_typename_type_k parent_class_type::value_type        value_type;
     /// The pointer type
     typedef ss_typename_type_k parent_class_type::pointer           pointer;
-    /// The non-mutating (const) pointer type
+    /// The nonmutating (const) pointer type.
     typedef ss_typename_type_k parent_class_type::const_pointer     const_pointer;
     /// The reference type
     typedef ss_typename_type_k parent_class_type::reference         reference;
-    /// The non-mutating (const) reference type
+    /// The nonmutating (const) reference type.
     typedef ss_typename_type_k parent_class_type::const_reference   const_reference;
     /// The difference type
     typedef ss_typename_type_k parent_class_type::difference_type   difference_type;

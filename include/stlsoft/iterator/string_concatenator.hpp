@@ -5,7 +5,7 @@
  *          class template.
  *
  * Created: 30th July 2010
- * Updated: 11th November 2026
+ * Updated: 28th December 2026
  *
  * Home:    http://stlsoft.org/
  *
@@ -40,6 +40,14 @@
  * SOFTWARE, EVEN IF ADVISED OF THE POSSIBILITY OF SUCH DAMAGE.
  *
  * ////////////////////////////////////////////////////////////////////// */
+
+
+/** \file stlsoft/iterator/string_concatenator.hpp
+ *
+ * \brief [C++] Forwarding header for
+ *   stlsoft/iterators/string_concatenator_iterator.hpp
+ *   (\ref group__library__Iterator "Iterator" Library).
+ */
 
 
 /* /////////////////////////////////////////////////////////////////////////

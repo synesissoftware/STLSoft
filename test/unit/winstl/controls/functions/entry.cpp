@@ -5,7 +5,7 @@
  *          (`winstl/controls/functions.h`).
  *
  * Created: 11th December 2026
- * Updated: 12th December 2026
+ * Updated: 28th December 2026
  *
  * ////////////////////////////////////////////////////////////////////// */
 
@@ -34,13 +34,13 @@
 
 namespace {
 
-    static void TEST_combobox_gettext_writes_through_buffer();
-    static void TEST_listbox_gettext_writes_through_buffer();
-    static void TEST_combobox_insertstring_template_wide();
-    static void TEST_listbox_insertstring_template_wide();
-    static void TEST_edit_getline_EM_GETLINE_contract();
-    static void TEST_combobox_getitemdata_CB_ERR_collision();
-    static void TEST_listbox_getitemdata_LB_ERR_collision();
+    static void TEST_combobox_gettext_WRITES_THROUGH_BUFFER();
+    static void TEST_listbox_gettext_WRITES_THROUGH_BUFFER();
+    static void TEST_combobox_insertstring_TEMPLATE_WIDE();
+    static void TEST_listbox_insertstring_TEMPLATE_WIDE();
+    static void TEST_edit_getline_EM_GETLINE_CONTRACT();
+    static void TEST_combobox_getitemdata_CB_ERR_COLLISION();
+    static void TEST_listbox_getitemdata_LB_ERR_COLLISION();
 } // anonymous namespace
 
 
@@ -57,13 +57,13 @@ int main(int argc, char* argv[])
 
     if (XTESTS_START_RUNNER(__FILE__, verbosity))
     {
-        XTESTS_RUN_CASE(TEST_combobox_gettext_writes_through_buffer);
-        XTESTS_RUN_CASE(TEST_listbox_gettext_writes_through_buffer);
-        XTESTS_RUN_CASE(TEST_combobox_insertstring_template_wide);
-        XTESTS_RUN_CASE(TEST_listbox_insertstring_template_wide);
-        XTESTS_RUN_CASE(TEST_edit_getline_EM_GETLINE_contract);
-        XTESTS_RUN_CASE(TEST_combobox_getitemdata_CB_ERR_collision);
-        XTESTS_RUN_CASE(TEST_listbox_getitemdata_LB_ERR_collision);
+        XTESTS_RUN_CASE(TEST_combobox_gettext_WRITES_THROUGH_BUFFER);
+        XTESTS_RUN_CASE(TEST_listbox_gettext_WRITES_THROUGH_BUFFER);
+        XTESTS_RUN_CASE(TEST_combobox_insertstring_TEMPLATE_WIDE);
+        XTESTS_RUN_CASE(TEST_listbox_insertstring_TEMPLATE_WIDE);
+        XTESTS_RUN_CASE(TEST_edit_getline_EM_GETLINE_CONTRACT);
+        XTESTS_RUN_CASE(TEST_combobox_getitemdata_CB_ERR_COLLISION);
+        XTESTS_RUN_CASE(TEST_listbox_getitemdata_LB_ERR_COLLISION);
 
         XTESTS_PRINT_RESULTS();
 
@@ -189,7 +189,7 @@ static void destroy_pair_(HWND hwndChild, HWND hwndParent)
 
 namespace {
 
-static void TEST_combobox_gettext_writes_through_buffer()
+static void TEST_combobox_gettext_WRITES_THROUGH_BUFFER()
 {
     HWND const parent = create_message_parent_();
     HWND const combo = create_combo_(parent);
@@ -220,7 +220,7 @@ static void TEST_combobox_gettext_writes_through_buffer()
     destroy_pair_(combo, parent);
 }
 
-static void TEST_listbox_gettext_writes_through_buffer()
+static void TEST_listbox_gettext_WRITES_THROUGH_BUFFER()
 {
     HWND const parent = create_message_parent_();
     HWND const listbox = create_listbox_(parent);
@@ -240,7 +240,7 @@ static void TEST_listbox_gettext_writes_through_buffer()
     destroy_pair_(listbox, parent);
 }
 
-static void TEST_combobox_insertstring_template_wide()
+static void TEST_combobox_insertstring_TEMPLATE_WIDE()
 {
     HWND const parent = create_message_parent_();
     HWND const combo = create_combo_(parent);
@@ -262,7 +262,7 @@ static void TEST_combobox_insertstring_template_wide()
     destroy_pair_(combo, parent);
 }
 
-static void TEST_listbox_insertstring_template_wide()
+static void TEST_listbox_insertstring_TEMPLATE_WIDE()
 {
     HWND const parent = create_message_parent_();
     HWND const listbox = create_listbox_(parent);
@@ -284,7 +284,7 @@ static void TEST_listbox_insertstring_template_wide()
     destroy_pair_(listbox, parent);
 }
 
-static void TEST_edit_getline_EM_GETLINE_contract()
+static void TEST_edit_getline_EM_GETLINE_CONTRACT()
 {
     HWND const parent = create_message_parent_();
     HWND const edit = create_edit_(parent, L"first-line\r\nsecond-line");
@@ -322,7 +322,7 @@ static void TEST_edit_getline_EM_GETLINE_contract()
     destroy_pair_(edit, parent);
 }
 
-static void TEST_combobox_getitemdata_CB_ERR_collision()
+static void TEST_combobox_getitemdata_CB_ERR_COLLISION()
 {
     HWND const parent = create_message_parent_();
     HWND const combo = create_combo_(parent);
@@ -343,7 +343,7 @@ static void TEST_combobox_getitemdata_CB_ERR_collision()
     destroy_pair_(combo, parent);
 }
 
-static void TEST_listbox_getitemdata_LB_ERR_collision()
+static void TEST_listbox_getitemdata_LB_ERR_COLLISION()
 {
     HWND const parent = create_message_parent_();
     HWND const listbox = create_listbox_(parent);
@@ -364,5 +364,5 @@ static void TEST_listbox_getitemdata_LB_ERR_collision()
 }
 } // anonymous namespace
 
-
 /* ///////////////////////////// end of file //////////////////////////// */
+

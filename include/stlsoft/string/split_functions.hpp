@@ -4,7 +4,7 @@
  * Purpose: String split functions.
  *
  * Created: 28th January 2005
- * Updated: 9th November 2026
+ * Updated: 28th December 2026
  *
  * Home:    http://stlsoft.org/
  *
@@ -53,8 +53,8 @@
 #ifndef STLSOFT_DOCUMENTATION_SKIP_SECTION
 # define STLSOFT_VER_INCL_STLSOFT_STRING_HPP_SPLIT_FUNCTIONS_MAJOR      2
 # define STLSOFT_VER_INCL_STLSOFT_STRING_HPP_SPLIT_FUNCTIONS_MINOR      5
-# define STLSOFT_VER_INCL_STLSOFT_STRING_HPP_SPLIT_FUNCTIONS_REVISION   4
-# define STLSOFT_VER_INCL_STLSOFT_STRING_HPP_SPLIT_FUNCTIONS_EDIT       67
+# define STLSOFT_VER_INCL_STLSOFT_STRING_HPP_SPLIT_FUNCTIONS_REVISION   5
+# define STLSOFT_VER_INCL_STLSOFT_STRING_HPP_SPLIT_FUNCTIONS_EDIT       68
 #endif /* !STLSOFT_DOCUMENTATION_SKIP_SECTION */
 
 
@@ -815,21 +815,39 @@ split(
     case 6:
 
         t = s5;
+
+        // fall through
+        STLSOFT_FALLTHROUGH();
     case 5:
 
         r[4] = s4;
+
+        // fall through
+        STLSOFT_FALLTHROUGH();
     case 4:
 
         r[3] = s3;
+
+        // fall through
+        STLSOFT_FALLTHROUGH();
     case 3:
 
         r[2] = s2;
+
+        // fall through
+        STLSOFT_FALLTHROUGH();
     case 2:
 
         r[1] = s1;
+
+        // fall through
+        STLSOFT_FALLTHROUGH();
     case 1:
 
         r[0] = s0;
+
+        // fall through
+        STLSOFT_FALLTHROUGH();
     case 0:
 
         break;
@@ -868,21 +886,39 @@ split(
             case 6:
 
                 t = s5;
+
+                // fall through
+                STLSOFT_FALLTHROUGH();
             case 5:
 
                 r[z + 4] = s4;
+
+                // fall through
+                STLSOFT_FALLTHROUGH();
             case 4:
 
                 r[z + 3] = s3;
+
+                // fall through
+                STLSOFT_FALLTHROUGH();
             case 3:
 
                 r[z + 2] = s2;
+
+                // fall through
+                STLSOFT_FALLTHROUGH();
             case 2:
 
                 r[z + 1] = s1;
+
+                // fall through
+                STLSOFT_FALLTHROUGH();
             case 1:
 
                 r[z + 0] = s0;
+
+                // fall through
+                STLSOFT_FALLTHROUGH();
             case 0:
 
                 break;

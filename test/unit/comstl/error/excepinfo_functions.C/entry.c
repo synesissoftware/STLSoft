@@ -5,7 +5,7 @@
  *          NULL no-op).
  *
  * Created: 9th August 2026
- * Updated: 10th December 2026
+ * Updated: 18th December 2026
  *
  * ////////////////////////////////////////////////////////////////////// */
 
@@ -91,5 +91,5 @@ static void TEST_EXCEPINFO_free_NULL(void)
     comstl_C_EXCEPINFO_free(NULL);
 }
 
-
 /* ///////////////////////////// end of file //////////////////////////// */
+

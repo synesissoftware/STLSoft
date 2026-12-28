@@ -6,7 +6,7 @@
  *          including resizeable-buffer overloads.
  *
  * Created: 15th October 2026
- * Updated: 20th October 2026
+ * Updated: 28th December 2026
  *
  * ////////////////////////////////////////////////////////////////////// */
 
@@ -84,13 +84,13 @@ namespace {
     static void TEST_EXCESS_SPACE();
     static void TEST_INSUFFICIENT_SPACE();
     static void TEST_ppFile_NULL_ON_SUCCESS();
-    static void TEST_ppFile_separator_on_success();
+    static void TEST_ppFile_SEPARATOR_ON_SUCCESS();
     static void TEST_ppFile_NULL_WHEN_INSUFFICIENT();
     static void TEST_RESIZEABLE_auto_buffer_SUCCESS();
     static void TEST_RESIZEABLE_vector_SUCCESS();
     static void TEST_RESIZEABLE_ppFile_NULL();
-    static void TEST_RESIZEABLE_ppFile_separator();
-    static void TEST_RESIZEABLE_resize_FAILURE_leaves_rb_untouched();
+    static void TEST_RESIZEABLE_ppFile_SEPARATOR();
+    static void TEST_RESIZEABLE_resize_FAILURE_LEAVES_rb_UNTOUCHED();
 } // anonymous namespace
 
 
@@ -112,13 +112,13 @@ int main(int argc, char* argv[])
         XTESTS_RUN_CASE(TEST_EXCESS_SPACE);
         XTESTS_RUN_CASE(TEST_INSUFFICIENT_SPACE);
         XTESTS_RUN_CASE(TEST_ppFile_NULL_ON_SUCCESS);
-        XTESTS_RUN_CASE(TEST_ppFile_separator_on_success);
+        XTESTS_RUN_CASE(TEST_ppFile_SEPARATOR_ON_SUCCESS);
         XTESTS_RUN_CASE(TEST_ppFile_NULL_WHEN_INSUFFICIENT);
         XTESTS_RUN_CASE(TEST_RESIZEABLE_auto_buffer_SUCCESS);
         XTESTS_RUN_CASE(TEST_RESIZEABLE_vector_SUCCESS);
         XTESTS_RUN_CASE(TEST_RESIZEABLE_ppFile_NULL);
-        XTESTS_RUN_CASE(TEST_RESIZEABLE_ppFile_separator);
-        XTESTS_RUN_CASE(TEST_RESIZEABLE_resize_FAILURE_leaves_rb_untouched);
+        XTESTS_RUN_CASE(TEST_RESIZEABLE_ppFile_SEPARATOR);
+        XTESTS_RUN_CASE(TEST_RESIZEABLE_resize_FAILURE_LEAVES_rb_UNTOUCHED);
 
         XTESTS_PRINT_RESULTS();
 
@@ -432,7 +432,7 @@ static void TEST_ppFile_NULL_ON_SUCCESS()
     TEST_MS_EQ(expected.c_str(), &buff[0]);
 }
 
-static void TEST_ppFile_separator_on_success()
+static void TEST_ppFile_SEPARATOR_ON_SUCCESS()
 {
     std::string const   expected = obtain_raw_current_process_path();
 
@@ -511,7 +511,7 @@ static void TEST_RESIZEABLE_ppFile_NULL()
     TEST_MS_EQ(expected.c_str(), &rb[0]);
 }
 
-static void TEST_RESIZEABLE_ppFile_separator()
+static void TEST_RESIZEABLE_ppFile_SEPARATOR()
 {
     std::string const   expected = obtain_raw_current_process_path();
 
@@ -534,7 +534,7 @@ static void TEST_RESIZEABLE_ppFile_separator()
     }
 }
 
-static void TEST_RESIZEABLE_resize_FAILURE_leaves_rb_untouched()
+static void TEST_RESIZEABLE_resize_FAILURE_LEAVES_rb_UNTOUCHED()
 {
     fail_on_resize_buffer  rb;
 
@@ -556,7 +556,6 @@ static void TEST_RESIZEABLE_resize_FAILURE_leaves_rb_untouched()
     errno = priorErrno;
 }
 } // anonymous namespace
-
 
 /* ///////////////////////////// end of file //////////////////////////// */
 

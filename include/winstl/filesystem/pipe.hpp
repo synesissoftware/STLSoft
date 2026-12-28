@@ -4,7 +4,7 @@
  * Purpose: pipe class, based on Windows anonymous pipe.
  *
  * Created: 19th June 2004
- * Updated: 12th November 2026
+ * Updated: 28th December 2026
  *
  * Thanks:  iceboy for reporting a defect in close_write()
  *
@@ -46,7 +46,7 @@
 /** \file winstl/filesystem/pipe.hpp
  *
  * \brief [C++] Definition of the winstl::pipe class
- *   (\ref group__library__FileSystem "File System" Library).
+ *   (\ref group__library__FileSystem "Filesystem" Library).
  */
 
 #ifndef WINSTL_INCL_WINSTL_FILESYSTEM_HPP_PIPE
@@ -56,7 +56,7 @@
 # define WINSTL_VER_WINSTL_FILESYSTEM_HPP_PIPE_MAJOR    4
 # define WINSTL_VER_WINSTL_FILESYSTEM_HPP_PIPE_MINOR    1
 # define WINSTL_VER_WINSTL_FILESYSTEM_HPP_PIPE_REVISION 15
-# define WINSTL_VER_WINSTL_FILESYSTEM_HPP_PIPE_EDIT     61
+# define WINSTL_VER_WINSTL_FILESYSTEM_HPP_PIPE_EDIT     62
 #endif /* !STLSOFT_DOCUMENTATION_SKIP_SECTION */
 
 

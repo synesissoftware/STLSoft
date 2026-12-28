@@ -5,7 +5,7 @@
  *          (`winstl/controls/creation_functions.h`).
  *
  * Created: 11th December 2026
- * Updated: 12th December 2026
+ * Updated: 28th December 2026
  *
  * ////////////////////////////////////////////////////////////////////// */
 
@@ -31,11 +31,11 @@
 
 namespace {
 
-    static void TEST_CreateStatic_copies_parent_font();
-    static void TEST_CreateEditA_preserves_high_word_styles();
-    static void TEST_CreateCheckboxA_preserves_high_word_styles();
-    static void TEST_CreateEdit_template_string();
-    static void TEST_CreateStaticFrame_default_id_is_not_0xFFFF();
+    static void TEST_CreateStatic_COPIES_PARENT_FONT();
+    static void TEST_CreateEditA_PRESERVES_HIGH_WORD_STYLES();
+    static void TEST_CreateCheckboxA_PRESERVES_HIGH_WORD_STYLES();
+    static void TEST_CreateEdit_TEMPLATE_STRING();
+    static void TEST_CreateStaticFrame_DEFAULT_ID_IS_NOT_0xFFFF();
 } // anonymous namespace
 
 
@@ -52,11 +52,11 @@ int main(int argc, char* argv[])
 
     if (XTESTS_START_RUNNER(__FILE__, verbosity))
     {
-        XTESTS_RUN_CASE(TEST_CreateStatic_copies_parent_font);
-        XTESTS_RUN_CASE(TEST_CreateEditA_preserves_high_word_styles);
-        XTESTS_RUN_CASE(TEST_CreateCheckboxA_preserves_high_word_styles);
-        XTESTS_RUN_CASE(TEST_CreateEdit_template_string);
-        XTESTS_RUN_CASE(TEST_CreateStaticFrame_default_id_is_not_0xFFFF);
+        XTESTS_RUN_CASE(TEST_CreateStatic_COPIES_PARENT_FONT);
+        XTESTS_RUN_CASE(TEST_CreateEditA_PRESERVES_HIGH_WORD_STYLES);
+        XTESTS_RUN_CASE(TEST_CreateCheckboxA_PRESERVES_HIGH_WORD_STYLES);
+        XTESTS_RUN_CASE(TEST_CreateEdit_TEMPLATE_STRING);
+        XTESTS_RUN_CASE(TEST_CreateStaticFrame_DEFAULT_ID_IS_NOT_0xFFFF);
 
         XTESTS_PRINT_RESULTS();
 
@@ -116,7 +116,7 @@ static void destroy_pair_(HWND hwndChild, HWND hwndParent)
 
 namespace {
 
-static void TEST_CreateStatic_copies_parent_font()
+static void TEST_CreateStatic_COPIES_PARENT_FONT()
 {
     HWND const parent = create_message_parent_();
     HFONT const parentFont = stlsoft_reinterpret_cast(HFONT, ::GetStockObject(DEFAULT_GUI_FONT));
@@ -142,7 +142,7 @@ static void TEST_CreateStatic_copies_parent_font()
     destroy_pair_(child, parent);
 }
 
-static void TEST_CreateEditA_preserves_high_word_styles()
+static void TEST_CreateEditA_PRESERVES_HIGH_WORD_STYLES()
 {
     HWND const parent = create_message_parent_();
     HWND const edit = winstl::winstl_C_CreateEditA(
@@ -167,7 +167,7 @@ static void TEST_CreateEditA_preserves_high_word_styles()
     destroy_pair_(edit, parent);
 }
 
-static void TEST_CreateCheckboxA_preserves_high_word_styles()
+static void TEST_CreateCheckboxA_PRESERVES_HIGH_WORD_STYLES()
 {
     HWND const parent = create_message_parent_();
     HWND const checkbox = winstl::winstl_C_CreateCheckboxA(
@@ -191,7 +191,7 @@ static void TEST_CreateCheckboxA_preserves_high_word_styles()
     destroy_pair_(checkbox, parent);
 }
 
-static void TEST_CreateEdit_template_string()
+static void TEST_CreateEdit_TEMPLATE_STRING()
 {
     HWND const parent = create_message_parent_();
     char const* const text = "templated";
@@ -216,7 +216,7 @@ static void TEST_CreateEdit_template_string()
     destroy_pair_(edit, parent);
 }
 
-static void TEST_CreateStaticFrame_default_id_is_not_0xFFFF()
+static void TEST_CreateStaticFrame_DEFAULT_ID_IS_NOT_0xFFFF()
 {
     HWND const parent = create_message_parent_();
     HWND const frame = winstl::CreateStaticFrame(
@@ -241,5 +241,5 @@ static void TEST_CreateStaticFrame_default_id_is_not_0xFFFF()
 }
 } // anonymous namespace
 
-
 /* ///////////////////////////// end of file //////////////////////////// */
+

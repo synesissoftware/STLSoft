@@ -4,7 +4,7 @@
  * Purpose: String view slice functions.
  *
  * Created: 25th April 2005
- * Updated: 9th November 2026
+ * Updated: 28th December 2026
  *
  * Thanks:  To Pablo Aguilar for inspiration for these functions, and
  *          collaboration on their implementation.
@@ -57,7 +57,7 @@
 # define STLSOFT_VER_INCL_STLSOFT_STRING_HPP_VIEW_SLICE_FUNCTIONS_MAJOR     2
 # define STLSOFT_VER_INCL_STLSOFT_STRING_HPP_VIEW_SLICE_FUNCTIONS_MINOR     1
 # define STLSOFT_VER_INCL_STLSOFT_STRING_HPP_VIEW_SLICE_FUNCTIONS_REVISION  14
-# define STLSOFT_VER_INCL_STLSOFT_STRING_HPP_VIEW_SLICE_FUNCTIONS_EDIT      47
+# define STLSOFT_VER_INCL_STLSOFT_STRING_HPP_VIEW_SLICE_FUNCTIONS_EDIT      48
 #endif /* !STLSOFT_DOCUMENTATION_SKIP_SECTION */
 
 
@@ -82,6 +82,7 @@
 #if 0 || \
     defined(STLSOFT_COMPILER_IS_CLANG) || \
     defined(STLSOFT_COMPILER_IS_GCC) || \
+    defined(STLSOFT_COMPILER_IS_MSVC) || \
     0
 # ifndef STLSOFT_INCL_STLSOFT_STRING_HPP_SIMPLE_STRING
 #  include <stlsoft/string/simple_string.hpp>

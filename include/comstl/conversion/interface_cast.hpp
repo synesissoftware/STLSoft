@@ -4,7 +4,7 @@
  * Purpose: Safe interface casting functions.
  *
  * Created: 25th June 2002
- * Updated: 12th November 2026
+ * Updated: 28th December 2026
  *
  * Home:    http://stlsoft.org/
  *
@@ -64,7 +64,7 @@
 # define COMSTL_VER_COMSTL_CONVERSION_HPP_INTERFACE_CAST_MAJOR      5
 # define COMSTL_VER_COMSTL_CONVERSION_HPP_INTERFACE_CAST_MINOR      4
 # define COMSTL_VER_COMSTL_CONVERSION_HPP_INTERFACE_CAST_REVISION   2
-# define COMSTL_VER_COMSTL_CONVERSION_HPP_INTERFACE_CAST_EDIT       147
+# define COMSTL_VER_COMSTL_CONVERSION_HPP_INTERFACE_CAST_EDIT       148
 #endif /* !STLSOFT_DOCUMENTATION_SKIP_SECTION */
 
 
@@ -421,7 +421,7 @@ private:
 /// \name Accessors
 /// @{
 protected:
-    /// Returns a non-mutating reference to the acquired interface pointer
+    /// Returns a nonmutating reference to the acquired interface pointer.
     interface_pointer_type const& get_pointer_()
     {
         return m_pi;

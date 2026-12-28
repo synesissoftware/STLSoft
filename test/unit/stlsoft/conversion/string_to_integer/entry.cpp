@@ -4,7 +4,7 @@
  * Purpose: Unit-tests for `stlsoft::string_to_integer`.
  *
  * Created: 18th November 2008
- * Updated: 14th November 2026
+ * Updated: 28th December 2026
  *
  * ////////////////////////////////////////////////////////////////////// */
 
@@ -63,9 +63,9 @@
 namespace
 {
 
-    static void TEST_SPECIALISATIONS_1();
-    static void TEST_SPECIALISATIONS_2();
-    static void TEST_0();
+    static void TEST_string_to_integer_C_STRING_SPECIALISATIONS();
+    static void TEST_string_to_integer_std_string_SPECIALISATIONS();
+    static void TEST_string_to_integer_ZERO();
     static void TEST_EMPTY();
     static void TEST_POSITIVES_IMPLICIT();
     static void TEST_POSITIVES_EXPLICIT();
@@ -97,9 +97,9 @@ int main(int argc, char **argv)
 
     if (XTESTS_START_RUNNER("test.unit.stlsoft.conversion.string_to_integer", verbosity))
     {
-        XTESTS_RUN_CASE(TEST_SPECIALISATIONS_1);
-        XTESTS_RUN_CASE(TEST_SPECIALISATIONS_2);
-        XTESTS_RUN_CASE(TEST_0);
+        XTESTS_RUN_CASE(TEST_string_to_integer_C_STRING_SPECIALISATIONS);
+        XTESTS_RUN_CASE(TEST_string_to_integer_std_string_SPECIALISATIONS);
+        XTESTS_RUN_CASE(TEST_string_to_integer_ZERO);
         XTESTS_RUN_CASE(TEST_EMPTY);
         XTESTS_RUN_CASE(TEST_POSITIVES_IMPLICIT);
         XTESTS_RUN_CASE(TEST_POSITIVES_EXPLICIT);
@@ -135,7 +135,7 @@ namespace
     using stlsoft::uint64_t;
 
 
-static void TEST_SPECIALISATIONS_1()
+static void TEST_string_to_integer_C_STRING_SPECIALISATIONS()
 {
     {
         stlsoft::string_to_integer( "0", static_cast<char const**>(0));
@@ -227,7 +227,7 @@ static void TEST_SPECIALISATIONS_1()
     TEST_PASSED();
 }
 
-static void TEST_SPECIALISATIONS_2()
+static void TEST_string_to_integer_std_string_SPECIALISATIONS()
 {
 
 #if 0
@@ -268,7 +268,7 @@ static void TEST_SPECIALISATIONS_2()
     TEST_PASSED();
 }
 
-static void TEST_0()
+static void TEST_string_to_integer_ZERO()
 {
     TEST_INT_EQ(0, stlsoft::string_to_integer( "0", static_cast<char const**>(0)));
 

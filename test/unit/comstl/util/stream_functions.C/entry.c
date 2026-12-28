@@ -5,7 +5,7 @@
  *          claim C++-only).
  *
  * Created: 9th August 2026
- * Updated: 10th December 2026
+ * Updated: 18th December 2026
  *
  * ////////////////////////////////////////////////////////////////////// */
 
@@ -107,5 +107,5 @@ static void TEST_get_stream_size_NULL_PSIZE(void)
     pstm->lpVtbl->Release(pstm);
 }
 
-
 /* ///////////////////////////// end of file //////////////////////////// */
+

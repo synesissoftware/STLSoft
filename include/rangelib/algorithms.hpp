@@ -4,7 +4,7 @@
  * Purpose: Range algorithms.
  *
  * Created: 4th November 2003
- * Updated: 13th November 2026
+ * Updated: 28th December 2026
  *
  * Thanks to:   Pablo Aguilar for requesting r_copy_if(); to Luoyi, for pointing
  *              out some gaps in the compatibility with the sequence_range; to
@@ -45,7 +45,10 @@
  * ////////////////////////////////////////////////////////////////////// */
 
 
-/** \file rangelib/algorithms.hpp Range algorithms
+/** \file rangelib/algorithms.hpp
+ *
+ * \brief [C++] Range algorithms
+ *   (\ref group__library__Range "Range" Library).
  *
  * This file includes the definition of the following algorithms:
  *
@@ -80,7 +83,7 @@
 # define RANGELIB_VER_RANGELIB_HPP_ALGORITHMS_MAJOR     2
 # define RANGELIB_VER_RANGELIB_HPP_ALGORITHMS_MINOR     4
 # define RANGELIB_VER_RANGELIB_HPP_ALGORITHMS_REVISION  1
-# define RANGELIB_VER_RANGELIB_HPP_ALGORITHMS_EDIT      63
+# define RANGELIB_VER_RANGELIB_HPP_ALGORITHMS_EDIT      64
 #endif /* !STLSOFT_DOCUMENTATION_SKIP_SECTION */
 
 

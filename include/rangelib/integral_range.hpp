@@ -4,7 +4,7 @@
  * Purpose: Integral range class.
  *
  * Created: 4th November 2003
- * Updated: 15th November 2026
+ * Updated: 28th December 2026
  *
  * Home:    http://stlsoft.org/
  *
@@ -41,7 +41,11 @@
  * ////////////////////////////////////////////////////////////////////// */
 
 
-/** \file rangelib/integral_range.hpp Integral range class */
+/** \file rangelib/integral_range.hpp
+ *
+ * \brief [C++] Integral range class
+ *   (\ref group__library__Range "Range" Library).
+ */
 
 #ifndef RANGELIB_INCL_RANGELIB_HPP_INTEGRAL_RANGE
 #define RANGELIB_INCL_RANGELIB_HPP_INTEGRAL_RANGE
@@ -50,7 +54,7 @@
 # define RANGELIB_VER_RANGELIB_HPP_INTEGRAL_RANGE_MAJOR     2
 # define RANGELIB_VER_RANGELIB_HPP_INTEGRAL_RANGE_MINOR     6
 # define RANGELIB_VER_RANGELIB_HPP_INTEGRAL_RANGE_REVISION  13
-# define RANGELIB_VER_RANGELIB_HPP_INTEGRAL_RANGE_EDIT      77
+# define RANGELIB_VER_RANGELIB_HPP_INTEGRAL_RANGE_EDIT      78
 #endif /* !STLSOFT_DOCUMENTATION_SKIP_SECTION */
 
 

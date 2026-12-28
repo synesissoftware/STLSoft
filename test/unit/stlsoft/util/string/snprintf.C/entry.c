@@ -4,7 +4,7 @@
  * Purpose: C unit-tests for `stlsoft_C_snprintf` and `stlsoft_C_snwprintf`.
  *
  * Created: 9th August 2026
- * Updated: 9th November 2026
+ * Updated: 18th December 2026
  *
  * ////////////////////////////////////////////////////////////////////// */
 
@@ -185,5 +185,5 @@ static void TEST_stlsoft_C_snwprintf(void)
 }
 #endif /* STLSOFT_vsnwprintf_SUPPORT */
 
-
 /* ///////////////////////////// end of file //////////////////////////// */
+

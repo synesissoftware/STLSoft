@@ -1,7 +1,7 @@
 
 /*
  * Created: 9th June 2006
- * Updated: 14th November 2026
+ * Updated: 28th December 2026
  */
 
 
@@ -194,7 +194,7 @@
  *
  * No part of the function template definition mentions the actual
  * type of the parameter. What is mentioned, however, is that a
- * (a non-mutating reference to) an instance of <code>T</code> has
+ * (a nonmutating reference to) an instance of <code>T</code> has
  * a member <code>getId</code> which can be involved in a function
  * call expression and, further, that the result of that expression
  * can be used with <code>std::cout</code> and <code>std::endl</code> via the insertion

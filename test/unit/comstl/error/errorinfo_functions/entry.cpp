@@ -5,7 +5,7 @@
  *          description / source / GUID paths).
  *
  * Created: 9th August 2026
- * Updated: 10th December 2026
+ * Updated: 28th December 2026
  *
  * ////////////////////////////////////////////////////////////////////// */
 
@@ -34,7 +34,7 @@ namespace {
     static void TEST_set_error_info_DESCRIPTION();
     static void TEST_set_error_info_DESCRIPTION_AND_SOURCE();
     static void TEST_set_error_info_DESCRIPTION_SOURCE_GUID();
-    static void TEST_set_error_info_a_helper_NULL_INPUT();
+    static void TEST_set_error_info_a_HELPER_NULL_INPUT();
 } // anonymous namespace
 
 
@@ -56,7 +56,7 @@ int main(int argc, char* argv[])
         XTESTS_RUN_CASE(TEST_set_error_info_DESCRIPTION);
         XTESTS_RUN_CASE(TEST_set_error_info_DESCRIPTION_AND_SOURCE);
         XTESTS_RUN_CASE(TEST_set_error_info_DESCRIPTION_SOURCE_GUID);
-        XTESTS_RUN_CASE(TEST_set_error_info_a_helper_NULL_INPUT);
+        XTESTS_RUN_CASE(TEST_set_error_info_a_HELPER_NULL_INPUT);
 
         XTESTS_PRINT_RESULTS();
 
@@ -184,7 +184,7 @@ static void TEST_set_error_info_DESCRIPTION_SOURCE_GUID()
     clear_error_info_();
 }
 
-static void TEST_set_error_info_a_helper_NULL_INPUT()
+static void TEST_set_error_info_a_HELPER_NULL_INPUT()
 {
     /* NULL input is S_FALSE and does not allocate. Convert failure after
      * alloc must free in step 23 (not synthetically forced here while
@@ -201,5 +201,5 @@ static void TEST_set_error_info_a_helper_NULL_INPUT()
 
 } // anonymous namespace
 
-
 /* ///////////////////////////// end of file //////////////////////////// */
+

@@ -5,7 +5,7 @@
  *          string-delimiter search shapes used by string_tokeniser.
  *
  * Created: 18th November 2026
- * Updated: 10th December 2026
+ * Updated: 28th December 2026
  *
  * ////////////////////////////////////////////////////////////////////// */
 
@@ -471,3 +471,4 @@ int main(int argc, char* argv[])
 }
 
 /* ///////////////////////////// end of file //////////////////////////// */
+
