@@ -1,26 +1,33 @@
 /* /////////////////////////////////////////////////////////////////////////
  * File:    test/unit/stlsoft/iterator/push_inserter/entry.cpp
  *
- * Purpose: Unit-tests for `stlsoft/iterator/push_inserter`.
+ * Purpose: Unit tests for `stlsoft::push_inserter()`.
  *
  * Created: 9th August 2026
- * Updated: 14th November 2026
- * Note:    Auto-generated on 9th August 2026 (test initiative); regenerate via test/scripts/ rather than hand-editing layout.
+ * Updated: 28th December 2026
  *
  * ////////////////////////////////////////////////////////////////////// */
 
+
+/* /////////////////////////////////////////////////////////////////////////
+ * test component header file include(s)
+ */
+
+#include <stlsoft/iterator/push_inserter.hpp>
 
 
 /* /////////////////////////////////////////////////////////////////////////
  * includes
  */
 
-#include <stlsoft/iterator/push_inserter.hpp>
-#include <vector>
-#include <string>
-#include <xtests/xtests.h>
 #include <xtests/terse-api.h>
+#include <xtests/xtests.h>
+
 #include <stlsoft/stlsoft.h>
+
+#include <algorithm>
+#include <queue>
+
 #include <stdlib.h>
 
 
@@ -30,7 +37,7 @@
 
 namespace {
 
-    static void TEST_PUSH_INSERTER();
+    static void TEST_queue_COPY();
 } // anonymous namespace
 
 
@@ -47,7 +54,7 @@ int main(int argc, char* argv[])
 
     if (XTESTS_START_RUNNER(__FILE__, verbosity))
     {
-        XTESTS_RUN_CASE(TEST_PUSH_INSERTER);
+        XTESTS_RUN_CASE(TEST_queue_COPY);
 
         XTESTS_PRINT_RESULTS();
 
@@ -64,16 +71,38 @@ int main(int argc, char* argv[])
 
 namespace {
 
-static void TEST_PUSH_INSERTER()
+static void TEST_queue_COPY()
 {
-    std::vector<int> v;
-    std::back_insert_iterator<std::vector<int> > bi(v);
-    *bi = 1;
-    ++bi;
-    *bi = 2;
-    TEST_INTEGER_EQUAL(2, static_cast<int>(v.size()));
+    std::queue<int> q;
+
+    int const ints[] =
+    {
+        -2,
+        -1,
+         0,
+        +1,
+        +2,
+        +3,
+    };
+
+    std::copy(
+        &ints[0]
+    ,   &ints[0] + STLSOFT_NUM_ELEMENTS(ints)
+    ,   stlsoft::push_inserter(q)
+    );
+
+    { for (size_t i = 0; STLSOFT_NUM_ELEMENTS(ints) != i; ++i)
+    {
+        TEST_BOOLEAN_FALSE(q.empty());
+        TEST_INT_EQ(ints[i], q.front());
+
+        q.pop();
+    }}
+
+    TEST_BOOLEAN_TRUE(q.empty());
 }
 } // anonymous namespace
 
-
 /* ///////////////////////////// end of file //////////////////////////// */
+
+
