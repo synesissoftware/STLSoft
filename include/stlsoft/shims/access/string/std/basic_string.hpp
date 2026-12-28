@@ -5,7 +5,7 @@
  *          and c_str_size accessors.
  *
  * Created: 16th January 2002
- * Updated: 9th November 2026
+ * Updated: 28th December 2026
  *
  * Thanks:  Robert Kreger for spotting a defect in the discrimination of
  *          wide character support on GCC 3.3.3.
@@ -59,7 +59,7 @@
 # define STLSOFT_VER_STLSOFT_SHIMS_ACCESS_STRING_STD_HPP_BASIC_STRING_MAJOR     4
 # define STLSOFT_VER_STLSOFT_SHIMS_ACCESS_STRING_STD_HPP_BASIC_STRING_MINOR     0
 # define STLSOFT_VER_STLSOFT_SHIMS_ACCESS_STRING_STD_HPP_BASIC_STRING_REVISION  10
-# define STLSOFT_VER_STLSOFT_SHIMS_ACCESS_STRING_STD_HPP_BASIC_STRING_EDIT      112
+# define STLSOFT_VER_STLSOFT_SHIMS_ACCESS_STRING_STD_HPP_BASIC_STRING_EDIT      113
 #endif /* !STLSOFT_DOCUMENTATION_SKIP_SECTION */
 
 
@@ -237,7 +237,7 @@ c_str_data(wstring const& s)
  *
  * \ingroup group__concept__Shim__string_access
  *
- * \return None-\c nullptr, non-mutating pointer to a C-style string of
+ * \return None-\c nullptr, nonmutating pointer to a C-style string of
  *   <code>char</code>.
  */
 inline
@@ -254,7 +254,7 @@ c_str_data_a(STLSOFT_NS_QUAL_STD(string) const& s)
  *
  * \ingroup group__concept__Shim__string_access
  *
- * \return None-\c nullptr, non-mutating pointer to a C-style string of
+ * \return None-\c nullptr, nonmutating pointer to a C-style string of
  *   <code>wchar_t</code>.
  */
 inline
@@ -271,7 +271,7 @@ c_str_data_w(stlsoft_wstring_t_ const& s)
  *
  * \ingroup group__concept__Shim__string_access
  *
- * \return None-\c nullptr, non-mutating pointer to a C-style string of
+ * \return None-\c nullptr, nonmutating pointer to a C-style string of
  *   <code>char</code>.
  */
 template<   ss_typename_param_k T
@@ -290,7 +290,7 @@ c_str_data_a(STLSOFT_NS_QUAL_STD(basic_string)<ss_char_a_t, T, A> const& s)
  *
  * \ingroup group__concept__Shim__string_access
  *
- * \return None-\c nullptr, non-mutating pointer to a C-style string of
+ * \return None-\c nullptr, nonmutating pointer to a C-style string of
  *   <code>wchar_t</code>.
  */
 template<   ss_typename_param_k T
@@ -308,7 +308,7 @@ c_str_data_w(STLSOFT_NS_QUAL_STD(basic_string)<ss_char_w_t, T, A> const& s)
  *
  * \ingroup group__concept__Shim__string_access
  *
- * \return None-\c nullptr, non-mutating pointer to a C-style string.
+ * \return None-\c nullptr, nonmutating pointer to a C-style string.
  */
 template<   ss_typename_param_k C
         ,   ss_typename_param_k T
@@ -589,7 +589,7 @@ c_str_ptr(wstring const& s)
  *
  * \ingroup group__concept__Shim__string_access
  *
- * \return None-\c nullptr, non-mutating pointer to a nul-terminated C-style
+ * \return None-\c nullptr, nonmutating pointer to a nul-terminated C-style
  *   string of <code>char</code>.
  */
 inline
@@ -606,7 +606,7 @@ c_str_ptr_a(STLSOFT_NS_QUAL_STD(string) const& s)
  *
  * \ingroup group__concept__Shim__string_access
  *
- * \return None-\c nullptr, non-mutating pointer to a nul-terminated C-style
+ * \return None-\c nullptr, nonmutating pointer to a nul-terminated C-style
  *   string of <code>wchar_t</code>.
  */
 inline
@@ -623,7 +623,7 @@ c_str_ptr_w(stlsoft_wstring_t_ const& s)
  *
  * \ingroup group__concept__Shim__string_access
  *
- * \return None-\c nullptr, non-mutating pointer to a nul-terminated C-style
+ * \return None-\c nullptr, nonmutating pointer to a nul-terminated C-style
  *   string of <code>char</code>.
  */
 template<   ss_typename_param_k T
@@ -642,7 +642,7 @@ c_str_ptr_a(STLSOFT_NS_QUAL_STD(basic_string)<ss_char_a_t, T, A> const& s)
  *
  * \ingroup group__concept__Shim__string_access
  *
- * \return None-\c nullptr, non-mutating pointer to a nul-terminated C-style
+ * \return None-\c nullptr, nonmutating pointer to a nul-terminated C-style
  *   string of <code>wchar_t</code>.
  */
 template<   ss_typename_param_k T
@@ -660,7 +660,7 @@ c_str_ptr_w(STLSOFT_NS_QUAL_STD(basic_string)<ss_char_w_t, T, A> const& s)
  *
  * \ingroup group__concept__Shim__string_access
  *
- * \return None-\c nullptr, non-mutating pointer to a nul-terminated C-style
+ * \return None-\c nullptr, nonmutating pointer to a nul-terminated C-style
  *   string.
  */
 template<   ss_typename_param_k C
@@ -753,7 +753,8 @@ c_str_ptr_null(wstring const& s)
  *
  * \ingroup group__concept__Shim__string_access
  *
- * \return Possibly \c nullptr, non-mutating pointer to a nul-terminated C-style
+ * \return Possibly \c nullptr, nonmutating pointer to a nul-terminated
+ *   C-style
  *   string of <code>char</code>.
  */
 inline
@@ -770,7 +771,7 @@ c_str_ptr_null_a(STLSOFT_NS_QUAL_STD(string) const& s)
  *
  * \ingroup group__concept__Shim__string_access
  *
- * \return Possibly \c nullptr, non-mutating pointer to a nul-terminated
+ * \return Possibly \c nullptr, nonmutating pointer to a nul-terminated
  *   C-style string of <code>wchar_t</code>.
  */
 inline
@@ -787,7 +788,7 @@ c_str_ptr_null_w(stlsoft_wstring_t_ const& s)
  *
  * \ingroup group__concept__Shim__string_access
  *
- * \return Possibly \c nullptr, non-mutating pointer to a nul-terminated
+ * \return Possibly \c nullptr, nonmutating pointer to a nul-terminated
  *   C-style string of <code>char</code>.
  */
 template<   ss_typename_param_k T
@@ -806,7 +807,7 @@ c_str_ptr_null_a(STLSOFT_NS_QUAL_STD(basic_string)<ss_char_a_t, T, A> const& s)
  *
  * \ingroup group__concept__Shim__string_access
  *
- * \return Possibly \c nullptr, non-mutating pointer to a nul-terminated
+ * \return Possibly \c nullptr, nonmutating pointer to a nul-terminated
  *   C-style string of <code>wchar_t</code>.
  */
 template<   ss_typename_param_k T
@@ -824,7 +825,7 @@ c_str_ptr_null_w(STLSOFT_NS_QUAL_STD(basic_string)<ss_char_w_t, T, A> const& s)
  *
  * \ingroup group__concept__Shim__string_access
  *
- * \return Possibly \c nullptr, non-mutating pointer to a nul-terminated
+ * \return Possibly \c nullptr, nonmutating pointer to a nul-terminated
  *   C-style string.
  */
 template<   ss_typename_param_k C

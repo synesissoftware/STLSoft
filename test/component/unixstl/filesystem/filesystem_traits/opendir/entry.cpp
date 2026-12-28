@@ -6,7 +6,7 @@
  *          `rewind_dir()`, and `close_dir()`.
  *
  * Created: 8th October 2026
- * Updated: 18th December 2026
+ * Updated: 28th December 2026
  *
  * ////////////////////////////////////////////////////////////////////// */
 
@@ -49,14 +49,14 @@
 
 namespace {
 
-    static void TEST_open_dir_NONEXISTENT_directory();
-    static void TEST_read_dir_EMPTY_directory();
-    static void TEST_read_dir_NON_EMPTY_directory();
+    static void TEST_open_dir_NONEXISTENT_DIRECTORY();
+    static void TEST_read_dir_EMPTY_DIRECTORY();
+    static void TEST_read_dir_NON_EMPTY_DIRECTORY();
     static void TEST_rewind_dir_AFTER_EXHAUSTION();
     static void TEST_rewind_dir_AFTER_PARTIAL_READ();
     static void TEST_rewind_dir_BEFORE_ANY_READ();
-    static void TEST_rewind_dir_EMPTY_directory();
-    static void TEST_rewind_dir_MULTIPLE_times();
+    static void TEST_rewind_dir_EMPTY_DIRECTORY();
+    static void TEST_rewind_dir_MULTIPLE_TIMES();
 } // anonymous namespace
 
 
@@ -73,14 +73,14 @@ int main(int argc, char *argv[])
 
     if (XTESTS_START_RUNNER("test.component.unixstl.filesystem.filesystem_traits.opendir", verbosity))
     {
-        XTESTS_RUN_CASE(TEST_open_dir_NONEXISTENT_directory);
-        XTESTS_RUN_CASE(TEST_read_dir_EMPTY_directory);
-        XTESTS_RUN_CASE(TEST_read_dir_NON_EMPTY_directory);
+        XTESTS_RUN_CASE(TEST_open_dir_NONEXISTENT_DIRECTORY);
+        XTESTS_RUN_CASE(TEST_read_dir_EMPTY_DIRECTORY);
+        XTESTS_RUN_CASE(TEST_read_dir_NON_EMPTY_DIRECTORY);
         XTESTS_RUN_CASE(TEST_rewind_dir_AFTER_EXHAUSTION);
         XTESTS_RUN_CASE(TEST_rewind_dir_AFTER_PARTIAL_READ);
         XTESTS_RUN_CASE(TEST_rewind_dir_BEFORE_ANY_READ);
-        XTESTS_RUN_CASE(TEST_rewind_dir_EMPTY_directory);
-        XTESTS_RUN_CASE(TEST_rewind_dir_MULTIPLE_times);
+        XTESTS_RUN_CASE(TEST_rewind_dir_EMPTY_DIRECTORY);
+        XTESTS_RUN_CASE(TEST_rewind_dir_MULTIPLE_TIMES);
 
         XTESTS_PRINT_RESULTS();
 
@@ -228,7 +228,7 @@ namespace {
 
 namespace {
 
-static void TEST_open_dir_NONEXISTENT_directory()
+static void TEST_open_dir_NONEXISTENT_DIRECTORY()
 {
     temp_directory  td(temp_directory::EmptyOnOpen | temp_directory::EmptyOnClose | temp_directory::RemoveOnClose);
     path_t const    path = path_t(td.c_str()) / "does-not-exist";
@@ -243,7 +243,7 @@ static void TEST_open_dir_NONEXISTENT_directory()
     }
 }
 
-static void TEST_read_dir_EMPTY_directory()
+static void TEST_read_dir_EMPTY_DIRECTORY()
 {
     temp_directory td(temp_directory::EmptyOnOpen | temp_directory::EmptyOnClose | temp_directory::RemoveOnClose);
 
@@ -267,7 +267,7 @@ static void TEST_read_dir_EMPTY_directory()
     }
 }
 
-static void TEST_read_dir_NON_EMPTY_directory()
+static void TEST_read_dir_NON_EMPTY_DIRECTORY()
 {
     temp_directory td(temp_directory::EmptyOnOpen | temp_directory::EmptyOnClose | temp_directory::RemoveOnClose);
 
@@ -385,7 +385,7 @@ static void TEST_rewind_dir_AFTER_EXHAUSTION()
     }
 }
 
-static void TEST_rewind_dir_EMPTY_directory()
+static void TEST_rewind_dir_EMPTY_DIRECTORY()
 {
     temp_directory td(temp_directory::EmptyOnOpen | temp_directory::EmptyOnClose | temp_directory::RemoveOnClose);
 
@@ -414,7 +414,7 @@ static void TEST_rewind_dir_EMPTY_directory()
     }
 }
 
-static void TEST_rewind_dir_MULTIPLE_times()
+static void TEST_rewind_dir_MULTIPLE_TIMES()
 {
     temp_directory td(temp_directory::EmptyOnOpen | temp_directory::EmptyOnClose | temp_directory::RemoveOnClose);
 

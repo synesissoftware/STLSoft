@@ -4,7 +4,7 @@
  * Purpose: Unit-tests for `winstl_C_calc_*` scale helpers.
  *
  * Created: 9th August 2026
- * Updated: 18th December 2026
+ * Updated: 28th December 2026
  *
  * ////////////////////////////////////////////////////////////////////// */
 
@@ -28,8 +28,8 @@
  */
 
 static void TEST_calc_SIZE(void);
-static void TEST_calc_RECT_normative(void);
-static void TEST_calc_RECT_inverted_negative(void);
+static void TEST_calc_RECT_NORMATIVE(void);
+static void TEST_calc_RECT_INVERTED_NEGATIVE(void);
 
 
 /* /////////////////////////////////////////////////////////////////////////
@@ -46,8 +46,8 @@ int main(int argc, char* argv[])
     if (XTESTS_START_RUNNER(__FILE__, verbosity))
     {
         XTESTS_RUN_CASE(TEST_calc_SIZE);
-        XTESTS_RUN_CASE(TEST_calc_RECT_normative);
-        XTESTS_RUN_CASE(TEST_calc_RECT_inverted_negative);
+        XTESTS_RUN_CASE(TEST_calc_RECT_NORMATIVE);
+        XTESTS_RUN_CASE(TEST_calc_RECT_INVERTED_NEGATIVE);
 
         XTESTS_PRINT_RESULTS();
 
@@ -70,7 +70,7 @@ static void TEST_calc_SIZE(void)
     TEST_INT_EQ(20, winstl_C_calc_SIZE_height(&sz));
 }
 
-static void TEST_calc_RECT_normative(void)
+static void TEST_calc_RECT_NORMATIVE(void)
 {
     RECT rc = { 1, 2, 11, 22 };
 
@@ -78,7 +78,7 @@ static void TEST_calc_RECT_normative(void)
     TEST_INT_EQ(20, winstl_C_calc_RECT_height(&rc));
 }
 
-static void TEST_calc_RECT_inverted_negative(void)
+static void TEST_calc_RECT_INVERTED_NEGATIVE(void)
 {
     RECT rc = { 11, 22, 1, 2 };
 

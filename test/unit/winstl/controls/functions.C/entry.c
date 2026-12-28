@@ -29,11 +29,11 @@
  * forward declarations
  */
 
-static void TEST_combobox_gettext_LPCSTR_writes(void);
-static void TEST_listbox_gettext_LPCSTR_writes(void);
-static void TEST_edit_getline_a_EM_GETLINE_contract(void);
-static void TEST_combobox_getitemdata_CB_ERR_collision(void);
-static void TEST_listbox_getitemdata_LB_ERR_collision(void);
+static void TEST_combobox_gettext_LPCSTR_WRITES(void);
+static void TEST_listbox_gettext_LPCSTR_WRITES(void);
+static void TEST_edit_getline_a_EM_GETLINE_CONTRACT(void);
+static void TEST_combobox_getitemdata_CB_ERR_COLLISION(void);
+static void TEST_listbox_getitemdata_LB_ERR_COLLISION(void);
 
 
 /* /////////////////////////////////////////////////////////////////////////
@@ -49,11 +49,11 @@ int main(int argc, char* argv[])
 
     if (XTESTS_START_RUNNER(__FILE__, verbosity))
     {
-        XTESTS_RUN_CASE(TEST_combobox_gettext_LPCSTR_writes);
-        XTESTS_RUN_CASE(TEST_listbox_gettext_LPCSTR_writes);
-        XTESTS_RUN_CASE(TEST_edit_getline_a_EM_GETLINE_contract);
-        XTESTS_RUN_CASE(TEST_combobox_getitemdata_CB_ERR_collision);
-        XTESTS_RUN_CASE(TEST_listbox_getitemdata_LB_ERR_collision);
+        XTESTS_RUN_CASE(TEST_combobox_gettext_LPCSTR_WRITES);
+        XTESTS_RUN_CASE(TEST_listbox_gettext_LPCSTR_WRITES);
+        XTESTS_RUN_CASE(TEST_edit_getline_a_EM_GETLINE_CONTRACT);
+        XTESTS_RUN_CASE(TEST_combobox_getitemdata_CB_ERR_COLLISION);
+        XTESTS_RUN_CASE(TEST_listbox_getitemdata_LB_ERR_COLLISION);
 
         XTESTS_PRINT_RESULTS();
 
@@ -173,7 +173,7 @@ static void destroy_pair_(HWND hwndChild, HWND hwndParent)
  * test function implementations
  */
 
-static void TEST_combobox_gettext_LPCSTR_writes(void)
+static void TEST_combobox_gettext_LPCSTR_WRITES(void)
 {
     HWND const parent = create_message_parent_();
     HWND const combo = create_combo_(parent);
@@ -191,7 +191,7 @@ static void TEST_combobox_gettext_LPCSTR_writes(void)
     destroy_pair_(combo, parent);
 }
 
-static void TEST_listbox_gettext_LPCSTR_writes(void)
+static void TEST_listbox_gettext_LPCSTR_WRITES(void)
 {
     HWND const parent = create_message_parent_();
     HWND const listbox = create_listbox_(parent);
@@ -208,7 +208,7 @@ static void TEST_listbox_gettext_LPCSTR_writes(void)
     destroy_pair_(listbox, parent);
 }
 
-static void TEST_edit_getline_a_EM_GETLINE_contract(void)
+static void TEST_edit_getline_a_EM_GETLINE_CONTRACT(void)
 {
     HWND const parent = create_message_parent_();
     HWND const edit = create_edit_(parent, "first-line\r\nsecond-line");
@@ -226,7 +226,7 @@ static void TEST_edit_getline_a_EM_GETLINE_contract(void)
     destroy_pair_(edit, parent);
 }
 
-static void TEST_combobox_getitemdata_CB_ERR_collision(void)
+static void TEST_combobox_getitemdata_CB_ERR_COLLISION(void)
 {
     HWND const parent = create_message_parent_();
     HWND const combo = create_combo_(parent);
@@ -246,7 +246,7 @@ static void TEST_combobox_getitemdata_CB_ERR_collision(void)
     destroy_pair_(combo, parent);
 }
 
-static void TEST_listbox_getitemdata_LB_ERR_collision(void)
+static void TEST_listbox_getitemdata_LB_ERR_COLLISION(void)
 {
     HWND const parent = create_message_parent_();
     HWND const listbox = create_listbox_(parent);

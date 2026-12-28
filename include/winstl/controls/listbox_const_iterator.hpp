@@ -4,7 +4,7 @@
  * Purpose: Contains the listbox_const_iterator class.
  *
  * Created: 10th November 2002
- * Updated: 12th November 2026
+ * Updated: 28th December 2026
  *
  * Thanks:  To Pablo Aguilar for some patches.
  *
@@ -56,7 +56,7 @@
 # define WINSTL_VER_WINSTL_CONTROLS_HPP_LISTBOX_CONST_ITERATOR_MAJOR    4
 # define WINSTL_VER_WINSTL_CONTROLS_HPP_LISTBOX_CONST_ITERATOR_MINOR    3
 # define WINSTL_VER_WINSTL_CONTROLS_HPP_LISTBOX_CONST_ITERATOR_REVISION 8
-# define WINSTL_VER_WINSTL_CONTROLS_HPP_LISTBOX_CONST_ITERATOR_EDIT     96
+# define WINSTL_VER_WINSTL_CONTROLS_HPP_LISTBOX_CONST_ITERATOR_EDIT     97
 #endif /* !STLSOFT_DOCUMENTATION_SKIP_SECTION */
 
 
@@ -155,14 +155,14 @@ public:
     typedef ws_size_t                                       size_type;
     /// The difference type
     typedef ws_ptrdiff_t                                    difference_type;
-    /// The non-mutating (const) reference type
+    /// The nonmutating (const) reference type.
     typedef value_type const&                               const_reference;
-    /// The non-mutating (const) pointer type
+    /// The nonmutating (const) pointer type.
     typedef value_type const*                               const_pointer;
     /// The allocator type
     typedef processheap_allocator<char_type>                allocator_type;
 #if defined(STLSOFT_LF_BIDIRECTIONAL_ITERATOR_SUPPORT)
-    /// The non-mutating (const) reverse iterator type
+    /// The nonmutating (const) reverse iterator type.
     ///
     /// This typedef is provided as a convenience for the sequence.
     ///

@@ -5,7 +5,7 @@
  *          rows: portable core, dots/parts, flags).
  *
  * Created: 20th October 2026
- * Updated: 18th December 2026
+ * Updated: 28th December 2026
  *
  * ////////////////////////////////////////////////////////////////////// */
 
@@ -42,10 +42,10 @@
 
 namespace {
 
-    static void TEST_matrix_PORTABLE_CORE();
-    static void TEST_matrix_PORTABLE_HOME();
-    static void TEST_matrix_PORTABLE_FLAGS();
-    static void TEST_matrix_BACKSLASH_ORTHOGRAPHY();
+    static void TEST_MATRIX_PORTABLE_CORE();
+    static void TEST_MATRIX_PORTABLE_HOME();
+    static void TEST_MATRIX_PORTABLE_FLAGS();
+    static void TEST_MATRIX_BACKSLASH_ORTHOGRAPHY();
     static void TEST_numDotsDirectoryParts_EMPTY_AND_ENTRY_ONLY();
     static void TEST_numDotsDirectoryParts_DOT_AND_DOTDOT_AS_ENTRY();
     static void TEST_numDotsDirectoryParts_DOT_AND_DOTDOT_AS_DIRECTORY();
@@ -68,10 +68,10 @@ int main(int argc, char* argv[])
 
     if (XTESTS_START_RUNNER(__FILE__, verbosity))
     {
-        XTESTS_RUN_CASE(TEST_matrix_PORTABLE_CORE);
-        XTESTS_RUN_CASE(TEST_matrix_PORTABLE_HOME);
-        XTESTS_RUN_CASE(TEST_matrix_PORTABLE_FLAGS);
-        XTESTS_RUN_CASE(TEST_matrix_BACKSLASH_ORTHOGRAPHY);
+        XTESTS_RUN_CASE(TEST_MATRIX_PORTABLE_CORE);
+        XTESTS_RUN_CASE(TEST_MATRIX_PORTABLE_HOME);
+        XTESTS_RUN_CASE(TEST_MATRIX_PORTABLE_FLAGS);
+        XTESTS_RUN_CASE(TEST_MATRIX_BACKSLASH_ORTHOGRAPHY);
         XTESTS_RUN_CASE(TEST_numDotsDirectoryParts_EMPTY_AND_ENTRY_ONLY);
         XTESTS_RUN_CASE(TEST_numDotsDirectoryParts_DOT_AND_DOTDOT_AS_ENTRY);
         XTESTS_RUN_CASE(TEST_numDotsDirectoryParts_DOT_AND_DOTDOT_AS_DIRECTORY);
@@ -144,7 +144,7 @@ namespace {
 
 /* Matrix section A — portable core (Unix: absolute ≡ rooted via is_rooted). */
 
-static void TEST_matrix_PORTABLE_CORE()
+static void TEST_MATRIX_PORTABLE_CORE()
 {
     CLASSIFY_EXPECT_KIND_("", 0, unixstl_C_PathType_Empty, 0);
     CLASSIFY_EXPECT_KIND_("file.txt", 0, unixstl_C_PathType_Relative, 0);
@@ -157,7 +157,7 @@ static void TEST_matrix_PORTABLE_CORE()
     CLASSIFY_EXPECT_KIND_("/a/b", 0, unixstl_C_PathType_SlashRooted, 1);
 }
 
-static void TEST_matrix_PORTABLE_HOME()
+static void TEST_MATRIX_PORTABLE_HOME()
 {
     CLASSIFY_EXPECT_KIND_("~", 0, unixstl_C_PathType_Relative, 0);
     CLASSIFY_EXPECT_KIND_(
@@ -174,7 +174,7 @@ static void TEST_matrix_PORTABLE_HOME()
     );
 }
 
-static void TEST_matrix_PORTABLE_FLAGS()
+static void TEST_MATRIX_PORTABLE_FLAGS()
 {
     CLASSIFY_EXPECT_KIND_(
         "a//b"
@@ -206,7 +206,7 @@ static void TEST_matrix_PORTABLE_FLAGS()
 #endif /* _WIN32 */
 }
 
-static void TEST_matrix_BACKSLASH_ORTHOGRAPHY()
+static void TEST_MATRIX_BACKSLASH_ORTHOGRAPHY()
 {
 #ifdef _WIN32
     /* UNIXem: '\\' is a separator → slash-rooted. */

@@ -4,7 +4,7 @@
  * Purpose: Unit-tests for `winstl::reg_value`.
  *
  * Created: 23rd February 2009
- * Updated: 18th December 2026
+ * Updated: 28th December 2026
  *
  * ////////////////////////////////////////////////////////////////////// */
 
@@ -49,7 +49,7 @@ namespace {
     static void TEST_MISSING_VALUE();
 #endif /* 0 */
     static void TEST_NONE_VALUE();
-    static void TEST_0__DWORD();
+    static void TEST_DWORD_ZERO();
     static void TEST_EMPTY_STRING();
     static void TEST_MANY_DWORDS();
     static void TEST_MANY_STRINGS();
@@ -118,7 +118,7 @@ int main(int argc, char **argv)
         XTESTS_RUN_CASE_THAT_THROWS(TEST_MISSING_VALUE, winstl::registry_exception);
 #endif /* 0 */
         XTESTS_RUN_CASE(TEST_NONE_VALUE);
-        XTESTS_RUN_CASE(TEST_0__DWORD);
+        XTESTS_RUN_CASE(TEST_DWORD_ZERO);
         XTESTS_RUN_CASE(TEST_EMPTY_STRING);
         XTESTS_RUN_CASE(TEST_MANY_DWORDS);
         XTESTS_RUN_CASE(TEST_MANY_STRINGS);
@@ -178,7 +178,7 @@ static void TEST_NONE_VALUE()
     TEST_INT_EQ(DWORD(REG_NONE), rootKey->get_value(guid).type());
 }
 
-static void TEST_0__DWORD()
+static void TEST_DWORD_ZERO()
 {
     const comstl::guid  guid;
     const DWORD         value = 0u;

@@ -4,7 +4,7 @@
  * Purpose: Defines the string_slice class template.
  *
  * Created: 22nd February 2010
- * Updated: 9th December 2026
+ * Updated: 28th December 2026
  *
  * Home:    http://stlsoft.org/
  *
@@ -54,7 +54,7 @@
 # define STLSOFT_VER_STLSOFT_STRING_HPP_STRING_SLICE_MAJOR      1
 # define STLSOFT_VER_STLSOFT_STRING_HPP_STRING_SLICE_MINOR      7
 # define STLSOFT_VER_STLSOFT_STRING_HPP_STRING_SLICE_REVISION   1
-# define STLSOFT_VER_STLSOFT_STRING_HPP_STRING_SLICE_EDIT       40
+# define STLSOFT_VER_STLSOFT_STRING_HPP_STRING_SLICE_EDIT       41
 #endif /* !STLSOFT_DOCUMENTATION_SKIP_SECTION */
 
 
@@ -128,7 +128,7 @@ public:
     typedef int                                             int_type;
     /// The value type
     typedef C                                               value_type;
-    /// The non-mutating (const) iterator type
+    /// The nonmutating (const) iterator type.
     typedef C const*                                        const_iterator;
 
 public: // construction
@@ -241,13 +241,13 @@ public: // iteration
         return this->ptr + this->len;
     }
 
-    /// Non-mutating iterator at the start of the sequence.
+    /// Nonmutating iterator at the start of the sequence.
     const_iterator          cbegin() const STLSOFT_NOEXCEPT
     {
         return begin();
     }
 
-    /// Non-mutating iterator at the end of the sequence.
+    /// Nonmutating iterator at the end of the sequence.
     const_iterator          cend() const STLSOFT_NOEXCEPT
     {
         return end();

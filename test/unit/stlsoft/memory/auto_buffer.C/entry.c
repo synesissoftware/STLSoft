@@ -4,7 +4,7 @@
  * Purpose: Scratch test for `STLSOFT_C_AUTO_BUFFER()`, etc.
  *
  * Created: 5th August 2011
- * Updated: 18th December 2026
+ * Updated: 28th December 2026
  *
  * ////////////////////////////////////////////////////////////////////// */
 
@@ -35,14 +35,14 @@
  * forward declarations
  */
 
-static void TEST_VALUE_TYPE_OF_char_INTERNAL_1(void);
-static void TEST_VALUE_TYPE_OF_char_INTERNAL_2(void);
-static void TEST_VALUE_TYPE_OF_char_EXTERNAL_1(void);
-static void TEST_VALUE_TYPE_OF_char_INTERNAL_3(void);
-static void TEST_VALUE_TYPE_OF_char_EXTERNAL_2(void);
-static void TEST_VALUE_TYPE_OF_char_EXTERNAL_THEN_INTERNAL_1(void);
-static void TEST_VALUE_TYPE_OF_int_INTERNAL_1(void);
-static void TEST_VALUE_TYPE_OF_int_EXTERNAL_1(void);
+static void TEST_STLSOFT_C_AUTO_BUFFER_DECLARE_char_INTERNAL(void);
+static void TEST_stlsoft_C_auto_buffer_initialise_char_INTERNAL(void);
+static void TEST_stlsoft_C_auto_buffer_initialise_char_EXTERNAL(void);
+static void TEST_STLSOFT_C_AUTO_BUFFER_DECLARE_char_INTERNAL_ALTERNATE_NAME(void);
+static void TEST_STLSOFT_C_AUTO_BUFFER_DECLARE_char_EXTERNAL(void);
+static void TEST_STLSOFT_C_AUTO_BUFFER_DECLARE_char_EXTERNAL_THEN_INTERNAL(void);
+static void TEST_STLSOFT_C_AUTO_BUFFER_DECLARE_int_INTERNAL(void);
+static void TEST_STLSOFT_C_AUTO_BUFFER_DECLARE_int_EXTERNAL(void);
 
 
 /* /////////////////////////////////////////////////////////////////////////
@@ -58,14 +58,14 @@ int main(int argc, char **argv)
 
     if (XTESTS_START_RUNNER("test.unit.stlsoft.memory.auto_buffer.C", verbosity))
     {
-        XTESTS_RUN_CASE(TEST_VALUE_TYPE_OF_char_INTERNAL_1);
-        XTESTS_RUN_CASE(TEST_VALUE_TYPE_OF_char_INTERNAL_2);
-        XTESTS_RUN_CASE(TEST_VALUE_TYPE_OF_char_EXTERNAL_1);
-        XTESTS_RUN_CASE(TEST_VALUE_TYPE_OF_char_INTERNAL_3);
-        XTESTS_RUN_CASE(TEST_VALUE_TYPE_OF_char_EXTERNAL_2);
-        XTESTS_RUN_CASE(TEST_VALUE_TYPE_OF_char_EXTERNAL_THEN_INTERNAL_1);
-        XTESTS_RUN_CASE(TEST_VALUE_TYPE_OF_int_INTERNAL_1);
-        XTESTS_RUN_CASE(TEST_VALUE_TYPE_OF_int_EXTERNAL_1);
+        XTESTS_RUN_CASE(TEST_STLSOFT_C_AUTO_BUFFER_DECLARE_char_INTERNAL);
+        XTESTS_RUN_CASE(TEST_stlsoft_C_auto_buffer_initialise_char_INTERNAL);
+        XTESTS_RUN_CASE(TEST_stlsoft_C_auto_buffer_initialise_char_EXTERNAL);
+        XTESTS_RUN_CASE(TEST_STLSOFT_C_AUTO_BUFFER_DECLARE_char_INTERNAL_ALTERNATE_NAME);
+        XTESTS_RUN_CASE(TEST_STLSOFT_C_AUTO_BUFFER_DECLARE_char_EXTERNAL);
+        XTESTS_RUN_CASE(TEST_STLSOFT_C_AUTO_BUFFER_DECLARE_char_EXTERNAL_THEN_INTERNAL);
+        XTESTS_RUN_CASE(TEST_STLSOFT_C_AUTO_BUFFER_DECLARE_int_INTERNAL);
+        XTESTS_RUN_CASE(TEST_STLSOFT_C_AUTO_BUFFER_DECLARE_int_EXTERNAL);
 
         XTESTS_PRINT_RESULTS();
 
@@ -172,7 +172,7 @@ int pantheios_log_n(
  * test function implementations
  */
 
-static void TEST_VALUE_TYPE_OF_char_INTERNAL_1(void)
+static void TEST_STLSOFT_C_AUTO_BUFFER_DECLARE_char_INTERNAL(void)
 {
     STLSOFT_C_AUTO_BUFFER_DECLARE(char, 10, buff);
 
@@ -189,7 +189,7 @@ static void TEST_VALUE_TYPE_OF_char_INTERNAL_1(void)
     }
 }
 
-static void TEST_VALUE_TYPE_OF_char_INTERNAL_2(void)
+static void TEST_stlsoft_C_auto_buffer_initialise_char_INTERNAL(void)
 {
     char    buff[10];
     void*   ptr;
@@ -210,7 +210,7 @@ static void TEST_VALUE_TYPE_OF_char_INTERNAL_2(void)
     }
 }
 
-static void TEST_VALUE_TYPE_OF_char_EXTERNAL_1(void)
+static void TEST_stlsoft_C_auto_buffer_initialise_char_EXTERNAL(void)
 {
     char    buff[10];
     void*   ptr;
@@ -230,7 +230,7 @@ static void TEST_VALUE_TYPE_OF_char_EXTERNAL_1(void)
     }
 }
 
-static void TEST_VALUE_TYPE_OF_char_INTERNAL_3(void)
+static void TEST_STLSOFT_C_AUTO_BUFFER_DECLARE_char_INTERNAL_ALTERNATE_NAME(void)
 {
     STLSOFT_C_AUTO_BUFFER_DECLARE(char, 10, XXXX);
 
@@ -247,7 +247,7 @@ static void TEST_VALUE_TYPE_OF_char_INTERNAL_3(void)
     }
 }
 
-static void TEST_VALUE_TYPE_OF_char_EXTERNAL_2(void)
+static void TEST_STLSOFT_C_AUTO_BUFFER_DECLARE_char_EXTERNAL(void)
 {
     STLSOFT_C_AUTO_BUFFER_DECLARE(char, 10, buff1);
 
@@ -264,7 +264,7 @@ static void TEST_VALUE_TYPE_OF_char_EXTERNAL_2(void)
     }
 }
 
-static void TEST_VALUE_TYPE_OF_char_EXTERNAL_THEN_INTERNAL_1(void)
+static void TEST_STLSOFT_C_AUTO_BUFFER_DECLARE_char_EXTERNAL_THEN_INTERNAL(void)
 {
     STLSOFT_C_AUTO_BUFFER_DECLARE(char, 10, buff1);
     int i;
@@ -297,7 +297,7 @@ static void TEST_VALUE_TYPE_OF_char_EXTERNAL_THEN_INTERNAL_1(void)
     }
 }
 
-static void TEST_VALUE_TYPE_OF_int_INTERNAL_1(void)
+static void TEST_STLSOFT_C_AUTO_BUFFER_DECLARE_int_INTERNAL(void)
 {
     STLSOFT_C_AUTO_BUFFER_DECLARE(int, 10, buff);
 
@@ -314,7 +314,7 @@ static void TEST_VALUE_TYPE_OF_int_INTERNAL_1(void)
     }
 }
 
-static void TEST_VALUE_TYPE_OF_int_EXTERNAL_1(void)
+static void TEST_STLSOFT_C_AUTO_BUFFER_DECLARE_int_EXTERNAL(void)
 {
     STLSOFT_C_AUTO_BUFFER_DECLARE(int, 10, buff1);
 

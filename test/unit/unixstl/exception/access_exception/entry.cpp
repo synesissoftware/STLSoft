@@ -27,7 +27,7 @@
 
 namespace {
 
-    static void TEST_INHERITS_UNIXSTL_EXCEPTION();
+    static void TEST_access_exception_STATUS_CODE();
 } // anonymous namespace
 
 
@@ -44,7 +44,7 @@ int main(int argc, char* argv[])
 
     if (XTESTS_START_RUNNER(__FILE__, verbosity))
     {
-        XTESTS_RUN_CASE(TEST_INHERITS_UNIXSTL_EXCEPTION);
+        XTESTS_RUN_CASE(TEST_access_exception_STATUS_CODE);
 
         XTESTS_PRINT_RESULTS();
 
@@ -61,7 +61,7 @@ int main(int argc, char* argv[])
 
 namespace {
 
-static void TEST_INHERITS_UNIXSTL_EXCEPTION()
+static void TEST_access_exception_STATUS_CODE()
 {
 #ifdef STLSOFT_CF_EXCEPTION_SUPPORT
     unixstl::access_exception x("access denied", EACCES);

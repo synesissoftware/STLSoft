@@ -4,7 +4,7 @@
  * Purpose: CString Get/ReleaseBuffer scoping class.
  *
  * Created: 12th February 1999
- * Updated: 11th November 2026
+ * Updated: 28th December 2026
  *
  * Home:    http://stlsoft.org/
  *
@@ -54,7 +54,7 @@
 # define MFCSTL_VER_MFCSTL_STRING_HPP_GRAB_CSTRING_BUFFER_MAJOR     5
 # define MFCSTL_VER_MFCSTL_STRING_HPP_GRAB_CSTRING_BUFFER_MINOR     0
 # define MFCSTL_VER_MFCSTL_STRING_HPP_GRAB_CSTRING_BUFFER_REVISION  4
-# define MFCSTL_VER_MFCSTL_STRING_HPP_GRAB_CSTRING_BUFFER_EDIT      79
+# define MFCSTL_VER_MFCSTL_STRING_HPP_GRAB_CSTRING_BUFFER_EDIT      80
 #endif /* !STLSOFT_DOCUMENTATION_SKIP_SECTION */
 
 
@@ -127,7 +127,7 @@ public:
     /// Provides mutating access to the managed string's internal buffer
     operator LPTSTR();
 #if !defined(STLSOFT_COMPILER_IS_BORLAND)
-    /// Provides non-mutating access to the managed string's internal buffer
+    /// Provides nonmutating access to the managed string's internal buffer.
     operator LPCTSTR() const;
 #endif /* compiler */
 

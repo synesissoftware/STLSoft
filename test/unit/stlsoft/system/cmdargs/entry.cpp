@@ -5,7 +5,7 @@
  * Purpose: Unit-tests for `stlsoft::cmdargs`.
  *
  * Created: 29th December 2024
- * Updated: 18th December 2026
+ * Updated: 28th December 2026
  *
  * ////////////////////////////////////////////////////////////////////// */
 
@@ -47,12 +47,12 @@ namespace {
 
     static void TEST_EMPTY();
     static void TEST_PROGRAM_ONLY();
-    static void TEST_1_VALUE();
-    static void TEST_2_VALUES();
-    static void TEST_3_VALUES();
-    static void TEST_1_OPTION();
-    static void TEST_1_OPTION_WITH_VALUE();
-    static void TEST_1_OPTION_WITH_VALUE_AND_1_VALUE();
+    static void TEST_ONE_VALUE();
+    static void TEST_TWO_VALUES();
+    static void TEST_THREE_VALUES();
+    static void TEST_ONE_OPTION();
+    static void TEST_ONE_OPTION_WITH_VALUE();
+    static void TEST_ONE_OPTION_WITH_VALUE_AND_ONE_VALUE();
     static void TEST_SINGLE_DASH();
     static void TEST_DOUBLE_DASH();
     static void TEST_DOUBLE_DASH_WITH_VALUES_AND_OPTIONS();
@@ -95,12 +95,12 @@ int main(int argc, char *argv[])
     {
         XTESTS_RUN_CASE(TEST_EMPTY);
         XTESTS_RUN_CASE(TEST_PROGRAM_ONLY);
-        XTESTS_RUN_CASE(TEST_1_VALUE);
-        XTESTS_RUN_CASE(TEST_2_VALUES);
-        XTESTS_RUN_CASE(TEST_3_VALUES);
-        XTESTS_RUN_CASE(TEST_1_OPTION);
-        XTESTS_RUN_CASE(TEST_1_OPTION_WITH_VALUE);
-        XTESTS_RUN_CASE(TEST_1_OPTION_WITH_VALUE_AND_1_VALUE);
+        XTESTS_RUN_CASE(TEST_ONE_VALUE);
+        XTESTS_RUN_CASE(TEST_TWO_VALUES);
+        XTESTS_RUN_CASE(TEST_THREE_VALUES);
+        XTESTS_RUN_CASE(TEST_ONE_OPTION);
+        XTESTS_RUN_CASE(TEST_ONE_OPTION_WITH_VALUE);
+        XTESTS_RUN_CASE(TEST_ONE_OPTION_WITH_VALUE_AND_ONE_VALUE);
         XTESTS_RUN_CASE(TEST_SINGLE_DASH);
         XTESTS_RUN_CASE(TEST_DOUBLE_DASH);
         XTESTS_RUN_CASE(TEST_DOUBLE_DASH_WITH_VALUES_AND_OPTIONS);
@@ -165,7 +165,7 @@ static void TEST_PROGRAM_ONLY()
     TEST_INT_EQ(0u, ca.values().size());
 }
 
-static void TEST_1_VALUE()
+static void TEST_ONE_VALUE()
 {
     char* argv[] =
     {
@@ -185,7 +185,7 @@ static void TEST_1_VALUE()
     TEST_MS_EQ("abc", streamable_to_string(ca.values()[0]));
 }
 
-static void TEST_2_VALUES()
+static void TEST_TWO_VALUES()
 {
     char* argv[] =
     {
@@ -207,7 +207,7 @@ static void TEST_2_VALUES()
     TEST_MS_EQ("d e f", streamable_to_string(ca.values()[1]));
 }
 
-static void TEST_3_VALUES()
+static void TEST_THREE_VALUES()
 {
     char* argv[] =
     {
@@ -231,7 +231,7 @@ static void TEST_3_VALUES()
     TEST_MS_EQ("ghi", streamable_to_string(ca.values()[2]));
 }
 
-static void TEST_1_OPTION()
+static void TEST_ONE_OPTION()
 {
     char* argv[] =
     {
@@ -251,7 +251,7 @@ static void TEST_1_OPTION()
     TEST_MS_EQ("-abc", streamable_to_string(ca.options()[0]));
 }
 
-static void TEST_1_OPTION_WITH_VALUE()
+static void TEST_ONE_OPTION_WITH_VALUE()
 {
     char* argv[] =
     {
@@ -271,7 +271,7 @@ static void TEST_1_OPTION_WITH_VALUE()
     TEST_MS_EQ("--abc=d e f", streamable_to_string(ca.options()[0]));
 }
 
-static void TEST_1_OPTION_WITH_VALUE_AND_1_VALUE()
+static void TEST_ONE_OPTION_WITH_VALUE_AND_ONE_VALUE()
 {
     char* argv[] =
     {

@@ -27,7 +27,7 @@
 
 namespace {
 
-    static void TEST_FILESYSTEM_EXCEPTION();
+    static void TEST_filesystem_exception();
 } // anonymous namespace
 
 
@@ -44,7 +44,7 @@ int main(int argc, char* argv[])
 
     if (XTESTS_START_RUNNER(__FILE__, verbosity))
     {
-        XTESTS_RUN_CASE(TEST_FILESYSTEM_EXCEPTION);
+        XTESTS_RUN_CASE(TEST_filesystem_exception);
 
         XTESTS_PRINT_RESULTS();
 
@@ -61,7 +61,7 @@ int main(int argc, char* argv[])
 
 namespace {
 
-static void TEST_FILESYSTEM_EXCEPTION()
+static void TEST_filesystem_exception()
 {
 #ifdef STLSOFT_CF_EXCEPTION_SUPPORT
     unixstl::filesystem_exception x("/path", ENOENT);

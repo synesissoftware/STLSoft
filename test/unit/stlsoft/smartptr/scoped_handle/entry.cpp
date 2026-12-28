@@ -4,7 +4,7 @@
  * Purpose: Unit-tests for `stlsoft::scoped_handle`.
  *
  * Created: 16th October 2008
- * Updated: 18th December 2026
+ * Updated: 28th December 2026
  *
  * ////////////////////////////////////////////////////////////////////// */
 
@@ -39,17 +39,17 @@ namespace {
 
     static void TEST_TYPES_EXIST();
 
-    static void TEST_1_0();
+    static void TEST_scoped_handle_int();
 #if !defined(STLSOFT_COMPILER_IS_GCC) || \
      __GNUC__ > 4 || \
      (   __GNUC__ == 3 && \
          __GNUC_MINOR__ > 4)
-    static void TEST_1_1();
-    static void TEST_1_2();
-    static void TEST_1_3();
-    static void TEST_1_4();
-    static void TEST_1_6();
-    static void TEST_1_10();
+    static void TEST_scoped_handle_double();
+    static void TEST_scoped_handle_voidstar();
+    static void TEST_scoped_handle_Person_star();
+    static void TEST_scoped_handle_int_REPEAT();
+    static void TEST_scoped_handle_void();
+    static void TEST_scoped_handle_int_WITHOUT_VOID_CLOSER();
 #endif /* compiler */
 } // anonymous namespace
 
@@ -69,17 +69,17 @@ int main(int argc, char *argv[])
     {
         XTESTS_RUN_CASE(TEST_TYPES_EXIST);
 
-        XTESTS_RUN_CASE(TEST_1_0);
+        XTESTS_RUN_CASE(TEST_scoped_handle_int);
 #if !defined(STLSOFT_COMPILER_IS_GCC) || \
      __GNUC__ > 4 || \
      (   __GNUC__ == 3 && \
          __GNUC_MINOR__ > 4)
-        XTESTS_RUN_CASE(TEST_1_1);
-        XTESTS_RUN_CASE(TEST_1_2);
-        XTESTS_RUN_CASE(TEST_1_3);
-        XTESTS_RUN_CASE(TEST_1_4);
-        XTESTS_RUN_CASE(TEST_1_6);
-        XTESTS_RUN_CASE(TEST_1_10);
+        XTESTS_RUN_CASE(TEST_scoped_handle_double);
+        XTESTS_RUN_CASE(TEST_scoped_handle_voidstar);
+        XTESTS_RUN_CASE(TEST_scoped_handle_Person_star);
+        XTESTS_RUN_CASE(TEST_scoped_handle_int_REPEAT);
+        XTESTS_RUN_CASE(TEST_scoped_handle_void);
+        XTESTS_RUN_CASE(TEST_scoped_handle_int_WITHOUT_VOID_CLOSER);
 #endif /* compiler */
 
         XTESTS_PRINT_RESULTS();
@@ -156,7 +156,7 @@ static void TEST_TYPES_EXIST()
     TEST_PASSED();
 }
 
-static void TEST_1_0()
+static void TEST_scoped_handle_int()
 {
     TEST_INT_EQ(0, s_intCount);
 
@@ -214,7 +214,7 @@ static void TEST_1_0()
      (   __GNUC__ == 3 && \
          __GNUC_MINOR__ > 4)
 
-static void TEST_1_1()
+static void TEST_scoped_handle_double()
 {
     TEST_INT_EQ(0, s_doubleCount);
 
@@ -267,7 +267,7 @@ static void TEST_1_1()
     TEST_INT_EQ(0, s_doubleCount);
 }
 
-static void TEST_1_2()
+static void TEST_scoped_handle_voidstar()
 {
     TEST_INT_EQ(0, s_voidstarCount);
 
@@ -320,7 +320,7 @@ static void TEST_1_2()
     TEST_INT_EQ(0, s_voidstarCount);
 }
 
-static void TEST_1_3()
+static void TEST_scoped_handle_Person_star()
 {
     TEST_INT_EQ(0, s_personCount);
 
@@ -373,7 +373,7 @@ static void TEST_1_3()
     TEST_INT_EQ(0, s_personCount);
 }
 
-static void TEST_1_4()
+static void TEST_scoped_handle_int_REPEAT()
 {
     TEST_INT_EQ(0, s_intCount);
 
@@ -426,7 +426,7 @@ static void TEST_1_4()
     TEST_INT_EQ(0, s_intCount);
 }
 
-static void TEST_1_6()
+static void TEST_scoped_handle_void()
 {
     TEST_INT_EQ(0, s_voidCount);
 
@@ -503,7 +503,7 @@ static void TEST_1_6()
     TEST_INT_EQ(0, s_voidCount);
 }
 
-static void TEST_1_10()
+static void TEST_scoped_handle_int_WITHOUT_VOID_CLOSER()
 {
     TEST_INT_EQ(0, s_intCount);
 

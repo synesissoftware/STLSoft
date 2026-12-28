@@ -30,8 +30,8 @@
 namespace {
 
     static void TEST_CALLS_POSSIBLE();
-    static void TEST_EMPTY_CCOMBSTR();
-    static void TEST_NON_EMPTY_CCOMBSTR();
+    static void TEST_EMPTY_CComBSTR();
+    static void TEST_NON_EMPTY_CComBSTR();
 } // anonymous namespace
 
 
@@ -49,8 +49,8 @@ int main(int argc, char* argv[])
     if (XTESTS_START_RUNNER(__FILE__, verbosity))
     {
         XTESTS_RUN_CASE(TEST_CALLS_POSSIBLE);
-        XTESTS_RUN_CASE(TEST_EMPTY_CCOMBSTR);
-        XTESTS_RUN_CASE(TEST_NON_EMPTY_CCOMBSTR);
+        XTESTS_RUN_CASE(TEST_EMPTY_CComBSTR);
+        XTESTS_RUN_CASE(TEST_NON_EMPTY_CComBSTR);
 
         XTESTS_PRINT_RESULTS();
 
@@ -79,7 +79,7 @@ static void TEST_CALLS_POSSIBLE()
     TEST_PASSED();
 }
 
-static void TEST_EMPTY_CCOMBSTR()
+static void TEST_EMPTY_CComBSTR()
 {
     CComBSTR const s;
 
@@ -88,7 +88,7 @@ static void TEST_EMPTY_CCOMBSTR()
     TEST_WS_EQ(L"", stlsoft::c_str_ptr_w(s));
 }
 
-static void TEST_NON_EMPTY_CCOMBSTR()
+static void TEST_NON_EMPTY_CComBSTR()
 {
     wchar_t const* const expected = L"ATL STL";
     CComBSTR const       s(expected);

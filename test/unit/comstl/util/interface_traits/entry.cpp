@@ -27,8 +27,8 @@
 
 namespace {
 
-    static void TEST_IUNKNOWN_IID();
-    static void TEST_IDISPATCH_IID();
+    static void TEST_IUnknown_IID();
+    static void TEST_IDispatch_IID();
 } // anonymous namespace
 
 
@@ -45,8 +45,8 @@ int main(int argc, char* argv[])
 
     if (XTESTS_START_RUNNER(__FILE__, verbosity))
     {
-        XTESTS_RUN_CASE(TEST_IUNKNOWN_IID);
-        XTESTS_RUN_CASE(TEST_IDISPATCH_IID);
+        XTESTS_RUN_CASE(TEST_IUnknown_IID);
+        XTESTS_RUN_CASE(TEST_IDispatch_IID);
 
         XTESTS_PRINT_RESULTS();
 
@@ -63,12 +63,12 @@ int main(int argc, char* argv[])
 
 namespace {
 
-static void TEST_IUNKNOWN_IID()
+static void TEST_IUnknown_IID()
 {
     TEST_BOOLEAN_TRUE(IsEqualGUID(comstl::IID_traits<IUnknown>::iid(), IID_IUnknown));
 }
 
-static void TEST_IDISPATCH_IID()
+static void TEST_IDispatch_IID()
 {
     TEST_BOOLEAN_TRUE(IsEqualGUID(comstl::IID_traits<IDispatch>::iid(), IID_IDispatch));
 }

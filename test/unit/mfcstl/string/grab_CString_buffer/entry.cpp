@@ -29,7 +29,7 @@
 namespace {
 
     static void TEST_ACQUIRES_AND_RELEASES_BUFFER();
-    static void TEST_PRESERVES_original_length_METADATA();
+    static void TEST_PRESERVES_ORIGINAL_LENGTH_METADATA();
 } // anonymous namespace
 
 
@@ -47,7 +47,7 @@ int main(int argc, char* argv[])
     if (XTESTS_START_RUNNER(__FILE__, verbosity))
     {
         XTESTS_RUN_CASE(TEST_ACQUIRES_AND_RELEASES_BUFFER);
-        XTESTS_RUN_CASE(TEST_PRESERVES_original_length_METADATA);
+        XTESTS_RUN_CASE(TEST_PRESERVES_ORIGINAL_LENGTH_METADATA);
 
         XTESTS_PRINT_RESULTS();
 
@@ -87,7 +87,7 @@ static void TEST_ACQUIRES_AND_RELEASES_BUFFER()
     TEST_MS_EQ(_T("world"), s);
 }
 
-static void TEST_PRESERVES_original_length_METADATA()
+static void TEST_PRESERVES_ORIGINAL_LENGTH_METADATA()
 {
     CString s(_T("abc"));
 

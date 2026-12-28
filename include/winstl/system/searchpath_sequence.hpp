@@ -5,7 +5,7 @@
  *          and Unicode specialisations thereof.
  *
  * Created: 12th July 2002
- * Updated: 9th December 2026
+ * Updated: 28th December 2026
  *
  * Home:    http://stlsoft.org/
  *
@@ -56,7 +56,7 @@
 # define WINSTL_VER_SYSTEM_HPP_SEARCHPATH_SEQUENCE_MAJOR    4
 # define WINSTL_VER_SYSTEM_HPP_SEARCHPATH_SEQUENCE_MINOR    3
 # define WINSTL_VER_SYSTEM_HPP_SEARCHPATH_SEQUENCE_REVISION 1
-# define WINSTL_VER_SYSTEM_HPP_SEARCHPATH_SEQUENCE_EDIT     125
+# define WINSTL_VER_SYSTEM_HPP_SEARCHPATH_SEQUENCE_EDIT     126
 #endif /* !STLSOFT_DOCUMENTATION_SKIP_SECTION */
 
 
@@ -167,7 +167,7 @@ public:
     typedef ws_size_t                                               size_type;
     /// The difference type
     typedef ws_ptrdiff_t                                            difference_type;
-    /// The non-mutating (const) iterator type
+    /// The nonmutating (const) iterator type.
 #if defined(STLSOFT_COMPILER_IS_BORLAND)
     typedef                   STLSOFT_NS_QUAL(pointer_iterator)<
 #else /* ? compiler */
@@ -178,7 +178,7 @@ public:
 ,   const_reference
 >::type                                                             const_iterator;
 #if defined(STLSOFT_LF_BIDIRECTIONAL_ITERATOR_SUPPORT)
-    /// The non-mutating (const) reverse iterator type
+    /// The nonmutating (const) reverse iterator type.
     typedef STLSOFT_NS_QUAL(const_reverse_iterator_base)<
         const_iterator
     ,   value_type
@@ -221,10 +221,10 @@ public:
     /// \return An iterator representing the end of the sequence
     const_iterator  end() const;
 
-    /// Non-mutating iterator at the start of the sequence.
+    /// Nonmutating iterator at the start of the sequence.
     const_iterator  cbegin() const;
 
-    /// Non-mutating iterator at the end of the sequence.
+    /// Nonmutating iterator at the end of the sequence.
     const_iterator  cend() const;
 
 #if defined(STLSOFT_LF_BIDIRECTIONAL_ITERATOR_SUPPORT)
@@ -237,10 +237,10 @@ public:
     /// \return An iterator representing the end of the reverse sequence
     const_reverse_iterator  rend() const;
 
-    /// Non-mutating iterator at the start of the reverse sequence.
+    /// Nonmutating iterator at the start of the reverse sequence.
     const_reverse_iterator  crbegin() const;
 
-    /// Non-mutating iterator at the end of the reverse sequence.
+    /// Nonmutating iterator at the end of the reverse sequence.
     const_reverse_iterator  crend() const;
 #endif /* STLSOFT_LF_BIDIRECTIONAL_ITERATOR_SUPPORT */
 

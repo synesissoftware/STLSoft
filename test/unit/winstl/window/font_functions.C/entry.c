@@ -4,7 +4,7 @@
  * Purpose: Unit-tests for `winstl_C_get/set_window_font`.
  *
  * Created: 9th August 2026
- * Updated: 18th December 2026
+ * Updated: 28th December 2026
  *
  * ////////////////////////////////////////////////////////////////////// */
 
@@ -28,7 +28,7 @@
  * forward declarations
  */
 
-static void TEST_get_set_window_font(void);
+static void TEST_get_window_font_AND_set_window_font(void);
 
 
 /* /////////////////////////////////////////////////////////////////////////
@@ -44,7 +44,7 @@ int main(int argc, char* argv[])
 
     if (XTESTS_START_RUNNER(__FILE__, verbosity))
     {
-        XTESTS_RUN_CASE(TEST_get_set_window_font);
+        XTESTS_RUN_CASE(TEST_get_window_font_AND_set_window_font);
 
         XTESTS_PRINT_RESULTS();
 
@@ -59,7 +59,7 @@ int main(int argc, char* argv[])
  * test function implementations
  */
 
-static void TEST_get_set_window_font(void)
+static void TEST_get_window_font_AND_set_window_font(void)
 {
     HWND hwnd = winstl_C_CreateWindowExA(
         0

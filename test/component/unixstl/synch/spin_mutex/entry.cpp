@@ -30,7 +30,7 @@
 namespace {
 
     static void TEST_LOCK_UNLOCK();
-    static void TEST_LOCK_SCOPE();
+    static void TEST_lock_scope();
 } // anonymous namespace
 
 
@@ -48,7 +48,7 @@ int main(int argc, char* argv[])
     if (XTESTS_START_RUNNER(__FILE__, verbosity))
     {
         XTESTS_RUN_CASE(TEST_LOCK_UNLOCK);
-        XTESTS_RUN_CASE(TEST_LOCK_SCOPE);
+        XTESTS_RUN_CASE(TEST_lock_scope);
 
         XTESTS_PRINT_RESULTS();
 
@@ -74,7 +74,7 @@ static void TEST_LOCK_UNLOCK()
     mx.unlock();
 }
 
-static void TEST_LOCK_SCOPE()
+static void TEST_lock_scope()
 {
     unixstl::spin_mutex mx;
     stlsoft::lock_scope<unixstl::spin_mutex> lock(mx);

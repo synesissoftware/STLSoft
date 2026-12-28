@@ -4,7 +4,7 @@
  * Purpose: Unit-tests for `winstl::netapi_allocator`.
  *
  * Created: 18th October 2024
- * Updated: 18th December 2026
+ * Updated: 28th December 2026
  *
  * ////////////////////////////////////////////////////////////////////// */
 
@@ -47,7 +47,7 @@
 
 namespace {
 
-    static void TEST_ALLOC_0();
+    static void TEST_allocate_WHEN_n_IS_0();
     static void TEST_ALLOC_SMALL();
     static void TEST_ALLOC_MEDIUM();
     static void TEST_ALLOC_LARGE();
@@ -71,7 +71,7 @@ int main(int argc, char *argv[])
 
     if (XTESTS_START_RUNNER("test.unit.winstl.memory.netapi_allocator", verbosity))
     {
-        XTESTS_RUN_CASE(TEST_ALLOC_0);
+        XTESTS_RUN_CASE(TEST_allocate_WHEN_n_IS_0);
         XTESTS_RUN_CASE(TEST_ALLOC_SMALL);
         XTESTS_RUN_CASE(TEST_ALLOC_MEDIUM);
         XTESTS_RUN_CASE(TEST_ALLOC_LARGE);
@@ -119,7 +119,7 @@ static void exercise_allocate(allocator_t::size_type n)
     ator.deallocate(p, n);
 }
 
-static void TEST_ALLOC_0()
+static void TEST_allocate_WHEN_n_IS_0()
 {
     allocator_t a1;
     allocator_t a2;

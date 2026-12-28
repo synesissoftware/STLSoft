@@ -8,7 +8,7 @@
  *          absolute/UNC expects follow `_WIN32` traits rules).
  *
  * Created: 15th October 2026
- * Updated: 18th December 2026
+ * Updated: 28th December 2026
  *
  * ////////////////////////////////////////////////////////////////////// */
 
@@ -51,17 +51,17 @@
 
 namespace {
 
-    static void TEST_ensure_dir_end_EMPTY_stays_empty();
-    static void TEST_ensure_dir_end_APPENDS_separator();
-    static void TEST_ensure_dir_end_RESIZE_FAILURE_sets_ENOMEM();
-    static void TEST_remove_dir_end_SHRINKS_buffer();
-    static void TEST_remove_dir_end_STRIPS_ALL_trailing_separators();
+    static void TEST_ensure_dir_end_EMPTY_STAYS_EMPTY();
+    static void TEST_ensure_dir_end_APPENDS_SEPARATOR();
+    static void TEST_ensure_dir_end_RESIZE_FAILURE_SETS_ENOMEM();
+    static void TEST_remove_dir_end_SHRINKS_BUFFER();
+    static void TEST_remove_dir_end_STRIPS_ALL_TRAILING_SEPARATORS();
     static void TEST_REMOVE_THEN_ENSURE_ROUND_TRIP();
 
     static void TEST_PATH_SEPARATORS();
     static void TEST_path_is_rooted_FROM_CLASSIFICATION();
     static void TEST_starts_with_dots();
-    static void TEST_ensure_and_remove_dir_end_CSTRING();
+    static void TEST_ensure_dir_end_AND_remove_dir_end_CSTRING();
 
     static void TEST_FIND_PATH_NAME_SEPARATORS_W();
     static void TEST_PATH_CLASSIFICATION_W();
@@ -82,17 +82,17 @@ int main(int argc, char* argv[])
 
     if (XTESTS_START_RUNNER("test.unit.unixstl.filesystem.filesystem_traits", verbosity))
     {
-        XTESTS_RUN_CASE(TEST_ensure_dir_end_EMPTY_stays_empty);
-        XTESTS_RUN_CASE(TEST_ensure_dir_end_APPENDS_separator);
-        XTESTS_RUN_CASE(TEST_ensure_dir_end_RESIZE_FAILURE_sets_ENOMEM);
-        XTESTS_RUN_CASE(TEST_remove_dir_end_SHRINKS_buffer);
-        XTESTS_RUN_CASE(TEST_remove_dir_end_STRIPS_ALL_trailing_separators);
+        XTESTS_RUN_CASE(TEST_ensure_dir_end_EMPTY_STAYS_EMPTY);
+        XTESTS_RUN_CASE(TEST_ensure_dir_end_APPENDS_SEPARATOR);
+        XTESTS_RUN_CASE(TEST_ensure_dir_end_RESIZE_FAILURE_SETS_ENOMEM);
+        XTESTS_RUN_CASE(TEST_remove_dir_end_SHRINKS_BUFFER);
+        XTESTS_RUN_CASE(TEST_remove_dir_end_STRIPS_ALL_TRAILING_SEPARATORS);
         XTESTS_RUN_CASE(TEST_REMOVE_THEN_ENSURE_ROUND_TRIP);
 
         XTESTS_RUN_CASE(TEST_PATH_SEPARATORS);
         XTESTS_RUN_CASE(TEST_path_is_rooted_FROM_CLASSIFICATION);
         XTESTS_RUN_CASE(TEST_starts_with_dots);
-        XTESTS_RUN_CASE(TEST_ensure_and_remove_dir_end_CSTRING);
+        XTESTS_RUN_CASE(TEST_ensure_dir_end_AND_remove_dir_end_CSTRING);
 
         XTESTS_RUN_CASE(TEST_FIND_PATH_NAME_SEPARATORS_W);
         XTESTS_RUN_CASE(TEST_PATH_CLASSIFICATION_W);
@@ -160,7 +160,7 @@ namespace {
     };
 
 
-static void TEST_ensure_dir_end_EMPTY_stays_empty()
+static void TEST_ensure_dir_end_EMPTY_STAYS_EMPTY()
 {
     /* C-string empty: exercise the sized overload with an explicit
      * capacity. Calling the one-arg form on a tiny stack array such as
@@ -214,7 +214,7 @@ static void TEST_ensure_dir_end_EMPTY_stays_empty()
     }
 }
 
-static void TEST_ensure_dir_end_APPENDS_separator()
+static void TEST_ensure_dir_end_APPENDS_SEPARATOR()
 {
 #if __cplusplus >= 201103L
 
@@ -243,7 +243,7 @@ static void TEST_ensure_dir_end_APPENDS_separator()
     }
 }
 
-static void TEST_ensure_dir_end_RESIZE_FAILURE_sets_ENOMEM()
+static void TEST_ensure_dir_end_RESIZE_FAILURE_SETS_ENOMEM()
 {
     fail_resize_buffer  rb;
 
@@ -261,7 +261,7 @@ static void TEST_ensure_dir_end_RESIZE_FAILURE_sets_ENOMEM()
     TEST_INT_EQ(ENOMEM, traits_m_t::get_last_error());
 }
 
-static void TEST_remove_dir_end_SHRINKS_buffer()
+static void TEST_remove_dir_end_SHRINKS_BUFFER()
 {
 #if __cplusplus >= 201103L
 
@@ -291,7 +291,7 @@ static void TEST_remove_dir_end_SHRINKS_buffer()
     }
 }
 
-static void TEST_remove_dir_end_STRIPS_ALL_trailing_separators()
+static void TEST_remove_dir_end_STRIPS_ALL_TRAILING_SEPARATORS()
 {
     {
         char        dirname[] = "abc///";
@@ -385,7 +385,7 @@ static void TEST_starts_with_dots()
     TEST_BOOLEAN_FALSE(traits_m_t::starts_with_dots("file"));
 }
 
-static void TEST_ensure_and_remove_dir_end_CSTRING()
+static void TEST_ensure_dir_end_AND_remove_dir_end_CSTRING()
 {
     char buf1[8] = "dir";
 

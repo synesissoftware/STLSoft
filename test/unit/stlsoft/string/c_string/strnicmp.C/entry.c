@@ -4,7 +4,7 @@
  * Purpose: Unit-tests for stlsoft_C_strnicmp() and stlsoft_C_wcsnicmp().
  *
  * Created: 29th September 2026
- * Updated: 18th December 2026
+ * Updated: 28th December 2026
  *
  * ////////////////////////////////////////////////////////////////////// */
 
@@ -33,8 +33,8 @@
 static void TEST_stlsoft_C_strnicmp_EQUAL(void);
 static void TEST_stlsoft_C_strnicmp_LESS(void);
 static void TEST_stlsoft_C_strnicmp_GREATER(void);
-static void TEST_stlsoft_C_strnicmp_n_0(void);
-static void TEST_stlsoft_C_strnicmp_n_1(void);
+static void TEST_stlsoft_C_strnicmp_WHEN_n_IS_0(void);
+static void TEST_stlsoft_C_strnicmp_WHEN_n_IS_1(void);
 static void TEST_stlsoft_C_strnicmp_STOPS_AT_NUL(void);
 static void TEST_stlsoft_C_strnicmp_NUL_AT_START(void);
 static void TEST_stlsoft_C_strnicmp_IGNORES_BYTE_PAST_n(void);
@@ -46,8 +46,8 @@ static void TEST_stlsoft_C_strnicmp_HIGH_BIT(void);
 static void TEST_stlsoft_C_wcsnicmp_EQUAL(void);
 static void TEST_stlsoft_C_wcsnicmp_LESS(void);
 static void TEST_stlsoft_C_wcsnicmp_GREATER(void);
-static void TEST_stlsoft_C_wcsnicmp_n_0(void);
-static void TEST_stlsoft_C_wcsnicmp_n_1(void);
+static void TEST_stlsoft_C_wcsnicmp_WHEN_n_IS_0(void);
+static void TEST_stlsoft_C_wcsnicmp_WHEN_n_IS_1(void);
 static void TEST_stlsoft_C_wcsnicmp_STOPS_AT_NUL(void);
 static void TEST_stlsoft_C_wcsnicmp_NUL_AT_START(void);
 static void TEST_stlsoft_C_wcsnicmp_IGNORES_BYTE_PAST_n(void);
@@ -74,8 +74,8 @@ int main(int argc, char* argv[])
         XTESTS_RUN_CASE(TEST_stlsoft_C_strnicmp_EQUAL);
         XTESTS_RUN_CASE(TEST_stlsoft_C_strnicmp_LESS);
         XTESTS_RUN_CASE(TEST_stlsoft_C_strnicmp_GREATER);
-        XTESTS_RUN_CASE(TEST_stlsoft_C_strnicmp_n_0);
-        XTESTS_RUN_CASE(TEST_stlsoft_C_strnicmp_n_1);
+        XTESTS_RUN_CASE(TEST_stlsoft_C_strnicmp_WHEN_n_IS_0);
+        XTESTS_RUN_CASE(TEST_stlsoft_C_strnicmp_WHEN_n_IS_1);
         XTESTS_RUN_CASE(TEST_stlsoft_C_strnicmp_STOPS_AT_NUL);
         XTESTS_RUN_CASE(TEST_stlsoft_C_strnicmp_NUL_AT_START);
         XTESTS_RUN_CASE(TEST_stlsoft_C_strnicmp_IGNORES_BYTE_PAST_n);
@@ -87,8 +87,8 @@ int main(int argc, char* argv[])
         XTESTS_RUN_CASE(TEST_stlsoft_C_wcsnicmp_EQUAL);
         XTESTS_RUN_CASE(TEST_stlsoft_C_wcsnicmp_LESS);
         XTESTS_RUN_CASE(TEST_stlsoft_C_wcsnicmp_GREATER);
-        XTESTS_RUN_CASE(TEST_stlsoft_C_wcsnicmp_n_0);
-        XTESTS_RUN_CASE(TEST_stlsoft_C_wcsnicmp_n_1);
+        XTESTS_RUN_CASE(TEST_stlsoft_C_wcsnicmp_WHEN_n_IS_0);
+        XTESTS_RUN_CASE(TEST_stlsoft_C_wcsnicmp_WHEN_n_IS_1);
         XTESTS_RUN_CASE(TEST_stlsoft_C_wcsnicmp_STOPS_AT_NUL);
         XTESTS_RUN_CASE(TEST_stlsoft_C_wcsnicmp_NUL_AT_START);
         XTESTS_RUN_CASE(TEST_stlsoft_C_wcsnicmp_IGNORES_BYTE_PAST_n);
@@ -130,13 +130,13 @@ static void TEST_stlsoft_C_strnicmp_GREATER(void)
     TEST_INT_GT(0, stlsoft_C_strnicmp("abc", "ab", 3));
 }
 
-static void TEST_stlsoft_C_strnicmp_n_0(void)
+static void TEST_stlsoft_C_strnicmp_WHEN_n_IS_0(void)
 {
     TEST_INT_EQ(0, stlsoft_C_strnicmp("abc", "xyz", 0));
     TEST_INT_EQ(0, stlsoft_C_strnicmp("", "abc", 0));
 }
 
-static void TEST_stlsoft_C_strnicmp_n_1(void)
+static void TEST_stlsoft_C_strnicmp_WHEN_n_IS_1(void)
 {
     TEST_INT_EQ(0, stlsoft_C_strnicmp("aX", "Ay", 1));
     TEST_INT_LT(0, stlsoft_C_strnicmp("A", "b", 1));
@@ -234,13 +234,13 @@ static void TEST_stlsoft_C_wcsnicmp_GREATER(void)
     TEST_INT_GT(0, stlsoft_C_wcsnicmp(L"abc", L"ab", 3));
 }
 
-static void TEST_stlsoft_C_wcsnicmp_n_0(void)
+static void TEST_stlsoft_C_wcsnicmp_WHEN_n_IS_0(void)
 {
     TEST_INT_EQ(0, stlsoft_C_wcsnicmp(L"abc", L"xyz", 0));
     TEST_INT_EQ(0, stlsoft_C_wcsnicmp(L"", L"abc", 0));
 }
 
-static void TEST_stlsoft_C_wcsnicmp_n_1(void)
+static void TEST_stlsoft_C_wcsnicmp_WHEN_n_IS_1(void)
 {
     TEST_INT_EQ(0, stlsoft_C_wcsnicmp(L"aX", L"Ay", 1));
     TEST_INT_LT(0, stlsoft_C_wcsnicmp(L"A", L"b", 1));

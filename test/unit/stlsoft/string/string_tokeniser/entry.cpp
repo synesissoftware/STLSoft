@@ -4,7 +4,7 @@
  * Purpose: Unit tests for stlsoft::string_tokeniser.
  *
  * Created: 9th August 2026
- * Updated: 18th December 2026
+ * Updated: 28th December 2026
  *
  * ////////////////////////////////////////////////////////////////////// */
 
@@ -44,14 +44,14 @@ namespace {
     static void TEST_EMPTY_TOKEN_CREATE();
     static void TEST_string_tokeniser_ignore_blanks();
     static void TEST_ITERATORS();
-    static void TEST_ITERATORS_default_constructed();
-    static void TEST_operator_star_returns_mutable_value();
-    static void TEST_string_AND_near_miss_search();
-    static void TEST_string_AND_overlapping_delimiter();
-    static void TEST_string_AND_prefix_at_end();
+    static void TEST_ITERATORS_DEFAULT_CONSTRUCTED();
+    static void TEST_OPERATOR_STAR_RETURNS_MUTABLE_VALUE();
+    static void TEST_string_AND_NEAR_MISS_SEARCH();
+    static void TEST_string_AND_OVERLAPPING_DELIMITER();
+    static void TEST_string_AND_PREFIX_AT_END();
     static void TEST_string_AND_PRESERVE_BLANKS();
     static void TEST_string_AND_skip_blank_tokens();
-    static void TEST_string_AND_view();
+    static void TEST_string_AND_VIEW();
     static void TEST_wchar_t();
 } // anonymous namespace
 
@@ -78,14 +78,14 @@ int main(int argc, char* argv[])
         XTESTS_RUN_CASE(TEST_EMPTY_TOKEN_CREATE);
         XTESTS_RUN_CASE(TEST_string_tokeniser_ignore_blanks);
         XTESTS_RUN_CASE(TEST_ITERATORS);
-        XTESTS_RUN_CASE(TEST_ITERATORS_default_constructed);
-        XTESTS_RUN_CASE(TEST_operator_star_returns_mutable_value);
-        XTESTS_RUN_CASE(TEST_string_AND_near_miss_search);
-        XTESTS_RUN_CASE(TEST_string_AND_overlapping_delimiter);
-        XTESTS_RUN_CASE(TEST_string_AND_prefix_at_end);
+        XTESTS_RUN_CASE(TEST_ITERATORS_DEFAULT_CONSTRUCTED);
+        XTESTS_RUN_CASE(TEST_OPERATOR_STAR_RETURNS_MUTABLE_VALUE);
+        XTESTS_RUN_CASE(TEST_string_AND_NEAR_MISS_SEARCH);
+        XTESTS_RUN_CASE(TEST_string_AND_OVERLAPPING_DELIMITER);
+        XTESTS_RUN_CASE(TEST_string_AND_PREFIX_AT_END);
         XTESTS_RUN_CASE(TEST_string_AND_PRESERVE_BLANKS);
         XTESTS_RUN_CASE(TEST_string_AND_skip_blank_tokens);
-        XTESTS_RUN_CASE(TEST_string_AND_view);
+        XTESTS_RUN_CASE(TEST_string_AND_VIEW);
         XTESTS_RUN_CASE(TEST_wchar_t);
 
         XTESTS_PRINT_RESULTS();
@@ -129,13 +129,13 @@ typedef stlsoft::string_tokeniser<
  * delimiters produce N - 1 empty tokens. That is the contract locked in
  * by these tests (and by the examples in string_tokeniser.hpp).
  *
- * TEST_string_AND_prefix_at_end expects a tail that is a proper prefix of
+ * TEST_string_AND_PREFIX_AT_END expects a tail that is a proper prefix of
  * the delimiter to stay part of the token. The sequence is the first three
  * characters of a longer buffer, built with the (pointer, length) constructor
  * so the neighbour past end is under the test's control. The end-bounded
  * comparator must not treat that neighbour as completing the delimiter.
  *
- * TEST_ITERATORS_default_constructed requires a default-constructed
+ * TEST_ITERATORS_DEFAULT_CONSTRUCTED requires a default-constructed
  * const_iterator for string_tokeniser<std::string, char>. Underlying
  * iterators are value-initialised so class iterators (e.g. libc++
  * __wrap_iter) are well-formed.
@@ -149,11 +149,11 @@ typedef stlsoft::string_tokeniser<
  * legacy (pointer, length) create path that must not use &*f on an empty
  * range.
  *
- * TEST_operator_star_returns_mutable_value expects decltype(*it) to be
+ * TEST_OPERATOR_STAR_RETURNS_MUTABLE_VALUE expects decltype(*it) to be
  * V, not const V, so tokens can be moved from.
  *
- * TEST_string_AND_near_miss_search and
- * TEST_string_AND_overlapping_delimiter lock string-delimiter location
+ * TEST_string_AND_NEAR_MISS_SEARCH and
+ * TEST_string_AND_OVERLAPPING_DELIMITER lock string-delimiter location
  * via find_delimiter (std::search), including long almost-matches and
  * overlapping delimiter placements.
  */
@@ -578,7 +578,7 @@ static void TEST_string_AND_PRESERVE_BLANKS()
     }
 }
 
-static void TEST_string_AND_near_miss_search()
+static void TEST_string_AND_NEAR_MISS_SEARCH()
 {
     /* Long almost-matches: each "aaaab" shares a four-character prefix
      * with the delimiter "aaaac". find_delimiter (std::search) must still
@@ -610,7 +610,7 @@ static void TEST_string_AND_near_miss_search()
     }
 }
 
-static void TEST_string_AND_overlapping_delimiter()
+static void TEST_string_AND_OVERLAPPING_DELIMITER()
 {
     string_t const delim("aa");
 
@@ -642,7 +642,7 @@ static void TEST_string_AND_overlapping_delimiter()
     }
 }
 
-static void TEST_string_AND_prefix_at_end()
+static void TEST_string_AND_PREFIX_AT_END()
 {
     typedef stlsoft::basic_string_view<char>                view_t;
     typedef stlsoft::string_tokeniser<
@@ -807,7 +807,7 @@ static void TEST_ITERATORS()
     }
 }
 
-static void TEST_ITERATORS_default_constructed()
+static void TEST_ITERATORS_DEFAULT_CONSTRUCTED()
 {
     /* Default construction value-initialises the underlying iterators. */
     {
@@ -864,7 +864,7 @@ static void TEST_ITERATORS_default_constructed()
     }
 }
 
-static void TEST_operator_star_returns_mutable_value()
+static void TEST_OPERATOR_STAR_RETURNS_MUTABLE_VALUE()
 {
     skip_char_tokeniser_t const tokens("a:b", ':');
     skip_char_tokeniser_t::const_iterator const it = tokens.begin();
@@ -901,7 +901,7 @@ static void TEST_string_tokeniser_ignore_blanks()
     }
 }
 
-static void TEST_string_AND_view()
+static void TEST_string_AND_VIEW()
 {
     typedef stlsoft::basic_simple_string<char>              string_t;
     typedef stlsoft::basic_string_view<char>                view_t;

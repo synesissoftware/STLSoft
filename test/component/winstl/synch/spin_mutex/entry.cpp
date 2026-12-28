@@ -4,7 +4,7 @@
  * Purpose: Component test for `winstl::spin_mutex`.
  *
  * Created: sometime in 2015
- * Updated: 18th December 2026
+ * Updated: 28th December 2026
  *
  * ////////////////////////////////////////////////////////////////////// */
 
@@ -57,15 +57,14 @@
 
 namespace {
 
-    static void TEST_1_0();
     static void TEST_TYPES_EXIST();
     static void TEST_TYPES_HAVE_EXPECTED_ATTRIBUTES();
-    static void TEST_SPIN_MUTEX_CAN_BE_LOCKED_AND_UNLOCKED();
-    static void TEST_SPIN_MUTEX_CAN_BE_LOCKED_AND_UNLOCKED_WITH_LOCK_SCOPE();
-    static void TEST_SPIN_MUTEX_CAN_BE_LOCKED_IN_THE_MAIN_THREAD_AND_UNLOCKED_IN_A_WORKER_THREAD();
-    static void TEST_SPIN_MUTEX32_CAN_BE_LOCKED_AND_UNLOCKED();
-    static void TEST_SPIN_MUTEX32_CAN_BE_LOCKED_AND_UNLOCKED_WITH_LOCK_SCOPE();
-    static void TEST_SPIN_MUTEX32_CAN_BE_LOCKED_IN_THE_MAIN_THREAD_AND_UNLOCKED_IN_A_WORKER_THREAD();
+    static void TEST_spin_mutex_CAN_BE_LOCKED_AND_UNLOCKED();
+    static void TEST_spin_mutex_CAN_BE_LOCKED_AND_UNLOCKED_WITH_lock_scope();
+    static void TEST_spin_mutex_CAN_BE_LOCKED_IN_THE_MAIN_THREAD_AND_UNLOCKED_IN_A_WORKER_THREAD();
+    static void TEST_spin_mutex32_CAN_BE_LOCKED_AND_UNLOCKED();
+    static void TEST_spin_mutex32_CAN_BE_LOCKED_AND_UNLOCKED_WITH_lock_scope();
+    static void TEST_spin_mutex32_CAN_BE_LOCKED_IN_THE_MAIN_THREAD_AND_UNLOCKED_IN_A_WORKER_THREAD();
     static void TEST_WITH_SPECIFIC_POLICY();
 } // anonymous namespace
 
@@ -83,15 +82,14 @@ int main(int argc, char* argv[])
 
     if (XTESTS_START_RUNNER("test.component.winstl.synch.spin_mutex", verbosity))
     {
-        XTESTS_RUN_CASE(TEST_1_0);
         XTESTS_RUN_CASE(TEST_TYPES_EXIST);
         XTESTS_RUN_CASE(TEST_TYPES_HAVE_EXPECTED_ATTRIBUTES);
-        XTESTS_RUN_CASE(TEST_SPIN_MUTEX_CAN_BE_LOCKED_AND_UNLOCKED);
-        XTESTS_RUN_CASE(TEST_SPIN_MUTEX_CAN_BE_LOCKED_AND_UNLOCKED_WITH_LOCK_SCOPE);
-        XTESTS_RUN_CASE(TEST_SPIN_MUTEX_CAN_BE_LOCKED_IN_THE_MAIN_THREAD_AND_UNLOCKED_IN_A_WORKER_THREAD);
-        XTESTS_RUN_CASE(TEST_SPIN_MUTEX32_CAN_BE_LOCKED_AND_UNLOCKED);
-        XTESTS_RUN_CASE(TEST_SPIN_MUTEX32_CAN_BE_LOCKED_AND_UNLOCKED_WITH_LOCK_SCOPE);
-        XTESTS_RUN_CASE(TEST_SPIN_MUTEX32_CAN_BE_LOCKED_IN_THE_MAIN_THREAD_AND_UNLOCKED_IN_A_WORKER_THREAD);
+        XTESTS_RUN_CASE(TEST_spin_mutex_CAN_BE_LOCKED_AND_UNLOCKED);
+        XTESTS_RUN_CASE(TEST_spin_mutex_CAN_BE_LOCKED_AND_UNLOCKED_WITH_lock_scope);
+        XTESTS_RUN_CASE(TEST_spin_mutex_CAN_BE_LOCKED_IN_THE_MAIN_THREAD_AND_UNLOCKED_IN_A_WORKER_THREAD);
+        XTESTS_RUN_CASE(TEST_spin_mutex32_CAN_BE_LOCKED_AND_UNLOCKED);
+        XTESTS_RUN_CASE(TEST_spin_mutex32_CAN_BE_LOCKED_AND_UNLOCKED_WITH_lock_scope);
+        XTESTS_RUN_CASE(TEST_spin_mutex32_CAN_BE_LOCKED_IN_THE_MAIN_THREAD_AND_UNLOCKED_IN_A_WORKER_THREAD);
         XTESTS_RUN_CASE(TEST_WITH_SPECIFIC_POLICY);
 
         XTESTS_PRINT_RESULTS();
@@ -203,9 +201,6 @@ namespace {
 
 namespace {
 
-    static void TEST_1_0()
-    {
-    }
 
     static void TEST_TYPES_EXIST()
     {
@@ -224,7 +219,7 @@ namespace {
         TEST_PASSED();
     }
 
-    static void TEST_SPIN_MUTEX_CAN_BE_LOCKED_AND_UNLOCKED()
+    static void TEST_spin_mutex_CAN_BE_LOCKED_AND_UNLOCKED()
     {
         winstl::spin_mutex mx;
 
@@ -237,7 +232,7 @@ namespace {
         TEST_PASSED();
     }
 
-    static void TEST_SPIN_MUTEX_CAN_BE_LOCKED_AND_UNLOCKED_WITH_LOCK_SCOPE()
+    static void TEST_spin_mutex_CAN_BE_LOCKED_AND_UNLOCKED_WITH_lock_scope()
     {
         winstl::spin_mutex mx;
 
@@ -250,7 +245,7 @@ namespace {
         TEST_PASSED();
     }
 
-    static void TEST_SPIN_MUTEX_CAN_BE_LOCKED_IN_THE_MAIN_THREAD_AND_UNLOCKED_IN_A_WORKER_THREAD()
+    static void TEST_spin_mutex_CAN_BE_LOCKED_IN_THE_MAIN_THREAD_AND_UNLOCKED_IN_A_WORKER_THREAD()
     {
         winstl::spin_mutex mx;
 
@@ -269,7 +264,7 @@ namespace {
         TEST_BOOLEAN_FALSE(locked);
     }
 
-    static void TEST_SPIN_MUTEX32_CAN_BE_LOCKED_AND_UNLOCKED()
+    static void TEST_spin_mutex32_CAN_BE_LOCKED_AND_UNLOCKED()
     {
         winstl::spin_mutex32 mx;
 
@@ -282,7 +277,7 @@ namespace {
         TEST_PASSED();
     }
 
-    static void TEST_SPIN_MUTEX32_CAN_BE_LOCKED_AND_UNLOCKED_WITH_LOCK_SCOPE()
+    static void TEST_spin_mutex32_CAN_BE_LOCKED_AND_UNLOCKED_WITH_lock_scope()
     {
         winstl::spin_mutex32 mx;
 
@@ -295,7 +290,7 @@ namespace {
         TEST_PASSED();
     }
 
-    static void TEST_SPIN_MUTEX32_CAN_BE_LOCKED_IN_THE_MAIN_THREAD_AND_UNLOCKED_IN_A_WORKER_THREAD()
+    static void TEST_spin_mutex32_CAN_BE_LOCKED_IN_THE_MAIN_THREAD_AND_UNLOCKED_IN_A_WORKER_THREAD()
     {
         winstl::spin_mutex32 mx;
 

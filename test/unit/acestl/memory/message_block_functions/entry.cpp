@@ -29,9 +29,9 @@
 
 namespace {
 
-    static void TEST_make_copied_Message_Block_with_data();
+    static void TEST_make_copied_Message_Block_WITH_DATA();
     static void TEST_make_copied_Message_Block_nullptr();
-    static void TEST_make_copied_Message_Block_array();
+    static void TEST_make_copied_Message_Block_ARRAY();
 } // anonymous namespace
 
 
@@ -48,9 +48,9 @@ int main(int argc, char* argv[])
 
     if (XTESTS_START_RUNNER(__FILE__, verbosity))
     {
-        XTESTS_RUN_CASE(TEST_make_copied_Message_Block_with_data);
+        XTESTS_RUN_CASE(TEST_make_copied_Message_Block_WITH_DATA);
         XTESTS_RUN_CASE(TEST_make_copied_Message_Block_nullptr);
-        XTESTS_RUN_CASE(TEST_make_copied_Message_Block_array);
+        XTESTS_RUN_CASE(TEST_make_copied_Message_Block_ARRAY);
 
         XTESTS_PRINT_RESULTS();
 
@@ -67,7 +67,7 @@ int main(int argc, char* argv[])
 
 namespace {
 
-static void TEST_make_copied_Message_Block_with_data()
+static void TEST_make_copied_Message_Block_WITH_DATA()
 {
     char const contents[] = "Contents";
     ACE_Message_Block *pmb = acestl::make_copied_Message_Block(contents, STLSOFT_NUM_ELEMENTS(contents) - 1);
@@ -89,7 +89,7 @@ static void TEST_make_copied_Message_Block_nullptr()
     pmb->release();
 }
 
-static void TEST_make_copied_Message_Block_array()
+static void TEST_make_copied_Message_Block_ARRAY()
 {
     char const contents[] = "array";
 

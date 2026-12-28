@@ -4,7 +4,7 @@
  * Purpose: Unit-tests for `stlsoft::frequency_map`.
  *
  * Created: 12th February 2024
- * Updated: 18th December 2026
+ * Updated: 28th December 2026
  *
  * ////////////////////////////////////////////////////////////////////// */
 
@@ -56,13 +56,13 @@ namespace {
     static void TEST_CTOR_DEFAULT();
 #if __cplusplus >= 201103L
 
-    static void TEST_CTOR_INITIALIZER_LIST_1();
-    static void TEST_CTOR_INITIALIZER_LIST_2();
+    static void TEST_CTOR_INITIALIZER_LIST_EMPTY();
+    static void TEST_CTOR_INITIALIZER_LIST_NONEMPTY();
 #endif
-    static void TEST_CTOR_RANGE_POINTERS_1();
+    static void TEST_CTOR_RANGE_POINTERS();
 #if __cplusplus >= 201103L
 
-    static void TEST_CTOR_RANGE_LIST_ITERS_1();
+    static void TEST_CTOR_RANGE_LIST_ITERS();
 #endif
     static void TEST_CLEAR();
     static void TEST_MERGE();
@@ -71,7 +71,7 @@ namespace {
     static void TEST_PUSH();
     static void TEST_SWAP();
     static void TEST_SWAP_STD();
-    static void TEST_ITERATION_ORDER_1();
+    static void TEST_ITERATION_ORDER();
 } // anonymous namespace
 
 
@@ -91,13 +91,13 @@ int main(int argc, char *argv[])
         XTESTS_RUN_CASE(TEST_CTOR_DEFAULT);
 #if __cplusplus >= 201103L
 
-        XTESTS_RUN_CASE(TEST_CTOR_INITIALIZER_LIST_1);
-        XTESTS_RUN_CASE(TEST_CTOR_INITIALIZER_LIST_2);
+        XTESTS_RUN_CASE(TEST_CTOR_INITIALIZER_LIST_EMPTY);
+        XTESTS_RUN_CASE(TEST_CTOR_INITIALIZER_LIST_NONEMPTY);
 #endif
-        XTESTS_RUN_CASE(TEST_CTOR_RANGE_POINTERS_1);
+        XTESTS_RUN_CASE(TEST_CTOR_RANGE_POINTERS);
 #if __cplusplus >= 201103L
 
-        XTESTS_RUN_CASE(TEST_CTOR_RANGE_LIST_ITERS_1);
+        XTESTS_RUN_CASE(TEST_CTOR_RANGE_LIST_ITERS);
 #endif
         XTESTS_RUN_CASE(TEST_CLEAR);
         XTESTS_RUN_CASE(TEST_MERGE);
@@ -106,7 +106,7 @@ int main(int argc, char *argv[])
         XTESTS_RUN_CASE(TEST_PUSH);
         XTESTS_RUN_CASE(TEST_SWAP);
         XTESTS_RUN_CASE(TEST_SWAP_STD);
-        XTESTS_RUN_CASE(TEST_ITERATION_ORDER_1);
+        XTESTS_RUN_CASE(TEST_ITERATION_ORDER);
 
         XTESTS_PRINT_RESULTS();
 
@@ -301,7 +301,7 @@ static void TEST_CTOR_DEFAULT()
 
 #if __cplusplus >= 201103L
 
-static void TEST_CTOR_INITIALIZER_LIST_1()
+static void TEST_CTOR_INITIALIZER_LIST_EMPTY()
 {
     {
         fm_ordered_int_t fm = {};
@@ -436,7 +436,7 @@ static void TEST_CTOR_INITIALIZER_LIST_1()
     }
 }
 
-static void TEST_CTOR_INITIALIZER_LIST_2()
+static void TEST_CTOR_INITIALIZER_LIST_NONEMPTY()
 {
     {
         fm_ordered_int_t fm = { { 2, 2 }, { 3, 1 } };
@@ -534,7 +534,7 @@ static void TEST_CTOR_INITIALIZER_LIST_2()
 }
 #endif
 
-static void TEST_CTOR_RANGE_POINTERS_1()
+static void TEST_CTOR_RANGE_POINTERS()
 {
     const int VALUES[] = { 0, 1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11, 12, 13, 14, 15, 16, 17, 18, 19, };
 
@@ -648,7 +648,7 @@ static void TEST_CTOR_RANGE_POINTERS_1()
 
 #if __cplusplus >= 201103L
 
-static void TEST_CTOR_RANGE_LIST_ITERS_1()
+static void TEST_CTOR_RANGE_LIST_ITERS()
 {
     std::list<int> VALUES = { 0, 1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11, 12, 13, 14, 15, 16, 17, 18, 19, };
 
@@ -1872,7 +1872,7 @@ static void TEST_SWAP_STD()
 #endif
 }
 
-static void TEST_ITERATION_ORDER_1()
+static void TEST_ITERATION_ORDER()
 {
 #if __cplusplus >= 201103L
 

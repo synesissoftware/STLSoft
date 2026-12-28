@@ -4,7 +4,7 @@
  * Purpose: Unit-tests for `stlsoft::bit_functions`.
  *
  * Created: 19th March 2010
- * Updated: 18th December 2026
+ * Updated: 28th December 2026
  *
  * ////////////////////////////////////////////////////////////////////// */
 
@@ -42,14 +42,14 @@
 
 namespace {
 
-    static void TEST_count_bits_Kernighan_method_FOR_8_BIT();
-    static void TEST_count_bits_Kernighan_method_FOR_16_BIT();
-    static void TEST_count_bits_Kernighan_method_FOR_32_BIT();
-    static void TEST_count_bits_Kernighan_method_FOR_64_BIT();
-    static void TEST_count_bits_8bit_table_FOR_8_BIT();
-    static void TEST_count_bits_8bit_table_FOR_16_BIT();
-    static void TEST_count_bits_8bit_table_FOR_32_BIT();
-    static void TEST_count_bits_8bit_table_FOR_64_BIT();
+    static void TEST_count_bits_KERNIGHAN_METHOD_FOR_8_BIT();
+    static void TEST_count_bits_KERNIGHAN_METHOD_FOR_16_BIT();
+    static void TEST_count_bits_KERNIGHAN_METHOD_FOR_32_BIT();
+    static void TEST_count_bits_KERNIGHAN_METHOD_FOR_64_BIT();
+    static void TEST_count_bits_8bit_TABLE_FOR_8_BIT();
+    static void TEST_count_bits_8bit_TABLE_FOR_16_BIT();
+    static void TEST_count_bits_8bit_TABLE_FOR_32_BIT();
+    static void TEST_count_bits_8bit_TABLE_FOR_64_BIT();
     static void TEST_count_bits_FOR_8_BIT();
     static void TEST_count_bits_FOR_16_BIT();
     static void TEST_count_bits_FOR_32_BIT();
@@ -77,10 +77,10 @@ namespace {
     defined(STLSOFT_CF__BitScanReverse64_SUPPORT)
     static void TEST_find_highest_bit_by_intrinsic_FOR_64_BIT();
 #endif
-    static void TEST_find_high_bit_FOR_8_BIT();
-    static void TEST_find_high_bit_FOR_16_BIT();
-    static void TEST_find_high_bit_FOR_32_BIT();
-    static void TEST_find_high_bit_FOR_64_BIT();
+    static void TEST_find_highest_bit_FOR_8_BIT();
+    static void TEST_find_highest_bit_FOR_16_BIT();
+    static void TEST_find_highest_bit_FOR_32_BIT();
+    static void TEST_find_highest_bit_FOR_64_BIT();
     static void TEST_calculate_xor_over_range_FOR_8_BIT();
     static void TEST_calculate_xor_over_range_FOR_16_BIT();
     static void TEST_calculate_xor_over_range_FOR_32_BIT();
@@ -101,14 +101,14 @@ int main(int argc, char* argv[])
 
     if (XTESTS_START_RUNNER("test.unit.stlsoft.util.bit_functions", verbosity))
     {
-        XTESTS_RUN_CASE(TEST_count_bits_Kernighan_method_FOR_8_BIT);
-        XTESTS_RUN_CASE(TEST_count_bits_Kernighan_method_FOR_16_BIT);
-        XTESTS_RUN_CASE(TEST_count_bits_Kernighan_method_FOR_32_BIT);
-        XTESTS_RUN_CASE(TEST_count_bits_Kernighan_method_FOR_64_BIT);
-        XTESTS_RUN_CASE(TEST_count_bits_8bit_table_FOR_8_BIT);
-        XTESTS_RUN_CASE(TEST_count_bits_8bit_table_FOR_16_BIT);
-        XTESTS_RUN_CASE(TEST_count_bits_8bit_table_FOR_32_BIT);
-        XTESTS_RUN_CASE(TEST_count_bits_8bit_table_FOR_64_BIT);
+        XTESTS_RUN_CASE(TEST_count_bits_KERNIGHAN_METHOD_FOR_8_BIT);
+        XTESTS_RUN_CASE(TEST_count_bits_KERNIGHAN_METHOD_FOR_16_BIT);
+        XTESTS_RUN_CASE(TEST_count_bits_KERNIGHAN_METHOD_FOR_32_BIT);
+        XTESTS_RUN_CASE(TEST_count_bits_KERNIGHAN_METHOD_FOR_64_BIT);
+        XTESTS_RUN_CASE(TEST_count_bits_8bit_TABLE_FOR_8_BIT);
+        XTESTS_RUN_CASE(TEST_count_bits_8bit_TABLE_FOR_16_BIT);
+        XTESTS_RUN_CASE(TEST_count_bits_8bit_TABLE_FOR_32_BIT);
+        XTESTS_RUN_CASE(TEST_count_bits_8bit_TABLE_FOR_64_BIT);
         XTESTS_RUN_CASE(TEST_count_bits_FOR_8_BIT);
         XTESTS_RUN_CASE(TEST_count_bits_FOR_16_BIT);
         XTESTS_RUN_CASE(TEST_count_bits_FOR_32_BIT);
@@ -136,10 +136,10 @@ int main(int argc, char* argv[])
     defined(STLSOFT_CF__BitScanReverse64_SUPPORT)
         XTESTS_RUN_CASE(TEST_find_highest_bit_by_intrinsic_FOR_64_BIT);
 #endif
-        XTESTS_RUN_CASE(TEST_find_high_bit_FOR_8_BIT);
-        XTESTS_RUN_CASE(TEST_find_high_bit_FOR_16_BIT);
-        XTESTS_RUN_CASE(TEST_find_high_bit_FOR_32_BIT);
-        XTESTS_RUN_CASE(TEST_find_high_bit_FOR_64_BIT);
+        XTESTS_RUN_CASE(TEST_find_highest_bit_FOR_8_BIT);
+        XTESTS_RUN_CASE(TEST_find_highest_bit_FOR_16_BIT);
+        XTESTS_RUN_CASE(TEST_find_highest_bit_FOR_32_BIT);
+        XTESTS_RUN_CASE(TEST_find_highest_bit_FOR_64_BIT);
         XTESTS_RUN_CASE(TEST_calculate_xor_over_range_FOR_8_BIT);
         XTESTS_RUN_CASE(TEST_calculate_xor_over_range_FOR_16_BIT);
         XTESTS_RUN_CASE(TEST_calculate_xor_over_range_FOR_32_BIT);
@@ -166,7 +166,7 @@ namespace {
     using stlsoft::uint64_t;
 
 
-static void TEST_count_bits_Kernighan_method_FOR_8_BIT()
+static void TEST_count_bits_KERNIGHAN_METHOD_FOR_8_BIT()
 {
     TEST_INT_EQ(0u, stlsoft::count_bits_by_Kernighan_method(uint8_t(0x00u)));
     TEST_INT_EQ(8u, stlsoft::count_bits_by_Kernighan_method(uint8_t(0xffu)));
@@ -176,7 +176,7 @@ static void TEST_count_bits_Kernighan_method_FOR_8_BIT()
     TEST_INT_EQ(2u, stlsoft::count_bits_by_Kernighan_method(uint8_t(0x81u)));
 }
 
-static void TEST_count_bits_Kernighan_method_FOR_16_BIT()
+static void TEST_count_bits_KERNIGHAN_METHOD_FOR_16_BIT()
 {
     TEST_INT_EQ(0u,  stlsoft::count_bits_by_Kernighan_method(uint16_t(0x0000u)));
     TEST_INT_EQ(16u, stlsoft::count_bits_by_Kernighan_method(uint16_t(0xffffu)));
@@ -186,7 +186,7 @@ static void TEST_count_bits_Kernighan_method_FOR_16_BIT()
     TEST_INT_EQ(2u,  stlsoft::count_bits_by_Kernighan_method(uint16_t(0x8001u)));
 }
 
-static void TEST_count_bits_Kernighan_method_FOR_32_BIT()
+static void TEST_count_bits_KERNIGHAN_METHOD_FOR_32_BIT()
 {
     TEST_INT_EQ(0u,  stlsoft::count_bits_by_Kernighan_method(uint32_t(0)));
     TEST_INT_EQ(0u,  stlsoft::count_bits_by_Kernighan_method(uint32_t(0x00000000)));
@@ -231,7 +231,7 @@ static void TEST_count_bits_Kernighan_method_FOR_32_BIT()
     TEST_INT_EQ(2u,  stlsoft::count_bits_by_Kernighan_method(uint32_t(0x10001000)));
 }
 
-static void TEST_count_bits_Kernighan_method_FOR_64_BIT()
+static void TEST_count_bits_KERNIGHAN_METHOD_FOR_64_BIT()
 {
     TEST_INT_EQ(0u,  stlsoft::count_bits_by_Kernighan_method(uint64_t(0)));
     TEST_INT_EQ(0u,  stlsoft::count_bits_by_Kernighan_method(uint64_t(STLSOFT_GEN_UINT64_SUFFIX(0x0000000000000000))));
@@ -255,7 +255,7 @@ static void TEST_count_bits_Kernighan_method_FOR_64_BIT()
     TEST_INT_EQ(2u,  stlsoft::count_bits_by_Kernighan_method(uint64_t(STLSOFT_GEN_UINT64_SUFFIX(0x8000000000000001))));
 }
 
-static void TEST_count_bits_8bit_table_FOR_8_BIT()
+static void TEST_count_bits_8bit_TABLE_FOR_8_BIT()
 {
     TEST_INT_EQ(0u, stlsoft::count_bits_by_8bit_table(uint8_t(0x00u)));
     TEST_INT_EQ(8u, stlsoft::count_bits_by_8bit_table(uint8_t(0xffu)));
@@ -265,7 +265,7 @@ static void TEST_count_bits_8bit_table_FOR_8_BIT()
     TEST_INT_EQ(2u, stlsoft::count_bits_by_8bit_table(uint8_t(0x81u)));
 }
 
-static void TEST_count_bits_8bit_table_FOR_16_BIT()
+static void TEST_count_bits_8bit_TABLE_FOR_16_BIT()
 {
     TEST_INT_EQ(0u,  stlsoft::count_bits_by_8bit_table(uint16_t(0x0000u)));
     TEST_INT_EQ(16u, stlsoft::count_bits_by_8bit_table(uint16_t(0xffffu)));
@@ -275,7 +275,7 @@ static void TEST_count_bits_8bit_table_FOR_16_BIT()
     TEST_INT_EQ(2u,  stlsoft::count_bits_by_8bit_table(uint16_t(0x8001u)));
 }
 
-static void TEST_count_bits_8bit_table_FOR_32_BIT()
+static void TEST_count_bits_8bit_TABLE_FOR_32_BIT()
 {
     TEST_INT_EQ(0u,  stlsoft::count_bits_by_8bit_table(uint32_t(0)));
     TEST_INT_EQ(0u,  stlsoft::count_bits_by_8bit_table(uint32_t(0x00000000)));
@@ -320,7 +320,7 @@ static void TEST_count_bits_8bit_table_FOR_32_BIT()
     TEST_INT_EQ(2u,  stlsoft::count_bits_by_8bit_table(uint32_t(0x10001000)));
 }
 
-static void TEST_count_bits_8bit_table_FOR_64_BIT()
+static void TEST_count_bits_8bit_TABLE_FOR_64_BIT()
 {
     TEST_INT_EQ(0u,  stlsoft::count_bits_by_8bit_table(uint64_t(0)));
     TEST_INT_EQ(0u,  stlsoft::count_bits_by_8bit_table(uint64_t(STLSOFT_GEN_UINT64_SUFFIX(0x0000000000000000))));
@@ -392,7 +392,7 @@ static void TEST_count_bits_FOR_int()
     TEST_INT_EQ(1u, stlsoft::count_bits(static_cast<int>(1u << (sizeof(int) * 8u - 1u))));
 }
 
-static void TEST_find_high_bit_FOR_8_BIT()
+static void TEST_find_highest_bit_FOR_8_BIT()
 {
     TEST_INT_EQ(0u, stlsoft::find_highest_bit(uint8_t(0)));
 
@@ -413,7 +413,7 @@ static void TEST_find_high_bit_FOR_8_BIT()
     TEST_INT_EQ(8u, stlsoft::find_highest_bit(uint8_t(0xff)));
 }
 
-static void TEST_find_high_bit_FOR_16_BIT()
+static void TEST_find_highest_bit_FOR_16_BIT()
 {
     TEST_INT_EQ(0u, stlsoft::find_highest_bit(uint16_t(0)));
 
@@ -434,7 +434,7 @@ static void TEST_find_high_bit_FOR_16_BIT()
     TEST_INT_EQ(16u, stlsoft::find_highest_bit(uint16_t(0xffff)));
 }
 
-static void TEST_find_high_bit_FOR_32_BIT()
+static void TEST_find_highest_bit_FOR_32_BIT()
 {
     TEST_INT_EQ(0u, stlsoft::find_highest_bit(uint32_t(0)));
 
@@ -456,7 +456,7 @@ static void TEST_find_high_bit_FOR_32_BIT()
     TEST_INT_EQ(32u, stlsoft::find_highest_bit(uint32_t(0x80000000)));
 }
 
-static void TEST_find_high_bit_FOR_64_BIT()
+static void TEST_find_highest_bit_FOR_64_BIT()
 {
     TEST_INT_EQ(0u, stlsoft::find_highest_bit(uint64_t(0)));
 

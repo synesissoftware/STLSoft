@@ -5,7 +5,7 @@
  * Purpose: Unit-tests for `stlsoft::commandline_parser` / `winstl::commandline_parser`.
  *
  * Created: 29th December 2024
- * Updated: 18th December 2026
+ * Updated: 28th December 2026
  *
  * ////////////////////////////////////////////////////////////////////// */
 
@@ -58,8 +58,8 @@ namespace {
     static void TEST_TWO_FLAGS();
     static void TEST_ONE_OPTION();
     static void TEST_DOC_EXAMPLE();
-    static void TEST_ONE_OPTION_WITH_SPACES_1();
-    static void TEST_ONE_OPTION_WITH_SPACES_2();
+    static void TEST_ONE_OPTION_WITH_SPACES_QUOTED();
+    static void TEST_ONE_OPTION_WITH_SPACES_EMBEDDED_QUOTE();
     static void TEST_ONE_OPTION_WITH_MANY_STRING_SECTIONS();
 } // anonymous namespace
 
@@ -85,8 +85,8 @@ int main(int argc, char *argv[])
         XTESTS_RUN_CASE(TEST_TWO_FLAGS);
         XTESTS_RUN_CASE(TEST_ONE_OPTION);
         XTESTS_RUN_CASE(TEST_DOC_EXAMPLE);
-        XTESTS_RUN_CASE(TEST_ONE_OPTION_WITH_SPACES_1);
-        XTESTS_RUN_CASE(TEST_ONE_OPTION_WITH_SPACES_2);
+        XTESTS_RUN_CASE(TEST_ONE_OPTION_WITH_SPACES_QUOTED);
+        XTESTS_RUN_CASE(TEST_ONE_OPTION_WITH_SPACES_EMBEDDED_QUOTE);
         XTESTS_RUN_CASE(TEST_ONE_OPTION_WITH_MANY_STRING_SECTIONS);
 
         XTESTS_PRINT_RESULTS();
@@ -209,7 +209,7 @@ static void TEST_DOC_EXAMPLE()
     TEST_PTR_NULL(clp[3]);
 }
 
-static void TEST_ONE_OPTION_WITH_SPACES_1()
+static void TEST_ONE_OPTION_WITH_SPACES_QUOTED()
 {
     commandline_parser_a const clp("--option1=\"a b c\"");
 
@@ -220,7 +220,7 @@ static void TEST_ONE_OPTION_WITH_SPACES_1()
     TEST_PTR_NULL(clp[1]);
 }
 
-static void TEST_ONE_OPTION_WITH_SPACES_2()
+static void TEST_ONE_OPTION_WITH_SPACES_EMBEDDED_QUOTE()
 {
     commandline_parser_a const clp("--option1=\"a b \"c");
 

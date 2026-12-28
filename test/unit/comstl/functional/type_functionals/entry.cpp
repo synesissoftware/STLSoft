@@ -28,8 +28,8 @@
 namespace {
 
     static void TEST__BSTR__CLOSE();
-    static void TEST_OLESTRING_CLOSE();
-    static void TEST_TASK_MEMORY_CLOSE();
+    static void TEST_olestring_close();
+    static void TEST_task_memory_close();
     static void TEST__VARIANT__CLOSE();
 } // anonymous namespace
 
@@ -50,8 +50,8 @@ int main(int argc, char* argv[])
     if (XTESTS_START_RUNNER(__FILE__, verbosity))
     {
         XTESTS_RUN_CASE(TEST__BSTR__CLOSE);
-        XTESTS_RUN_CASE(TEST_OLESTRING_CLOSE);
-        XTESTS_RUN_CASE(TEST_TASK_MEMORY_CLOSE);
+        XTESTS_RUN_CASE(TEST_olestring_close);
+        XTESTS_RUN_CASE(TEST_task_memory_close);
         XTESTS_RUN_CASE(TEST__VARIANT__CLOSE);
 
         XTESTS_PRINT_RESULTS();
@@ -78,7 +78,7 @@ static void TEST__BSTR__CLOSE()
     closer(s);
 }
 
-static void TEST_OLESTRING_CLOSE()
+static void TEST_olestring_close()
 {
     comstl::olestring_close  closer;
     LPOLESTR                 s = static_cast<LPOLESTR>(::CoTaskMemAlloc(4 * sizeof(OLECHAR)));
@@ -87,7 +87,7 @@ static void TEST_OLESTRING_CLOSE()
     closer(s);
 }
 
-static void TEST_TASK_MEMORY_CLOSE()
+static void TEST_task_memory_close()
 {
     comstl::task_memory_close  closer;
     void*                      p = ::CoTaskMemAlloc(16);

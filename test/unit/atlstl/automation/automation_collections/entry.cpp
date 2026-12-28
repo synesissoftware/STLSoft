@@ -32,8 +32,8 @@
 namespace {
 
     static void TEST_SUPPORTS_COUNT_AND_get_Count();
-    static void TEST_IDISPATCH_COUNT_PROPERTY();
-    static void TEST_IDISPATCH_NEWENUM();
+    static void TEST_IDispatch_COUNT_PROPERTY();
+    static void TEST_IDispatch_NEWENUM();
     static void TEST_get_Count_WITHOUT_SET_COUNT();
 } // anonymous namespace
 
@@ -52,8 +52,8 @@ int main(int argc, char* argv[])
     if (XTESTS_START_RUNNER(__FILE__, verbosity))
     {
         XTESTS_RUN_CASE(TEST_SUPPORTS_COUNT_AND_get_Count);
-        XTESTS_RUN_CASE(TEST_IDISPATCH_COUNT_PROPERTY);
-        XTESTS_RUN_CASE(TEST_IDISPATCH_NEWENUM);
+        XTESTS_RUN_CASE(TEST_IDispatch_COUNT_PROPERTY);
+        XTESTS_RUN_CASE(TEST_IDispatch_NEWENUM);
         XTESTS_RUN_CASE(TEST_get_Count_WITHOUT_SET_COUNT);
 
         XTESTS_PRINT_RESULTS();
@@ -148,7 +148,7 @@ static void TEST_SUPPORTS_COUNT_AND_get_Count()
     TEST_INT_EQ(static_cast<long>(cItems), count);
 }
 
-static void TEST_IDISPATCH_COUNT_PROPERTY()
+static void TEST_IDispatch_COUNT_PROPERTY()
 {
     string_collection_t*    pColl = NULL;
     ULONG                   cItems = 0;
@@ -174,7 +174,7 @@ static void TEST_IDISPATCH_COUNT_PROPERTY()
     ::VariantClear(&varResult);
 }
 
-static void TEST_IDISPATCH_NEWENUM()
+static void TEST_IDispatch_NEWENUM()
 {
     string_collection_t*    pColl = NULL;
     ULONG                   cItems = 0;

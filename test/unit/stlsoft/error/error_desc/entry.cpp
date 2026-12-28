@@ -4,7 +4,7 @@
  * Purpose: Unit-tests for stlsoft::error_desc.
  *
  * Created: 28th October 2026
- * Updated: 18th December 2026
+ * Updated: 28th December 2026
  *
  * ////////////////////////////////////////////////////////////////////// */
 
@@ -80,7 +80,7 @@
 
 namespace {
 
-    static void TEST_NARROW_ERRNO_0();
+    static void TEST_error_desc_NARROW_ERRNO_0();
     static void TEST_NARROW_EACCES();
     static void TEST_NARROW_EEXIST();
     static void TEST_NARROW_EINVAL();
@@ -116,7 +116,7 @@ int main(int argc, char* argv[])
 
     if (XTESTS_START_RUNNER(__FILE__, verbosity))
     {
-        XTESTS_RUN_CASE(TEST_NARROW_ERRNO_0);
+        XTESTS_RUN_CASE(TEST_error_desc_NARROW_ERRNO_0);
         XTESTS_RUN_CASE(TEST_NARROW_EACCES);
         XTESTS_RUN_CASE(TEST_NARROW_EEXIST);
         XTESTS_RUN_CASE(TEST_NARROW_EINVAL);
@@ -244,7 +244,7 @@ namespace {
 
 namespace {
 
-static void TEST_NARROW_ERRNO_0()
+static void TEST_error_desc_NARROW_ERRNO_0()
 {
     char const* const expecteds[] =
     {

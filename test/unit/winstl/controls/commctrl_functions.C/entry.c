@@ -4,7 +4,7 @@
  * Purpose: Unit-tests for `winstl_C_treeview_*` helpers.
  *
  * Created: 9th August 2026
- * Updated: 18th December 2026
+ * Updated: 28th December 2026
  *
  * ////////////////////////////////////////////////////////////////////// */
 
@@ -27,7 +27,7 @@
  * forward declarations
  */
 
-static void TEST_treeview_helpers_null_hwnd(void);
+static void TEST_treeview_HELPERS_NULL_HWND(void);
 
 
 /* /////////////////////////////////////////////////////////////////////////
@@ -43,7 +43,7 @@ int main(int argc, char* argv[])
 
     if (XTESTS_START_RUNNER(__FILE__, verbosity))
     {
-        XTESTS_RUN_CASE(TEST_treeview_helpers_null_hwnd);
+        XTESTS_RUN_CASE(TEST_treeview_HELPERS_NULL_HWND);
 
         XTESTS_PRINT_RESULTS();
 
@@ -58,7 +58,7 @@ int main(int argc, char* argv[])
  * test function implementations
  */
 
-static void TEST_treeview_helpers_null_hwnd(void)
+static void TEST_treeview_HELPERS_NULL_HWND(void)
 {
     /* Null tree HWND: TVM_GETNEXTITEM yields NULL for each role helper. */
     TEST_PTR_EQ(NULL, winstl_C_treeview_getnextitem(NULL, NULL, TVGN_CHILD));

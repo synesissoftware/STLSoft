@@ -63,7 +63,7 @@
  *
  * \brief [C++] Definition of the winstl::basic_findfile_sequence class
  *  template
- *   (\ref group__library__FileSystem "File System" Library).
+ *   (\ref group__library__FileSystem "Filesystem" Library).
  */
 
 #ifndef WINSTL_INCL_WINSTL_FILESYSTEM_HPP_FINDFILE_SEQUENCE
@@ -73,7 +73,7 @@
 # define WINSTL_VER_WINSTL_FILESYSTEM_HPP_FINDFILE_SEQUENCE_MAJOR       4
 # define WINSTL_VER_WINSTL_FILESYSTEM_HPP_FINDFILE_SEQUENCE_MINOR       14
 # define WINSTL_VER_WINSTL_FILESYSTEM_HPP_FINDFILE_SEQUENCE_REVISION    2
-# define WINSTL_VER_WINSTL_FILESYSTEM_HPP_FINDFILE_SEQUENCE_EDIT        285
+# define WINSTL_VER_WINSTL_FILESYSTEM_HPP_FINDFILE_SEQUENCE_EDIT        286
 #endif /* !STLSOFT_DOCUMENTATION_SKIP_SECTION */
 
 
@@ -235,7 +235,7 @@ public:
     typedef basic_findfile_sequence<C, T>                   class_type;
     /// The value type
     typedef basic_findfile_sequence_value_type<C, T>        value_type;
-    /// The non-mutating (const) iterator type
+    /// The nonmutating (const) iterator type.
     typedef basic_findfile_sequence_const_input_iterator<
         C
     ,   T
@@ -345,10 +345,10 @@ public:
     /// \return An iterator representing the end of the sequence
     const_iterator      end() const;
 
-    /// Non-mutating iterator at the start of the sequence.
+    /// Nonmutating iterator at the start of the sequence.
     const_iterator      cbegin() const;
 
-    /// Non-mutating iterator at the end of the sequence.
+    /// Nonmutating iterator at the end of the sequence.
     const_iterator      cend() const;
 /// @}
 
@@ -486,10 +486,10 @@ public:
 /// \name Accessors
 /// @{
 public:
-    /// Returns a non-mutating reference to find-data
+    /// Returns a nonmutating reference to find-data.
     find_data_type const&   get_find_data() const;
 #ifdef STLSOFT_OBSOLETE
-    /// Returns a non-mutating reference to find-data
+    /// Returns a nonmutating reference to find-data.
     ///
     /// \deprecated This method may be removed in a future release. get_find_data() should be used instead
     find_data_type const&   GetFindData() const;   // Deprecated

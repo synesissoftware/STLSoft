@@ -4,7 +4,7 @@
  * Purpose: Unit-tests for `comstl::errorinfo_desc`.
  *
  * Created: 6th December 2026
- * Updated: 6th December 2026
+ * Updated: 28th December 2026
  *
  * ////////////////////////////////////////////////////////////////////// */
 
@@ -43,7 +43,7 @@
 
 namespace {
 
-    static void TEST_STREAM_INSERTION(void);
+    static void TEST_STREAM_INSERTION();
 } // anonymous namespace
 
 

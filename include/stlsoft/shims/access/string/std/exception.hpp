@@ -4,7 +4,7 @@
  * Purpose: Contains the string access shims for std::exception.
  *
  * Created: 2nd May 2003
- * Updated: 9th November 2026
+ * Updated: 28th December 2026
  *
  * Home:    http://stlsoft.org/
  *
@@ -55,7 +55,7 @@
 # define _STLSOFT_VER_STLSOFT_SHIMS_ACCESS_STRING_STD_HPP_EXCEPTION_MAJOR       2
 # define _STLSOFT_VER_STLSOFT_SHIMS_ACCESS_STRING_STD_HPP_EXCEPTION_MINOR       2
 # define _STLSOFT_VER_STLSOFT_SHIMS_ACCESS_STRING_STD_HPP_EXCEPTION_REVISION    17
-# define _STLSOFT_VER_STLSOFT_SHIMS_ACCESS_STRING_STD_HPP_EXCEPTION_EDIT        64
+# define _STLSOFT_VER_STLSOFT_SHIMS_ACCESS_STRING_STD_HPP_EXCEPTION_EDIT        65
 #endif /* !STLSOFT_DOCUMENTATION_SKIP_SECTION */
 
 
@@ -171,7 +171,7 @@ public:
  *
  * \ingroup group__concept__Shim__string_access
  *
- * \return None-\c nullptr, non-mutating pointer to a C-style
+ * \return None-\c nullptr, nonmutating pointer to a C-style
  *   string of <code>char</code>.
  */
 inline
@@ -186,7 +186,7 @@ c_str_data_a(STLSOFT_NS_QUAL_STD(exception) const& x)
  *
  * \ingroup group__concept__Shim__string_access
  *
- * \return None-\c nullptr, non-mutating pointer to a C-style
+ * \return None-\c nullptr, nonmutating pointer to a C-style
  *   string of <code>wchar_t</code>.
  */
 inline
@@ -245,7 +245,7 @@ c_str_data_w(STLSOFT_NS_QUAL_STD(exception) const& x)
  *
  * \ingroup group__concept__Shim__string_access
  *
- * \return None-\c nullptr, non-mutating pointer to a C-style string.
+ * \return None-\c nullptr, nonmutating pointer to a C-style string.
  */
 inline
 ss_char_a_t const*
@@ -326,7 +326,7 @@ c_str_len(STLSOFT_NS_QUAL_STD(exception) const& x)
  *
  * \ingroup group__concept__Shim__string_access
  *
- * \return None-\c nullptr, non-mutating pointer to a nul-terminated C-style
+ * \return None-\c nullptr, nonmutating pointer to a nul-terminated C-style
  *   string of <code>char</code>.
  */
 inline
@@ -341,7 +341,7 @@ c_str_ptr_a(STLSOFT_NS_QUAL_STD(exception) const& x)
  *
  * \ingroup group__concept__Shim__string_access
  *
- * \return None-\c nullptr, non-mutating pointer to a nul-terminated C-style
+ * \return None-\c nullptr, nonmutating pointer to a nul-terminated C-style
  *   string of <code>wchar_t</code>.
  */
 inline
@@ -356,7 +356,7 @@ c_str_ptr_w(STLSOFT_NS_QUAL_STD(exception) const& x)
  *
  * \ingroup group__concept__Shim__string_access
  *
- * \return None-\c nullptr, non-mutating pointer to a nul-terminated C-style
+ * \return None-\c nullptr, nonmutating pointer to a nul-terminated C-style
  *   string.
  */
 inline
@@ -378,7 +378,7 @@ c_str_ptr(STLSOFT_NS_QUAL_STD(exception) const& x)
  *
  * \ingroup group__concept__Shim__string_access
  *
- * \return Possibly \c nullptr, non-mutating pointer to a nul-terminated
+ * \return Possibly \c nullptr, nonmutating pointer to a nul-terminated
  *   C-style string of <code>char</code>.
  */
 inline
@@ -393,7 +393,7 @@ c_str_ptr_null_a(STLSOFT_NS_QUAL_STD(exception) const& x)
  *
  * \ingroup group__concept__Shim__string_access
  *
- * \return Possibly \c nullptr, non-mutating pointer to a nul-terminated
+ * \return Possibly \c nullptr, nonmutating pointer to a nul-terminated
  *   C-style string of <code>wchar_t</code>.
  */
 inline
@@ -452,7 +452,7 @@ c_str_ptr_null_w(STLSOFT_NS_QUAL_STD(exception) const& x)
  *
  * \ingroup group__concept__Shim__string_access
  *
- * \return Possibly \c nullptr, non-mutating pointer to a nul-terminated
+ * \return Possibly \c nullptr, nonmutating pointer to a nul-terminated
  *   C-style string.
  */
 inline

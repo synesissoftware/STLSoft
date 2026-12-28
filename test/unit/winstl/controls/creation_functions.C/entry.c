@@ -5,7 +5,7 @@
  *          (`winstl/controls/creation_functions.h`).
  *
  * Created: 9th August 2026
- * Updated: 18th December 2026
+ * Updated: 28th December 2026
  *
  * ////////////////////////////////////////////////////////////////////// */
 
@@ -28,10 +28,10 @@
  * forward declarations
  */
 
-static void TEST_CreateStaticA_copies_parent_font(void);
-static void TEST_CreateEditA_preserves_high_word_styles(void);
-static void TEST_CreateCheckboxA_preserves_high_word_styles(void);
-static void TEST_CreateStaticFrame_explicit_id(void);
+static void TEST_CreateStaticA_COPIES_PARENT_FONT(void);
+static void TEST_CreateEditA_PRESERVES_HIGH_WORD_STYLES(void);
+static void TEST_CreateCheckboxA_PRESERVES_HIGH_WORD_STYLES(void);
+static void TEST_CreateStaticFrame_EXPLICIT_ID(void);
 
 
 /* /////////////////////////////////////////////////////////////////////////
@@ -47,10 +47,10 @@ int main(int argc, char* argv[])
 
     if (XTESTS_START_RUNNER(__FILE__, verbosity))
     {
-        XTESTS_RUN_CASE(TEST_CreateStaticA_copies_parent_font);
-        XTESTS_RUN_CASE(TEST_CreateEditA_preserves_high_word_styles);
-        XTESTS_RUN_CASE(TEST_CreateCheckboxA_preserves_high_word_styles);
-        XTESTS_RUN_CASE(TEST_CreateStaticFrame_explicit_id);
+        XTESTS_RUN_CASE(TEST_CreateStaticA_COPIES_PARENT_FONT);
+        XTESTS_RUN_CASE(TEST_CreateEditA_PRESERVES_HIGH_WORD_STYLES);
+        XTESTS_RUN_CASE(TEST_CreateCheckboxA_PRESERVES_HIGH_WORD_STYLES);
+        XTESTS_RUN_CASE(TEST_CreateStaticFrame_EXPLICIT_ID);
 
         XTESTS_PRINT_RESULTS();
 
@@ -104,7 +104,7 @@ static void destroy_pair_(HWND hwndChild, HWND hwndParent)
  * test function implementations
  */
 
-static void TEST_CreateStaticA_copies_parent_font(void)
+static void TEST_CreateStaticA_COPIES_PARENT_FONT(void)
 {
     HWND const parent = create_message_parent_();
     HFONT const parentFont = (HFONT)GetStockObject(DEFAULT_GUI_FONT);
@@ -126,7 +126,7 @@ static void TEST_CreateStaticA_copies_parent_font(void)
     destroy_pair_(child, parent);
 }
 
-static void TEST_CreateEditA_preserves_high_word_styles(void)
+static void TEST_CreateEditA_PRESERVES_HIGH_WORD_STYLES(void)
 {
     HWND const parent = create_message_parent_();
     HWND const edit = winstl_C_CreateEditA(
@@ -150,7 +150,7 @@ static void TEST_CreateEditA_preserves_high_word_styles(void)
     destroy_pair_(edit, parent);
 }
 
-static void TEST_CreateCheckboxA_preserves_high_word_styles(void)
+static void TEST_CreateCheckboxA_PRESERVES_HIGH_WORD_STYLES(void)
 {
     HWND const parent = create_message_parent_();
     HWND const checkbox = winstl_C_CreateCheckboxA(
@@ -174,7 +174,7 @@ static void TEST_CreateCheckboxA_preserves_high_word_styles(void)
     destroy_pair_(checkbox, parent);
 }
 
-static void TEST_CreateStaticFrame_explicit_id(void)
+static void TEST_CreateStaticFrame_EXPLICIT_ID(void)
 {
     HWND const parent = create_message_parent_();
     HWND const frame = winstl_C_CreateStaticFrame(

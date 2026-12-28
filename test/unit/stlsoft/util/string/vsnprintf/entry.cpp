@@ -4,7 +4,7 @@
  * Purpose: Unit-tests for `stlsoft_C_vsnprintf` and `stlsoft::vsnprintf`.
  *
  * Created: 9th August 2026
- * Updated: 18th December 2026
+ * Updated: 28th December 2026
  *
  * ////////////////////////////////////////////////////////////////////// */
 
@@ -31,7 +31,7 @@ namespace {
 
     static void TEST_stlsoft_C_vsnprintf();
 #ifdef STLSOFT_CF_STATIC_ARRAY_SIZE_DETERMINATION_SUPPORT
-    static void TEST_stlsoft_C_vsnprintf_array();
+    static void TEST_stlsoft_C_vsnprintf_ARRAY();
 #endif
     static void TEST_VSNPRINTF();
 #ifdef STLSOFT_CF_STATIC_ARRAY_SIZE_DETERMINATION_SUPPORT
@@ -40,7 +40,7 @@ namespace {
 #ifdef STLSOFT_vsnwprintf_SUPPORT
     static void TEST_stlsoft_C_vsnwprintf();
 # ifdef STLSOFT_CF_STATIC_ARRAY_SIZE_DETERMINATION_SUPPORT
-    static void TEST_stlsoft_C_vsnwprintf_array();
+    static void TEST_stlsoft_C_vsnwprintf_ARRAY();
 # endif
     static void TEST_VSNWPRINTF();
 # ifdef STLSOFT_CF_STATIC_ARRAY_SIZE_DETERMINATION_SUPPORT
@@ -65,7 +65,7 @@ int main(int argc, char* argv[])
     {
         XTESTS_RUN_CASE(TEST_stlsoft_C_vsnprintf);
 #ifdef STLSOFT_CF_STATIC_ARRAY_SIZE_DETERMINATION_SUPPORT
-        XTESTS_RUN_CASE(TEST_stlsoft_C_vsnprintf_array);
+        XTESTS_RUN_CASE(TEST_stlsoft_C_vsnprintf_ARRAY);
 #endif
         XTESTS_RUN_CASE(TEST_VSNPRINTF);
 #ifdef STLSOFT_CF_STATIC_ARRAY_SIZE_DETERMINATION_SUPPORT
@@ -74,7 +74,7 @@ int main(int argc, char* argv[])
 #ifdef STLSOFT_vsnwprintf_SUPPORT
         XTESTS_RUN_CASE(TEST_stlsoft_C_vsnwprintf);
 # ifdef STLSOFT_CF_STATIC_ARRAY_SIZE_DETERMINATION_SUPPORT
-        XTESTS_RUN_CASE(TEST_stlsoft_C_vsnwprintf_array);
+        XTESTS_RUN_CASE(TEST_stlsoft_C_vsnwprintf_ARRAY);
 # endif
         XTESTS_RUN_CASE(TEST_VSNWPRINTF);
 # ifdef STLSOFT_CF_STATIC_ARRAY_SIZE_DETERMINATION_SUPPORT
@@ -329,7 +329,7 @@ static void TEST_stlsoft_C_vsnprintf()
 
 #ifdef STLSOFT_CF_STATIC_ARRAY_SIZE_DETERMINATION_SUPPORT
 
-static void TEST_stlsoft_C_vsnprintf_array()
+static void TEST_stlsoft_C_vsnprintf_ARRAY()
 {
     char        buff[8] = { '~', '~', '~', '~', };
     int const   r = call_stlsoft_C_vsnprintf_n(buff, "%s", "123");
@@ -450,7 +450,7 @@ static void TEST_stlsoft_C_vsnwprintf()
 
 # ifdef STLSOFT_CF_STATIC_ARRAY_SIZE_DETERMINATION_SUPPORT
 
-static void TEST_stlsoft_C_vsnwprintf_array()
+static void TEST_stlsoft_C_vsnwprintf_ARRAY()
 {
     wchar_t     buff[8] = { L'~', L'~', L'~', L'~', };
     int const   r = call_stlsoft_C_vsnwprintf_n(buff, L"%d", 123);

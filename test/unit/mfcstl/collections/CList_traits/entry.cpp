@@ -27,9 +27,9 @@
 
 namespace {
 
-    static void TEST_CPtrList_traits();
-    static void TEST_CStringList_traits();
-    static void TEST_CList_specific_traits();
+    static void TEST_CPtrList_TRAITS();
+    static void TEST_CStringList_TRAITS();
+    static void TEST_CList_SPECIFIC_TRAITS();
 } // anonymous namespace
 
 
@@ -46,9 +46,9 @@ int main(int argc, char* argv[])
 
     if (XTESTS_START_RUNNER(__FILE__, verbosity))
     {
-        XTESTS_RUN_CASE(TEST_CPtrList_traits);
-        XTESTS_RUN_CASE(TEST_CStringList_traits);
-        XTESTS_RUN_CASE(TEST_CList_specific_traits);
+        XTESTS_RUN_CASE(TEST_CPtrList_TRAITS);
+        XTESTS_RUN_CASE(TEST_CStringList_TRAITS);
+        XTESTS_RUN_CASE(TEST_CList_SPECIFIC_TRAITS);
 
         XTESTS_PRINT_RESULTS();
 
@@ -65,7 +65,7 @@ int main(int argc, char* argv[])
 
 namespace {
 
-static void TEST_CPtrList_traits()
+static void TEST_CPtrList_TRAITS()
 {
     typedef mfcstl::CList_traits<CPtrList> traits_t;
 
@@ -76,7 +76,7 @@ static void TEST_CPtrList_traits()
     TEST_PASSED();
 }
 
-static void TEST_CStringList_traits()
+static void TEST_CStringList_TRAITS()
 {
     typedef mfcstl::CList_traits<CStringList> traits_t;
 
@@ -87,7 +87,7 @@ static void TEST_CStringList_traits()
     TEST_PASSED();
 }
 
-static void TEST_CList_specific_traits()
+static void TEST_CList_SPECIFIC_TRAITS()
 {
     typedef mfcstl::CList_specific_traits<CString, LPCTSTR, CStringList> traits_t;
 

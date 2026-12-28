@@ -5,7 +5,7 @@
  *          platform discriminations, and definitions of types.
  *
  * Created: 15th January 2002
- * Updated: 14th December 2026
+ * Updated: 28th December 2026
  *
  * Home:    http://stlsoft.org/
  *
@@ -51,7 +51,7 @@
 # define WINSTL_VER_WINSTL_H_WINSTL_MAJOR       3
 # define WINSTL_VER_WINSTL_H_WINSTL_MINOR       18
 # define WINSTL_VER_WINSTL_H_WINSTL_REVISION    20
-# define WINSTL_VER_WINSTL_H_WINSTL_EDIT        255
+# define WINSTL_VER_WINSTL_H_WINSTL_EDIT        256
 #endif /* !STLSOFT_DOCUMENTATION_SKIP_SECTION */
 
 /** \file winstl/winstl.h
@@ -1059,7 +1059,7 @@ typedef ws_uptrint_t                                        uptrint_t;
  * maximum length of a long name is 32767, and a long name must be prefixed
  * with the 4-character sequence <code>\\\\\?\\</code>. This constant can be
  * used when there is a need to allocate the maximum possible size for a
- * file system path.
+ * filesystem path.
  */
 #define WINSTL_CONST_NT_MAX_PATH                            (4 + 32767)
 
