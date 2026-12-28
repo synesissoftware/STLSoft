@@ -19,6 +19,7 @@
   * New programs wired into CMake: **test.unit.stlsoft.meta.is_printf_type**, **test.unit.comstl.conversion.method_cast**, **test.component.winstl.clipboard.clipboard_scope**, and **test.unit.platformstl.system.str_set**;
   * Restored programs use the grouped includes layout (component header, **xTests**, **STLSoft**, Standard C++, Standard C);
   * **test.component.winstl.filesystem.path_functions** — the `path_squeeze` zero-capacity cases no longer pass `NULL` through `TEST_MS_EQ`, which MinGW instantiates even behind a runtime buffer-size guard;
+  * **test.unit.comstl.conversion.method_cast** — the VARIANT `transfer_resource()` helper is defined in `stlsoft::comstl_project` rather than reopening the `comstl` namespace alias, which MinGW rejects;
 * documentation:
   * **TODO.md** — **1.11.13** internal-repo unit-test item marked done;
 

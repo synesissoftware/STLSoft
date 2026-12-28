@@ -40,8 +40,16 @@
  */
 
 #ifndef COMSTL_NO_NAMESPACE
+# if defined(STLSOFT_NO_NAMESPACE) || \
+     defined(STLSOFT_DOCUMENTATION_SKIP_SECTION)
 namespace comstl
 {
+# else /* ? STLSOFT_NO_NAMESPACE */
+namespace stlsoft
+{
+namespace comstl_project
+{
+# endif /* STLSOFT_NO_NAMESPACE */
 #endif /* !COMSTL_NO_NAMESPACE */
 
 inline
@@ -59,7 +67,13 @@ transfer_resource(
 }
 
 #ifndef COMSTL_NO_NAMESPACE
+# if defined(STLSOFT_NO_NAMESPACE) || \
+     defined(STLSOFT_DOCUMENTATION_SKIP_SECTION)
 } /* namespace comstl */
+# else /* ? STLSOFT_NO_NAMESPACE */
+} /* namespace comstl_project */
+} /* namespace stlsoft */
+# endif /* STLSOFT_NO_NAMESPACE */
 #endif /* !COMSTL_NO_NAMESPACE */
 
 
