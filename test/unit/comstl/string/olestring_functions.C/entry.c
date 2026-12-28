@@ -5,7 +5,7 @@
  *          destroy, dup) — allocation size parity, content, NULL destroy.
  *
  * Created: 9th August 2026
- * Updated: 10th December 2026
+ * Updated: 28th December 2026
  *
  * ////////////////////////////////////////////////////////////////////// */
 
@@ -30,13 +30,13 @@
  * forward declarations
  */
 
-static void TEST_create_a_NULL(void);
-static void TEST_create_w_NULL(void);
-static void TEST_create_a_CONTENT(void);
-static void TEST_create_w_CONTENT(void);
-static void TEST_create_a_ALLOC_SIZE_MATCHES_create_w(void);
-static void TEST_dup_MATCHES_create_w(void);
-static void TEST_destroy_NULL(void);
+static void TEST_comstl_C_olestring_create_a_NULL(void);
+static void TEST_comstl_C_olestring_create_w_NULL(void);
+static void TEST_comstl_C_olestring_create_a_CONTENT(void);
+static void TEST_comstl_C_olestring_create_w_CONTENT(void);
+static void TEST_comstl_C_olestring_create_a_ALLOC_SIZE_MATCHES_comstl_C_olestring_create_w(void);
+static void TEST_comstl_C_olestring_dup_MATCHES_comstl_C_olestring_create_w(void);
+static void TEST_comstl_C_olestring_destroy_NULL(void);
 
 
 /* /////////////////////////////////////////////////////////////////////////
@@ -54,13 +54,13 @@ int main(int argc, char* argv[])
 
     if (XTESTS_START_RUNNER(__FILE__, verbosity))
     {
-        XTESTS_RUN_CASE(TEST_create_a_NULL);
-        XTESTS_RUN_CASE(TEST_create_w_NULL);
-        XTESTS_RUN_CASE(TEST_create_a_CONTENT);
-        XTESTS_RUN_CASE(TEST_create_w_CONTENT);
-        XTESTS_RUN_CASE(TEST_create_a_ALLOC_SIZE_MATCHES_create_w);
-        XTESTS_RUN_CASE(TEST_dup_MATCHES_create_w);
-        XTESTS_RUN_CASE(TEST_destroy_NULL);
+        XTESTS_RUN_CASE(TEST_comstl_C_olestring_create_a_NULL);
+        XTESTS_RUN_CASE(TEST_comstl_C_olestring_create_w_NULL);
+        XTESTS_RUN_CASE(TEST_comstl_C_olestring_create_a_CONTENT);
+        XTESTS_RUN_CASE(TEST_comstl_C_olestring_create_w_CONTENT);
+        XTESTS_RUN_CASE(TEST_comstl_C_olestring_create_a_ALLOC_SIZE_MATCHES_comstl_C_olestring_create_w);
+        XTESTS_RUN_CASE(TEST_comstl_C_olestring_dup_MATCHES_comstl_C_olestring_create_w);
+        XTESTS_RUN_CASE(TEST_comstl_C_olestring_destroy_NULL);
 
         XTESTS_PRINT_RESULTS();
 
@@ -77,17 +77,17 @@ int main(int argc, char* argv[])
  * test function implementations
  */
 
-static void TEST_create_a_NULL(void)
+static void TEST_comstl_C_olestring_create_a_NULL(void)
 {
     TEST_PTR_NULL(comstl_C_olestring_create_a(NULL));
 }
 
-static void TEST_create_w_NULL(void)
+static void TEST_comstl_C_olestring_create_w_NULL(void)
 {
     TEST_PTR_NULL(comstl_C_olestring_create_w(NULL));
 }
 
-static void TEST_create_a_CONTENT(void)
+static void TEST_comstl_C_olestring_create_a_CONTENT(void)
 {
     struct
     {
@@ -114,7 +114,7 @@ static void TEST_create_a_CONTENT(void)
     }
 }
 
-static void TEST_create_w_CONTENT(void)
+static void TEST_comstl_C_olestring_create_w_CONTENT(void)
 {
     wchar_t const* const strings[] =
     {
@@ -137,7 +137,7 @@ static void TEST_create_w_CONTENT(void)
     }
 }
 
-static void TEST_create_a_ALLOC_SIZE_MATCHES_create_w(void)
+static void TEST_comstl_C_olestring_create_a_ALLOC_SIZE_MATCHES_comstl_C_olestring_create_w(void)
 {
     /* create_a must allocate the same CoTaskMem size as create_w for the
      * same character content. MultiByteToWideChar(-1) already counts the
@@ -175,7 +175,7 @@ static void TEST_create_a_ALLOC_SIZE_MATCHES_create_w(void)
     }
 }
 
-static void TEST_dup_MATCHES_create_w(void)
+static void TEST_comstl_C_olestring_dup_MATCHES_comstl_C_olestring_create_w(void)
 {
     wchar_t const* const s = L"dup-me";
     LPOLESTR const       created = comstl_C_olestring_create_w(s);
@@ -193,7 +193,7 @@ static void TEST_dup_MATCHES_create_w(void)
     comstl_C_olestring_destroy(duped);
 }
 
-static void TEST_destroy_NULL(void)
+static void TEST_comstl_C_olestring_destroy_NULL(void)
 {
     /* CoTaskMemFree(NULL) is a no-op; destroy must accept NULL the same way
      * (no assert, no crash).

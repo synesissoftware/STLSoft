@@ -4,7 +4,7 @@
  * Purpose: Helper for accessing version information.
  *
  * Created: 16th February 1998
- * Updated: 9th December 2026
+ * Updated: 28th December 2026
  *
  * Home:    http://stlsoft.org/
  *
@@ -55,7 +55,7 @@
 # define WINSTL_VER_WINSTL_SYSTEM_HPP_VERSION_INFO_MAJOR    5
 # define WINSTL_VER_WINSTL_SYSTEM_HPP_VERSION_INFO_MINOR    5
 # define WINSTL_VER_WINSTL_SYSTEM_HPP_VERSION_INFO_REVISION 1
-# define WINSTL_VER_WINSTL_SYSTEM_HPP_VERSION_INFO_EDIT     165
+# define WINSTL_VER_WINSTL_SYSTEM_HPP_VERSION_INFO_EDIT     166
 #endif /* !STLSOFT_DOCUMENTATION_SKIP_SECTION */
 
 
@@ -433,7 +433,7 @@ public: // construction
     /// The key
     wchar_t const* Key() const;
 
-    /// The non-mutating (const) iterator
+    /// The nonmutating (const) iterator.
     class const_iterator
         : public STLSOFT_NS_QUAL(iterator_base)<
                 STLSOFT_NS_QUAL_STD(forward_iterator_tag)
@@ -475,10 +475,10 @@ public: // construction
 
     const_iterator end() const;
 
-    /// Non-mutating iterator at the start of the sequence.
+    /// Nonmutating iterator at the start of the sequence.
     const_iterator cbegin() const;
 
-    /// Non-mutating iterator at the end of the sequence.
+    /// Nonmutating iterator at the end of the sequence.
     const_iterator cend() const;
 
 private: // fields
@@ -554,10 +554,10 @@ public: // construction
 
     const_iterator end() const;
 
-    /// Non-mutating iterator at the start of the sequence.
+    /// Nonmutating iterator at the start of the sequence.
     const_iterator cbegin() const;
 
-    /// Non-mutating iterator at the end of the sequence.
+    /// Nonmutating iterator at the end of the sequence.
     const_iterator cend() const;
 
 private: // fields
@@ -593,7 +593,7 @@ public: // construction
     /// The key of the StringFileInfo block
     wchar_t const* Key() const;
 
-    /// Non-mutating (const) iterator type for the StringFileInfo block
+    /// Nonmutating (const) iterator type for the StringFileInfo block.
     ///
     /// \note The value type is \c VsStringTable
     class const_iterator
@@ -637,10 +637,10 @@ public: // construction
 
     const_iterator end() const;
 
-    /// Non-mutating iterator at the start of the sequence.
+    /// Nonmutating iterator at the start of the sequence.
     const_iterator cbegin() const;
 
-    /// Non-mutating iterator at the end of the sequence.
+    /// Nonmutating iterator at the end of the sequence.
     const_iterator cend() const;
 
 private: // fields

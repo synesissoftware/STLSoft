@@ -5,7 +5,7 @@
  *          Unicode specialisations thereof.
  *
  * Created: 30th April 1999
- * Updated: 7th December 2026
+ * Updated: 28th December 2026
  *
  * Home:    http://stlsoft.org/
  *
@@ -46,7 +46,7 @@
  *
  * \brief [C++] Definition of the inetstl::filesystem_traits
  *   traits class template
- *   (\ref group__library__FileSystem "File System" Library).
+ *   (\ref group__library__FileSystem "Filesystem" Library).
  */
 
 #ifndef INETSTL_INCL_INETSTL_FILESYSTEM_HPP_FILESYSTEM_TRAITS
@@ -56,7 +56,7 @@
 # define INETSTL_VER_INETSTL_FILESYSTEM_HPP_FILESYSTEM_TRAITS_MAJOR     5
 # define INETSTL_VER_INETSTL_FILESYSTEM_HPP_FILESYSTEM_TRAITS_MINOR     0
 # define INETSTL_VER_INETSTL_FILESYSTEM_HPP_FILESYSTEM_TRAITS_REVISION  3
-# define INETSTL_VER_INETSTL_FILESYSTEM_HPP_FILESYSTEM_TRAITS_EDIT      103
+# define INETSTL_VER_INETSTL_FILESYSTEM_HPP_FILESYSTEM_TRAITS_EDIT      104
 #endif /* !STLSOFT_DOCUMENTATION_SKIP_SECTION */
 
 
@@ -237,7 +237,7 @@ public:
     static bool_type    is_file(HINTERNET hconn, char_type const* path);
     /// Returns whether the given path represents a directory
     static bool_type    is_directory(HINTERNET hconn, char_type const* path);
-    /// Gets the information for a particular file system entry
+    /// Gets the information for a particular filesystem entry.
     static bool_type    stat(HINTERNET hconn, char_type const* path, stat_data_type *stat_data);
 
     /// Returns whether the given stat info represents a file
@@ -488,7 +488,7 @@ public:
         ::InternetCloseHandle(hfind);
     }
 
-    // File system state
+    // Filesystem state
     static bool_type set_current_directory(HINTERNET hconn, char_type const* dir)
     {
         return ::FtpSetCurrentDirectoryA(hconn, dir) != FALSE;
@@ -527,7 +527,7 @@ public:
         return FILE_ATTRIBUTE_READONLY == (stat_data->dwFileAttributes & FILE_ATTRIBUTE_READONLY);
     }
 
-    // File system control
+    // Filesystem control
     static bool_type create_directory(HINTERNET hconn, char_type const* dir)
     {
         return FALSE != ::FtpCreateDirectoryA(hconn, dir);
@@ -765,7 +765,7 @@ public:
         ::InternetCloseHandle(hfind);
     }
 
-    // File system state
+    // Filesystem state
     static bool_type set_current_directory(HINTERNET hconn, char_type const* dir)
     {
         return ::FtpSetCurrentDirectoryW(hconn, dir) != FALSE;
@@ -805,7 +805,7 @@ public:
         return FILE_ATTRIBUTE_READONLY == (stat_data->dwFileAttributes & FILE_ATTRIBUTE_READONLY);
     }
 
-    // File system control
+    // Filesystem control
     static bool_type create_directory(HINTERNET hconn, char_type const* dir)
     {
         return FALSE != ::FtpCreateDirectoryW(hconn, dir);

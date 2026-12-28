@@ -4,7 +4,7 @@
  * Purpose: Sequence range filter adaptation.
  *
  * Created: 28th December 2005
- * Updated: 11th November 2026
+ * Updated: 28th December 2026
  *
  * Home:    http://stlsoft.org/
  *
@@ -41,7 +41,11 @@
  * ////////////////////////////////////////////////////////////////////// */
 
 
-/** \file rangelib/filtered_sequence.hpp Range filter adaptor */
+/** \file rangelib/filtered_sequence.hpp
+ *
+ * \brief [C++] Sequence range filter adaptor
+ *   (\ref group__library__Range "Range" Library).
+ */
 
 #ifndef RANGELIB_INCL_RANGELIB_HPP_FILTERED_SEQUENCE
 #define RANGELIB_INCL_RANGELIB_HPP_FILTERED_SEQUENCE
@@ -50,7 +54,7 @@
 # define RANGELIB_VER_RANGELIB_HPP_FILTERED_SEQUENCE_MAJOR      1
 # define RANGELIB_VER_RANGELIB_HPP_FILTERED_SEQUENCE_MINOR      0
 # define RANGELIB_VER_RANGELIB_HPP_FILTERED_SEQUENCE_REVISION   6
-# define RANGELIB_VER_RANGELIB_HPP_FILTERED_SEQUENCE_EDIT       21
+# define RANGELIB_VER_RANGELIB_HPP_FILTERED_SEQUENCE_EDIT       22
 #endif /* !STLSOFT_DOCUMENTATION_SKIP_SECTION */
 
 

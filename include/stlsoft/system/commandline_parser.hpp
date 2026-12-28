@@ -4,7 +4,7 @@
  * Purpose: commandline_parser class.
  *
  * Created: 20th May 2000
- * Updated: 9th December 2026
+ * Updated: 28th December 2026
  *
  * Home:    http://stlsoft.org/
  *
@@ -55,7 +55,7 @@
 # define STLSOFT_VER_STLSOFT_SYSTEM_HPP_COMMANDLINE_PARSER_MAJOR    2
 # define STLSOFT_VER_STLSOFT_SYSTEM_HPP_COMMANDLINE_PARSER_MINOR    4
 # define STLSOFT_VER_STLSOFT_SYSTEM_HPP_COMMANDLINE_PARSER_REVISION 1
-# define STLSOFT_VER_STLSOFT_SYSTEM_HPP_COMMANDLINE_PARSER_EDIT     64
+# define STLSOFT_VER_STLSOFT_SYSTEM_HPP_COMMANDLINE_PARSER_EDIT     65
 #endif /* !STLSOFT_DOCUMENTATION_SKIP_SECTION */
 
 
@@ -179,7 +179,7 @@ private:
 public:
     /// The value type
     typedef ss_typename_type_k pointers_type_::value_type   value_type;
-    /// The non-mutating (const) iterator type
+    /// The nonmutating (const) iterator type.
     typedef ss_typename_type_k pointers_type_::const_iterator
                                                             const_iterator;
     /// The size type
@@ -295,7 +295,7 @@ public: // accessors
         return m_pointers.size() - 1;
     }
 
-    /** Returns a non-mutating pointer to the argument string.
+    /** Returns a nonmutating pointer to the argument string.
      *
      * \param index The index of the argument;
      *
@@ -325,13 +325,13 @@ public: // iteration
         return m_pointers.end() - 1;
     }
 
-    /// Non-mutating iterator at the start of the sequence.
+    /// Nonmutating iterator at the start of the sequence.
     const_iterator  cbegin() const
     {
         return begin();
     }
 
-    /// Non-mutating iterator at the end of the sequence.
+    /// Nonmutating iterator at the end of the sequence.
     const_iterator  cend() const
     {
         return end();

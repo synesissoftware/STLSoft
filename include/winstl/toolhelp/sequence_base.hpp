@@ -4,7 +4,7 @@
  * Purpose: TOOLHELP sequence_base class template.
  *
  * Created: 21st May 2005
- * Updated: 9th December 2026
+ * Updated: 28th December 2026
  *
  * Thanks:  To Pablo for contributing this great library.
  *
@@ -58,7 +58,7 @@
 # define WINSTL_VER_WINSTL_TOOLHELP_HPP_SEQUENCE_BASE_MAJOR     1
 # define WINSTL_VER_WINSTL_TOOLHELP_HPP_SEQUENCE_BASE_MINOR     2
 # define WINSTL_VER_WINSTL_TOOLHELP_HPP_SEQUENCE_BASE_REVISION  1
-# define WINSTL_VER_WINSTL_TOOLHELP_HPP_SEQUENCE_BASE_EDIT      43
+# define WINSTL_VER_WINSTL_TOOLHELP_HPP_SEQUENCE_BASE_EDIT      44
 #endif /* !STLSOFT_DOCUMENTATION_SKIP_SECTION */
 
 
@@ -281,13 +281,13 @@ class th_sequence_base
 public:
     /// The size type.
     typedef th_sequence_base<V>                                 class_type;
-    /// The non-mutating (const) iterator type.
+    /// The nonmutating (const) iterator type.
     typedef th_sequence_const_iterator<V>                       const_iterator;
     /// The value type.
     typedef ss_typename_type_k const_iterator::value_type       value_type;
     /// The mutating (non-const) reference type.
     typedef ss_typename_type_k const_iterator::reference        reference;
-    /// The non-mutating (const) type.
+    /// The nonmutating (const) type.
     typedef ss_typename_type_k const_iterator::const_reference  const_reference;
     /// The handle type.
     typedef ss_typename_type_k const_iterator::handle_type      handle_type;
@@ -358,13 +358,13 @@ public:
         return const_iterator();
     }
 
-    /// Non-mutating iterator at the start of the sequence.
+    /// Nonmutating iterator at the start of the sequence.
     const_iterator cbegin() const
     {
         return begin();
     }
 
-    /// Non-mutating iterator at the end of the sequence.
+    /// Nonmutating iterator at the end of the sequence.
     const_iterator cend() const
     {
         return end();

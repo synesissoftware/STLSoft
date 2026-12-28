@@ -4,7 +4,7 @@
  * Purpose: Unit-tests for `stlsoft::basic_shim_string`.
  *
  * Created: 9th November 2008
- * Updated: 14th November 2026
+ * Updated: 28th December 2026
  *
  * ////////////////////////////////////////////////////////////////////// */
 
@@ -67,10 +67,10 @@ namespace {
     static void TEST_NULL_STRING();
     static void TEST_RESERVE();
     static void TEST_RESIZE();
-    static void TEST_INSERTION_1();
-    static void TEST_INSERTION_2();
-    static void TEST_INSERTION_3();
-    static void TEST_INSERTION_4();
+    static void TEST_INSERTION_DEFAULT();
+    static void TEST_INSERTION_WITH_WIDTH();
+    static void TEST_INSERTION_WITH_FILL_AND_WIDTH();
+    static void TEST_INSERTION_FIELD_WIDTH();
 } // anonymous namespace
 
 
@@ -101,10 +101,10 @@ int main(int argc, char *argv[])
         XTESTS_RUN_CASE(TEST_NULL_STRING);
         XTESTS_RUN_CASE(TEST_RESERVE);
         XTESTS_RUN_CASE(TEST_RESIZE);
-        XTESTS_RUN_CASE(TEST_INSERTION_1);
-        XTESTS_RUN_CASE(TEST_INSERTION_2);
-        XTESTS_RUN_CASE(TEST_INSERTION_3);
-        XTESTS_RUN_CASE(TEST_INSERTION_4);
+        XTESTS_RUN_CASE(TEST_INSERTION_DEFAULT);
+        XTESTS_RUN_CASE(TEST_INSERTION_WITH_WIDTH);
+        XTESTS_RUN_CASE(TEST_INSERTION_WITH_FILL_AND_WIDTH);
+        XTESTS_RUN_CASE(TEST_INSERTION_FIELD_WIDTH);
 
 #ifdef STLSOFT_USE_XCOVER
         XCOVER_REPORT_ALIAS_COVERAGE("shim_string", NULL);
@@ -508,7 +508,7 @@ static void TEST_RESIZE()
 
 }
 
-static void TEST_INSERTION_1()
+static void TEST_INSERTION_DEFAULT()
 {
     // char const* (for reference)
 
@@ -613,7 +613,7 @@ static void TEST_INSERTION_1()
     }
 }
 
-static void TEST_INSERTION_2()
+static void TEST_INSERTION_WITH_WIDTH()
 {
     // char const* (for reference)
 
@@ -721,7 +721,7 @@ static void TEST_INSERTION_2()
     }
 }
 
-static void TEST_INSERTION_3()
+static void TEST_INSERTION_WITH_FILL_AND_WIDTH()
 {
     // char const* (for reference)
 
@@ -815,7 +815,7 @@ static void TEST_INSERTION_3()
     }
 }
 
-static void TEST_INSERTION_4()
+static void TEST_INSERTION_FIELD_WIDTH()
 {
     const std::size_t FIELD_WIDTH = 2000;
 #if defined(_MSC_VER) &&\

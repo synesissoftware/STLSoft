@@ -4,7 +4,7 @@
  * Purpose: Utility functions for path parsing.
  *
  * Created: 7th February 2002
- * Updated: 11th November 2026
+ * Updated: 28th December 2026
  *
  * Home:    http://stlsoft.org/
  *
@@ -44,7 +44,7 @@
 /** \file unixstl/filesystem/path_parse_functions.h
  *
  * \brief [C, C++] Utility functions for path parsing
- *   (\ref group__library__FileSystem "File System" Library).
+ *   (\ref group__library__FileSystem "Filesystem" Library).
  */
 
 #ifndef UNIXSTL_INCL_UNIXSTL_FILESYSTEM_H_PATH_PARSE_FUNCTIONS
@@ -54,7 +54,7 @@
 # define UNIXSTL_VER_UNIXSTL_FILESYSTEM_H_PATH_PARSE_FUNCTIONS_MAJOR    4
 # define UNIXSTL_VER_UNIXSTL_FILESYSTEM_H_PATH_PARSE_FUNCTIONS_MINOR    0
 # define UNIXSTL_VER_UNIXSTL_FILESYSTEM_H_PATH_PARSE_FUNCTIONS_REVISION 3
-# define UNIXSTL_VER_UNIXSTL_FILESYSTEM_H_PATH_PARSE_FUNCTIONS_EDIT     65
+# define UNIXSTL_VER_UNIXSTL_FILESYSTEM_H_PATH_PARSE_FUNCTIONS_EDIT     66
 #endif /* !STLSOFT_DOCUMENTATION_SKIP_SECTION */
 
 

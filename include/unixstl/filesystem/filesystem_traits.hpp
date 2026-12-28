@@ -5,7 +5,7 @@
  *          Unicode specialisations thereof.
  *
  * Created: 15th November 2002
- * Updated: 7th December 2026
+ * Updated: 28th December 2026
  *
  * Thanks:  To Sergey Nikulov, for spotting a preprocessor typo that broke
  *          GCC -pedantic; to Michal Makowski and Zar Eindl for reporting
@@ -51,7 +51,7 @@
  *
  * \brief [C++] Definition of the unixstl::filesystem_traits traits
  *  class
- *   (\ref group__library__FileSystem "File System" Library).
+ *   (\ref group__library__FileSystem "Filesystem" Library).
  */
 
 #ifndef UNIXSTL_INCL_UNIXSTL_FILESYSTEM_HPP_FILESYSTEM_TRAITS
@@ -61,7 +61,7 @@
 # define UNIXSTL_VER_UNIXSTL_FILESYSTEM_HPP_FILESYSTEM_TRAITS_MAJOR     5
 # define UNIXSTL_VER_UNIXSTL_FILESYSTEM_HPP_FILESYSTEM_TRAITS_MINOR     0
 # define UNIXSTL_VER_UNIXSTL_FILESYSTEM_HPP_FILESYSTEM_TRAITS_REVISION  8
-# define UNIXSTL_VER_UNIXSTL_FILESYSTEM_HPP_FILESYSTEM_TRAITS_EDIT      204
+# define UNIXSTL_VER_UNIXSTL_FILESYSTEM_HPP_FILESYSTEM_TRAITS_EDIT      205
 #endif /* !STLSOFT_DOCUMENTATION_SKIP_SECTION */
 
 
@@ -298,7 +298,7 @@ public:
 #ifdef PATH_MAX
     enum
     {
-        maxPathLength = PATH_MAX //!< The maximum length of a path for the current file system
+        maxPathLength = PATH_MAX //!< The maximum length of a path for the current filesystem.
     };
 #endif /* PATH_MAX */
 
@@ -822,9 +822,9 @@ public:
     /// Returns whether the given path represents a link
     static bool_type    is_link(char_type const* path);
 
-    /// Gets the information for a particular file system entry
+    /// Gets the information for a particular filesystem entry.
     static bool_type    stat(char_type const* path, stat_data_type* stat_data);
-    /// Gets the information for a particular file system entry
+    /// Gets the information for a particular filesystem entry.
     static bool_type    lstat(char_type const* path, stat_data_type* stat_data);
     /// Gets the information for a particular open file
     static bool_type    fstat(file_handle_type h, fstat_data_type* fstat_data);
@@ -975,7 +975,7 @@ public: // constants
 #ifdef PATH_MAX
     enum
     {
-        maxPathLength = PATH_MAX //!< The maximum length of a path for the current file system
+        maxPathLength = PATH_MAX //!< The maximum length of a path for the current filesystem.
     };
 #endif /* PATH_MAX */
 
@@ -2828,7 +2828,7 @@ public: // constants
 #ifdef PATH_MAX
     enum
     {
-        maxPathLength = PATH_MAX //!< The maximum length of a path for the current file system
+        maxPathLength = PATH_MAX //!< The maximum length of a path for the current filesystem.
     };
 #endif /* PATH_MAX */
 

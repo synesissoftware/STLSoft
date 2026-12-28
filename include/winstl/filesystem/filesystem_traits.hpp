@@ -5,7 +5,7 @@
  *          Unicode specialisations thereof.
  *
  * Created: 15th November 2002
- * Updated: 7th December 2026
+ * Updated: 28th December 2026
  *
  * Home:    http://stlsoft.org/
  *
@@ -46,7 +46,7 @@
  *
  * \brief [C++] Definition of the winstl::filesystem_traits traits
  *  class
- *   (\ref group__library__FileSystem "File System" Library).
+ *   (\ref group__library__FileSystem "Filesystem" Library).
  */
 
 #ifndef WINSTL_INCL_WINSTL_FILESYSTEM_HPP_FILESYSTEM_TRAITS
@@ -56,7 +56,7 @@
 # define WINSTL_VER_WINSTL_FILESYSTEM_HPP_FILESYSTEM_TRAITS_MAJOR       4
 # define WINSTL_VER_WINSTL_FILESYSTEM_HPP_FILESYSTEM_TRAITS_MINOR       22
 # define WINSTL_VER_WINSTL_FILESYSTEM_HPP_FILESYSTEM_TRAITS_REVISION    16
-# define WINSTL_VER_WINSTL_FILESYSTEM_HPP_FILESYSTEM_TRAITS_EDIT        204
+# define WINSTL_VER_WINSTL_FILESYSTEM_HPP_FILESYSTEM_TRAITS_EDIT        205
 #endif /* !STLSOFT_DOCUMENTATION_SKIP_SECTION */
 
 
@@ -265,7 +265,7 @@ public:
 public:
     enum
     {
-        maxPathLength = WINSTL_CONST_MAX_PATH   //!< The maximum length of a path for the current file system
+        maxPathLength = WINSTL_CONST_MAX_PATH   //!< The maximum length of a path for the current filesystem.
     };
 
     enum
@@ -832,7 +832,7 @@ public:
     static bool_type    is_file(char_type const* path);
     /// Returns whether the given path represents a directory
     static bool_type    is_directory(char_type const* path);
-    /// Gets the information for a particular file system entry
+    /// Gets the information for a particular filesystem entry.
     static bool_type    stat(char_type const* path, stat_data_type* stat_data);
     /// Gets the information for a particular open file
     static bool_type    fstat(file_handle_type fd, fstat_data_type* fstat_data);
@@ -937,7 +937,7 @@ public:
 
     enum
     {
-        maxPathLength = WINSTL_CONST_MAX_PATH   //!< The maximum length of a path for the current file system
+        maxPathLength = WINSTL_CONST_MAX_PATH   //!< The maximum length of a path for the current filesystem.
     };
 
     enum
@@ -1016,7 +1016,7 @@ private:
 public: // constants
     enum
     {
-        maxPathLength = WINSTL_CONST_MAX_PATH   //!< The maximum length of a path for the current file system
+        maxPathLength = WINSTL_CONST_MAX_PATH   //!< The maximum length of a path for the current filesystem.
     };
 
     enum
@@ -2712,7 +2712,7 @@ private:
 public: // constants
     enum
     {
-        maxPathLength = CONST_NT_MAX_PATH   //!< The maximum length of a path for the current file system
+        maxPathLength = CONST_NT_MAX_PATH   //!< The maximum length of a path for the current filesystem.
     };
 
 public: // general string handling

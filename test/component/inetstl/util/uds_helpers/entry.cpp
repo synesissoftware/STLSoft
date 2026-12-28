@@ -4,7 +4,7 @@
  * Purpose: Component tests for `inetstl_C_sockaddr_un_init_from_path`.
  *
  * Created: 21st February 2025
- * Updated: 1st November 2026
+ * Updated: 28th December 2026
  *
  * ////////////////////////////////////////////////////////////////////// */
 
@@ -42,8 +42,8 @@
 namespace {
 
     static void TEST_INSUFFICIENT_SPACE();
-    static void TEST_EMPTY_path();
-    static void TEST_VALID_paths();
+    static void TEST_EMPTY_PATH();
+    static void TEST_VALID_PATHS();
 } // anonymous namespace
 
 
@@ -61,8 +61,8 @@ int main(int argc, char *argv[])
     if (XTESTS_START_RUNNER("test.component.inetstl.util.uds_helpers", verbosity))
     {
         XTESTS_RUN_CASE(TEST_INSUFFICIENT_SPACE);
-        XTESTS_RUN_CASE(TEST_EMPTY_path);
-        XTESTS_RUN_CASE(TEST_VALID_paths);
+        XTESTS_RUN_CASE(TEST_EMPTY_PATH);
+        XTESTS_RUN_CASE(TEST_VALID_PATHS);
 
         XTESTS_PRINT_RESULTS();
 
@@ -128,7 +128,7 @@ static void TEST_INSUFFICIENT_SPACE()
     }
 }
 
-static void TEST_EMPTY_path()
+static void TEST_EMPTY_PATH()
 {
     {
         char buff[3] =  { '1', '2', '3' };
@@ -217,7 +217,7 @@ static void TEST_EMPTY_path()
     }
 }
 
-static void TEST_VALID_paths()
+static void TEST_VALID_PATHS()
 {
     size_t const cb_sun_path = sun_path_num_bytes();
 

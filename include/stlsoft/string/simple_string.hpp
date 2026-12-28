@@ -4,7 +4,7 @@
  * Purpose: basic_simple_string class template.
  *
  * Created: 19th March 1993
- * Updated: 9th December 2026
+ * Updated: 28th December 2026
  *
  * Home:    http://stlsoft.org/
  *
@@ -55,7 +55,7 @@
 # define STLSOFT_VER_STLSOFT_STRING_HPP_SIMPLE_STRING_MAJOR     5
 # define STLSOFT_VER_STLSOFT_STRING_HPP_SIMPLE_STRING_MINOR     2
 # define STLSOFT_VER_STLSOFT_STRING_HPP_SIMPLE_STRING_REVISION  1
-# define STLSOFT_VER_STLSOFT_STRING_HPP_SIMPLE_STRING_EDIT      299
+# define STLSOFT_VER_STLSOFT_STRING_HPP_SIMPLE_STRING_EDIT      300
 #endif /* !STLSOFT_DOCUMENTATION_SKIP_SECTION */
 
 
@@ -210,7 +210,7 @@ public:
     ,   pointer
     ,   reference
     >::type                                                 iterator;
-    /// The non-mutating (const) iterator type
+    /// The nonmutating (const) iterator type.
     typedef
 #if !defined(STLSOFT_COMPILER_IS_BORLAND)
          ss_typename_type_k
@@ -230,7 +230,7 @@ public:
     ,   pointer
     ,   difference_type
     >::type                                                 reverse_iterator;
-    /// The non-mutating (const) reverse iterator type
+    /// The nonmutating (const) reverse iterator type.
     typedef ss_typename_type_k const_reverse_iterator_generator<
         const_iterator
     ,   value_type
@@ -552,13 +552,13 @@ public:
         return const_cast<class_type*>(this)->end_();
     }
 
-    /// Non-mutating iterator at the start of the sequence.
+    /// Nonmutating iterator at the start of the sequence.
     const_iterator          cbegin() const STLSOFT_NOEXCEPT
     {
         return begin();
     }
 
-    /// Non-mutating iterator at the end of the sequence.
+    /// Nonmutating iterator at the end of the sequence.
     const_iterator          cend() const STLSOFT_NOEXCEPT
     {
         return end();
@@ -566,10 +566,10 @@ public:
 #else /* ? STLSOFT_SIMPLE_STRING_ITERATOR_METHODS_INLINE */
     const_iterator          end() const STLSOFT_NOEXCEPT;
 
-    /// Non-mutating iterator at the start of the sequence.
+    /// Nonmutating iterator at the start of the sequence.
     const_iterator          cbegin() const STLSOFT_NOEXCEPT;
 
-    /// Non-mutating iterator at the end of the sequence.
+    /// Nonmutating iterator at the end of the sequence.
     const_iterator          cend() const STLSOFT_NOEXCEPT;
 #endif /* STLSOFT_SIMPLE_STRING_ITERATOR_METHODS_INLINE */
     /// Begins the iteration
@@ -591,10 +591,10 @@ public:
     /// \return A non-mutable (const) iterator representing the end of the reverse sequence
     const_reverse_iterator  rend() const STLSOFT_NOEXCEPT;
 
-    /// Non-mutating iterator at the start of the reverse sequence.
+    /// Nonmutating iterator at the start of the reverse sequence.
     const_reverse_iterator  crbegin() const STLSOFT_NOEXCEPT;
 
-    /// Non-mutating iterator at the end of the reverse sequence.
+    /// Nonmutating iterator at the end of the reverse sequence.
     const_reverse_iterator  crend() const STLSOFT_NOEXCEPT;
     /// Begins the reverse iteration
     ///

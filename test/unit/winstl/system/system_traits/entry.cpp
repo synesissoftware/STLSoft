@@ -4,7 +4,7 @@
  * Purpose: Unit-tests for `winstl::system_traits`.
  *
  * Created: 22nd May 2025
- * Updated: 14th November 2026
+ * Updated: 28th December 2026
  *
  * ////////////////////////////////////////////////////////////////////// */
 
@@ -46,10 +46,10 @@
 
 namespace {
 
-    static void TEST_expand_environment_string_EMPTY_INPUT();
-    static void TEST_expand_environment_string_NONEXISTING_VARIABLE();
-    static void TEST_EXPAND_ENVIRONMENT_STRING_0();
-    static void TEST_EXPAND_ENVIRONMENT_STRING_1();
+    static void TEST_expand_environment_strings_EMPTY_INPUT();
+    static void TEST_expand_environment_strings_NONEXISTING_VARIABLE();
+    static void TEST_expand_environment_strings_SHORT_VALUE();
+    static void TEST_expand_environment_strings_LONG_VALUE();
 
     static void TEST_get_environment_variable();
 
@@ -78,10 +78,10 @@ int main(int argc, char *argv[])
 
     if (XTESTS_START_RUNNER("test.unit.winstl.system.system_traits", verbosity))
     {
-        XTESTS_RUN_CASE(TEST_expand_environment_string_EMPTY_INPUT);
-        XTESTS_RUN_CASE(TEST_expand_environment_string_NONEXISTING_VARIABLE);
-        XTESTS_RUN_CASE(TEST_EXPAND_ENVIRONMENT_STRING_0);
-        XTESTS_RUN_CASE(TEST_EXPAND_ENVIRONMENT_STRING_1);
+        XTESTS_RUN_CASE(TEST_expand_environment_strings_EMPTY_INPUT);
+        XTESTS_RUN_CASE(TEST_expand_environment_strings_NONEXISTING_VARIABLE);
+        XTESTS_RUN_CASE(TEST_expand_environment_strings_SHORT_VALUE);
+        XTESTS_RUN_CASE(TEST_expand_environment_strings_LONG_VALUE);
 
         XTESTS_RUN_CASE(TEST_get_environment_variable);
 
@@ -119,7 +119,7 @@ namespace {
     typedef winstl::system_traits<wchar_t>                  system_traits_w_t;
 
 
-static void TEST_expand_environment_string_EMPTY_INPUT()
+static void TEST_expand_environment_strings_EMPTY_INPUT()
 {
     // empty input string
     {
@@ -197,7 +197,7 @@ static void TEST_expand_environment_string_EMPTY_INPUT()
     }
 }
 
-static void TEST_expand_environment_string_NONEXISTING_VARIABLE()
+static void TEST_expand_environment_strings_NONEXISTING_VARIABLE()
 {
     {
         platformstl::environment_variable_scope scope_X("NONE", nullptr);
@@ -358,7 +358,7 @@ static void TEST_expand_environment_string_NONEXISTING_VARIABLE()
     }
 }
 
-static void TEST_EXPAND_ENVIRONMENT_STRING_0()
+static void TEST_expand_environment_strings_SHORT_VALUE()
 {
     {
         platformstl::environment_variable_scope scope_X("X", "x");
@@ -389,7 +389,7 @@ static void TEST_EXPAND_ENVIRONMENT_STRING_0()
     }
 }
 
-static void TEST_EXPAND_ENVIRONMENT_STRING_1()
+static void TEST_expand_environment_strings_LONG_VALUE()
 {
     char const      ms_TempDir[] =  R"(C:\Users\MYUSER\AppData\Local\Temp)";
     wchar_t const   ws_TempDir[] = LR"(C:\Users\MYUSER\AppData\Local\Temp)";

@@ -14,7 +14,7 @@
  *          basic_reg_value_sequence).
  *
  * Created: 19th January 2002
- * Updated: 13th November 2026
+ * Updated: 28th December 2026
  *
  * Home:    http://stlsoft.org/
  *
@@ -65,7 +65,7 @@
 # define WINSTL_VER_WINSTL_REGISTRY_HPP_REG_VALUE_SEQUENCE_MAJOR    3
 # define WINSTL_VER_WINSTL_REGISTRY_HPP_REG_VALUE_SEQUENCE_MINOR    8
 # define WINSTL_VER_WINSTL_REGISTRY_HPP_REG_VALUE_SEQUENCE_REVISION 1
-# define WINSTL_VER_WINSTL_REGISTRY_HPP_REG_VALUE_SEQUENCE_EDIT     156
+# define WINSTL_VER_WINSTL_REGISTRY_HPP_REG_VALUE_SEQUENCE_EDIT     157
 #endif /* !STLSOFT_DOCUMENTATION_SKIP_SECTION */
 
 
@@ -184,14 +184,14 @@ public:
     typedef ss_typename_type_k traits_type::size_type       size_type;
     /// The get key type
     typedef basic_reg_key<C, T, A>                          reg_key_type;
-    /// The non-mutating (const) iterator type
+    /// The nonmutating (const) iterator type.
     typedef basic_reg_value_sequence_iterator<
         C
     ,   T
     ,   value_type
     ,   A
     >                                                       iterator;
-    /// The non-mutating (const) iterator type
+    /// The nonmutating (const) iterator type.
     ///
     /// \note This is retained for backwards compatibility
     typedef iterator                                        const_iterator;
@@ -209,7 +209,7 @@ public:
 #endif /* compiler */
     /// The difference type
     typedef ws_ptrdiff_t                                    difference_type;
-    /// The non-mutating (const) reverse iterator type
+    /// The nonmutating (const) reverse iterator type.
 #if defined(STLSOFT_LF_BIDIRECTIONAL_ITERATOR_SUPPORT)
     typedef STLSOFT_NS_QUAL(reverse_bidirectional_iterator_base)<
         iterator

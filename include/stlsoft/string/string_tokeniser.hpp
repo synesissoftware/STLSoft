@@ -4,7 +4,7 @@
  * Purpose: String token parsing class.
  *
  * Created: 6th January 2001
- * Updated: 10th December 2026
+ * Updated: 28th December 2026
  *
  * Home:    http://stlsoft.org/
  *
@@ -55,7 +55,7 @@
 # define STLSOFT_VER_STLSOFT_STRING_HPP_STRING_TOKENISER_MAJOR      5
 # define STLSOFT_VER_STLSOFT_STRING_HPP_STRING_TOKENISER_MINOR      2
 # define STLSOFT_VER_STLSOFT_STRING_HPP_STRING_TOKENISER_REVISION   3
-# define STLSOFT_VER_STLSOFT_STRING_HPP_STRING_TOKENISER_EDIT       258
+# define STLSOFT_VER_STLSOFT_STRING_HPP_STRING_TOKENISER_EDIT       259
 #endif /* !STLSOFT_DOCUMENTATION_SKIP_SECTION */
 
 
@@ -304,7 +304,7 @@ public:
     typedef S                                               string_type;
     /// The traits type.
     typedef T                                               traits_type;
-    /// The non-mutating (const) iterator type.
+    /// The nonmutating (const) iterator type.
     typedef ss_typename_type_k traits_type::const_iterator_type
                                                             const_iterator;
 private:
@@ -800,9 +800,9 @@ public:
     /// \note This no longer relies on a difference_type member type of the
     /// traits type (T). It is defined as ptrdiff_t.
     typedef ss_ptrdiff_t                                    difference_type;
-    /// The non-mutating (const) reference type.
+    /// The nonmutating (const) reference type.
     typedef const value_type                                const_reference;
-    /// The non-mutating (const) iterator type.
+    /// The nonmutating (const) iterator type.
     class                                                   const_iterator;
 /// @}
 
@@ -1277,13 +1277,13 @@ public:
         return const_iterator(traits_type::end(m_str), traits_type::end(m_str), m_delimiter);
     }
 
-    /// Non-mutating iterator at the start of the sequence.
+    /// Nonmutating iterator at the start of the sequence.
     const_iterator cbegin() const
     {
         return begin();
     }
 
-    /// Non-mutating iterator at the end of the sequence.
+    /// Nonmutating iterator at the end of the sequence.
     const_iterator cend() const
     {
         return end();

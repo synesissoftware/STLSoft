@@ -4,7 +4,7 @@
  * Purpose: Definition of the environment_map class.
  *
  * Created: 14th November 2005
- * Updated: 15th November 2026
+ * Updated: 28th December 2026
  *
  * Home:    http://stlsoft.org/
  *
@@ -55,7 +55,7 @@
 # define PLATFORMSTL_VER_PLATFORMSTL_SYSTEM_HPP_ENVIRONMENT_MAP_MAJOR       2
 # define PLATFORMSTL_VER_PLATFORMSTL_SYSTEM_HPP_ENVIRONMENT_MAP_MINOR       6
 # define PLATFORMSTL_VER_PLATFORMSTL_SYSTEM_HPP_ENVIRONMENT_MAP_REVISION    1
-# define PLATFORMSTL_VER_PLATFORMSTL_SYSTEM_HPP_ENVIRONMENT_MAP_EDIT        85
+# define PLATFORMSTL_VER_PLATFORMSTL_SYSTEM_HPP_ENVIRONMENT_MAP_EDIT        86
 #endif /* !STLSOFT_DOCUMENTATION_SKIP_SECTION */
 
 
@@ -173,9 +173,9 @@ public:
     typedef ss_size_t                                       size_type;
     /// The difference type
     typedef ss_ptrdiff_t                                    difference_type;
-    /// The non-mutating (const) reference type
+    /// The nonmutating (const) reference type.
     typedef const value_type                                const_reference;    // BVT
-    /// The non-mutating (const) iterator type
+    /// The nonmutating (const) iterator type.
     class                                                   const_iterator;
 #if defined(STLSOFT_LF_BIDIRECTIONAL_ITERATOR_SUPPORT) && \
     !defined(STLSOFT_COMPILER_IS_BORLAND)
@@ -354,40 +354,48 @@ public:
 
     /// Begins the iteration
     ///
-    /// \return A non-mutating (const) iterator representing the start of the sequence
+    /// \return A nonmutating (const) iterator representing the start of the
+    ///  sequence.
     const_iterator  cbegin() const;
     /// Ends the iteration
     ///
-    /// \return A non-mutating (const) iterator representing (one past) the end of the sequence
+    /// \return A nonmutating (const) iterator representing (one past) the
+    ///  end of the sequence.
     const_iterator  cend() const;
 
     /// Begins the iteration
     ///
-    /// \return A non-mutating (const) iterator representing the start of the sequence
+    /// \return A nonmutating (const) iterator representing the start of the
+    ///  sequence.
     const_iterator  begin() const;
     /// Ends the iteration
     ///
-    /// \return A non-mutating (const) iterator representing (one past) the end of the sequence
+    /// \return A nonmutating (const) iterator representing (one past) the
+    ///  end of the sequence.
     const_iterator  end() const;
 # if defined(STLSOFT_LF_BIDIRECTIONAL_ITERATOR_SUPPORT) && \
      !defined(STLSOFT_COMPILER_IS_BORLAND)
 
     /// Begins the reverse iteration
     ///
-    /// \return A non-mutating (const) iterator representing the start of the reverse sequence
+    /// \return A nonmutating (const) iterator representing the start of the
+    ///  reverse sequence.
     const_reverse_iterator  crbegin() const;
     /// Ends the reverse iteration
     ///
-    /// \return A non-mutating (const) iterator representing (one past) the end of the reverse sequence
+    /// \return A nonmutating (const) iterator representing (one past) the
+    ///  end of the reverse sequence.
     const_reverse_iterator  crend() const;
 
     /// Begins the reverse iteration
     ///
-    /// \return A non-mutating (const) iterator representing the start of the reverse sequence
+    /// \return A nonmutating (const) iterator representing the start of the
+    ///  reverse sequence.
     const_reverse_iterator  rbegin() const;
     /// Ends the reverse iteration
     ///
-    /// \return A non-mutating (const) iterator representing (one past) the end of the reverse sequence
+    /// \return A nonmutating (const) iterator representing (one past) the
+    ///  end of the reverse sequence.
     const_reverse_iterator  rend() const;
 # endif /* STLSOFT_LF_BIDIRECTIONAL_ITERATOR_SUPPORT */
 #endif /* PLATFORMSTL_ENVVAR_HAS_ENVIRON */

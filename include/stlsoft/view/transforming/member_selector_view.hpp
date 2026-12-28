@@ -4,7 +4,7 @@
  * Purpose: Contains the member_selector_view class template.
  *
  * Created: 9th May 2025
- * Updated: 9th December 2026
+ * Updated: 28th December 2026
  *
  * Home:    http://stlsoft.org/
  *
@@ -54,7 +54,7 @@
 # define STLSOFT_VER_STLSOFT_VIEW_TRANSFORMING_HPP_MEMBER_SELECTOR_VIEW_MAJOR       0
 # define STLSOFT_VER_STLSOFT_VIEW_TRANSFORMING_HPP_MEMBER_SELECTOR_VIEW_MINOR       1
 # define STLSOFT_VER_STLSOFT_VIEW_TRANSFORMING_HPP_MEMBER_SELECTOR_VIEW_REVISION    1
-# define STLSOFT_VER_STLSOFT_VIEW_TRANSFORMING_HPP_MEMBER_SELECTOR_VIEW_EDIT        4
+# define STLSOFT_VER_STLSOFT_VIEW_TRANSFORMING_HPP_MEMBER_SELECTOR_VIEW_EDIT        5
 #endif /* !STLSOFT_DOCUMENTATION_SKIP_SECTION */
 
 
@@ -147,13 +147,13 @@ public: // iteration
         return const_iterator_type(m_to, m_member);
     }
 
-    /// Non-mutating iterator at the start of the sequence.
+    /// Nonmutating iterator at the start of the sequence.
     const_iterator_type cbegin() const
     {
         return begin();
     }
 
-    /// Non-mutating iterator at the end of the sequence.
+    /// Nonmutating iterator at the end of the sequence.
     const_iterator_type cend() const
     {
         return end();
