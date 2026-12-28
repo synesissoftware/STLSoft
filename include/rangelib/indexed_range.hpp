@@ -41,7 +41,11 @@
  * ////////////////////////////////////////////////////////////////////// */
 
 
-/** \file rangelib/indexed_range.hpp Integral range class */
+/** \file rangelib/indexed_range.hpp
+ *
+ * \brief [C++] Definition of the rangelib::indexed_range class template
+ *   (\ref group__library__Range "Range" Library).
+ */
 
 #ifndef RANGELIB_INCL_RANGELIB_HPP_INDEXED_RANGE
 #define RANGELIB_INCL_RANGELIB_HPP_INDEXED_RANGE
@@ -50,7 +54,7 @@
 # define RANGELIB_VER_RANGELIB_HPP_INDEXED_RANGE_MAJOR      2
 # define RANGELIB_VER_RANGELIB_HPP_INDEXED_RANGE_MINOR      4
 # define RANGELIB_VER_RANGELIB_HPP_INDEXED_RANGE_REVISION   7
-# define RANGELIB_VER_RANGELIB_HPP_INDEXED_RANGE_EDIT       50
+# define RANGELIB_VER_RANGELIB_HPP_INDEXED_RANGE_EDIT       51
 #endif /* !STLSOFT_DOCUMENTATION_SKIP_SECTION */
 
 

@@ -4,7 +4,7 @@
  * Purpose: basic_indirect_range_adaptor.
  *
  * Created: 4th November 2003
- * Updated: 11th November 2026
+ * Updated: 28th December 2026
  *
  * Home:    http://stlsoft.org/
  *
@@ -41,7 +41,11 @@
  * ////////////////////////////////////////////////////////////////////// */
 
 
-/** \file rangelib/basic_indirect_range_adaptor.hpp basic_indirect_range_adaptor */
+/** \file rangelib/basic_indirect_range_adaptor.hpp
+ *
+ * \brief [C++] Definition of the rangelib::basic_indirect_range_adaptor
+ *   class template (\ref group__library__Range "Range" Library).
+ */
 
 #ifndef RANGELIB_INCL_RANGELIB_HPP_BASIC_INDIRECT_RANGE_ADAPTOR
 #define RANGELIB_INCL_RANGELIB_HPP_BASIC_INDIRECT_RANGE_ADAPTOR
@@ -50,7 +54,7 @@
 # define RANGELIB_VER_RANGELIB_HPP_BASIC_INDIRECT_RANGE_ADAPTOR_MAJOR       2
 # define RANGELIB_VER_RANGELIB_HPP_BASIC_INDIRECT_RANGE_ADAPTOR_MINOR       1
 # define RANGELIB_VER_RANGELIB_HPP_BASIC_INDIRECT_RANGE_ADAPTOR_REVISION    7
-# define RANGELIB_VER_RANGELIB_HPP_BASIC_INDIRECT_RANGE_ADAPTOR_EDIT        47
+# define RANGELIB_VER_RANGELIB_HPP_BASIC_INDIRECT_RANGE_ADAPTOR_EDIT        48
 #endif /* !STLSOFT_DOCUMENTATION_SKIP_SECTION */
 
 

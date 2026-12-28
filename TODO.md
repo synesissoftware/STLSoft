@@ -228,7 +228,7 @@ Landed 14th December 2026. Scope: `format_bytes()` residuals; C-API defect clust
 
 Stamped 28th December 2026 in-tree; not yet tagged (GitHub latest remains **1.11.12**). Remaining items stay on **1.11.13**. Work clone is **STLSoft.b**. Resizeable Buffer follow-ups moved to **1.11.14**.
 
-* [ ] Deeper API documentation on top of the Doxygen build that landed in **1.11.1** (**Doxyfile**, **generate_doxygen.sh**, **doc/mainpage.md**) — see also [**KNOWN_ISSUES.md**](./KNOWN_ISSUES.md);
+* [x] ~~~Deeper API documentation on top of the Doxygen build that landed in **1.11.1** (**Doxyfile**, **generate_doxygen.sh**, **doc/mainpage.md**)~~~ - ✅ (**generate_doxygen.sh** scrapes the version from **stlsoft.h** and exits with Doxygen’s status; **Doxyfile** excludes `internal/`, `api/`, and `*_X_.h`; **doc/mainpage.md** links the populated top-level groups; file-level markup on current public headers that lacked it; **RangeLib** file briefs; listed `\retval` / mixed-introducer defects repaired. Exhaustive per-member documentation remains **1.12** — see [**KNOWN_ISSUES.md**](./KNOWN_ISSUES.md));
 * [ ] bring in some essential unit-tests from internal repo;
 * [x] ~~~Terminology (further house-form sweeps)~~~ - ✅ (comment and Doxygen prose: two-word **file system** / **File System** → **filesystem**; Doxygen library titles **Filesystem Library**; **non-mutating** → **nonmutating**; identifiers such as `non_mutating_operator_adaptor` and `group__library__FileSystem` unchanged; **README.md** heading **Sub-projects**);
 * [ ] Update **COMPONENTS-INVENTORY.md** and **README.md**;
@@ -290,6 +290,7 @@ From **1.12** onwards, every new component or feature must ship with an **exampl
   * [ ] Null Object (variable);
   * [ ] Externals (esp. not introducing sub-project's headers proper);
   * [ ] Conformance: Structural, Semantic, Intersecting;
+* [ ] Complete per-member Doxygen API documentation (`\param` / `\return` / `\pre`), populate or retire the empty `group__techniques` group, and consider a CI `documentation` job — see also [**KNOWN_ISSUES.md**](./KNOWN_ISSUES.md);
 * [ ] Bring in **include/stlsoft/diagnostics/par_strip.hpp** (example, unit test, and performance test) from `par_strip`. Cherry the component; that branch predates **1.11.1-rc10**;
 * [ ] `exception_string` `swap()`, ADL `swap` tests, and gated `std::swap` specialisations, from `1_12.std-swap` on the **STLSoft** clone;
 * [ ] Memory-mapped-file class minor issues;

@@ -34,6 +34,15 @@ FILE_PATTERNS          = \
   \
 
 
+# Support trees and implementation includes are not part of the public API
+# surface. Deprecated shims remain in the input set.
+EXCLUDE_PATTERNS       = \
+  */api/* \
+  */internal/* \
+  *_X_.h \
+  \
+
+
 RECURSIVE              = YES
 
 # Source is written in Simplified Group Form (SGF); the filter presents
@@ -66,7 +75,7 @@ VERBATIM_HEADERS       = YES
 
 MARKDOWN_SUPPORT       = YES
 JAVADOC_AUTOBRIEF      = YES
-QUIET                  = YES
+QUIET                  = NO
 
 # Map Windows path fragment \UNC to literal text. Inline \noop cannot be
 # used in trailing member briefs (it discards the rest of the line).

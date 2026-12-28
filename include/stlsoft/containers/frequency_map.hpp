@@ -56,7 +56,7 @@
 # define STLSOFT_VER_STLSOFT_CONTAINERS_HPP_FREQUENCY_MAP_MAJOR     2
 # define STLSOFT_VER_STLSOFT_CONTAINERS_HPP_FREQUENCY_MAP_MINOR     10
 # define STLSOFT_VER_STLSOFT_CONTAINERS_HPP_FREQUENCY_MAP_REVISION  2
-# define STLSOFT_VER_STLSOFT_CONTAINERS_HPP_FREQUENCY_MAP_EDIT      61
+# define STLSOFT_VER_STLSOFT_CONTAINERS_HPP_FREQUENCY_MAP_EDIT      62
 #endif /* !STLSOFT_DOCUMENTATION_SKIP_SECTION */
 
 
@@ -116,10 +116,10 @@ namespace stlsoft
  * classes
  */
 
-/** @brief Base-traits for stlsoft::frequency_map
+/** \brief Base-traits for stlsoft::frequency_map.
  *
- * @tparam T_value The value type of the specialisation of
- *   stlsoft::frequency_map
+ * \tparam T_value The value type of the specialisation of
+ *   stlsoft::frequency_map;
  */
 template <
     ss_typename_param_k T_value
@@ -148,12 +148,12 @@ template <
 >
 struct frequency_map_traits;
 
-/** @brief Ordered traits for stlsoft::frequency_map
+/** \brief Ordered traits for stlsoft::frequency_map.
  *
- * @tparam T_value The value type of the specialisation of
- *   stlsoft::frequency_map
- * @tparam T_count The count type of the specialisation of
- *   stlsoft::frequency_map
+ * \tparam T_value The value type of the specialisation of
+ *   stlsoft::frequency_map;
+ * \tparam T_count The count type of the specialisation of
+ *   stlsoft::frequency_map;
  */
 template <
     ss_typename_param_k T_value
@@ -180,12 +180,12 @@ struct frequency_map_traits_ordered
 
 #if __cplusplus >= 201103L
 
-/** @brief Unordered traits for stlsoft::frequency_map
+/** \brief Unordered traits for stlsoft::frequency_map.
  *
- * @tparam T_value The value type of the specialisation of
- *   stlsoft::frequency_map
- * @tparam T_count The count type of the specialisation of
- *   stlsoft::frequency_map
+ * \tparam T_value The value type of the specialisation of
+ *   stlsoft::frequency_map;
+ * \tparam T_count The count type of the specialisation of
+ *   stlsoft::frequency_map;
  */
 template <
     ss_typename_param_k T_value

@@ -41,7 +41,11 @@
  * ////////////////////////////////////////////////////////////////////// */
 
 
-/** \file rangelib/associative_range.hpp Sequence container range adaptor */
+/** \file rangelib/associative_range.hpp
+ *
+ * \brief [C++] Associative container range adaptor
+ *   (\ref group__library__Range "Range" Library).
+ */
 
 #ifndef RANGELIB_INCL_RANGELIB_HPP_ASSOCIATIVE_RANGE
 #define RANGELIB_INCL_RANGELIB_HPP_ASSOCIATIVE_RANGE
@@ -50,7 +54,7 @@
 # define RANGELIB_VER_RANGELIB_HPP_ASSOCIATIVE_RANGE_MAJOR      1
 # define RANGELIB_VER_RANGELIB_HPP_ASSOCIATIVE_RANGE_MINOR      5
 # define RANGELIB_VER_RANGELIB_HPP_ASSOCIATIVE_RANGE_REVISION   1
-# define RANGELIB_VER_RANGELIB_HPP_ASSOCIATIVE_RANGE_EDIT       55
+# define RANGELIB_VER_RANGELIB_HPP_ASSOCIATIVE_RANGE_EDIT       56
 #endif /* !STLSOFT_DOCUMENTATION_SKIP_SECTION */
 
 

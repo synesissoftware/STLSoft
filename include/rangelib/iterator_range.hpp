@@ -41,7 +41,11 @@
  * ////////////////////////////////////////////////////////////////////// */
 
 
-/** \file rangelib/iterator_range.hpp Iterator range adaptor */
+/** \file rangelib/iterator_range.hpp
+ *
+ * \brief [C++] Iterator range adaptor
+ *   (\ref group__library__Range "Range" Library).
+ */
 
 #ifndef RANGELIB_INCL_RANGELIB_HPP_ITERATOR_RANGE
 #define RANGELIB_INCL_RANGELIB_HPP_ITERATOR_RANGE
@@ -50,7 +54,7 @@
 # define RANGELIB_VER_RANGELIB_HPP_ITERATOR_RANGE_MAJOR     2
 # define RANGELIB_VER_RANGELIB_HPP_ITERATOR_RANGE_MINOR     7
 # define RANGELIB_VER_RANGELIB_HPP_ITERATOR_RANGE_REVISION  1
-# define RANGELIB_VER_RANGELIB_HPP_ITERATOR_RANGE_EDIT      64
+# define RANGELIB_VER_RANGELIB_HPP_ITERATOR_RANGE_EDIT      65
 #endif /* !STLSOFT_DOCUMENTATION_SKIP_SECTION */
 
 

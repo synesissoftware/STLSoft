@@ -24,6 +24,21 @@ The components are organised as *sub-projects* (technology / platform facets), e
 Many functional areas (for example **filesystem**, **dl**, and **memory**) appear in more than one sub-project with *intersecting conformance*: similar components are structurally compatible, without being related by type, only to the degree of the intersection of their functionality.
 
 
+## Documentation
+
+Generated API documentation is organised as:
+
+* \ref group__concepts "Concepts"
+* \ref group__libraries "Libraries"
+* \ref group__patterns "Patterns"
+* \ref group__principles "Principles"
+* \ref group__projects "Projects"
+
+Catalogues under **doc/src/** define those groups. Member-group form in
+the headers is described in
+[strategy/DOXYGEN_GROUPS.md](https://github.com/synesissoftware/STLSoft/blob/master/strategy/DOXYGEN_GROUPS.md).
+
+
 ## Quick start
 
 Include the requisite header(s) and use the component; there is nothing to link:

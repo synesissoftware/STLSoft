@@ -41,7 +41,11 @@
  * ////////////////////////////////////////////////////////////////////// */
 
 
-/** \file rangelib/filtered_range.hpp Range filter adaptor */
+/** \file rangelib/filtered_range.hpp
+ *
+ * \brief [C++] Range filter adaptor
+ *   (\ref group__library__Range "Range" Library).
+ */
 
 #ifndef RANGELIB_INCL_RANGELIB_HPP_FILTERED_RANGE
 #define RANGELIB_INCL_RANGELIB_HPP_FILTERED_RANGE
@@ -50,7 +54,7 @@
 # define RANGELIB_VER_RANGELIB_HPP_FILTERED_RANGE_MAJOR     2
 # define RANGELIB_VER_RANGELIB_HPP_FILTERED_RANGE_MINOR     6
 # define RANGELIB_VER_RANGELIB_HPP_FILTERED_RANGE_REVISION  1
-# define RANGELIB_VER_RANGELIB_HPP_FILTERED_RANGE_EDIT      52
+# define RANGELIB_VER_RANGELIB_HPP_FILTERED_RANGE_EDIT      53
 #endif /* !STLSOFT_DOCUMENTATION_SKIP_SECTION */
 
 

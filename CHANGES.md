@@ -5,6 +5,7 @@
 
 * documentation:
   * Comment and Doxygen prose now spells **filesystem** (the two-word **file system** / **File System** forms are gone; Doxygen library titles use **Filesystem Library**) and **nonmutating** (the hyphenated **non-mutating** form is gone). No identifier or behaviour changed. **Updated:** is **28th December 2026**, and each touched header's EDIT counter advanced. **README.md** heading **Sub-projects** matches the existing **sub-projects** prose;
+  * Deeper API documentation on the **1.11.1** Doxygen build: **generate_doxygen.sh** scrapes `PROJECT_NUMBER` from **stlsoft.h** and propagates Doxygen’s exit status; **Doxyfile** excludes `internal/`, `api/`, and `*_X_.h` and sets `QUIET = NO` so progress is shown unless `--quiet` is given; **doc/mainpage.md** links Concepts, Libraries, Patterns, Principles, and Projects; current public headers that lacked file-level markup now carry `\file` / `\brief`; **RangeLib** file briefs filled; listed `\retval` and mixed `@`/`\` introducer defects repaired. Exhaustive per-member documentation remains **1.12**;
 * testing:
   * unit- and component-test case function names brought to the house `TEST_` form: construct names keep exact case, leftover prose is shouted, numbered scaffolding is replaced with descriptive names, and signatures are C `(void)` / C++ `()`;
 

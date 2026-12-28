@@ -44,7 +44,11 @@
  * ////////////////////////////////////////////////////////////////////// */
 
 
-/** \file rangelib/sequence_range.hpp Sequence container range adaptor */
+/** \file rangelib/sequence_range.hpp
+ *
+ * \brief [C++] Sequence container range adaptor
+ *   (\ref group__library__Range "Range" Library).
+ */
 
 #ifndef RANGELIB_INCL_RANGELIB_HPP_SEQUENCE_RANGE
 #define RANGELIB_INCL_RANGELIB_HPP_SEQUENCE_RANGE
@@ -53,7 +57,7 @@
 # define RANGELIB_VER_RANGELIB_HPP_SEQUENCE_RANGE_MAJOR     2
 # define RANGELIB_VER_RANGELIB_HPP_SEQUENCE_RANGE_MINOR     13
 # define RANGELIB_VER_RANGELIB_HPP_SEQUENCE_RANGE_REVISION  1
-# define RANGELIB_VER_RANGELIB_HPP_SEQUENCE_RANGE_EDIT      84
+# define RANGELIB_VER_RANGELIB_HPP_SEQUENCE_RANGE_EDIT      85
 #endif /* !STLSOFT_DOCUMENTATION_SKIP_SECTION */
 
 
