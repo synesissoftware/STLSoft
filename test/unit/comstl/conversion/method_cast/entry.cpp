@@ -10,22 +10,28 @@
 
 
 /* /////////////////////////////////////////////////////////////////////////
+ * includes
+ */
+
+/* /////////////////////////////////////
  * test component header file include(s)
  */
 
 #include <comstl/conversion/method_cast.hpp>
 
-
-/* /////////////////////////////////////////////////////////////////////////
- * includes
+/* /////////////////////////////////////
+ * general includes
  */
 
-#include <comstl/util/variant.hpp>
+/* xTests header files */
 #include <xtests/terse-api.h>
 #include <xtests/xtests.h>
 
+/* STLSoft header files */
+#include <comstl/util/variant.hpp>
 #include <stlsoft/stlsoft.h>
 
+/* Standard C header files */
 #include <stdlib.h>
 
 

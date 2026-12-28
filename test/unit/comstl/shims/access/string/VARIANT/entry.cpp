@@ -10,29 +10,36 @@
 
 
 /* /////////////////////////////////////////////////////////////////////////
+ * includes
+ */
+
+/* /////////////////////////////////////
  * test component header file include(s)
  */
 
 #include <comstl/shims/access/string/VARIANT.hpp>
 
-
-/* /////////////////////////////////////////////////////////////////////////
- * includes
+/* /////////////////////////////////////
+ * general includes
  */
 
-#include <comstl/string/BSTR_functions.h>
-#include <comstl/util/variant.hpp>
-#include <stlsoft/conversion/integer_to_string/integer_to_decimal_string.hpp>
-#include <winstl/error/error_desc.hpp>
-#include <winstl/shims/access/string/time.hpp>
+/* xTests header files */
 #include <xtests/terse-api.h>
 #include <xtests/xtests.h>
 
+/* STLSoft header files */
+#include <comstl/string/BSTR_functions.h>
+#include <comstl/util/variant.hpp>
+#include <stlsoft/conversion/integer_to_string/integer_to_decimal_string.hpp>
 #include <stlsoft/stlsoft.h>
+#include <winstl/error/error_desc.hpp>
+#include <winstl/shims/access/string/time.hpp>
 
+/* Standard C++ header files */
 #include <sstream>
 #include <string>
 
+/* Standard C header files */
 #include <float.h>
 #include <limits.h>
 #include <stdlib.h>

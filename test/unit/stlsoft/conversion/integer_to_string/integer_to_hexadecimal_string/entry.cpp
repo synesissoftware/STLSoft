@@ -10,22 +10,28 @@
 
 
 /* /////////////////////////////////////////////////////////////////////////
+ * includes
+ */
+
+/* /////////////////////////////////////
  * test component header file include(s)
  */
 
 #include <stlsoft/conversion/integer_to_string/integer_to_hexadecimal_string.hpp>
 
-
-/* /////////////////////////////////////////////////////////////////////////
- * includes
+/* /////////////////////////////////////
+ * general includes
  */
 
-#include <stlsoft/traits/integral_printf_format_traits.hpp>
+/* xTests header files */
 #include <xtests/terse-api.h>
 #include <xtests/xtests.h>
 
+/* STLSoft header files */
 #include <stlsoft/stlsoft.h>
+#include <stlsoft/traits/integral_printf_format_traits.hpp>
 
+/* Standard C header files */
 #include <stdio.h>
 #include <stdlib.h>
 #include <string.h>

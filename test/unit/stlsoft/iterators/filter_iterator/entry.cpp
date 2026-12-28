@@ -10,24 +10,31 @@
 
 
 /* /////////////////////////////////////////////////////////////////////////
+ * includes
+ */
+
+/* /////////////////////////////////////
  * test component header file include(s)
  */
 
 #include <stlsoft/iterators/filter_iterator.hpp>
 
-
-/* /////////////////////////////////////////////////////////////////////////
- * includes
+/* /////////////////////////////////////
+ * general includes
  */
 
+/* xTests header files */
 #include <xtests/terse-api.h>
 #include <xtests/xtests.h>
 
+/* STLSoft header files */
 #include <stlsoft/stlsoft.h>
 
+/* Standard C++ header files */
 #include <string>
 #include <vector>
 
+/* Standard C header files */
 #include <stdlib.h>
 
 

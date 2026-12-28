@@ -10,25 +10,32 @@
 
 
 /* /////////////////////////////////////////////////////////////////////////
+ * includes
+ */
+
+/* /////////////////////////////////////
  * test component header file include(s)
  */
 
 #include <stlsoft/string/split_functions.hpp>
 
-
-/* /////////////////////////////////////////////////////////////////////////
- * includes
+/* /////////////////////////////////////
+ * general includes
  */
 
-#include <stlsoft/string/string_view.hpp>
+/* xTests header files */
 #include <xtests/terse-api.h>
 #include <xtests/xtests.h>
 
+/* STLSoft header files */
 #include <stlsoft/stlsoft.h>
+#include <stlsoft/string/string_view.hpp>
 
+/* Standard C++ header files */
 #include <string>
 #include <vector>
 
+/* Standard C header files */
 #include <stddef.h>
 #include <stdlib.h>
 

@@ -10,22 +10,28 @@
 
 
 /* /////////////////////////////////////////////////////////////////////////
+ * includes
+ */
+
+/* /////////////////////////////////////
  * test component header file include(s)
  */
 
 #include <stlsoft/iterator/eraser_iterator.hpp>
 
-
-/* /////////////////////////////////////////////////////////////////////////
- * includes
+/* /////////////////////////////////////
+ * general includes
  */
 
-#include <stlsoft/iterators/string_concatenator_iterator.hpp>
+/* xTests header files */
 #include <xtests/terse-api.h>
 #include <xtests/xtests.h>
 
+/* STLSoft header files */
+#include <stlsoft/iterators/string_concatenator_iterator.hpp>
 #include <stlsoft/stlsoft.h>
 
+/* Standard C++ header files */
 #include <algorithm>
 #include <deque>
 #include <iterator>
@@ -35,6 +41,7 @@
 #include <string>
 #include <vector>
 
+/* Standard C header files */
 #include <stdlib.h>
 
 

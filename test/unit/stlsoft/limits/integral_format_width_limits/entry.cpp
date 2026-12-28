@@ -10,25 +10,30 @@
 
 
 /* /////////////////////////////////////////////////////////////////////////
+ * includes
+ */
+
+/* /////////////////////////////////////
  * test component header file include(s)
  */
 
 #include <stlsoft/limits/integral_format_width_limits.hpp>
 
-
-/* /////////////////////////////////////////////////////////////////////////
- * includes
+/* /////////////////////////////////////
+ * general includes
  */
 
-#include <stlsoft/limits/integral_limits.hpp>
-#include <stlsoft/traits/integral_printf_format_traits.hpp>
-#include <stlsoft/util/string/snprintf.h>
-
+/* xTests header files */
 #include <xtests/terse-api.h>
 #include <xtests/xtests.h>
 
+/* STLSoft header files */
+#include <stlsoft/limits/integral_limits.hpp>
 #include <stlsoft/stlsoft.h>
+#include <stlsoft/traits/integral_printf_format_traits.hpp>
+#include <stlsoft/util/string/snprintf.h>
 
+/* Standard C header files */
 #include <limits.h>
 #include <stdlib.h>
 

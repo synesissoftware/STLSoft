@@ -11,25 +11,32 @@
 
 
 /* /////////////////////////////////////////////////////////////////////////
+ * includes
+ */
+
+/* /////////////////////////////////////
  * test component header file include(s)
  */
 
 #define STLSOFT_MINIMUM_SAS_INCLUDES
 #include <stlsoft/conversion/string_to_integer_range.hpp>
 
-
-/* /////////////////////////////////////////////////////////////////////////
- * includes
+/* /////////////////////////////////////
+ * general includes
  */
 
-#include <stlsoft/limits/integral_limits.hpp>
+/* xTests header files */
 #include <xtests/terse-api.h>
 #include <xtests/xtests.h>
 
+/* STLSoft header files */
+#include <stlsoft/limits/integral_limits.hpp>
 #include <stlsoft/stlsoft.h>
 
+/* Standard C++ header files */
 #include <utility>
 
+/* Standard C header files */
 #include <stddef.h>
 #include <stdlib.h>
 

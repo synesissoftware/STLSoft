@@ -11,24 +11,31 @@
 
 
 /* /////////////////////////////////////////////////////////////////////////
+ * includes
+ */
+
+/* /////////////////////////////////////
  * test component header file include(s)
  */
 
 #include <stlsoft/string/slice_functions.hpp>
 
-
-/* /////////////////////////////////////////////////////////////////////////
- * includes
+/* /////////////////////////////////////
+ * general includes
  */
 
-#include <stlsoft/string/simple_string.hpp>
+/* xTests header files */
 #include <xtests/terse-api.h>
 #include <xtests/xtests.h>
 
+/* STLSoft header files */
 #include <stlsoft/stlsoft.h>
+#include <stlsoft/string/simple_string.hpp>
 
+/* Standard C++ header files */
 #include <string>
 
+/* Standard C header files */
 #include <stddef.h>
 #include <stdlib.h>
 #include <string.h>
