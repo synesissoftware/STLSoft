@@ -6,6 +6,7 @@
 * fixes:
   * **include/stlsoft/string/split_functions.hpp** — annotated the intentional Duff-device fall-through in the vector `split()` overloads with `STLSOFT_FALLTHROUGH()` so GCC `-Wimplicit-fallthrough` is not treated as an error once the restored unit tests instantiate those overloads;
   * **include/winstl/filesystem/findfile_sequence.hpp** — the `(directory, patterns, delim, flags)` constructor now initialises `m_directory` with size 1, matching the other constructors; `auto_buffer` has no default constructor, so the restored multi-pattern directory tests could not compile that overload;
+  * **include/stlsoft/string/view_slice_functions.hpp** — MSVC now includes **simple_string.hpp** before the `left_view` / `right_view` / `mid_view` templates, matching the existing Clang / GCC workaround, so qualified `c_str_len()` sees the `basic_simple_string` overload;
 * testing:
   * Restored runtime unit and component coverage from the internal **1.9-rel** / **1.10** / **1.12** archive testers, replacing compile-only, smoke, and numbered `TEST_1_N` scaffolds. Cases use house `TEST_` names. Empty numbered archive stubs were dropped. Dropped APIs stay unrestored (`sorted_eraser()`, `unsorted_eraser()`, `filter_end()`, and archive `util/resource_id` parse / format / compare);
   * **STLSoft** string — `split()` (including the vector-returning form), `trim_*()`, `left_view` / `right_view` / `mid_view` and `left` / `right` / `mid`, both `find_next_token()` overloads, and `replace()` (`std::string` and `wchar_t`);
@@ -20,6 +21,7 @@
   * Restored programs use the grouped includes layout (component header, **xTests**, **STLSoft**, Standard C++, Standard C);
   * **test.component.winstl.filesystem.path_functions** — the `path_squeeze` zero-capacity cases no longer pass `NULL` through `TEST_MS_EQ`, which MinGW instantiates even behind a runtime buffer-size guard;
   * **test.unit.comstl.conversion.method_cast** — the VARIANT `transfer_resource()` helper is defined in `stlsoft::comstl_project` rather than reopening the `comstl` namespace alias, which MinGW rejects;
+  * MSVC `/WX` residuals in restored tests: **findfile_sequence** copies paths with `memcpy` instead of `strcpy` / `strcat`; VARIANT HRESULT hex literals are cast to `LONG`; **sas_to_string**, **integer_to_string**, and **os_version** (C and C++) suppress C4996 (and **os_version** C4232) via **CMakeLists.txt**; WinSTL time string-shim tests rename the local `string_t` typedef so it does not hide the header typedef; **wait_functions** includes `event` / `process_mutex` / `semaphore` before the component header;
 * documentation:
   * **TODO.md** — **1.11.13** internal-repo unit-test item marked done;
 

@@ -17,6 +17,13 @@
  * test component header file include(s)
  */
 
+/* MSVC binds the wait_functions.hpp get_synch_handle() verifier to the
+ * overload set visible when that template is defined, so the type shims
+ * must be included first.
+ */
+#include <winstl/synch/event.hpp>
+#include <winstl/synch/process_mutex.hpp>
+#include <winstl/synch/semaphore.hpp>
 #include <winstl/synch/wait_functions.hpp>
 
 /* /////////////////////////////////////
@@ -29,9 +36,6 @@
 
 /* STLSoft header files */
 #include <stlsoft/stlsoft.h>
-#include <winstl/synch/event.hpp>
-#include <winstl/synch/process_mutex.hpp>
-#include <winstl/synch/semaphore.hpp>
 
 /* Standard C header files */
 #include <stdlib.h>

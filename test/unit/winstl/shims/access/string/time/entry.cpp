@@ -106,7 +106,7 @@ int main(int argc, char* argv[])
 
 namespace {
 
-    typedef std::string     string_t;
+    typedef std::string     std_string_t;
 
     SYSTEMTIME
     make_SYSTEMTIME(
@@ -134,31 +134,31 @@ namespace {
         return st;
     }
 
-    string_t
+    std_string_t
     get_time_string_via_shim(
         SYSTEMTIME const&   st
     ,   bool                withMilliseconds
     )
     {
-        return string_t(
+        return std_string_t(
             static_cast<char const*>(stlsoft::c_str_data_a(st, withMilliseconds ? ws_true_v : ws_false_v))
         ,   static_cast<size_t>(stlsoft::c_str_len_a(st, withMilliseconds ? ws_true_v : ws_false_v))
         );
     }
 
-    string_t
+    std_string_t
     get_time_string_via_shim(
         FILETIME const& ft
     ,   bool            withMilliseconds
     )
     {
-        return string_t(
+        return std_string_t(
             static_cast<char const*>(stlsoft::c_str_data_a(ft, withMilliseconds ? ws_true_v : ws_false_v))
         ,   static_cast<size_t>(stlsoft::c_str_len_a(ft, withMilliseconds ? ws_true_v : ws_false_v))
         );
     }
 
-    string_t
+    std_string_t
     get_(
         SYSTEMTIME const&                                               st
     ,   int (WINAPI* pfn)(LCID, DWORD, CONST SYSTEMTIME*, LPCSTR, LPSTR, int)
@@ -174,10 +174,10 @@ namespace {
             STLSOFT_THROW_X(winstl::conversion_error("failed to convert date/time", e));
         }
 
-        return string_t(sz);
+        return std_string_t(sz);
     }
 
-    string_t
+    std_string_t
     get_date(
         SYSTEMTIME const& st
     )
@@ -185,7 +185,7 @@ namespace {
         return get_(st, ::GetDateFormatA);
     }
 
-    string_t
+    std_string_t
     get_time(
         SYSTEMTIME const& st
     )
@@ -193,7 +193,7 @@ namespace {
         return get_(st, ::GetTimeFormatA);
     }
 
-    string_t
+    std_string_t
     get_ms(
         SYSTEMTIME const& st
     )
@@ -202,10 +202,10 @@ namespace {
         size_t              n;
         char const* const   s   =   stlsoft::integer_to_decimal_string(sz, STLSOFT_NUM_ELEMENTS(sz), st.wMilliseconds, &n);
 
-        return string_t(s, n);
+        return std_string_t(s, n);
     }
 
-    string_t
+    std_string_t
     get_date(
         FILETIME const& ft
     )
@@ -213,7 +213,7 @@ namespace {
         return get_date(winstl::to_SYSTEMTIME(ft));
     }
 
-    string_t
+    std_string_t
     get_time(
         FILETIME const& ft
     )
@@ -221,7 +221,7 @@ namespace {
         return get_time(winstl::to_SYSTEMTIME(ft));
     }
 
-    string_t
+    std_string_t
     get_ms(
         FILETIME const& ft
     )
@@ -243,19 +243,19 @@ namespace {
         size_t              n;
         char const* const   s   =   stlsoft::integer_to_decimal_string(sz, STLSOFT_NUM_ELEMENTS(sz), ms, &n);
 
-        return string_t(s, n);
+        return std_string_t(s, n);
     }
 
 #define ASSERT_SYSTEMTIME_SHIM_CONTAINS_(st)                            \
                                                                         \
     do                                                                  \
     {                                                                   \
-        SYSTEMTIME const    st_             =   (st);                   \
-        string_t const      expectedDate    =   get_date(st_);          \
-        string_t const      expectedTime    =   get_time(st_);          \
-        string_t const      expectedMs      =   get_ms(st_);            \
-        string_t const      actual          =   get_time_string_via_shim(st_, false); \
-        string_t const      actualMs        =   get_time_string_via_shim(st_, true);  \
+        SYSTEMTIME const        st_             =   (st);                   \
+        std_string_t const      expectedDate    =   get_date(st_);          \
+        std_string_t const      expectedTime    =   get_time(st_);          \
+        std_string_t const      expectedMs      =   get_ms(st_);            \
+        std_string_t const      actual          =   get_time_string_via_shim(st_, false); \
+        std_string_t const      actualMs        =   get_time_string_via_shim(st_, true);  \
                                                                         \
         TEST_MS_CONTAIN(expectedDate.c_str(), actual.c_str());          \
         TEST_MS_CONTAIN(expectedTime.c_str(), actual.c_str());          \
@@ -270,12 +270,12 @@ namespace {
                                                                         \
     do                                                                  \
     {                                                                   \
-        FILETIME const      ft_             =   (ft);                   \
-        string_t const      expectedDate    =   get_date(ft_);          \
-        string_t const      expectedTime    =   get_time(ft_);          \
-        string_t const      expectedMs      =   get_ms(ft_);            \
-        string_t const      actual          =   get_time_string_via_shim(ft_, false); \
-        string_t const      actualMs        =   get_time_string_via_shim(ft_, true);  \
+        FILETIME const          ft_             =   (ft);                   \
+        std_string_t const      expectedDate    =   get_date(ft_);          \
+        std_string_t const      expectedTime    =   get_time(ft_);          \
+        std_string_t const      expectedMs      =   get_ms(ft_);            \
+        std_string_t const      actual          =   get_time_string_via_shim(ft_, false); \
+        std_string_t const      actualMs        =   get_time_string_via_shim(ft_, true);  \
                                                                         \
         TEST_MS_CONTAIN(expectedDate.c_str(), actual.c_str());          \
         TEST_MS_CONTAIN(expectedTime.c_str(), actual.c_str());          \

@@ -141,7 +141,7 @@ join_path_a_(
 
     STLSOFT_ASSERT(cchDir + 1 + ::strlen(name) < cchDest);
 
-    ::strcpy(dest, dir);
+    ::memcpy(dest, dir, cchDir + 1);
 
     if (0 != cchDir &&
         '\\' != dest[cchDir - 1] &&
@@ -151,7 +151,11 @@ join_path_a_(
         dest[cchDir + 1] = '\0';
     }
 
-    ::strcat(dest, name);
+    {
+        size_t const cchUsed = ::strlen(dest);
+
+        ::memcpy(dest + cchUsed, name, ::strlen(name) + 1);
+    }
 
     STLSOFT_SUPPRESS_UNUSED(cchDest);
 }

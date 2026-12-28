@@ -449,11 +449,11 @@ static void TEST_VT_ERROR()
         E_UNEXPECTED,
         E_OUTOFMEMORY,
         DISP_E_BADINDEX,
-        0x80092001L,
-        0x800B010AL,
-        0x800B010BL,
-        0x800B010CL,
-        0x800B010DL,
+        static_cast<LONG>(0x80092001L),
+        static_cast<LONG>(0x800B010AL),
+        static_cast<LONG>(0x800B010BL),
+        static_cast<LONG>(0x800B010CL),
+        static_cast<LONG>(0x800B010DL),
     };
 
     for (size_t i = 0; i != STLSOFT_NUM_ELEMENTS(errors); ++i)
