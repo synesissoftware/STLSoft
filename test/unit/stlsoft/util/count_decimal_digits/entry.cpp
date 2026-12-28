@@ -293,6 +293,5 @@ static void TEST_count_decimal_digits_WITH_uint8()
 }
 } // anonymous namespace
 
-
 /* ///////////////////////////// end of file //////////////////////////// */
 

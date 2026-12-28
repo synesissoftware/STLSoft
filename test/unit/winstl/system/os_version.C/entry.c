@@ -9,7 +9,6 @@
  * ////////////////////////////////////////////////////////////////////// */
 
 
-
 /* /////////////////////////////////////////////////////////////////////////
  * mock declarations
  *
@@ -511,5 +510,5 @@ static void TEST_winstl_C_identify_operating_system_Windows_XP_Professional_x64(
     TEST_ENUM_EQ(WinSTL_OperatingSystemIdentifier_Windows_XP_Professional_x64, winstl_C_identify_operating_system(mock_GetNativeSystemInfo_));
 }
 
-
 /* ///////////////////////////// end of file //////////////////////////// */
+

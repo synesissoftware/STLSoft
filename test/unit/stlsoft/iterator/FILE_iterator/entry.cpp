@@ -179,3 +179,4 @@ static void TEST_FILE_iterator_WRITES_STRINGS()
 } // anonymous namespace
 
 /* ///////////////////////////// end of file //////////////////////////// */
+
