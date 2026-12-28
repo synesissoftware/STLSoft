@@ -4,7 +4,7 @@
  * Purpose: Contains classes and functions for dealing with Win32 strings.
  *
  * Created: 24th May 2002
- * Updated: 9th November 2026
+ * Updated: 6th December 2026
  *
  * Home:    http://stlsoft.org/
  *
@@ -55,7 +55,7 @@
 # define WINSTL_VER_WINSTL_SHIMS_ACCESS_STRING_HPP_HWND_MAJOR       4
 # define WINSTL_VER_WINSTL_SHIMS_ACCESS_STRING_HPP_HWND_MINOR       1
 # define WINSTL_VER_WINSTL_SHIMS_ACCESS_STRING_HPP_HWND_REVISION    13
-# define WINSTL_VER_WINSTL_SHIMS_ACCESS_STRING_HPP_HWND_EDIT        134
+# define WINSTL_VER_WINSTL_SHIMS_ACCESS_STRING_HPP_HWND_EDIT        135
 #endif /* !STLSOFT_DOCUMENTATION_SKIP_SECTION */
 
 
@@ -575,13 +575,13 @@ template<   ss_typename_param_k C
 inline
 S&
 operator <<(
-    S&                                  s
+    S&                                  stm
 ,   c_str_ptr_null_HWND_proxy<C> const& shim
 )
 {
-    s << static_cast<C const*>(shim);
+    stm << static_cast<C const*>(shim);
 
-    return s;
+    return stm;
 }
 
 template<   ss_typename_param_k C
@@ -590,13 +590,13 @@ template<   ss_typename_param_k C
 inline
 S&
 operator <<(
-    S&                                  s
+    S&                                  stm
 ,   c_str_ptr_HWND_proxy<C> const&      shim
 )
 {
-    s << static_cast<C const*>(shim);
+    stm << static_cast<C const*>(shim);
 
-    return s;
+    return stm;
 }
 
 

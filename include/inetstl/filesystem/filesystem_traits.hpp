@@ -5,7 +5,7 @@
  *          Unicode specialisations thereof.
  *
  * Created: 30th April 1999
- * Updated: 12th November 2026
+ * Updated: 7th December 2026
  *
  * Home:    http://stlsoft.org/
  *
@@ -56,7 +56,7 @@
 # define INETSTL_VER_INETSTL_FILESYSTEM_HPP_FILESYSTEM_TRAITS_MAJOR     5
 # define INETSTL_VER_INETSTL_FILESYSTEM_HPP_FILESYSTEM_TRAITS_MINOR     0
 # define INETSTL_VER_INETSTL_FILESYSTEM_HPP_FILESYSTEM_TRAITS_REVISION  3
-# define INETSTL_VER_INETSTL_FILESYSTEM_HPP_FILESYSTEM_TRAITS_EDIT      102
+# define INETSTL_VER_INETSTL_FILESYSTEM_HPP_FILESYSTEM_TRAITS_EDIT      103
 #endif /* !STLSOFT_DOCUMENTATION_SKIP_SECTION */
 
 
@@ -119,12 +119,13 @@ namespace inetstl_project
  */
 
 #ifdef STLSOFT_DOCUMENTATION_SKIP_SECTION
-/** Traits for accessing the correct file-system functions for a given character type
+/** Traits for accessing the correct filesystem functions for a given
+ * character type.
  *
  * \ingroup group__library__FileSystem
  *
- * filesystem_traits is a traits class for determining the correct file-system
- * structures and functions for a given character type.
+ * filesystem_traits is a traits class for determining the correct
+ * filesystem structures and functions for a given character type.
  *
  * \param C The character type
  */
@@ -214,9 +215,9 @@ public:
 /// \name Filesystem Enumeration
 /// @{
 public:
-    /// Initiate a file-system search
+    /// Initiate a filesystem search.
     static HINTERNET    find_first_file(HINTERNET hconn, char_type const* spec, find_data_type *findData, is_dword_t flags = 0, is_dword_t context = 0);
-    /// Advance a given file-system search
+    /// Advance a given filesystem search.
     static bool_type    find_next_file(HANDLE h, find_data_type *findData);
     /// Closes the file-search
     static void         find_close(HINTERNET hfind);

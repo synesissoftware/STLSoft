@@ -5,7 +5,7 @@
  *          fixed_array_4d template classes.
  *
  * Created: 4th August 1998
- * Updated: 13th November 2026
+ * Updated: 9th December 2026
  *
  * Thanks:  Neal Becker for suggesting the uninitialised mode, requesting
  *          the function call operator, and for requesting the
@@ -62,9 +62,9 @@
 
 #ifndef STLSOFT_DOCUMENTATION_SKIP_SECTION
 # define STLSOFT_VER_STLSOFT_CONTAINERS_HPP_FIXED_ARRAY_MAJOR       4
-# define STLSOFT_VER_STLSOFT_CONTAINERS_HPP_FIXED_ARRAY_MINOR       10
-# define STLSOFT_VER_STLSOFT_CONTAINERS_HPP_FIXED_ARRAY_REVISION    1
-# define STLSOFT_VER_STLSOFT_CONTAINERS_HPP_FIXED_ARRAY_EDIT        214
+# define STLSOFT_VER_STLSOFT_CONTAINERS_HPP_FIXED_ARRAY_MINOR       11
+# define STLSOFT_VER_STLSOFT_CONTAINERS_HPP_FIXED_ARRAY_REVISION    2
+# define STLSOFT_VER_STLSOFT_CONTAINERS_HPP_FIXED_ARRAY_EDIT        219
 #endif /* !STLSOFT_DOCUMENTATION_SKIP_SECTION */
 
 
@@ -301,11 +301,23 @@ public:
     const_iterator          begin() const;
     const_iterator          end() const;
 
+    /// Non-mutating iterator at the start of the sequence.
+    const_iterator          cbegin() const;
+
+    /// Non-mutating iterator at the end of the sequence.
+    const_iterator          cend() const;
+
 #if defined(STLSOFT_LF_BIDIRECTIONAL_ITERATOR_SUPPORT)
     reverse_iterator        rbegin();
     reverse_iterator        rend();
     const_reverse_iterator  rbegin() const;
     const_reverse_iterator  rend() const;
+
+    /// Non-mutating iterator at the start of the reverse sequence.
+    const_reverse_iterator  crbegin() const;
+
+    /// Non-mutating iterator at the end of the reverse sequence.
+    const_reverse_iterator  crend() const;
 #endif /* STLSOFT_LF_BIDIRECTIONAL_ITERATOR_SUPPORT */
 
 // Access
@@ -463,11 +475,23 @@ public:
     const_iterator          begin() const;
     const_iterator          end() const;
 
+    /// Non-mutating iterator at the start of the sequence.
+    const_iterator          cbegin() const;
+
+    /// Non-mutating iterator at the end of the sequence.
+    const_iterator          cend() const;
+
 #if defined(STLSOFT_LF_BIDIRECTIONAL_ITERATOR_SUPPORT)
     reverse_iterator        rbegin();
     reverse_iterator        rend();
     const_reverse_iterator  rbegin() const;
     const_reverse_iterator  rend() const;
+
+    /// Non-mutating iterator at the start of the reverse sequence.
+    const_reverse_iterator  crbegin() const;
+
+    /// Non-mutating iterator at the end of the reverse sequence.
+    const_reverse_iterator  crend() const;
 #endif /* STLSOFT_LF_BIDIRECTIONAL_ITERATOR_SUPPORT */
 
 // Access
@@ -628,11 +652,23 @@ public:
     const_iterator          begin() const;
     const_iterator          end() const;
 
+    /// Non-mutating iterator at the start of the sequence.
+    const_iterator          cbegin() const;
+
+    /// Non-mutating iterator at the end of the sequence.
+    const_iterator          cend() const;
+
 #if defined(STLSOFT_LF_BIDIRECTIONAL_ITERATOR_SUPPORT)
     reverse_iterator        rbegin();
     reverse_iterator        rend();
     const_reverse_iterator  rbegin() const;
     const_reverse_iterator  rend() const;
+
+    /// Non-mutating iterator at the start of the reverse sequence.
+    const_reverse_iterator  crbegin() const;
+
+    /// Non-mutating iterator at the end of the reverse sequence.
+    const_reverse_iterator  crend() const;
 #endif /* STLSOFT_LF_BIDIRECTIONAL_ITERATOR_SUPPORT */
 
 // Access
@@ -794,11 +830,23 @@ public:
     const_iterator          begin() const;
     const_iterator          end() const;
 
+    /// Non-mutating iterator at the start of the sequence.
+    const_iterator          cbegin() const;
+
+    /// Non-mutating iterator at the end of the sequence.
+    const_iterator          cend() const;
+
 #if defined(STLSOFT_LF_BIDIRECTIONAL_ITERATOR_SUPPORT)
     reverse_iterator        rbegin();
     reverse_iterator        rend();
     const_reverse_iterator  rbegin() const;
     const_reverse_iterator  rend() const;
+
+    /// Non-mutating iterator at the start of the reverse sequence.
+    const_reverse_iterator  crbegin() const;
+
+    /// Non-mutating iterator at the end of the reverse sequence.
+    const_reverse_iterator  crend() const;
 #endif /* STLSOFT_LF_BIDIRECTIONAL_ITERATOR_SUPPORT */
 
 // Access
@@ -871,6 +919,12 @@ inline ss_typename_type_ret_k fixed_array_1d<T, A, P, R>::index_type fixed_array
     return i0;
 }
 
+/** Rejects an index outside the array.
+ *
+ * \param i0 Index to check;
+ *
+ * \pre i0 < m_d0
+ */
 template <ss_typename_param_k T, ss_typename_param_k A, ss_typename_param_k P, ss_bool_t R>
 inline void fixed_array_1d<T, A, P, R>::range_check_(ss_typename_type_k fixed_array_1d<T, A, P, R>::index_type i0) const stlsoft_throw_1(STLSOFT_NS_QUAL_STD(out_of_range) )
 {
@@ -1134,6 +1188,32 @@ inline ss_typename_type_ret_k fixed_array_1d<T, A, P, R>::const_iterator fixed_a
     return m_data + size();
 }
 
+template<
+    ss_typename_param_k T
+,   ss_typename_param_k A
+,   ss_typename_param_k P
+,   ss_bool_t           R
+>
+inline
+ss_typename_type_ret_k fixed_array_1d<T, A, P, R>::const_iterator
+fixed_array_1d<T, A, P, R>::cbegin() const
+{
+    return begin();
+}
+
+template<
+    ss_typename_param_k T
+,   ss_typename_param_k A
+,   ss_typename_param_k P
+,   ss_bool_t           R
+>
+inline
+ss_typename_type_ret_k fixed_array_1d<T, A, P, R>::const_iterator
+fixed_array_1d<T, A, P, R>::cend() const
+{
+    return end();
+}
+
 #if defined(STLSOFT_LF_BIDIRECTIONAL_ITERATOR_SUPPORT)
 
 template <ss_typename_param_k T, ss_typename_param_k A, ss_typename_param_k P, ss_bool_t R>
@@ -1158,6 +1238,32 @@ template <ss_typename_param_k T, ss_typename_param_k A, ss_typename_param_k P, s
 inline ss_typename_type_ret_k fixed_array_1d<T, A, P, R>::const_reverse_iterator fixed_array_1d<T, A, P, R>::rend() const
 {
     return const_reverse_iterator(begin());
+}
+
+template<
+    ss_typename_param_k T
+,   ss_typename_param_k A
+,   ss_typename_param_k P
+,   ss_bool_t           R
+>
+inline
+ss_typename_type_ret_k fixed_array_1d<T, A, P, R>::const_reverse_iterator
+fixed_array_1d<T, A, P, R>::crbegin() const
+{
+    return rbegin();
+}
+
+template<
+    ss_typename_param_k T
+,   ss_typename_param_k A
+,   ss_typename_param_k P
+,   ss_bool_t           R
+>
+inline
+ss_typename_type_ret_k fixed_array_1d<T, A, P, R>::const_reverse_iterator
+fixed_array_1d<T, A, P, R>::crend() const
+{
+    return rend();
 }
 
 #endif /* STLSOFT_LF_BIDIRECTIONAL_ITERATOR_SUPPORT */
@@ -1209,6 +1315,13 @@ inline ss_typename_type_ret_k fixed_array_2d<T, A, P, R>::index_type fixed_array
     return (i0 * m_d1) + i1;
 }
 
+/** Rejects an index outside the array.
+ *
+ * \param i0 Index to check;
+ * \param i1 Index to check;
+ *
+ * \pre i0 < m_d0 && i1 < m_d1
+ */
 template <ss_typename_param_k T, ss_typename_param_k A, ss_typename_param_k P, ss_bool_t R>
 inline void fixed_array_2d<T, A, P, R>::range_check_(ss_typename_type_k fixed_array_2d<T, A, P, R>::index_type i0, ss_typename_type_k fixed_array_2d<T, A, P, R>::index_type i1) const stlsoft_throw_1(STLSOFT_NS_QUAL_STD(out_of_range) )
 {
@@ -1229,6 +1342,12 @@ inline ss_typename_type_k fixed_array_2d<T, A, P, R>::allocator_type& fixed_arra
     return *this;
 }
 
+/** Rejects an index outside the array.
+ *
+ * \param i0 Index to check;
+ *
+ * \pre i0 < m_d0
+ */
 template <ss_typename_param_k T, ss_typename_param_k A, ss_typename_param_k P, ss_bool_t R>
 inline void fixed_array_2d<T, A, P, R>::range_check_(ss_typename_type_k fixed_array_2d<T, A, P, R>::index_type i0) const stlsoft_throw_1(STLSOFT_NS_QUAL_STD(out_of_range) )
 {
@@ -1532,6 +1651,32 @@ inline ss_typename_type_ret_k fixed_array_2d<T, A, P, R>::const_iterator fixed_a
     return m_data + size();
 }
 
+template<
+    ss_typename_param_k T
+,   ss_typename_param_k A
+,   ss_typename_param_k P
+,   ss_bool_t           R
+>
+inline
+ss_typename_type_ret_k fixed_array_2d<T, A, P, R>::const_iterator
+fixed_array_2d<T, A, P, R>::cbegin() const
+{
+    return begin();
+}
+
+template<
+    ss_typename_param_k T
+,   ss_typename_param_k A
+,   ss_typename_param_k P
+,   ss_bool_t           R
+>
+inline
+ss_typename_type_ret_k fixed_array_2d<T, A, P, R>::const_iterator
+fixed_array_2d<T, A, P, R>::cend() const
+{
+    return end();
+}
+
 #if defined(STLSOFT_LF_BIDIRECTIONAL_ITERATOR_SUPPORT)
 
 template <ss_typename_param_k T, ss_typename_param_k A, ss_typename_param_k P, ss_bool_t R>
@@ -1556,6 +1701,32 @@ template <ss_typename_param_k T, ss_typename_param_k A, ss_typename_param_k P, s
 inline ss_typename_type_ret_k fixed_array_2d<T, A, P, R>::const_reverse_iterator fixed_array_2d<T, A, P, R>::rend() const
 {
     return const_reverse_iterator(begin());
+}
+
+template<
+    ss_typename_param_k T
+,   ss_typename_param_k A
+,   ss_typename_param_k P
+,   ss_bool_t           R
+>
+inline
+ss_typename_type_ret_k fixed_array_2d<T, A, P, R>::const_reverse_iterator
+fixed_array_2d<T, A, P, R>::crbegin() const
+{
+    return rbegin();
+}
+
+template<
+    ss_typename_param_k T
+,   ss_typename_param_k A
+,   ss_typename_param_k P
+,   ss_bool_t           R
+>
+inline
+ss_typename_type_ret_k fixed_array_2d<T, A, P, R>::const_reverse_iterator
+fixed_array_2d<T, A, P, R>::crend() const
+{
+    return rend();
 }
 
 #endif /* STLSOFT_LF_BIDIRECTIONAL_ITERATOR_SUPPORT */
@@ -1606,6 +1777,14 @@ inline ss_typename_type_ret_k fixed_array_3d<T, A, P, R>::index_type fixed_array
     return ((i0 * m_d1) + i1) * m_d2 + i2;
 }
 
+/** Rejects an index outside the array.
+ *
+ * \param i0 Index to check;
+ * \param i1 Index to check;
+ * \param i2 Index to check;
+ *
+ * \pre i0 < m_d0 && i1 < m_d1 && i2 < m_d2
+ */
 template <ss_typename_param_k T, ss_typename_param_k A, ss_typename_param_k P, ss_bool_t R>
 inline void fixed_array_3d<T, A, P, R>::range_check_(ss_typename_type_k fixed_array_3d<T, A, P, R>::index_type i0, ss_typename_type_k fixed_array_3d<T, A, P, R>::index_type i1, ss_typename_type_k fixed_array_3d<T, A, P, R>::index_type i2) const stlsoft_throw_1(STLSOFT_NS_QUAL_STD(out_of_range) )
 {
@@ -1627,6 +1806,12 @@ inline ss_typename_type_k fixed_array_3d<T, A, P, R>::allocator_type& fixed_arra
     return *this;
 }
 
+/** Rejects an index outside the array.
+ *
+ * \param i0 Index to check;
+ *
+ * \pre i0 < m_d0
+ */
 template <ss_typename_param_k T, ss_typename_param_k A, ss_typename_param_k P, ss_bool_t R>
 inline void fixed_array_3d<T, A, P, R>::range_check_(ss_typename_type_k fixed_array_3d<T, A, P, R>::index_type i0) const stlsoft_throw_1(STLSOFT_NS_QUAL_STD(out_of_range) )
 {
@@ -1934,6 +2119,32 @@ inline ss_typename_type_ret_k fixed_array_3d<T, A, P, R>::const_iterator fixed_a
     return m_data + size();
 }
 
+template<
+    ss_typename_param_k T
+,   ss_typename_param_k A
+,   ss_typename_param_k P
+,   ss_bool_t           R
+>
+inline
+ss_typename_type_ret_k fixed_array_3d<T, A, P, R>::const_iterator
+fixed_array_3d<T, A, P, R>::cbegin() const
+{
+    return begin();
+}
+
+template<
+    ss_typename_param_k T
+,   ss_typename_param_k A
+,   ss_typename_param_k P
+,   ss_bool_t           R
+>
+inline
+ss_typename_type_ret_k fixed_array_3d<T, A, P, R>::const_iterator
+fixed_array_3d<T, A, P, R>::cend() const
+{
+    return end();
+}
+
 #if defined(STLSOFT_LF_BIDIRECTIONAL_ITERATOR_SUPPORT)
 
 template <ss_typename_param_k T, ss_typename_param_k A, ss_typename_param_k P, ss_bool_t R>
@@ -1958,6 +2169,32 @@ template <ss_typename_param_k T, ss_typename_param_k A, ss_typename_param_k P, s
 inline ss_typename_type_ret_k fixed_array_3d<T, A, P, R>::const_reverse_iterator fixed_array_3d<T, A, P, R>::rend() const
 {
     return const_reverse_iterator(begin());
+}
+
+template<
+    ss_typename_param_k T
+,   ss_typename_param_k A
+,   ss_typename_param_k P
+,   ss_bool_t           R
+>
+inline
+ss_typename_type_ret_k fixed_array_3d<T, A, P, R>::const_reverse_iterator
+fixed_array_3d<T, A, P, R>::crbegin() const
+{
+    return rbegin();
+}
+
+template<
+    ss_typename_param_k T
+,   ss_typename_param_k A
+,   ss_typename_param_k P
+,   ss_bool_t           R
+>
+inline
+ss_typename_type_ret_k fixed_array_3d<T, A, P, R>::const_reverse_iterator
+fixed_array_3d<T, A, P, R>::crend() const
+{
+    return rend();
 }
 
 #endif /* STLSOFT_LF_BIDIRECTIONAL_ITERATOR_SUPPORT */
@@ -2008,6 +2245,15 @@ inline ss_typename_type_ret_k fixed_array_4d<T, A, P, R>::index_type fixed_array
     return (((i0 * m_d1) + i1) * m_d2 + i2) * m_d3 + i3;
 }
 
+/** Rejects an index outside the array.
+ *
+ * \param i0 Index to check;
+ * \param i1 Index to check;
+ * \param i2 Index to check;
+ * \param i3 Index to check;
+ *
+ * \pre i0 < m_d0 && i1 < m_d1 && i2 < m_d2 && i3 < m_d3
+ */
 template <ss_typename_param_k T, ss_typename_param_k A, ss_typename_param_k P, ss_bool_t R>
 inline void fixed_array_4d<T, A, P, R>::range_check_(ss_typename_param_k fixed_array_4d<T, A, P, R>::index_type i0, ss_typename_param_k fixed_array_4d<T, A, P, R>::index_type i1, ss_typename_param_k fixed_array_4d<T, A, P, R>::index_type i2, ss_typename_param_k fixed_array_4d<T, A, P, R>::index_type i3) const stlsoft_throw_1(STLSOFT_NS_QUAL_STD(out_of_range) )
 {
@@ -2030,6 +2276,12 @@ inline ss_typename_type_k fixed_array_4d<T, A, P, R>::allocator_type& fixed_arra
     return *this;
 }
 
+/** Rejects an index outside the array.
+ *
+ * \param i0 Index to check;
+ *
+ * \pre i0 < m_d0
+ */
 template <ss_typename_param_k T, ss_typename_param_k A, ss_typename_param_k P, ss_bool_t R>
 inline void fixed_array_4d<T, A, P, R>::range_check_(ss_typename_param_k fixed_array_4d<T, A, P, R>::index_type i0) const stlsoft_throw_1(STLSOFT_NS_QUAL_STD(out_of_range) )
 {
@@ -2351,6 +2603,32 @@ inline ss_typename_type_ret_k fixed_array_4d<T, A, P, R>::const_iterator fixed_a
     return m_data + size();
 }
 
+template<
+    ss_typename_param_k T
+,   ss_typename_param_k A
+,   ss_typename_param_k P
+,   ss_bool_t           R
+>
+inline
+ss_typename_type_ret_k fixed_array_4d<T, A, P, R>::const_iterator
+fixed_array_4d<T, A, P, R>::cbegin() const
+{
+    return begin();
+}
+
+template<
+    ss_typename_param_k T
+,   ss_typename_param_k A
+,   ss_typename_param_k P
+,   ss_bool_t           R
+>
+inline
+ss_typename_type_ret_k fixed_array_4d<T, A, P, R>::const_iterator
+fixed_array_4d<T, A, P, R>::cend() const
+{
+    return end();
+}
+
 #if defined(STLSOFT_LF_BIDIRECTIONAL_ITERATOR_SUPPORT)
 
 template <ss_typename_param_k T, ss_typename_param_k A, ss_typename_param_k P, ss_bool_t R>
@@ -2375,6 +2653,32 @@ template <ss_typename_param_k T, ss_typename_param_k A, ss_typename_param_k P, s
 inline ss_typename_type_ret_k fixed_array_4d<T, A, P, R>::const_reverse_iterator fixed_array_4d<T, A, P, R>::rend() const
 {
     return const_reverse_iterator(begin());
+}
+
+template<
+    ss_typename_param_k T
+,   ss_typename_param_k A
+,   ss_typename_param_k P
+,   ss_bool_t           R
+>
+inline
+ss_typename_type_ret_k fixed_array_4d<T, A, P, R>::const_reverse_iterator
+fixed_array_4d<T, A, P, R>::crbegin() const
+{
+    return rbegin();
+}
+
+template<
+    ss_typename_param_k T
+,   ss_typename_param_k A
+,   ss_typename_param_k P
+,   ss_bool_t           R
+>
+inline
+ss_typename_type_ret_k fixed_array_4d<T, A, P, R>::const_reverse_iterator
+fixed_array_4d<T, A, P, R>::crend() const
+{
+    return rend();
 }
 
 #endif /* STLSOFT_LF_BIDIRECTIONAL_ITERATOR_SUPPORT */

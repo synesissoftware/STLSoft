@@ -1,25 +1,27 @@
 /* /////////////////////////////////////////////////////////////////////////
- * File:    test/unit/stlsoft/properties/method_properties/entry.cpp
+ * File:    test/unit/winstl/window/gdi_functions/entry.cpp
  *
- * Purpose: Unit-tests for `stlsoft/properties/method_properties`.
+ * Purpose: Unit-tests for C++ GDI `get_object` / `get_object_helper`.
  *
- * Created: 9th August 2026
- * Updated: 7th November 2026
- * Note:    Auto-generated on 9th August 2026 (test initiative); regenerate via test/scripts/ rather than hand-editing layout.
+ * Created: 12th December 2026
+ * Updated: 13th December 2026
  *
  * ////////////////////////////////////////////////////////////////////// */
-
 
 
 /* /////////////////////////////////////////////////////////////////////////
  * includes
  */
 
-#include <stlsoft/properties/method_properties.hpp>
+#include <winstl/window/gdi_functions.h>
+
 #include <xtests/xtests.h>
 #include <xtests/terse-api.h>
+
 #include <stlsoft/stlsoft.h>
+
 #include <stdlib.h>
+#include <string.h>
 
 
 /* /////////////////////////////////////////////////////////////////////////
@@ -28,7 +30,8 @@
 
 namespace {
 
-    static void test_properties_compile(void);
+    static void TEST_get_LOGBRUSH_helper();
+    static void TEST_get_object_helper_failure_value_initialises();
 } // anonymous namespace
 
 
@@ -45,7 +48,8 @@ int main(int argc, char* argv[])
 
     if (XTESTS_START_RUNNER(__FILE__, verbosity))
     {
-        XTESTS_RUN_CASE(test_properties_compile);
+        XTESTS_RUN_CASE(TEST_get_LOGBRUSH_helper);
+        XTESTS_RUN_CASE(TEST_get_object_helper_failure_value_initialises);
 
         XTESTS_PRINT_RESULTS();
 
@@ -62,9 +66,21 @@ int main(int argc, char* argv[])
 
 namespace {
 
-static void test_properties_compile()
+static void TEST_get_LOGBRUSH_helper()
 {
-    TEST_BOOLEAN_TRUE(true);
+    HBRUSH const hbr = stlsoft_reinterpret_cast(HBRUSH, ::GetStockObject(WHITE_BRUSH));
+    LOGBRUSH     lb = winstl::get_LOGBRUSH(hbr);
+
+    TEST_INT_EQ(BS_SOLID, lb.lbStyle);
+}
+
+static void TEST_get_object_helper_failure_value_initialises()
+{
+    LOGBRUSH lb = winstl::get_LOGBRUSH(NULL);
+
+    TEST_INT_EQ(0, lb.lbStyle);
+    TEST_INT_EQ(0, lb.lbColor);
+    TEST_INT_EQ(0, lb.lbHatch);
 }
 } // anonymous namespace
 

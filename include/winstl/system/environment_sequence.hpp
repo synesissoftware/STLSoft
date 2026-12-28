@@ -4,7 +4,7 @@
  * Purpose: basic_environment_sequence class.
  *
  * Created: 31st December 2002
- * Updated: 9th November 2026
+ * Updated: 9th December 2026
  *
  * Home:    http://stlsoft.org/
  *
@@ -53,9 +53,9 @@
 
 #ifndef STLSOFT_DOCUMENTATION_SKIP_SECTION
 # define WINSTL_VER_WINSTL_SYSTEM_HPP_ENVIRONMENT_SEQUENCE_MAJOR    4
-# define WINSTL_VER_WINSTL_SYSTEM_HPP_ENVIRONMENT_SEQUENCE_MINOR    1
-# define WINSTL_VER_WINSTL_SYSTEM_HPP_ENVIRONMENT_SEQUENCE_REVISION 13
-# define WINSTL_VER_WINSTL_SYSTEM_HPP_ENVIRONMENT_SEQUENCE_EDIT     106
+# define WINSTL_VER_WINSTL_SYSTEM_HPP_ENVIRONMENT_SEQUENCE_MINOR    2
+# define WINSTL_VER_WINSTL_SYSTEM_HPP_ENVIRONMENT_SEQUENCE_REVISION 1
+# define WINSTL_VER_WINSTL_SYSTEM_HPP_ENVIRONMENT_SEQUENCE_EDIT     109
 #endif /* !STLSOFT_DOCUMENTATION_SKIP_SECTION */
 
 
@@ -232,6 +232,12 @@ public:
     /// \return An iterator representing the end of the sequence
     const_iterator  end() const;
 
+    /// Non-mutating iterator at the start of the sequence.
+    const_iterator  cbegin() const;
+
+    /// Non-mutating iterator at the end of the sequence.
+    const_iterator  cend() const;
+
 #if defined(STLSOFT_LF_BIDIRECTIONAL_ITERATOR_SUPPORT)
     /// Begins the reverse iteration
     ///
@@ -241,6 +247,12 @@ public:
     ///
     /// \return An iterator representing the end of the reverse sequence
     const_reverse_iterator  rend() const;
+
+    /// Non-mutating iterator at the start of the reverse sequence.
+    const_reverse_iterator  crbegin() const;
+
+    /// Non-mutating iterator at the end of the reverse sequence.
+    const_reverse_iterator  crend() const;
 #endif /* STLSOFT_LF_BIDIRECTIONAL_ITERATOR_SUPPORT */
 
     /// Searches for an entry holding the given name
@@ -587,6 +599,22 @@ basic_environment_sequence<C>::end() const
     return &*m_symbols.end();
 }
 
+template <ss_typename_param_k C>
+inline
+ss_typename_type_ret_k basic_environment_sequence<C>::const_iterator
+basic_environment_sequence<C>::cbegin() const
+{
+    return begin();
+}
+
+template <ss_typename_param_k C>
+inline
+ss_typename_type_ret_k basic_environment_sequence<C>::const_iterator
+basic_environment_sequence<C>::cend() const
+{
+    return end();
+}
+
 #if defined(STLSOFT_LF_BIDIRECTIONAL_ITERATOR_SUPPORT)
 template <ss_typename_param_k C>
 inline ss_typename_type_ret_k basic_environment_sequence<C>::const_reverse_iterator
@@ -600,6 +628,22 @@ inline ss_typename_type_ret_k basic_environment_sequence<C>::const_reverse_itera
 basic_environment_sequence<C>::rend() const
 {
     return const_reverse_iterator(begin());
+}
+
+template <ss_typename_param_k C>
+inline
+ss_typename_type_ret_k basic_environment_sequence<C>::const_reverse_iterator
+basic_environment_sequence<C>::crbegin() const
+{
+    return rbegin();
+}
+
+template <ss_typename_param_k C>
+inline
+ss_typename_type_ret_k basic_environment_sequence<C>::const_reverse_iterator
+basic_environment_sequence<C>::crend() const
+{
+    return rend();
 }
 #endif /* STLSOFT_LF_BIDIRECTIONAL_ITERATOR_SUPPORT */
 

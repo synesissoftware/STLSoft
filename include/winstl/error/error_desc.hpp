@@ -4,7 +4,7 @@
  * Purpose: Converts a Win32 error code to a printable string.
  *
  * Created: 13th July 2003
- * Updated: 14th November 2026
+ * Updated: 15th November 2026
  *
  * Home:    http://stlsoft.org/
  *
@@ -55,7 +55,7 @@
 # define WINSTL_VER_WINSTL_ERROR_HPP_ERROR_DESC_MAJOR       4
 # define WINSTL_VER_WINSTL_ERROR_HPP_ERROR_DESC_MINOR       7
 # define WINSTL_VER_WINSTL_ERROR_HPP_ERROR_DESC_REVISION    2
-# define WINSTL_VER_WINSTL_ERROR_HPP_ERROR_DESC_EDIT        117
+# define WINSTL_VER_WINSTL_ERROR_HPP_ERROR_DESC_EDIT        118
 #endif /* !STLSOFT_DOCUMENTATION_SKIP_SECTION */
 
 
@@ -794,13 +794,13 @@ template<   ss_typename_param_k S
 inline
 S&
 operator <<(
-    S&                                              s
+    S&                                              stm
 ,   WINSTL_NS_QUAL(basic_error_desc)<C, T> const&   e
 )
 {
-    s << e.get_description();
+    stm << e.get_description();
 
-    return s;
+    return stm;
 }
 #endif /* !STLSOFT_CF_TEMPLATE_SHIMS_NOT_SUPPORTED */
 

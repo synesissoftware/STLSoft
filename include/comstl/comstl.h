@@ -5,7 +5,7 @@
  *          platform discriminations, and definitions of types.
  *
  * Created: 15th January 2002
- * Updated: 13th November 2026
+ * Updated: 14th December 2026
  *
  * Home:    http://stlsoft.org/
  *
@@ -55,8 +55,8 @@
 #ifndef STLSOFT_DOCUMENTATION_SKIP_SECTION
 # define COMSTL_VER_COMSTL_H_COMSTL_MAJOR       3
 # define COMSTL_VER_COMSTL_H_COMSTL_MINOR       9
-# define COMSTL_VER_COMSTL_H_COMSTL_REVISION    13
-# define COMSTL_VER_COMSTL_H_COMSTL_EDIT        141
+# define COMSTL_VER_COMSTL_H_COMSTL_REVISION    14
+# define COMSTL_VER_COMSTL_H_COMSTL_EDIT        142
 #endif /* !STLSOFT_DOCUMENTATION_SKIP_SECTION */
 
 /** \file comstl/comstl.h
@@ -171,11 +171,12 @@
 # define _COMSTL_VER_1_10_2     0x010A02FF  /*!< Version 1.10.2 (with STLSoft 1.11.1-alpha8) */
 # define _COMSTL_VER_1_10_3     0x010A03FF  /*!< Version 1.10.3 (with STLSoft 1.11.1-alpha17) */
 # define _COMSTL_VER_1_10_4     0x010A04FF  /*!< Version 1.10.4 (with STLSoft 1.11.1-rc9) */
+# define _COMSTL_VER_1_10_5     0x010A05FF  /*!< Version 1.10.5 (with STLSoft 1.11.12) */
 #endif /* !STLSOFT_DOCUMENTATION_SKIP_SECTION */
 
 #define _COMSTL_VER_MAJOR       1
 #define _COMSTL_VER_MINOR       10
-#define _COMSTL_VER_PATCH       4
+#define _COMSTL_VER_PATCH       5
 #define _COMSTL_VER_RELSTATUS   0xFF
 
 #define _COMSTL_VER \

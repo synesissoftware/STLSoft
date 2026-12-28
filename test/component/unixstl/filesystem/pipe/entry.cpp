@@ -29,7 +29,7 @@
 
 namespace {
 
-    static void test_anonymous_pipe_read_write(void);
+    static void TEST_ANONYMOUS_PIPE_READ_WRITE();
 } // anonymous namespace
 
 
@@ -46,7 +46,7 @@ int main(int argc, char* argv[])
 
     if (XTESTS_START_RUNNER(__FILE__, verbosity))
     {
-        XTESTS_RUN_CASE(test_anonymous_pipe_read_write);
+        XTESTS_RUN_CASE(TEST_ANONYMOUS_PIPE_READ_WRITE);
 
         XTESTS_PRINT_RESULTS();
 
@@ -63,7 +63,7 @@ int main(int argc, char* argv[])
 
 namespace {
 
-static void test_anonymous_pipe_read_write()
+static void TEST_ANONYMOUS_PIPE_READ_WRITE()
 {
     unixstl::pipe pipe;
 

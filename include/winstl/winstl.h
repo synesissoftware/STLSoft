@@ -5,7 +5,7 @@
  *          platform discriminations, and definitions of types.
  *
  * Created: 15th January 2002
- * Updated: 10th November 2026
+ * Updated: 28th December 2026
  *
  * Home:    http://stlsoft.org/
  *
@@ -50,8 +50,8 @@
 #ifndef STLSOFT_DOCUMENTATION_SKIP_SECTION
 # define WINSTL_VER_WINSTL_H_WINSTL_MAJOR       3
 # define WINSTL_VER_WINSTL_H_WINSTL_MINOR       18
-# define WINSTL_VER_WINSTL_H_WINSTL_REVISION    19
-# define WINSTL_VER_WINSTL_H_WINSTL_EDIT        253
+# define WINSTL_VER_WINSTL_H_WINSTL_REVISION    20
+# define WINSTL_VER_WINSTL_H_WINSTL_EDIT        255
 #endif /* !STLSOFT_DOCUMENTATION_SKIP_SECTION */
 
 /** \file winstl/winstl.h
@@ -187,11 +187,12 @@
 # define _WINSTL_VER_1_13_0_B04 0x010D0084  /*!< Version 1.13.0-beta4 (with STLSoft 1.11.1-rc8) */
 # define _WINSTL_VER_1_13_0_B05 0x010D0085  /*!< Version 1.13.0-beta5 (with STLSoft 1.11.1-rc9) */
 # define _WINSTL_VER_1_13_0     0x010D00FF  /*!< Version 1.13.0 (with STLSoft 1.11.1) */
+# define _WINSTL_VER_1_13_1     0x010D01FF  /*!< Version 1.13.1 (with STLSoft 1.11.12) */
 #endif /* !STLSOFT_DOCUMENTATION_SKIP_SECTION */
 
 #define _WINSTL_VER_MAJOR       1
 #define _WINSTL_VER_MINOR       13
-#define _WINSTL_VER_PATCH       0
+#define _WINSTL_VER_PATCH       1
 #define _WINSTL_VER_RELSTATUS   0xFF
 
 #define _WINSTL_VER \
@@ -1054,7 +1055,7 @@ typedef ws_uptrint_t                                        uptrint_t;
  *  Windows NT: 4 + 32767.
  *
  * Windows NT supports so-called "long names" in the Unicode variants (e.g.
- * <code>CreateFileW()</code>) of many of its file-system API functions. The
+ * <code>CreateFileW()</code>) of many of its filesystem API functions. The
  * maximum length of a long name is 32767, and a long name must be prefixed
  * with the 4-character sequence <code>\\\\\?\\</code>. This constant can be
  * used when there is a need to allocate the maximum possible size for a

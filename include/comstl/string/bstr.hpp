@@ -4,7 +4,7 @@
  * Purpose: bstr class.
  *
  * Created: 20th December 1996
- * Updated: 13th November 2026
+ * Updated: 9th December 2026
  *
  * Thanks:  To Gabor Fischer for requesting attach().
  *
@@ -54,9 +54,9 @@
 
 #ifndef STLSOFT_DOCUMENTATION_SKIP_SECTION
 # define _COMSTL_VER_COMSTL_STRING_HPP_BSTR_MAJOR       2
-# define _COMSTL_VER_COMSTL_STRING_HPP_BSTR_MINOR       9
+# define _COMSTL_VER_COMSTL_STRING_HPP_BSTR_MINOR       10
 # define _COMSTL_VER_COMSTL_STRING_HPP_BSTR_REVISION    1
-# define _COMSTL_VER_COMSTL_STRING_HPP_BSTR_EDIT        90
+# define _COMSTL_VER_COMSTL_STRING_HPP_BSTR_EDIT        92
 #endif /* !STLSOFT_DOCUMENTATION_SKIP_SECTION */
 
 
@@ -279,6 +279,12 @@ public:
     /// \return A non-mutable (const) iterator representing the end of the sequence
     const_iterator          end() const;
 
+    /// Non-mutating iterator at the start of the sequence.
+    const_iterator          cbegin() const;
+
+    /// Non-mutating iterator at the end of the sequence.
+    const_iterator          cend() const;
+
 #if defined(STLSOFT_LF_BIDIRECTIONAL_ITERATOR_SUPPORT)
     /// Begins the reverse iteration
     ///
@@ -288,6 +294,12 @@ public:
     ///
     /// \return A non-mutable (const) iterator representing the end of the reverse sequence
     const_reverse_iterator  rend() const;
+
+    /// Non-mutating iterator at the start of the reverse sequence.
+    const_reverse_iterator  crbegin() const;
+
+    /// Non-mutating iterator at the end of the reverse sequence.
+    const_reverse_iterator  crend() const;
     /// Begins the reverse iteration
     ///
     /// \return An iterator representing the start of the reverse sequence
@@ -953,6 +965,20 @@ bstr::end() const
     return get() + size();
 }
 
+inline
+bstr::const_iterator
+bstr::cbegin() const
+{
+    return begin();
+}
+
+inline
+bstr::const_iterator
+bstr::cend() const
+{
+    return end();
+}
+
 #if defined(STLSOFT_LF_BIDIRECTIONAL_ITERATOR_SUPPORT)
 inline
 bstr::const_reverse_iterator
@@ -966,6 +992,20 @@ bstr::const_reverse_iterator
 bstr::rend() const
 {
     return const_reverse_iterator(begin());
+}
+
+inline
+bstr::const_reverse_iterator
+bstr::crbegin() const
+{
+    return rbegin();
+}
+
+inline
+bstr::const_reverse_iterator
+bstr::crend() const
+{
+    return rend();
 }
 
 inline

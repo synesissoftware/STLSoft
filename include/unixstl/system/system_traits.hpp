@@ -5,7 +5,7 @@
  *          Unicode specialisations thereof.
  *
  * Created: 15th November 2002
- * Updated: 12th November 2026
+ * Updated: 7th December 2026
  *
  * Home:    http://stlsoft.org/
  *
@@ -55,8 +55,8 @@
 #ifndef STLSOFT_DOCUMENTATION_SKIP_SECTION
 # define UNIXSTL_VER_UNIXSTL_SYSTEM_HPP_SYSTEM_TRAITS_MAJOR     7
 # define UNIXSTL_VER_UNIXSTL_SYSTEM_HPP_SYSTEM_TRAITS_MINOR     0
-# define UNIXSTL_VER_UNIXSTL_SYSTEM_HPP_SYSTEM_TRAITS_REVISION  3
-# define UNIXSTL_VER_UNIXSTL_SYSTEM_HPP_SYSTEM_TRAITS_EDIT      149
+# define UNIXSTL_VER_UNIXSTL_SYSTEM_HPP_SYSTEM_TRAITS_REVISION  4
+# define UNIXSTL_VER_UNIXSTL_SYSTEM_HPP_SYSTEM_TRAITS_EDIT      150
 #endif /* !STLSOFT_DOCUMENTATION_SKIP_SECTION */
 
 
@@ -849,6 +849,9 @@ public:
     ,   size_type           cchBuffer
     )
     {
+        UNIXSTL_ASSERT(NULL != name);
+        UNIXSTL_ASSERT(0 == cchBuffer || NULL != buffer);
+
         char const* var = ::getenv(name);
 
         if (NULL == var)
@@ -1147,6 +1150,7 @@ public:
     )
     {
         UNIXSTL_ASSERT(NULL != name);
+        UNIXSTL_ASSERT(0 == cchBuffer || NULL != buffer);
 
         size_t const cchName = stlsoft_C_wcstombs(NULL, 0, name, 0);
 

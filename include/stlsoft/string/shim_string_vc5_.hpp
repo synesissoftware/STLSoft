@@ -4,11 +4,11 @@
  * Purpose: Contains the basic_shim_string template class for VC++ 5.
  *
  * Created: 16th October 2006
- * Updated: 20th March 2025
+ * Updated: 7th December 2026
  *
  * Home:    http://stlsoft.org/
  *
- * Copyright (c) 2019-2025, Matthew Wilson and Synesis Information Systems
+ * Copyright (c) 2019-2026, Matthew Wilson and Synesis Information Systems
  * Copyright (c) 2006-2019, Matthew Wilson and Synesis Software
  * All rights reserved.
  *
@@ -58,7 +58,7 @@
 # define STLSOFT_VER_STLSOFT_STRING_HPP_SHIM_STRING_VC5__MAJOR      1
 # define STLSOFT_VER_STLSOFT_STRING_HPP_SHIM_STRING_VC5_MINOR       1
 # define STLSOFT_VER_STLSOFT_STRING_HPP_SHIM_STRING_VC5_REVISION    7
-# define STLSOFT_VER_STLSOFT_STRING_HPP_SHIM_STRING_VC5_EDIT        28
+# define STLSOFT_VER_STLSOFT_STRING_HPP_SHIM_STRING_VC5_EDIT        29
 #endif /* !STLSOFT_DOCUMENTATION_SKIP_SECTION */
 
 
@@ -113,10 +113,10 @@ template<   ss_typename_param_k C
 class basic_shim_string
 {
 public:
-    typedef C                           char_type;
-    typedef ss_size_t                   size_type;
-    typedef basic_shim_string<C, N, U>  class_type;
-    typedef stlsoft_char_traits<C>      traits_type;
+    typedef C                                               char_type;
+    typedef ss_size_t                                       size_type;
+    typedef basic_shim_string<C, N, U>                      class_type;
+    typedef stlsoft_char_traits<C>                          traits_type;
 
 public:
     ss_explicit_k basic_shim_string(ss_size_t n)
@@ -229,6 +229,12 @@ public:
         m_buffer[m_buffer.size() - 1] = '\0';
     }
 
+    /** Truncates the string to \c n characters.
+     *
+     * \param n The length to keep;
+     *
+     * \pre n <= size()
+     */
     void truncate(size_type n)
     {
         STLSOFT_MESSAGE_ASSERT("shim_string truncation size must be <= current size", n <= size());
@@ -333,11 +339,16 @@ inline ss_char_w_t const* c_str_ptr_w(basic_shim_string<ss_char_w_t> const& ss)
 template<   ss_typename_param_k S
         ,   ss_typename_param_k C
         >
-inline S& operator <<(S& s, basic_shim_string<C> const& ss)
+inline
+S&
+operator <<(
+    S&                          stm
+,   basic_shim_string<C> const& ss
+)
 {
-    s << ss.data();
+    stm << ss.data();
 
-    return s;
+    return stm;
 }
 
 

@@ -4,7 +4,7 @@
  * Purpose: auto_buffer functionality for C.
  *
  * Created: 5th August 2011
- * Updated: 9th November 2026
+ * Updated: 7th December 2026
  *
  * Home:    http://stlsoft.org/
  *
@@ -53,8 +53,8 @@
 #ifndef STLSOFT_DOCUMENTATION_SKIP_SECTION
 # define STLSOFT_VER_STLSOFT_MEMORY_H_AUTO_BUFFER_MAJOR     2
 # define STLSOFT_VER_STLSOFT_MEMORY_H_AUTO_BUFFER_MINOR     0
-# define STLSOFT_VER_STLSOFT_MEMORY_H_AUTO_BUFFER_REVISION  4
-# define STLSOFT_VER_STLSOFT_MEMORY_H_AUTO_BUFFER_EDIT      24
+# define STLSOFT_VER_STLSOFT_MEMORY_H_AUTO_BUFFER_REVISION  5
+# define STLSOFT_VER_STLSOFT_MEMORY_H_AUTO_BUFFER_EDIT      27
 #endif /* !STLSOFT_DOCUMENTATION_SKIP_SECTION */
 
 
@@ -316,10 +316,24 @@ stlsoft_C_auto_buffer_std_free_(
 
 #ifndef STLSOFT_DOCUMENTATION_SKIP_SECTION
 
-/*
+/** Resizes an auto_buffer allocation.
  *
- * \retval 0 the allocation is successful
- * \retval !0 the allocation failed
+ * \param cbElement Size of one element, in bytes. Must not be zero;
+ * \param internal Pointer to the internal buffer;
+ * \param cInternal Capacity of the internal buffer, in elements;
+ * \param cRequired Required capacity, in elements;
+ * \param psize Receives the resulting size. Must not be null;
+ * \param pptr Receives the resulting pointer. Must not be null;
+ * \param param Opaque value passed to the allocation functions;
+ * \param pfnRealloc Reallocation function. Must not be null;
+ * \param pfnFree Deallocation function used when shrinking;
+ *
+ * \retval 0 The allocation is successful;
+ * \retval !0 The allocation failed;
+ *
+ * \pre NULL != psize
+ * \pre NULL != pptr
+ * \pre NULL != pfnRealloc
  */
 STLSOFT_INLINE
 int
@@ -373,10 +387,23 @@ stlsoft_C_auto_buffer_resize_ex(
     }
 }
 
-/*
+/** Initialises an auto_buffer allocation.
  *
- * \retval 0 the allocation is successful
- * \retval !0 the allocation failed
+ * \param cbElement Size of one element, in bytes. Must not be zero;
+ * \param internal Pointer to the internal buffer;
+ * \param cInternal Capacity of the internal buffer, in elements;
+ * \param cRequired Required capacity, in elements;
+ * \param psize Receives the resulting size. Must not be null;
+ * \param pptr Receives the resulting pointer. Must not be null;
+ * \param param Opaque value passed to the allocation function;
+ * \param pfnAlloc Allocation function. Must not be null;
+ *
+ * \retval 0 The allocation is successful;
+ * \retval !0 The allocation failed;
+ *
+ * \pre NULL != psize
+ * \pre NULL != pptr
+ * \pre NULL != pfnAlloc
  */
 STLSOFT_INLINE
 int
@@ -469,7 +496,6 @@ stlsoft_C_auto_buffer_free_ex(
  *
  * \pre nullptr != psize
  * \pre nullptr != pptr
- * \pre nullptr != pfnAlloc
  *
  * \see STLSOFT_C_AUTO_BUFFER_INITIALISE, stlsoft_C_auto_buffer_initialise_ex
  */
@@ -516,7 +542,6 @@ stlsoft_C_auto_buffer_initialise(
  *
  * \pre nullptr != psize
  * \pre nullptr != pptr
- * \pre nullptr != pfnAlloc
  * \pre *psize is a valid value, arising from a prior initialisation/allocation
  * \pre *pptr is a valid value, arising from a prior initialisation/allocation
  *

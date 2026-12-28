@@ -4,7 +4,7 @@
  * Purpose: Range adaptor for C-strings.
  *
  * Created: 17th May 2004
- * Updated: 13th November 2026
+ * Updated: 15th November 2026
  *
  * Home:    http://stlsoft.org/
  *
@@ -50,7 +50,7 @@
 # define RANGELIB_VER_RANGELIB_HPP_CSTRING_RANGE_MAJOR      2
 # define RANGELIB_VER_RANGELIB_HPP_CSTRING_RANGE_MINOR      3
 # define RANGELIB_VER_RANGELIB_HPP_CSTRING_RANGE_REVISION   10
-# define RANGELIB_VER_RANGELIB_HPP_CSTRING_RANGE_EDIT       56
+# define RANGELIB_VER_RANGELIB_HPP_CSTRING_RANGE_EDIT       57
 #endif /* !STLSOFT_DOCUMENTATION_SKIP_SECTION */
 
 
@@ -168,9 +168,13 @@ public:
 /// \name Construction
 /// @{
 public:
-    /// Constructor
-    ///
-    /// \param s The C-string for which this instance will act as a range
+    /** Creates a range over a C-string
+     *
+     * \param s The C-string for which this instance will act as a range.
+     *   Must not be null;
+     *
+     * \pre NULL != s
+     */
     cstring_range(value_type const* s)
         : m_s(s)
     {

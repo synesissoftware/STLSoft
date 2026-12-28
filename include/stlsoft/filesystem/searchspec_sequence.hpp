@@ -8,7 +8,7 @@
  *              one of the typedefs
  *
  * Created:     1st May 2004
- * Updated:     13th November 2026
+ * Updated:     9th December 2026
  *
  * Home:        http://stlsoft.org/
  *
@@ -57,9 +57,9 @@
 
 #ifndef STLSOFT_DOCUMENTATION_SKIP_SECTION
 # define STLSOFT_VER_STLSOFT_FILESYSTEM_HPP_SEARCHSPEC_SEQUENCE_MAJOR       4
-# define STLSOFT_VER_STLSOFT_FILESYSTEM_HPP_SEARCHSPEC_SEQUENCE_MINOR       1
-# define STLSOFT_VER_STLSOFT_FILESYSTEM_HPP_SEARCHSPEC_SEQUENCE_REVISION    12
-# define STLSOFT_VER_STLSOFT_FILESYSTEM_HPP_SEARCHSPEC_SEQUENCE_EDIT        81
+# define STLSOFT_VER_STLSOFT_FILESYSTEM_HPP_SEARCHSPEC_SEQUENCE_MINOR       2
+# define STLSOFT_VER_STLSOFT_FILESYSTEM_HPP_SEARCHSPEC_SEQUENCE_REVISION    1
+# define STLSOFT_VER_STLSOFT_FILESYSTEM_HPP_SEARCHSPEC_SEQUENCE_EDIT        85
 #endif /* !STLSOFT_DOCUMENTATION_SKIP_SECTION */
 
 
@@ -111,6 +111,13 @@ namespace stlsoft
  * functions
  */
 
+/** Invokes a member and then clears the pointer.
+ *
+ * \param pt Pointer to the object. Must not be null;
+ * \param F Member function to invoke on \c *pt;
+ *
+ * \pre NULL != pt
+ */
 template <ss_typename_param_k T>
 inline void call_set_null(T *&pt, void (T::*F)())
 {
@@ -126,7 +133,8 @@ inline void call_set_null(T *&pt, void (T::*F)())
  * classes
  */
 
-/** Provides multi-pattern functionality over a file-system search sequence class
+/** Provides multi-pattern functionality over a filesystem search sequence
+ * class.
  *
  * \ingroup group__library__FileSystem
  */
@@ -485,6 +493,18 @@ public:
     const_iterator end() const
     {
         return const_iterator();
+    }
+
+    /// Non-mutating iterator at the start of the sequence.
+    const_iterator cbegin() const
+    {
+        return begin();
+    }
+
+    /// Non-mutating iterator at the end of the sequence.
+    const_iterator cend() const
+    {
+        return end();
     }
 /// @}
 

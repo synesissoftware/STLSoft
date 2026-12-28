@@ -4,7 +4,7 @@
  * Purpose: Current working directory scoping class.
  *
  * Created: 12th November 1998
- * Updated: 13th November 2026
+ * Updated: 7th December 2026
  *
  * Home:    http://stlsoft.org/
  *
@@ -55,7 +55,7 @@
 # define WINSTL_VER_WINSTL_FILESYSTEM_HPP_CURRENT_DIRECTORY_SCOPE_MAJOR     5
 # define WINSTL_VER_WINSTL_FILESYSTEM_HPP_CURRENT_DIRECTORY_SCOPE_MINOR     3
 # define WINSTL_VER_WINSTL_FILESYSTEM_HPP_CURRENT_DIRECTORY_SCOPE_REVISION  1
-# define WINSTL_VER_WINSTL_FILESYSTEM_HPP_CURRENT_DIRECTORY_SCOPE_EDIT      151
+# define WINSTL_VER_WINSTL_FILESYSTEM_HPP_CURRENT_DIRECTORY_SCOPE_EDIT      153
 #endif /* !STLSOFT_DOCUMENTATION_SKIP_SECTION */
 
 
@@ -132,8 +132,9 @@ namespace winstl_project
  * given in the constructor, and then, if that succeeded, changing back in the
  * destructor.
  *
- * \param C The character type (e.g. \c char, \c wchar_t)
- * \param T The file-system traits. In translators that support default template parameters that defaults to \c filesystem_traits<C>
+ * \param C The character type (e.g. \c char, \c wchar_t);
+ * \param T The filesystem traits. In translators that support default
+ *   template parameters that defaults to \c filesystem_traits<C>;
  */
 
 template<
@@ -300,13 +301,13 @@ template<
 inline
 S&
 operator <<(
-    S&                                          s
+    S&                                          stm
 ,   basic_current_directory_scope<C, T> const&  b
 )
 {
-    s << b.get_previous();
+    stm << b.get_previous();
 
-    return s;
+    return stm;
 }
 
 
@@ -386,7 +387,7 @@ inline
 ss_typename_type_ret_k basic_current_directory_scope<C, T>::char_type const*
 basic_current_directory_scope<C, T>::get_previous() const
 {
-    return STLSOFT_NS_QUAL(c_str_ptr)(m_previous);
+    return m_previous.data();
 }
 
 template<

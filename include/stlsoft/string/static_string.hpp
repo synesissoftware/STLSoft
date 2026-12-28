@@ -4,7 +4,7 @@
  * Purpose: basic_static_string class template.
  *
  * Created: 11th June 1994
- * Updated: 13th November 2026
+ * Updated: 9th December 2026
  *
  * Thanks:  To Cláudio Albuquerque for supplying the pop_back() member.
  *
@@ -55,9 +55,9 @@
 
 #ifndef STLSOFT_DOCUMENTATION_SKIP_SECTION
 # define STLSOFT_VER_STLSOFT_STRING_HPP_STATIC_STRING_MAJOR     5
-# define STLSOFT_VER_STLSOFT_STRING_HPP_STATIC_STRING_MINOR     6
+# define STLSOFT_VER_STLSOFT_STRING_HPP_STATIC_STRING_MINOR     7
 # define STLSOFT_VER_STLSOFT_STRING_HPP_STATIC_STRING_REVISION  1
-# define STLSOFT_VER_STLSOFT_STRING_HPP_STATIC_STRING_EDIT      237
+# define STLSOFT_VER_STLSOFT_STRING_HPP_STATIC_STRING_EDIT      243
 #endif /* !STLSOFT_DOCUMENTATION_SKIP_SECTION */
 
 
@@ -536,6 +536,12 @@ public:
     ///
     /// \return A non-mutable (const) iterator representing the end of the sequence
     const_iterator          end() const STLSOFT_NOEXCEPT;
+
+    /// Non-mutating iterator at the start of the sequence.
+    const_iterator          cbegin() const STLSOFT_NOEXCEPT;
+
+    /// Non-mutating iterator at the end of the sequence.
+    const_iterator          cend() const STLSOFT_NOEXCEPT;
     /// Begins the iteration
     ///
     /// \return An iterator representing the start of the sequence
@@ -554,6 +560,12 @@ public:
     ///
     /// \return A non-mutable (const) iterator representing the end of the reverse sequence
     const_reverse_iterator  rend() const STLSOFT_NOEXCEPT;
+
+    /// Non-mutating iterator at the start of the reverse sequence.
+    const_reverse_iterator  crbegin() const STLSOFT_NOEXCEPT;
+
+    /// Non-mutating iterator at the end of the reverse sequence.
+    const_reverse_iterator  crend() const STLSOFT_NOEXCEPT;
     /// Begins the reverse iteration
     ///
     /// \return An iterator representing the start of the reverse sequence
@@ -1625,6 +1637,16 @@ basic_static_string<C, V_internalSize, T>::assign(
     return *this;
 }
 
+/** Assigns a substring of \c rhs to this string.
+ *
+ * \param rhs The source string;
+ * \param pos Start of the substring in \c rhs;
+ * \param n Maximum number of characters to copy;
+ *
+ * \return A reference to this string.
+ *
+ * \pre pos <= rhs.size()
+ */
 template <
     ss_typename_param_k C
 ,   ss_size_t           V_internalSize
@@ -2409,6 +2431,14 @@ basic_static_string<C, V_internalSize, T>::ends_with(ss_typename_type_k basic_st
 }
 
 
+/** Returns the element at \c index.
+ *
+ * \param index Index into the string;
+ *
+ * \return The element at \c index.
+ *
+ * \pre index < size()
+ */
 template <
     ss_typename_param_k C
 ,   ss_size_t           V_internalSize
@@ -2425,6 +2455,14 @@ basic_static_string<C, V_internalSize, T>::operator [](ss_typename_type_k basic_
     return m_buffer[index];
 }
 
+/** Returns the element at \c index.
+ *
+ * \param index Index into the string;
+ *
+ * \return The element at \c index.
+ *
+ * \pre index < size() + 1
+ */
 template <
     ss_typename_param_k C
 ,   ss_size_t           V_internalSize
@@ -2989,6 +3027,30 @@ template <
 ,   ss_typename_param_k T
 >
 inline
+ss_typename_type_ret_k basic_static_string<C, V_internalSize, T>::const_iterator
+basic_static_string<C, V_internalSize, T>::cbegin() const STLSOFT_NOEXCEPT
+{
+    return begin();
+}
+
+template <
+    ss_typename_param_k C
+,   ss_size_t           V_internalSize
+,   ss_typename_param_k T
+>
+inline
+ss_typename_type_ret_k basic_static_string<C, V_internalSize, T>::const_iterator
+basic_static_string<C, V_internalSize, T>::cend() const STLSOFT_NOEXCEPT
+{
+    return end();
+}
+
+template <
+    ss_typename_param_k C
+,   ss_size_t           V_internalSize
+,   ss_typename_param_k T
+>
+inline
 ss_typename_type_ret_k basic_static_string<C, V_internalSize, T>::iterator
 basic_static_string<C, V_internalSize, T>::begin() STLSOFT_NOEXCEPT
 {
@@ -3039,6 +3101,30 @@ basic_static_string<C, V_internalSize, T>::rend() const STLSOFT_NOEXCEPT
     STLSOFT_ASSERT(is_valid());
 
     return const_reverse_iterator(begin());
+}
+
+template <
+    ss_typename_param_k C
+,   ss_size_t           V_internalSize
+,   ss_typename_param_k T
+>
+inline
+ss_typename_type_ret_k basic_static_string<C, V_internalSize, T>::const_reverse_iterator
+basic_static_string<C, V_internalSize, T>::crbegin() const STLSOFT_NOEXCEPT
+{
+    return rbegin();
+}
+
+template <
+    ss_typename_param_k C
+,   ss_size_t           V_internalSize
+,   ss_typename_param_k T
+>
+inline
+ss_typename_type_ret_k basic_static_string<C, V_internalSize, T>::const_reverse_iterator
+basic_static_string<C, V_internalSize, T>::crend() const STLSOFT_NOEXCEPT
+{
+    return rend();
 }
 
 template <

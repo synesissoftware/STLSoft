@@ -5,7 +5,7 @@
  *          for decimal representation.
  *
  * Created: 1st November 2011
- * Updated: 9th November 2026
+ * Updated: 7th December 2026
  *
  * Home:    http://stlsoft.org/
  *
@@ -55,8 +55,8 @@
 #ifndef STLSOFT_DOCUMENTATION_SKIP_SECTION
 # define STLSOFT_VER_STLSOFT_CONVERSION_INTEGER_TO_STRING_HPP_INTEGER_TO_LC_STRING_MAJOR    1
 # define STLSOFT_VER_STLSOFT_CONVERSION_INTEGER_TO_STRING_HPP_INTEGER_TO_LC_STRING_MINOR    0
-# define STLSOFT_VER_STLSOFT_CONVERSION_INTEGER_TO_STRING_HPP_INTEGER_TO_LC_STRING_REVISION 14
-# define STLSOFT_VER_STLSOFT_CONVERSION_INTEGER_TO_STRING_HPP_INTEGER_TO_LC_STRING_EDIT     25
+# define STLSOFT_VER_STLSOFT_CONVERSION_INTEGER_TO_STRING_HPP_INTEGER_TO_LC_STRING_REVISION 15
+# define STLSOFT_VER_STLSOFT_CONVERSION_INTEGER_TO_STRING_HPP_INTEGER_TO_LC_STRING_EDIT     28
 #endif /* !STLSOFT_DOCUMENTATION_SKIP_SECTION */
 
 
@@ -105,19 +105,22 @@ namespace stlsoft
  * \tparam I Integer type
  *
  * \param grouping A string whose elements indicate the sizes of digit
- *   groups, a la `lconv#grouping`, e.g. "\3\2";
+ *   groups, a la \c lconv::grouping, e.g. "\3\2";
  * \param thousands_sep The character used to separate groups of digits
- *   before the decimal point, a la `lconv#thousands_sep`, e.g. ',';
- * \param dest Pointer to buffer to receive translation. If \c nullptr,
- *   function returns required size;
- * \param cchDest Size of available buffer. Ignored if dest is \c nullptr;
+ *   before the decimal point, a la \c lconv::thousands_sep, e.g. ',';
+ * \param dest Pointer to the buffer that receives the translation. Must
+ *   not be null;
+ * \param cchDest Capacity of \c dest, in characters. Must exceed the
+ *   maximum decimal width of \c I;
  * \param value The number to be converted;
  * \param numWritten Pointer to a variable to receive the number of
- *   characters written (excluding NUL character);
+ *   characters written, excluding the NUL. May be null;
  *
- * \pre nullptr != buf
- * \pre cchBuf > integral_format_width_limits<I>::maxDecimalWidth
- * \pre nullptr != numWritten
+ * \return Pointer to the grouped decimal form.
+ *
+ * \pre NULL != grouping
+ * \pre NULL != dest
+ * \pre cchDest > integral_format_width_limits<I>::maxDecimalWidth
  *
 \code
 #include <locale.h>
@@ -161,6 +164,7 @@ integer_to_lc_string(
     STLSOFT_ASSERT(NULL != grouping);
     STLSOFT_ASSERT('\0' == grouping[0] || 0 != thousands_sep);
     STLSOFT_ASSERT(NULL != dest);
+    STLSOFT_ASSERT(cchDest > integral_format_width_limits<I>::maxDecimalWidth);
 
     ss_size_t dummy;
 

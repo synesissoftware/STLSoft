@@ -4,7 +4,7 @@
  * Purpose: Unit-tests for `stlsoft/collections/array_proxy`.
  *
  * Created: 9th August 2026
- * Updated: 7th November 2026
+ * Updated: 9th December 2026
  * Note:    Auto-generated on 9th August 2026 (test initiative); regenerate via test/scripts/ rather than hand-editing layout.
  *
  * ////////////////////////////////////////////////////////////////////// */
@@ -30,7 +30,7 @@
 
 namespace {
 
-    static void test_array_proxy(void);
+    static void TEST_array_proxy();
 } // anonymous namespace
 
 
@@ -47,7 +47,7 @@ int main(int argc, char* argv[])
 
     if (XTESTS_START_RUNNER(__FILE__, verbosity))
     {
-        XTESTS_RUN_CASE(test_array_proxy);
+        XTESTS_RUN_CASE(TEST_array_proxy);
 
         XTESTS_PRINT_RESULTS();
 
@@ -64,13 +64,20 @@ int main(int argc, char* argv[])
 
 namespace {
 
-static void test_array_proxy()
+static void TEST_array_proxy()
 {
     int arr[] = { 5, 6, 7 };
     stlsoft::array_proxy<int> proxy(arr, 3);
     TEST_INTEGER_EQUAL(6, proxy[1]);
     proxy[1] = 99;
     TEST_INTEGER_EQUAL(99, arr[1]);
+
+    stlsoft::array_proxy<int> const& cproxy = proxy;
+
+    TEST_BOOLEAN_TRUE(cproxy.cbegin() == cproxy.begin());
+    TEST_BOOLEAN_TRUE(cproxy.cend() == cproxy.end());
+    TEST_INTEGER_EQUAL(5, *cproxy.cbegin());
+    TEST_INTEGER_EQUAL(7, *(cproxy.cend() - 1));
 }
 } // anonymous namespace
 

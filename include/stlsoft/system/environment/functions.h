@@ -4,7 +4,7 @@
  * Purpose: Environment functions.
  *
  * Created: 4th March 2011
- * Updated: 9th November 2026
+ * Updated: 7th December 2026
  *
  * Home:    http://stlsoft.org/
  *
@@ -53,8 +53,8 @@
 #ifndef STLSOFT_DOCUMENTATION_SKIP_SECTION
 # define STLSOFT_VER_STLSOFT_SYSTEM_ENVIRONMENT_H_FUNCTIONS_MAJOR       1
 # define STLSOFT_VER_STLSOFT_SYSTEM_ENVIRONMENT_H_FUNCTIONS_MINOR       1
-# define STLSOFT_VER_STLSOFT_SYSTEM_ENVIRONMENT_H_FUNCTIONS_REVISION    1
-# define STLSOFT_VER_STLSOFT_SYSTEM_ENVIRONMENT_H_FUNCTIONS_EDIT        21
+# define STLSOFT_VER_STLSOFT_SYSTEM_ENVIRONMENT_H_FUNCTIONS_REVISION    2
+# define STLSOFT_VER_STLSOFT_SYSTEM_ENVIRONMENT_H_FUNCTIONS_EDIT        22
 #endif /* !STLSOFT_DOCUMENTATION_SKIP_SECTION */
 
 
@@ -125,7 +125,11 @@ stlsoft_C_environment_variable_exists_m(
 
     char    buff[1];
     size_t  n;
-    errno_t e = STLSOFT_NS_GLOBAL(getenv_s)(&n, &buff[0], STLSOFT_NUM_ELEMENTS(buff), name);
+    errno_t e;
+
+    STLSOFT_ASSERT(NULL != name);
+
+    e = STLSOFT_NS_GLOBAL(getenv_s)(&n, &buff[0], STLSOFT_NUM_ELEMENTS(buff), name);
 
     if (0 == e)
     {
@@ -151,6 +155,8 @@ stlsoft_C_environment_variable_exists_m(
         }
     }
 #else
+
+    STLSOFT_ASSERT(NULL != name);
 
     return NULL != STLSOFT_NS_GLOBAL(getenv)(name);
 #endif

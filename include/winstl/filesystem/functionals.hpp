@@ -1,10 +1,10 @@
 /* /////////////////////////////////////////////////////////////////////////
  * File:    winstl/filesystem/functionals.hpp
  *
- * Purpose: File-system related functions and predicates.
+ * Purpose: filesystem related functions and predicates.
  *
  * Created: 19th January 2002
- * Updated: 9th November 2026
+ * Updated: 7th December 2026
  *
  * Home:    http://stlsoft.org/
  *
@@ -56,7 +56,7 @@
 # define WINSTL_VER_WINSTL_FILESYSTEM_HPP_FUNCTIONALS_MAJOR     4
 # define WINSTL_VER_WINSTL_FILESYSTEM_HPP_FUNCTIONALS_MINOR     2
 # define WINSTL_VER_WINSTL_FILESYSTEM_HPP_FUNCTIONALS_REVISION  8
-# define WINSTL_VER_WINSTL_FILESYSTEM_HPP_FUNCTIONALS_EDIT      109
+# define WINSTL_VER_WINSTL_FILESYSTEM_HPP_FUNCTIONALS_EDIT      110
 #endif /* !STLSOFT_DOCUMENTATION_SKIP_SECTION */
 
 
@@ -233,7 +233,7 @@ STLSOFT_CLOSE_WORKER_NS_(ximpl_winstl_filesystem_functionals_)
  * classes
  */
 
-/** Binary predicate that compares two file-system paths.
+/** Binary predicate that compares two filesystem paths.
  *
  * \ingroup group__library__FileSystem
  *
@@ -289,8 +289,8 @@ public: // operations
     }
 };
 
-/** Binary predicate object that compares two file-system paths,
- * after expanding environment variables in the compared path strings.
+/** Binary predicate object that compares two filesystem paths, after
+ * expanding environment variables in the compared path strings.
  *
  * \ingroup group__library__FileSystem
  *

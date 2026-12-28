@@ -5,7 +5,7 @@
  *          error.
  *
  * Created: 19th December 2002
- * Updated: 14th November 2026
+ * Updated: 15th November 2026
  *
  * Home:    http://stlsoft.org/
  *
@@ -57,7 +57,7 @@
 # define COMSTL_VER_COMSTL_ERROR_HPP_ERRORINFO_DESC_MAJOR       1
 # define COMSTL_VER_COMSTL_ERROR_HPP_ERRORINFO_DESC_MINOR       1
 # define COMSTL_VER_COMSTL_ERROR_HPP_ERRORINFO_DESC_REVISION    6
-# define COMSTL_VER_COMSTL_ERROR_HPP_ERRORINFO_DESC_EDIT        55
+# define COMSTL_VER_COMSTL_ERROR_HPP_ERRORINFO_DESC_EDIT        56
 #endif /* !STLSOFT_DOCUMENTATION_SKIP_SECTION */
 
 
@@ -411,11 +411,16 @@ inline LPCTSTR c_str_ptr_null(COMSTL_NS_QUAL(errorinfo_desc) const& eid)
  */
 template<   ss_typename_param_k S
         >
-inline S& operator <<(S& s, COMSTL_NS_QUAL(errorinfo_desc) const& eid)
+inline
+S&
+operator <<(
+    S&                                      stm
+,   COMSTL_NS_QUAL(errorinfo_desc) const&   eid
+)
 {
-    s << eid.c_str();
+    stm << eid.c_str();
 
-    return s;
+    return stm;
 }
 
 

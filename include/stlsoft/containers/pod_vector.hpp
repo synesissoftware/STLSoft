@@ -4,7 +4,7 @@
  * Purpose: Contains the pod_vector class.
  *
  * Created: 23rd December 2003
- * Updated: 13th November 2026
+ * Updated: 9th December 2026
  *
  * Thanks:  Chris Newcombe for requesting sufficient enhancements to
  *          auto_buffer such that pod_vector was born. Christian Roessel,
@@ -58,9 +58,9 @@
 
 #ifndef STLSOFT_DOCUMENTATION_SKIP_SECTION
 # define STLSOFT_VER_STLSOFT_CONTAINERS_HPP_POD_VECTOR_MAJOR    4
-# define STLSOFT_VER_STLSOFT_CONTAINERS_HPP_POD_VECTOR_MINOR    4
+# define STLSOFT_VER_STLSOFT_CONTAINERS_HPP_POD_VECTOR_MINOR    5
 # define STLSOFT_VER_STLSOFT_CONTAINERS_HPP_POD_VECTOR_REVISION 1
-# define STLSOFT_VER_STLSOFT_CONTAINERS_HPP_POD_VECTOR_EDIT     104
+# define STLSOFT_VER_STLSOFT_CONTAINERS_HPP_POD_VECTOR_EDIT     112
 #endif /* !STLSOFT_DOCUMENTATION_SKIP_SECTION */
 
 
@@ -206,11 +206,23 @@ public:
     const_iterator          begin() const;
     iterator                end();
     const_iterator          end() const;
+
+    /// Non-mutating iterator at the start of the sequence.
+    const_iterator          cbegin() const;
+
+    /// Non-mutating iterator at the end of the sequence.
+    const_iterator          cend() const;
 #if defined(STLSOFT_LF_BIDIRECTIONAL_ITERATOR_SUPPORT)
     reverse_iterator        rbegin();
     const_reverse_iterator  rbegin() const;
     reverse_iterator        rend();
     const_reverse_iterator  rend() const;
+
+    /// Non-mutating iterator at the start of the reverse sequence.
+    const_reverse_iterator  crbegin() const;
+
+    /// Non-mutating iterator at the end of the reverse sequence.
+    const_reverse_iterator  crend() const;
 #endif /* STLSOFT_LF_BIDIRECTIONAL_ITERATOR_SUPPORT */
 /// @}
 
@@ -413,6 +425,12 @@ pod_vector<T_value, T_allocator, V_internalSize>::begin_() const
     return m_buffer.data();
 }
 
+/** Rejects an index that is not less than size().
+ *
+ * \param index The index to check;
+ *
+ * \pre index < size()
+ */
 template <
     ss_typename_param_k T_value
 ,   ss_typename_param_k T_allocator
@@ -655,6 +673,30 @@ pod_vector<T_value, T_allocator, V_internalSize>::end() const
     return &begin_()[size()];
 }
 
+template <
+    ss_typename_param_k T_value
+,   ss_typename_param_k T_allocator
+,   ss_size_t           V_internalSize
+>
+inline
+ss_typename_type_ret_k pod_vector<T_value, T_allocator, V_internalSize>::const_iterator
+pod_vector<T_value, T_allocator, V_internalSize>::cbegin() const
+{
+    return begin();
+}
+
+template <
+    ss_typename_param_k T_value
+,   ss_typename_param_k T_allocator
+,   ss_size_t           V_internalSize
+>
+inline
+ss_typename_type_ret_k pod_vector<T_value, T_allocator, V_internalSize>::const_iterator
+pod_vector<T_value, T_allocator, V_internalSize>::cend() const
+{
+    return end();
+}
+
 #if defined(STLSOFT_LF_BIDIRECTIONAL_ITERATOR_SUPPORT)
 template <
     ss_typename_param_k T_value
@@ -710,6 +752,30 @@ pod_vector<T_value, T_allocator, V_internalSize>::rend() const
     STLSOFT_ASSERT(is_valid_());
 
     return const_reverse_iterator(begin());
+}
+
+template <
+    ss_typename_param_k T_value
+,   ss_typename_param_k T_allocator
+,   ss_size_t           V_internalSize
+>
+inline
+ss_typename_type_ret_k pod_vector<T_value, T_allocator, V_internalSize>::const_reverse_iterator
+pod_vector<T_value, T_allocator, V_internalSize>::crbegin() const
+{
+    return rbegin();
+}
+
+template <
+    ss_typename_param_k T_value
+,   ss_typename_param_k T_allocator
+,   ss_size_t           V_internalSize
+>
+inline
+ss_typename_type_ret_k pod_vector<T_value, T_allocator, V_internalSize>::const_reverse_iterator
+pod_vector<T_value, T_allocator, V_internalSize>::crend() const
+{
+    return rend();
 }
 #endif /* STLSOFT_LF_BIDIRECTIONAL_ITERATOR_SUPPORT */
 
@@ -826,6 +892,14 @@ pod_vector<T_value, T_allocator, V_internalSize>::at(
     return begin_()[index];
 }
 
+/** Returns the element at \c index, which may be the end position.
+ *
+ * \param index Index into the vector. May equal size();
+ *
+ * \return The element at \c index.
+ *
+ * \pre !(size() < index)
+ */
 template <
     ss_typename_param_k T_value
 ,   ss_typename_param_k T_allocator
@@ -846,6 +920,14 @@ pod_vector<T_value, T_allocator, V_internalSize>::operator [](
     return begin_()[index];
 }
 
+/** Returns the element at \c index.
+ *
+ * \param index Index into the vector;
+ *
+ * \return The element at \c index.
+ *
+ * \pre index < size()
+ */
 template <
     ss_typename_param_k T_value
 ,   ss_typename_param_k T_allocator
@@ -1259,6 +1341,18 @@ pod_vector<T_value, T_allocator, V_internalSize>::erase(
     return it;
 }
 
+/** Erases the half-open range from \c first to \c last.
+ *
+ * \param first Start of the range;
+ * \param last End of the range;
+ *
+ * \return An iterator to the element now at \c first.
+ *
+ * \pre !(first < begin())
+ * \pre first <= end()
+ * \pre !(last < begin())
+ * \pre !(end() < last)
+ */
 template <
     ss_typename_param_k T_value
 ,   ss_typename_param_k T_allocator
