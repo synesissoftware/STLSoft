@@ -4,7 +4,7 @@
  * Purpose: Unit-tests for C++ `treeview_get*` wrappers.
  *
  * Created: 12th December 2026
- * Updated: 12th December 2026
+ * Updated: 28th December 2026
  *
  * ////////////////////////////////////////////////////////////////////// */
 
@@ -29,7 +29,7 @@
 
 namespace {
 
-    static void TEST_treeview_cpp_wrappers_null_hwnd();
+    static void TEST_treeview_CPP_WRAPPERS_NULL_HWND();
 } // anonymous namespace
 
 
@@ -46,7 +46,7 @@ int main(int argc, char* argv[])
 
     if (XTESTS_START_RUNNER(__FILE__, verbosity))
     {
-        XTESTS_RUN_CASE(TEST_treeview_cpp_wrappers_null_hwnd);
+        XTESTS_RUN_CASE(TEST_treeview_CPP_WRAPPERS_NULL_HWND);
 
         XTESTS_PRINT_RESULTS();
 
@@ -63,7 +63,7 @@ int main(int argc, char* argv[])
 
 namespace {
 
-static void TEST_treeview_cpp_wrappers_null_hwnd()
+static void TEST_treeview_CPP_WRAPPERS_NULL_HWND()
 {
     TEST_PTR_EQ(NULL, winstl::treeview_getnextitem(NULL, NULL, TVGN_CHILD));
     TEST_PTR_EQ(NULL, winstl::treeview_getchilditem(NULL, NULL));

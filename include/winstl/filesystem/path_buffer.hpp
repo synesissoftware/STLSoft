@@ -4,7 +4,7 @@
  * Purpose: Contains the basic_path_buffer template class.
  *
  * Created: 27th May 2020
- * Updated: 11th November 2026
+ * Updated: 28th December 2026
  *
  * Home:    http://stlsoft.org/
  *
@@ -44,7 +44,7 @@
  *
  * \brief [C++] Definition of the winstl::basic_path_buffer class
  *  template
- *   (\ref group__library__FileSystem "File System" Library).
+ *   (\ref group__library__FileSystem "Filesystem" Library).
  */
 
 #ifndef WINSTL_INCL_WINSTL_FILESYSTEM_HPP_PATH_BUFFER
@@ -54,7 +54,7 @@
 # define WINSTL_VER_WINSTL_FILESYSTEM_HPP_PATH_BUFFER_MAJOR     1
 # define WINSTL_VER_WINSTL_FILESYSTEM_HPP_PATH_BUFFER_MINOR     0
 # define WINSTL_VER_WINSTL_FILESYSTEM_HPP_PATH_BUFFER_REVISION  2
-# define WINSTL_VER_WINSTL_FILESYSTEM_HPP_PATH_BUFFER_EDIT      5
+# define WINSTL_VER_WINSTL_FILESYSTEM_HPP_PATH_BUFFER_EDIT      6
 #endif /* !STLSOFT_DOCUMENTATION_SKIP_SECTION */
 
 

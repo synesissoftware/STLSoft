@@ -4,7 +4,7 @@
  * Purpose: Scratch test for GUID functions.
  *
  * Created: 12th May 2010
- * Updated: 8th December 2026
+ * Updated: 28th December 2026
  *
  * ////////////////////////////////////////////////////////////////////// */
 
@@ -41,8 +41,8 @@
 static void TEST_comstl_C_GUID_equal(void);
 static void TEST_comstl_C_GUID_compare(void);
 static void TEST_comstl_C_GUID_binary_compare(void);
-static void TEST_to_string(void);
-static void TEST_from_string(void);
+static void TEST_GUID_to_string(void);
+static void TEST_GUID_from_string(void);
 
 
 /* /////////////////////////////////////////////////////////////////////////
@@ -63,8 +63,8 @@ int main(int argc, char **argv)
         XTESTS_RUN_CASE(TEST_comstl_C_GUID_equal);
         XTESTS_RUN_CASE(TEST_comstl_C_GUID_compare);
         XTESTS_RUN_CASE(TEST_comstl_C_GUID_binary_compare);
-        XTESTS_RUN_CASE(TEST_to_string);
-        XTESTS_RUN_CASE(TEST_from_string);
+        XTESTS_RUN_CASE(TEST_GUID_to_string);
+        XTESTS_RUN_CASE(TEST_GUID_from_string);
 
         XTESTS_PRINT_RESULTS();
 
@@ -118,7 +118,7 @@ static void TEST_comstl_C_GUID_binary_compare(void)
 #endif
 }
 
-static void TEST_to_string(void)
+static void TEST_GUID_to_string(void)
 {
     wchar_t ws1[39];
     char    mbs1[39];
@@ -134,7 +134,7 @@ static void TEST_to_string(void)
 
 }
 
-static void TEST_from_string(void)
+static void TEST_GUID_from_string(void)
 {
     GUID    guid1;
     GUID    guid2;

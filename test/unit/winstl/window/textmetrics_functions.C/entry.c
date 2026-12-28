@@ -4,7 +4,7 @@
  * Purpose: Unit-tests for `winstl_C_get_textmetrics*`.
  *
  * Created: 9th August 2026
- * Updated: 12th December 2026
+ * Updated: 28th December 2026
  *
  * ////////////////////////////////////////////////////////////////////// */
 
@@ -28,8 +28,8 @@
  * forward declarations
  */
 
-static void TEST_get_textmetrics_desktop_DC(void);
-static void TEST_get_textmetrics_failure_returns_zero(void);
+static void TEST_get_textmetrics_DESKTOP_DC(void);
+static void TEST_get_textmetrics_FAILURE_RETURNS_ZERO(void);
 
 
 /* /////////////////////////////////////////////////////////////////////////
@@ -45,8 +45,8 @@ int main(int argc, char* argv[])
 
     if (XTESTS_START_RUNNER(__FILE__, verbosity))
     {
-        XTESTS_RUN_CASE(TEST_get_textmetrics_desktop_DC);
-        XTESTS_RUN_CASE(TEST_get_textmetrics_failure_returns_zero);
+        XTESTS_RUN_CASE(TEST_get_textmetrics_DESKTOP_DC);
+        XTESTS_RUN_CASE(TEST_get_textmetrics_FAILURE_RETURNS_ZERO);
 
         XTESTS_PRINT_RESULTS();
 
@@ -61,7 +61,7 @@ int main(int argc, char* argv[])
  * test function implementations
  */
 
-static void TEST_get_textmetrics_desktop_DC(void)
+static void TEST_get_textmetrics_DESKTOP_DC(void)
 {
     HDC hdc = GetDC(NULL);
 
@@ -78,7 +78,7 @@ static void TEST_get_textmetrics_desktop_DC(void)
     ReleaseDC(NULL, hdc);
 }
 
-static void TEST_get_textmetrics_failure_returns_zero(void)
+static void TEST_get_textmetrics_FAILURE_RETURNS_ZERO(void)
 {
     TEXTMETRICA tma = winstl_C_get_textmetrics_a(NULL);
     TEXTMETRICW tmw = winstl_C_get_textmetrics_w(NULL);

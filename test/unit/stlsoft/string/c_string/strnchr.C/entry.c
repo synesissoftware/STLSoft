@@ -4,7 +4,7 @@
  * Purpose: Unit-tests for stlsoft_C_strnchr() and stlsoft_C_wcsnchr().
  *
  * Created: 23rd October 2026
- * Updated: 2nd November 2026
+ * Updated: 28th December 2026
  *
  * ////////////////////////////////////////////////////////////////////// */
 
@@ -30,7 +30,7 @@
  * forward declarations
  */
 
-static void TEST_stlsoft_C_strnchr_n_0(void);
+static void TEST_stlsoft_C_strnchr_WHEN_n_IS_0(void);
 static void TEST_stlsoft_C_strnchr_MATCH_AT_START(void);
 static void TEST_stlsoft_C_strnchr_MATCH_IN_MIDDLE(void);
 static void TEST_stlsoft_C_strnchr_MATCH_AT_END(void);
@@ -40,7 +40,7 @@ static void TEST_stlsoft_C_strnchr_DOES_NOT_READ_PAST_n(void);
 static void TEST_stlsoft_C_strnchr_FINDS_EMBEDDED_NUL(void);
 static void TEST_stlsoft_C_strnchr_CONTINUES_PAST_NUL(void);
 static void TEST_stlsoft_C_strnchr_HIGH_BIT(void);
-static void TEST_stlsoft_C_wcsnchr_n_0(void);
+static void TEST_stlsoft_C_wcsnchr_WHEN_n_IS_0(void);
 static void TEST_stlsoft_C_wcsnchr_MATCH_AT_START(void);
 static void TEST_stlsoft_C_wcsnchr_MATCH_IN_MIDDLE(void);
 static void TEST_stlsoft_C_wcsnchr_MATCH_AT_END(void);
@@ -65,7 +65,7 @@ int main(int argc, char* argv[])
 
     if (XTESTS_START_RUNNER("test.unit.stlsoft.string.c_string.strnchr.C", verbosity))
     {
-        XTESTS_RUN_CASE(TEST_stlsoft_C_strnchr_n_0);
+        XTESTS_RUN_CASE(TEST_stlsoft_C_strnchr_WHEN_n_IS_0);
         XTESTS_RUN_CASE(TEST_stlsoft_C_strnchr_MATCH_AT_START);
         XTESTS_RUN_CASE(TEST_stlsoft_C_strnchr_MATCH_IN_MIDDLE);
         XTESTS_RUN_CASE(TEST_stlsoft_C_strnchr_MATCH_AT_END);
@@ -75,7 +75,7 @@ int main(int argc, char* argv[])
         XTESTS_RUN_CASE(TEST_stlsoft_C_strnchr_FINDS_EMBEDDED_NUL);
         XTESTS_RUN_CASE(TEST_stlsoft_C_strnchr_CONTINUES_PAST_NUL);
         XTESTS_RUN_CASE(TEST_stlsoft_C_strnchr_HIGH_BIT);
-        XTESTS_RUN_CASE(TEST_stlsoft_C_wcsnchr_n_0);
+        XTESTS_RUN_CASE(TEST_stlsoft_C_wcsnchr_WHEN_n_IS_0);
         XTESTS_RUN_CASE(TEST_stlsoft_C_wcsnchr_MATCH_AT_START);
         XTESTS_RUN_CASE(TEST_stlsoft_C_wcsnchr_MATCH_IN_MIDDLE);
         XTESTS_RUN_CASE(TEST_stlsoft_C_wcsnchr_MATCH_AT_END);
@@ -99,7 +99,7 @@ int main(int argc, char* argv[])
  * test function implementations
  */
 
-static void TEST_stlsoft_C_strnchr_n_0(void)
+static void TEST_stlsoft_C_strnchr_WHEN_n_IS_0(void)
 {
     TEST_PTR_NULL(stlsoft_C_strnchr("abc", 0, 'a'));
     TEST_PTR_NULL(stlsoft_C_strnchr("", 0, '\0'));
@@ -177,7 +177,7 @@ static void TEST_stlsoft_C_strnchr_HIGH_BIT(void)
     TEST_PTR_NULL(stlsoft_C_strnchr(s, 3, 'x'));
 }
 
-static void TEST_stlsoft_C_wcsnchr_n_0(void)
+static void TEST_stlsoft_C_wcsnchr_WHEN_n_IS_0(void)
 {
     TEST_PTR_NULL(stlsoft_C_wcsnchr(L"abc", 0, L'a'));
     TEST_PTR_NULL(stlsoft_C_wcsnchr(L"", 0, L'\0'));

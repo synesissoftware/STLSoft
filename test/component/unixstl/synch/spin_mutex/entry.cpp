@@ -4,7 +4,7 @@
  * Purpose: Component-tests for UnixSTL `unixstl/synch/spin_mutex.hpp`.
  *
  * Created: 9th August 2026
- * Updated: 14th November 2026
+ * Updated: 28th December 2026
  * Note:    Auto-generated on 9th August 2026 (test initiative); regenerate via test/scripts/ rather than hand-editing layout.
  *
  * ////////////////////////////////////////////////////////////////////// */
@@ -31,7 +31,7 @@
 namespace {
 
     static void TEST_LOCK_UNLOCK();
-    static void TEST_LOCK_SCOPE();
+    static void TEST_lock_scope();
 } // anonymous namespace
 
 
@@ -49,7 +49,7 @@ int main(int argc, char* argv[])
     if (XTESTS_START_RUNNER(__FILE__, verbosity))
     {
         XTESTS_RUN_CASE(TEST_LOCK_UNLOCK);
-        XTESTS_RUN_CASE(TEST_LOCK_SCOPE);
+        XTESTS_RUN_CASE(TEST_lock_scope);
 
         XTESTS_PRINT_RESULTS();
 
@@ -75,7 +75,7 @@ static void TEST_LOCK_UNLOCK()
     mx.unlock();
 }
 
-static void TEST_LOCK_SCOPE()
+static void TEST_lock_scope()
 {
     unixstl::spin_mutex mx;
     stlsoft::lock_scope<unixstl::spin_mutex> lock(mx);

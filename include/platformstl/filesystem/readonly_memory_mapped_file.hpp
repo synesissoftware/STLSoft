@@ -5,7 +5,7 @@
  *          components.
  *
  * Created: 1st January 2017
- * Updated: 11th November 2026
+ * Updated: 28th December 2026
  *
  * Home:    http://stlsoft.org/
  *
@@ -50,13 +50,13 @@
 # define PLATFORMSTL_VER_PLATFORMSTL_FILESYSTEM_HPP_READONLY_MEMORY_MAPPED_FILE_MAJOR       1
 # define PLATFORMSTL_VER_PLATFORMSTL_FILESYSTEM_HPP_READONLY_MEMORY_MAPPED_FILE_MINOR       0
 # define PLATFORMSTL_VER_PLATFORMSTL_FILESYSTEM_HPP_READONLY_MEMORY_MAPPED_FILE_REVISION    5
-# define PLATFORMSTL_VER_PLATFORMSTL_FILESYSTEM_HPP_READONLY_MEMORY_MAPPED_FILE_EDIT        11
+# define PLATFORMSTL_VER_PLATFORMSTL_FILESYSTEM_HPP_READONLY_MEMORY_MAPPED_FILE_EDIT        12
 #endif /* !STLSOFT_DOCUMENTATION_SKIP_SECTION */
 
 /** \file platformstl/filesystem/readonly_memory_mapped_file.hpp
  *
  * \brief [C++] Definition of the platformstl::readonly_memory_mapped_file type
- *   (\ref group__library__FileSystem "File System" Library).
+ *   (\ref group__library__FileSystem "Filesystem" Library).
  *
  * When compiling on UNIX platforms, the platformstl::readonly_memory_mapped_file
  * type resolves to the unixstl::readonly_memory_mapped_file class. On Windows

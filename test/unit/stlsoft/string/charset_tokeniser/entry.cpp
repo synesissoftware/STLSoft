@@ -5,7 +5,7 @@
  *          stlsoft::charset_comparator.
  *
  * Created: 9th August 2026
- * Updated: 10th December 2026
+ * Updated: 28th December 2026
  *
  * ////////////////////////////////////////////////////////////////////// */
 
@@ -38,9 +38,9 @@ namespace {
     static void TEST_EMPTY_CHARSET();
     static void TEST_EMPTY_INPUT();
     static void TEST_PRESERVE_BLANKS();
-    static void TEST_single_char_charset();
+    static void TEST_SINGLE_char_charset();
     static void TEST_skip_blank_tokens();
-    static void TEST_view_value();
+    static void TEST_VIEW_VALUE();
 } // anonymous namespace
 
 
@@ -61,9 +61,9 @@ int main(int argc, char* argv[])
         XTESTS_RUN_CASE(TEST_EMPTY_CHARSET);
         XTESTS_RUN_CASE(TEST_EMPTY_INPUT);
         XTESTS_RUN_CASE(TEST_PRESERVE_BLANKS);
-        XTESTS_RUN_CASE(TEST_single_char_charset);
+        XTESTS_RUN_CASE(TEST_SINGLE_char_charset);
         XTESTS_RUN_CASE(TEST_skip_blank_tokens);
-        XTESTS_RUN_CASE(TEST_view_value);
+        XTESTS_RUN_CASE(TEST_VIEW_VALUE);
 
         XTESTS_PRINT_RESULTS();
 
@@ -236,7 +236,7 @@ static void TEST_EMPTY_CHARSET()
     }
 }
 
-static void TEST_single_char_charset()
+static void TEST_SINGLE_char_charset()
 {
     string_t const charset(":");
 
@@ -285,7 +285,7 @@ static void TEST_CONSTRUCTORS()
     }
 }
 
-static void TEST_view_value()
+static void TEST_VIEW_VALUE()
 {
     typedef stlsoft::basic_simple_string<char>              simple_t;
     typedef stlsoft::basic_string_view<char>                view_t;

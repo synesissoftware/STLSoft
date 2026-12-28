@@ -4,7 +4,7 @@
  * Purpose: Contains the auto_buffer template class.
  *
  * Created: 19th January 2002
- * Updated: 7th December 2026
+ * Updated: 28th December 2026
  *
  * Thanks:  To Magnificent Imbecil for pointing out error in documentation,
  *          and for suggesting swap() optimisation. To Thorsten Ottosen for
@@ -58,7 +58,7 @@
 # define STLSOFT_VER_STLSOFT_MEMORY_HPP_AUTO_BUFFER_MAJOR       5
 # define STLSOFT_VER_STLSOFT_MEMORY_HPP_AUTO_BUFFER_MINOR       9
 # define STLSOFT_VER_STLSOFT_MEMORY_HPP_AUTO_BUFFER_REVISION    2
-# define STLSOFT_VER_STLSOFT_MEMORY_HPP_AUTO_BUFFER_EDIT        241
+# define STLSOFT_VER_STLSOFT_MEMORY_HPP_AUTO_BUFFER_EDIT        242
 #endif /* !STLSOFT_DOCUMENTATION_SKIP_SECTION */
 
 
@@ -482,24 +482,24 @@ public: // types
     /// The reference type
     typedef ss_typename_type_k allocator_traits_type::value_type&
                                                             reference;
-    /// The non-mutating (const) reference type
+    /// The nonmutating (const) reference type.
     typedef ss_typename_type_k allocator_traits_type::value_type const&
                                                             const_reference;
     /// The pointer type
     typedef ss_typename_type_k allocator_traits_type::pointer
                                                             pointer;
-    /// The non-mutating (const) pointer type
+    /// The nonmutating (const) pointer type.
     typedef ss_typename_type_k allocator_traits_type::const_pointer
                                                             const_pointer;
 #else /* ? STLSOFT_LF_ALLOCATOR_TRAITS_SUPPORT */
     /// The reference type
     typedef ss_typename_type_k allocator_type::reference    reference;
-    /// The non-mutating (const) reference type
+    /// The nonmutating (const) reference type.
     typedef ss_typename_type_k allocator_type::const_reference
                                                             const_reference;
     /// The pointer type
     typedef ss_typename_type_k allocator_type::pointer      pointer;
-    /// The non-mutating (const) pointer type
+    /// The nonmutating (const) pointer type.
     typedef ss_typename_type_k allocator_type::const_pointer
                                                             const_pointer;
 #endif /* STLSOFT_LF_ALLOCATOR_TRAITS_SUPPORT */
@@ -510,7 +510,7 @@ public: // types
 #if !defined(STLSOFT_LF_BIDIRECTIONAL_ITERATOR_SUPPORT)
     /// The iterator type
     typedef value_type*                                     iterator;
-    /// The non-mutating (const) iterator type
+    /// The nonmutating (const) iterator type.
     typedef value_type const*                               const_iterator;
 #else /* ? !STLSOFT_LF_BIDIRECTIONAL_ITERATOR_SUPPORT */
     /// The iterator type
@@ -523,7 +523,7 @@ public: // types
         ,   pointer
         ,   reference
         >::type                                             iterator;
-    /// The non-mutating (const) iterator type
+    /// The nonmutating (const) iterator type.
     typedef
 # if !defined(STLSOFT_COMPILER_IS_BORLAND)
       ss_typename_type_k
@@ -543,7 +543,7 @@ public: // types
     ,   difference_type
     >                                                       reverse_iterator;
 
-    /// The non-mutating (const) reverse iterator type
+    /// The nonmutating (const) reverse iterator type.
     typedef const_reverse_iterator_base<
         const_iterator
     ,   value_type const
@@ -1490,8 +1490,8 @@ public: // accessors
 
         return m_buffer[size() - 1];
     }
-    /// Returns a non-mutating (const) reference to the last element
-    ///   in the buffer
+    /// Returns a nonmutating (const) reference to the last element in the
+    ///   buffer.
     ///
     /// \pre !empty()
     ss_constexpr_2014_k
@@ -1503,8 +1503,8 @@ public: // accessors
 
         return m_buffer[0];
     }
-    /// Returns a non-mutating (const) reference to the last element
-    ///   in the buffer
+    /// Returns a nonmutating (const) reference to the last element in the
+    ///   buffer.
     ///
     /// \pre !empty()
     ss_constexpr_2014_k
@@ -1518,8 +1518,8 @@ public: // accessors
     }
 
 public: // iteration
-    /// Returns a non-mutating iterator representing the start of the
-    /// sequence
+    /// Returns a nonmutating iterator representing the start of the
+    /// sequence.
     ss_constexpr_2014_k
     const_iterator begin() const
     {
@@ -1527,7 +1527,7 @@ public: // iteration
 
         return m_buffer;
     }
-    /// Returns a non-mutating iterator representing the end of the sequence
+    /// Returns a nonmutating iterator representing the end of the sequence.
     ///
     /// \note In the case where memory allocation has failed in the context
     /// where exceptions are not thrown for allocation failure, this method
@@ -1542,14 +1542,14 @@ public: // iteration
         return m_buffer + m_cItems;
     }
 
-    /// Returns a non-mutating iterator representing the start of the
-    /// sequence
+    /// Returns a nonmutating iterator representing the start of the
+    /// sequence.
     ss_constexpr_2014_k
     const_iterator cbegin() const
     {
         return begin();
     }
-    /// Returns a non-mutating iterator representing the end of the sequence
+    /// Returns a nonmutating iterator representing the end of the sequence.
     ///
     /// \note In the case where memory allocation has failed in the context
     /// where exceptions are not thrown for allocation failure, this method

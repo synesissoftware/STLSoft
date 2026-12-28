@@ -4,7 +4,7 @@
  * Purpose: Converts a Win32 error code to a printable string.
  *
  * Created: 13th July 2003
- * Updated: 15th November 2026
+ * Updated: 28th December 2026
  *
  * Home:    http://stlsoft.org/
  *
@@ -55,7 +55,7 @@
 # define WINSTL_VER_WINSTL_ERROR_HPP_ERROR_DESC_MAJOR       4
 # define WINSTL_VER_WINSTL_ERROR_HPP_ERROR_DESC_MINOR       7
 # define WINSTL_VER_WINSTL_ERROR_HPP_ERROR_DESC_REVISION    2
-# define WINSTL_VER_WINSTL_ERROR_HPP_ERROR_DESC_EDIT        118
+# define WINSTL_VER_WINSTL_ERROR_HPP_ERROR_DESC_EDIT        119
 #endif /* !STLSOFT_DOCUMENTATION_SKIP_SECTION */
 
 
@@ -355,7 +355,7 @@ public:
 #if defined(STLSOFT_COMPILER_IS_GCC) || \
     defined(STLSOFT_DOCUMENTATION_SKIP_SECTION)
     /// This move constructor satisfies GCC, which misunderstands
-    ///   certain expressions containing non-mutating (const) references
+    ///   certain expressions containing nonmutating (const) references
     ///   to instances of the type.
     ///
     /// \note Defined only for GCC compilation.

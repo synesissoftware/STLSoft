@@ -4,7 +4,7 @@
  * Purpose: Unit-tests for UnixSTL `unixstl/exception/filesystem_exception.hpp`.
  *
  * Created: 9th August 2026
- * Updated: 14th November 2026
+ * Updated: 28th December 2026
  * Note:    Auto-generated on 9th August 2026 (test initiative); regenerate via test/scripts/ rather than hand-editing layout.
  *
  * ////////////////////////////////////////////////////////////////////// */
@@ -28,7 +28,7 @@
 
 namespace {
 
-    static void TEST_FILESYSTEM_EXCEPTION();
+    static void TEST_filesystem_exception();
 } // anonymous namespace
 
 
@@ -45,7 +45,7 @@ int main(int argc, char* argv[])
 
     if (XTESTS_START_RUNNER(__FILE__, verbosity))
     {
-        XTESTS_RUN_CASE(TEST_FILESYSTEM_EXCEPTION);
+        XTESTS_RUN_CASE(TEST_filesystem_exception);
 
         XTESTS_PRINT_RESULTS();
 
@@ -62,7 +62,7 @@ int main(int argc, char* argv[])
 
 namespace {
 
-static void TEST_FILESYSTEM_EXCEPTION()
+static void TEST_filesystem_exception()
 {
 #ifdef STLSOFT_CF_EXCEPTION_SUPPORT
     unixstl::filesystem_exception x("/path", ENOENT);

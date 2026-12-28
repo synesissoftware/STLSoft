@@ -4,7 +4,7 @@
  * Purpose: Command-line sequences class.
  *
  * Created: 25th June 2005
- * Updated: 7th December 2026
+ * Updated: 28th December 2026
  *
  * Home:    http://stlsoft.org/
  *
@@ -54,7 +54,7 @@
 # define STLSOFT_VER_STLSOFT_SYSTEM_HPP_CMDARGS_MAJOR       3
 # define STLSOFT_VER_STLSOFT_SYSTEM_HPP_CMDARGS_MINOR       2
 # define STLSOFT_VER_STLSOFT_SYSTEM_HPP_CMDARGS_REVISION    3
-# define STLSOFT_VER_STLSOFT_SYSTEM_HPP_CMDARGS_EDIT        61
+# define STLSOFT_VER_STLSOFT_SYSTEM_HPP_CMDARGS_EDIT        62
 #endif /* !STLSOFT_DOCUMENTATION_SKIP_SECTION */
 
 
@@ -238,9 +238,9 @@ public: // attributes
     /// The program name
     string_type const&      program_name() const;
 
-    /// (Non-mutating) reference to the options collection
+    /// (Nonmutating) reference to the options collection.
     options_type const&     options() const;
-    /// (Non-mutating) reference to the values collection
+    /// (Nonmutating) reference to the values collection.
     values_type const&      values() const;
 
     const_options_iterator  options_begin() const;

@@ -4,7 +4,7 @@
  * Purpose: Unit-tests for `stlsoft::format_bytes()`.
  *
  * Created: 12th September 2019
- * Updated: 10th December 2026
+ * Updated: 28th December 2026
  *
  * ////////////////////////////////////////////////////////////////////// */
 
@@ -72,7 +72,7 @@ namespace {
     static void TEST_format_bytes_32_BYTES_32_GROUPING();
     static void TEST_format_bytes_3_BYTES_32_GROUPING();
     static void TEST_format_bytes_33_BYTES_32_GROUPING();
-    static void TEST_format_bytes_0_GROUPING__DEFAULTS__TO_4();
+    static void TEST_format_bytes_WHEN_GROUPING_IS_0_DEFAULTS_TO_4();
     static void TEST_format_bytes_NULL_GROUP_SEPARATOR();
     static void TEST_format_bytes__EMPTY__GROUP_SEPARATOR();
     static void TEST_format_bytes__MULTI__CHAR__SEPARATORS();
@@ -146,7 +146,7 @@ int main(int argc, char *argv[])
         XTESTS_RUN_CASE(TEST_format_bytes_32_BYTES_32_GROUPING);
         XTESTS_RUN_CASE(TEST_format_bytes_3_BYTES_32_GROUPING);
         XTESTS_RUN_CASE(TEST_format_bytes_33_BYTES_32_GROUPING);
-        XTESTS_RUN_CASE(TEST_format_bytes_0_GROUPING__DEFAULTS__TO_4);
+        XTESTS_RUN_CASE(TEST_format_bytes_WHEN_GROUPING_IS_0_DEFAULTS_TO_4);
         XTESTS_RUN_CASE(TEST_format_bytes_NULL_GROUP_SEPARATOR);
         XTESTS_RUN_CASE(TEST_format_bytes__EMPTY__GROUP_SEPARATOR);
         XTESTS_RUN_CASE(TEST_format_bytes__MULTI__CHAR__SEPARATORS);
@@ -437,7 +437,7 @@ static void TEST_format_bytes_33_BYTES_32_GROUPING()
         "1f1e1d1c1b1a191817161514131211100f0e0d0c0b0a09080706050403020100 0000000000000000000000000000000000000000000000000000000000000020");
 }
 
-static void TEST_format_bytes_0_GROUPING__DEFAULTS__TO_4()
+static void TEST_format_bytes_WHEN_GROUPING_IS_0_DEFAULTS_TO_4()
 {
     stlsoft::byte_t const   bytes[] = { 0x01, 0x02, 0x03, 0x04, 0x05, 0x06, 0x07, 0x08 };
 

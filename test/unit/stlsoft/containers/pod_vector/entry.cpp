@@ -4,7 +4,7 @@
  * Purpose: Unit-tests for `stlsoft::pod_vector`
  *
  * Created: 1st December 2008
- * Updated: 9th December 2026
+ * Updated: 28th December 2026
  *
  * ////////////////////////////////////////////////////////////////////// */
 
@@ -52,8 +52,8 @@ namespace {
     static void TEST_COPY_ASSIGN();
 
     static void TEST_ASSIGN();
-    static void TEST_AT_1();
-    static void TEST_AT_2();
+    static void TEST_at_IN_RANGE();
+    static void TEST_at_OUT_OF_RANGE();
     static void TEST_CLEAR();
     static void TEST_ERASE();
     static void TEST_FRONT_AND_BACK();
@@ -89,8 +89,8 @@ int main(int argc, char *argv[])
         XTESTS_RUN_CASE(TEST_COPY_ASSIGN);
 
         XTESTS_RUN_CASE(TEST_ASSIGN);
-        XTESTS_RUN_CASE(TEST_AT_1);
-        XTESTS_RUN_CASE_THAT_THROWS(TEST_AT_2, std::out_of_range);
+        XTESTS_RUN_CASE(TEST_at_IN_RANGE);
+        XTESTS_RUN_CASE_THAT_THROWS(TEST_at_OUT_OF_RANGE, std::out_of_range);
         XTESTS_RUN_CASE(TEST_CLEAR);
         XTESTS_RUN_CASE(TEST_ERASE);
         XTESTS_RUN_CASE(TEST_FRONT_AND_BACK);
@@ -267,7 +267,7 @@ static void TEST_ASSIGN()
     TEST_INT_EQ(5, std::accumulate(v.begin(), v.end(), 0));
 }
 
-static void TEST_AT_1()
+static void TEST_at_IN_RANGE()
 {
     int const           ints[] = { -4, -3, -2, -1, 0, 1, 2, 3, 4 };
     int_vector_t        v(ints, ints + STLSOFT_NUM_ELEMENTS(ints));
@@ -288,7 +288,7 @@ static void TEST_AT_1()
     TEST_INT_EQ(+4, cv.at(8));
 }
 
-static void TEST_AT_2()
+static void TEST_at_OUT_OF_RANGE()
 {
     int const           ints[] = { -4, -3, -2, -1, 0, 1, 2, 3, 4 };
     int_vector_t const  v(ints, ints + STLSOFT_NUM_ELEMENTS(ints));

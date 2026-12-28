@@ -4,7 +4,7 @@
  * Purpose: Define the library_identifier_provider inteface.
  *
  * Created: 29th December 2016
- * Updated: 9th November 2026
+ * Updated: 28th December 2026
  *
  * Home:    http://stlsoft.org/
  *
@@ -41,6 +41,11 @@
  * ////////////////////////////////////////////////////////////////////// */
 
 
+/** \file stlsoft/exception/library_identifier_provider.hpp
+ *
+ * \brief [C++] Definition of the stlsoft::library_identifier_provider
+ *   interface (\ref group__library__Exception "Exception" Library).
+ */
 
 #ifndef STLSOFT_INCL_STLSOFT_EXCEPTION_HPP_LIBRARY_IDENTIFIER_PROVIDER
 #define STLSOFT_INCL_STLSOFT_EXCEPTION_HPP_LIBRARY_IDENTIFIER_PROVIDER
@@ -49,7 +54,7 @@
 # define STLSOFT_VER_STLSOFT_EXCEPTION_HPP_LIBRARY_IDENTIFIER_PROVIDER_MAJOR    1
 # define STLSOFT_VER_STLSOFT_EXCEPTION_HPP_LIBRARY_IDENTIFIER_PROVIDER_MINOR    1
 # define STLSOFT_VER_STLSOFT_EXCEPTION_HPP_LIBRARY_IDENTIFIER_PROVIDER_REVISION 4
-# define STLSOFT_VER_STLSOFT_EXCEPTION_HPP_LIBRARY_IDENTIFIER_PROVIDER_EDIT     10
+# define STLSOFT_VER_STLSOFT_EXCEPTION_HPP_LIBRARY_IDENTIFIER_PROVIDER_EDIT     11
 #endif /* !STLSOFT_DOCUMENTATION_SKIP_SECTION */
 
 
@@ -91,6 +96,10 @@ namespace stlsoft
  */
 
 
+/** Interface that supplies a library identifier.
+ *
+ * \ingroup group__library__Exception
+ */
 class library_identifier_provider
 {
 public: // types
@@ -114,6 +123,10 @@ public: // modifiers
     {}
 
 public: // overrides
+    /** Obtains the library identifier.
+     *
+     * \return The library identifier.
+     */
     virtual library_identifier_type
     library_identifier() const = 0;
 

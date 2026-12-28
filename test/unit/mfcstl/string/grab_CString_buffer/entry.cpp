@@ -4,7 +4,7 @@
  * Purpose: Unit-tests for `mfcstl::grab_CString_buffer`.
  *
  * Created: 9th August 2026
- * Updated: 14th November 2026
+ * Updated: 28th December 2026
  * Note:    Auto-generated on 9th August 2026 (test initiative); regenerate via test/scripts/ rather than hand-editing layout.
  *
  * ////////////////////////////////////////////////////////////////////// */
@@ -30,7 +30,7 @@
 namespace {
 
     static void TEST_ACQUIRES_AND_RELEASES_BUFFER();
-    static void TEST_PRESERVES_original_length_METADATA();
+    static void TEST_PRESERVES_ORIGINAL_LENGTH_METADATA();
 } // anonymous namespace
 
 
@@ -48,7 +48,7 @@ int main(int argc, char* argv[])
     if (XTESTS_START_RUNNER(__FILE__, verbosity))
     {
         XTESTS_RUN_CASE(TEST_ACQUIRES_AND_RELEASES_BUFFER);
-        XTESTS_RUN_CASE(TEST_PRESERVES_original_length_METADATA);
+        XTESTS_RUN_CASE(TEST_PRESERVES_ORIGINAL_LENGTH_METADATA);
 
         XTESTS_PRINT_RESULTS();
 
@@ -88,7 +88,7 @@ static void TEST_ACQUIRES_AND_RELEASES_BUFFER()
     TEST_MS_EQ(_T("world"), s);
 }
 
-static void TEST_PRESERVES_original_length_METADATA()
+static void TEST_PRESERVES_ORIGINAL_LENGTH_METADATA()
 {
     CString s(_T("abc"));
 
