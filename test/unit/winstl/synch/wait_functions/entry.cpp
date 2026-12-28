@@ -125,7 +125,7 @@ static void TEST_wait_for_multiple_objects_EVENTS_SIGNALLED()
     winstl::event   ev2(true, true);
     DWORD const     r = winstl::wait_for_multiple_objects(ev1, ev2, false, 0);
 
-    TEST_INT_EQ_ANY_OF2(static_cast<int>(WAIT_OBJECT_0), static_cast<int>(WAIT_OBJECT_0 + 1), static_cast<int>(r));
+    TEST_BOOLEAN_TRUE(WAIT_OBJECT_0 == r || (WAIT_OBJECT_0 + 1) == r);
 }
 
 static void TEST_wait_for_multiple_objects_EVENTS_TIMEOUT()
