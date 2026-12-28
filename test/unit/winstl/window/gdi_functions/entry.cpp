@@ -4,7 +4,7 @@
  * Purpose: Unit-tests for C++ GDI `get_object` / `get_object_helper`.
  *
  * Created: 12th December 2026
- * Updated: 13th December 2026
+ * Updated: 28th December 2026
  *
  * ////////////////////////////////////////////////////////////////////// */
 
@@ -30,8 +30,8 @@
 
 namespace {
 
-    static void TEST_get_LOGBRUSH_helper();
-    static void TEST_get_object_helper_failure_value_initialises();
+    static void TEST_get_LOGBRUSH_HELPER();
+    static void TEST_get_object_helper_FAILURE_VALUE_INITIALISES();
 } // anonymous namespace
 
 
@@ -48,8 +48,8 @@ int main(int argc, char* argv[])
 
     if (XTESTS_START_RUNNER(__FILE__, verbosity))
     {
-        XTESTS_RUN_CASE(TEST_get_LOGBRUSH_helper);
-        XTESTS_RUN_CASE(TEST_get_object_helper_failure_value_initialises);
+        XTESTS_RUN_CASE(TEST_get_LOGBRUSH_HELPER);
+        XTESTS_RUN_CASE(TEST_get_object_helper_FAILURE_VALUE_INITIALISES);
 
         XTESTS_PRINT_RESULTS();
 
@@ -66,7 +66,7 @@ int main(int argc, char* argv[])
 
 namespace {
 
-static void TEST_get_LOGBRUSH_helper()
+static void TEST_get_LOGBRUSH_HELPER()
 {
     HBRUSH const hbr = stlsoft_reinterpret_cast(HBRUSH, ::GetStockObject(WHITE_BRUSH));
     LOGBRUSH     lb = winstl::get_LOGBRUSH(hbr);
@@ -74,7 +74,7 @@ static void TEST_get_LOGBRUSH_helper()
     TEST_INT_EQ(BS_SOLID, lb.lbStyle);
 }
 
-static void TEST_get_object_helper_failure_value_initialises()
+static void TEST_get_object_helper_FAILURE_VALUE_INITIALISES()
 {
     LOGBRUSH lb = winstl::get_LOGBRUSH(NULL);
 

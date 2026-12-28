@@ -4,7 +4,7 @@
  * Purpose: Component-tests for `filesystem/path`.
  *
  * Created: 9th August 2026
- * Updated: 6th December 2026
+ * Updated: 28th December 2026
  * Note:    Auto-generated on 9th August 2026 (test initiative); regenerate via test/scripts/ rather than hand-editing layout.
  *
  * ////////////////////////////////////////////////////////////////////// */
@@ -45,8 +45,8 @@
 
 namespace {
 
-    static void TEST_JOIN(void);
-    static void TEST_STREAM_INSERTION(void);
+    static void TEST_JOIN();
+    static void TEST_STREAM_INSERTION();
 } // anonymous namespace
 
 

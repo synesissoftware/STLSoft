@@ -4,7 +4,7 @@
  * Purpose: Unit-tests for `winstl_C_*` menu helpers.
  *
  * Created: 9th August 2026
- * Updated: 12th December 2026
+ * Updated: 28th December 2026
  *
  * ////////////////////////////////////////////////////////////////////// */
 
@@ -27,9 +27,9 @@
  * forward declarations
  */
 
-static void TEST_IsMenuItemChecked_unchecked_and_checked(void);
-static void TEST_IsMenuItemChecked_invalid_menu_returns_FALSE(void);
-static void TEST_SetMenuItemStateById_and_Index(void);
+static void TEST_IsMenuItemChecked_UNCHECKED_AND_CHECKED(void);
+static void TEST_IsMenuItemChecked_INVALID_MENU_RETURNS_FALSE(void);
+static void TEST_SetMenuItemStateById_AND_INDEX(void);
 
 
 /* /////////////////////////////////////////////////////////////////////////
@@ -45,9 +45,9 @@ int main(int argc, char* argv[])
 
     if (XTESTS_START_RUNNER(__FILE__, verbosity))
     {
-        XTESTS_RUN_CASE(TEST_IsMenuItemChecked_unchecked_and_checked);
-        XTESTS_RUN_CASE(TEST_IsMenuItemChecked_invalid_menu_returns_FALSE);
-        XTESTS_RUN_CASE(TEST_SetMenuItemStateById_and_Index);
+        XTESTS_RUN_CASE(TEST_IsMenuItemChecked_UNCHECKED_AND_CHECKED);
+        XTESTS_RUN_CASE(TEST_IsMenuItemChecked_INVALID_MENU_RETURNS_FALSE);
+        XTESTS_RUN_CASE(TEST_SetMenuItemStateById_AND_INDEX);
 
         XTESTS_PRINT_RESULTS();
 
@@ -62,7 +62,7 @@ int main(int argc, char* argv[])
  * test function implementations
  */
 
-static void TEST_IsMenuItemChecked_unchecked_and_checked(void)
+static void TEST_IsMenuItemChecked_UNCHECKED_AND_CHECKED(void)
 {
     HMENU hmenu = CreatePopupMenu();
 
@@ -76,13 +76,13 @@ static void TEST_IsMenuItemChecked_unchecked_and_checked(void)
     DestroyMenu(hmenu);
 }
 
-static void TEST_IsMenuItemChecked_invalid_menu_returns_FALSE(void)
+static void TEST_IsMenuItemChecked_INVALID_MENU_RETURNS_FALSE(void)
 {
     SetLastError(0);
     TEST_BOOLEAN_FALSE(winstl_C_IsMenuItemChecked(NULL, 1));
 }
 
-static void TEST_SetMenuItemStateById_and_Index(void)
+static void TEST_SetMenuItemStateById_AND_INDEX(void)
 {
     HMENU hmenu = CreatePopupMenu();
 

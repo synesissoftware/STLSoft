@@ -4,7 +4,7 @@
  * Purpose: Unit-tests for stlsoft_C_strnstrn() and stlsoft_C_wcsnstrn().
  *
  * Created: 23rd October 2026
- * Updated: 29th October 2026
+ * Updated: 28th December 2026
  *
  * ////////////////////////////////////////////////////////////////////// */
 
@@ -30,8 +30,8 @@
  * forward declarations
  */
 
-static void TEST_stlsoft_C_strnstrn_n2_0(void);
-static void TEST_stlsoft_C_strnstrn_n1_0(void);
+static void TEST_stlsoft_C_strnstrn_WHEN_n2_IS_0(void);
+static void TEST_stlsoft_C_strnstrn_WHEN_n1_IS_0(void);
 static void TEST_stlsoft_C_strnstrn_n2_GT_n1(void);
 static void TEST_stlsoft_C_strnstrn_MATCH_AT_START(void);
 static void TEST_stlsoft_C_strnstrn_MATCH_IN_MIDDLE(void);
@@ -44,8 +44,8 @@ static void TEST_stlsoft_C_strnstrn_DOES_NOT_READ_PAST_n2(void);
 static void TEST_stlsoft_C_strnstrn_EMBEDDED_NUL(void);
 static void TEST_stlsoft_C_strnstrn_SINGLE_BYTE(void);
 static void TEST_stlsoft_C_strnstrn_FULL_SPAN(void);
-static void TEST_stlsoft_C_wcsnstrn_n2_0(void);
-static void TEST_stlsoft_C_wcsnstrn_n1_0(void);
+static void TEST_stlsoft_C_wcsnstrn_WHEN_n2_IS_0(void);
+static void TEST_stlsoft_C_wcsnstrn_WHEN_n1_IS_0(void);
 static void TEST_stlsoft_C_wcsnstrn_n2_GT_n1(void);
 static void TEST_stlsoft_C_wcsnstrn_MATCH_AT_START(void);
 static void TEST_stlsoft_C_wcsnstrn_MATCH_IN_MIDDLE(void);
@@ -73,8 +73,8 @@ int main(int argc, char* argv[])
 
     if (XTESTS_START_RUNNER("test.unit.stlsoft.string.c_string.strnstrn.C", verbosity))
     {
-        XTESTS_RUN_CASE(TEST_stlsoft_C_strnstrn_n2_0);
-        XTESTS_RUN_CASE(TEST_stlsoft_C_strnstrn_n1_0);
+        XTESTS_RUN_CASE(TEST_stlsoft_C_strnstrn_WHEN_n2_IS_0);
+        XTESTS_RUN_CASE(TEST_stlsoft_C_strnstrn_WHEN_n1_IS_0);
         XTESTS_RUN_CASE(TEST_stlsoft_C_strnstrn_n2_GT_n1);
         XTESTS_RUN_CASE(TEST_stlsoft_C_strnstrn_MATCH_AT_START);
         XTESTS_RUN_CASE(TEST_stlsoft_C_strnstrn_MATCH_IN_MIDDLE);
@@ -87,8 +87,8 @@ int main(int argc, char* argv[])
         XTESTS_RUN_CASE(TEST_stlsoft_C_strnstrn_EMBEDDED_NUL);
         XTESTS_RUN_CASE(TEST_stlsoft_C_strnstrn_SINGLE_BYTE);
         XTESTS_RUN_CASE(TEST_stlsoft_C_strnstrn_FULL_SPAN);
-        XTESTS_RUN_CASE(TEST_stlsoft_C_wcsnstrn_n2_0);
-        XTESTS_RUN_CASE(TEST_stlsoft_C_wcsnstrn_n1_0);
+        XTESTS_RUN_CASE(TEST_stlsoft_C_wcsnstrn_WHEN_n2_IS_0);
+        XTESTS_RUN_CASE(TEST_stlsoft_C_wcsnstrn_WHEN_n1_IS_0);
         XTESTS_RUN_CASE(TEST_stlsoft_C_wcsnstrn_n2_GT_n1);
         XTESTS_RUN_CASE(TEST_stlsoft_C_wcsnstrn_MATCH_AT_START);
         XTESTS_RUN_CASE(TEST_stlsoft_C_wcsnstrn_MATCH_IN_MIDDLE);
@@ -115,7 +115,7 @@ int main(int argc, char* argv[])
  * test function implementations
  */
 
-static void TEST_stlsoft_C_strnstrn_n2_0(void)
+static void TEST_stlsoft_C_strnstrn_WHEN_n2_IS_0(void)
 {
     char const s[] = "abc";
 
@@ -124,7 +124,7 @@ static void TEST_stlsoft_C_strnstrn_n2_0(void)
     TEST_PTR_EQ(s, stlsoft_C_strnstrn(s, 3, "xyz", 0));
 }
 
-static void TEST_stlsoft_C_strnstrn_n1_0(void)
+static void TEST_stlsoft_C_strnstrn_WHEN_n1_IS_0(void)
 {
     char const s[] = "abc";
 
@@ -224,7 +224,7 @@ static void TEST_stlsoft_C_strnstrn_FULL_SPAN(void)
     TEST_PTR_NULL(stlsoft_C_strnstrn(s, 4, "abce", 4));
 }
 
-static void TEST_stlsoft_C_wcsnstrn_n2_0(void)
+static void TEST_stlsoft_C_wcsnstrn_WHEN_n2_IS_0(void)
 {
     wchar_t const s[] = L"abc";
 
@@ -233,7 +233,7 @@ static void TEST_stlsoft_C_wcsnstrn_n2_0(void)
     TEST_PTR_EQ(s, stlsoft_C_wcsnstrn(s, 3, L"xyz", 0));
 }
 
-static void TEST_stlsoft_C_wcsnstrn_n1_0(void)
+static void TEST_stlsoft_C_wcsnstrn_WHEN_n1_IS_0(void)
 {
     wchar_t const s[] = L"abc";
 

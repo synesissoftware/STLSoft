@@ -4,7 +4,7 @@
  * Purpose: Unit-tests for stlsoft::pod_copy(), pod_move(), and pod_fill_n().
  *
  * Created: 2nd November 2026
- * Updated: 7th November 2026
+ * Updated: 28th December 2026
  *
  * ////////////////////////////////////////////////////////////////////// */
 
@@ -33,15 +33,15 @@
 namespace
 {
 
-    static void TEST_copy_n_0_NEITHER_READS_NOR_WRITES();
-    static void TEST_copy_n_COPIES();
-    static void TEST_copy_EMPTY_RANGE();
-    static void TEST_copy_RANGE_COPIES();
-    static void TEST_copy_INT_RANGE();
-    static void TEST_copy_n_DIFFERENT_TYPE();
-    static void TEST_move_n_0_NEITHER_READS_NOR_WRITES();
-    static void TEST_move_n_OVERLAP();
-    static void TEST_move_EMPTY_RANGE();
+    static void TEST_pod_copy_n_0_NEITHER_READS_NOR_WRITES();
+    static void TEST_pod_copy_n_COPIES();
+    static void TEST_pod_copy_EMPTY_RANGE();
+    static void TEST_pod_copy_RANGE_COPIES();
+    static void TEST_pod_copy_INT_RANGE();
+    static void TEST_pod_copy_n_DIFFERENT_TYPE();
+    static void TEST_pod_move_n_0_NEITHER_READS_NOR_WRITES();
+    static void TEST_pod_move_n_OVERLAP();
+    static void TEST_pod_move_EMPTY_RANGE();
     static void TEST_fill_n_0_NEITHER_WRITES();
     static void TEST_fill_n_SETS_BYTES();
 } // anonymous namespace
@@ -60,15 +60,15 @@ int main(int argc, char* argv[])
 
     if (XTESTS_START_RUNNER(__FILE__, verbosity))
     {
-        XTESTS_RUN_CASE(TEST_copy_n_0_NEITHER_READS_NOR_WRITES);
-        XTESTS_RUN_CASE(TEST_copy_n_COPIES);
-        XTESTS_RUN_CASE(TEST_copy_EMPTY_RANGE);
-        XTESTS_RUN_CASE(TEST_copy_RANGE_COPIES);
-        XTESTS_RUN_CASE(TEST_copy_INT_RANGE);
-        XTESTS_RUN_CASE(TEST_copy_n_DIFFERENT_TYPE);
-        XTESTS_RUN_CASE(TEST_move_n_0_NEITHER_READS_NOR_WRITES);
-        XTESTS_RUN_CASE(TEST_move_n_OVERLAP);
-        XTESTS_RUN_CASE(TEST_move_EMPTY_RANGE);
+        XTESTS_RUN_CASE(TEST_pod_copy_n_0_NEITHER_READS_NOR_WRITES);
+        XTESTS_RUN_CASE(TEST_pod_copy_n_COPIES);
+        XTESTS_RUN_CASE(TEST_pod_copy_EMPTY_RANGE);
+        XTESTS_RUN_CASE(TEST_pod_copy_RANGE_COPIES);
+        XTESTS_RUN_CASE(TEST_pod_copy_INT_RANGE);
+        XTESTS_RUN_CASE(TEST_pod_copy_n_DIFFERENT_TYPE);
+        XTESTS_RUN_CASE(TEST_pod_move_n_0_NEITHER_READS_NOR_WRITES);
+        XTESTS_RUN_CASE(TEST_pod_move_n_OVERLAP);
+        XTESTS_RUN_CASE(TEST_pod_move_EMPTY_RANGE);
         XTESTS_RUN_CASE(TEST_fill_n_0_NEITHER_WRITES);
         XTESTS_RUN_CASE(TEST_fill_n_SETS_BYTES);
 
@@ -88,7 +88,7 @@ int main(int argc, char* argv[])
 namespace
 {
 
-static void TEST_copy_n_0_NEITHER_READS_NOR_WRITES()
+static void TEST_pod_copy_n_0_NEITHER_READS_NOR_WRITES()
 {
     int         idest[] = { 9, 8, 7 };
     int         isrc[] = { 1, 2, 3 };
@@ -108,7 +108,7 @@ static void TEST_copy_n_0_NEITHER_READS_NOR_WRITES()
     TEST_CHAR_EQ('Y', cdest[1]);
 }
 
-static void TEST_copy_n_COPIES()
+static void TEST_pod_copy_n_COPIES()
 {
     int         src[] = { 1, 2, 3 };
     int         dest[] = { 9, 9, 9 };
@@ -120,7 +120,7 @@ static void TEST_copy_n_COPIES()
     TEST_INT_EQ(9, dest[2]);
 }
 
-static void TEST_copy_EMPTY_RANGE()
+static void TEST_pod_copy_EMPTY_RANGE()
 {
     char const  src[] = { 'a', 'b' };
     char        dest[] = { 'X', 'Y' };
@@ -133,7 +133,7 @@ static void TEST_copy_EMPTY_RANGE()
     stlsoft::pod_copy(src, src, static_cast<char*>(NULL));
 }
 
-static void TEST_copy_RANGE_COPIES()
+static void TEST_pod_copy_RANGE_COPIES()
 {
     char const  src[] = { 'a', 'b' };
     char        dest[] = { 'X', 'Y' };
@@ -144,7 +144,7 @@ static void TEST_copy_RANGE_COPIES()
     TEST_CHAR_EQ('b', dest[1]);
 }
 
-static void TEST_copy_INT_RANGE()
+static void TEST_pod_copy_INT_RANGE()
 {
     int const   src[] = { 10, 20, 30 };
     int         dest[3] = { 0, 0, 0 };
@@ -156,7 +156,7 @@ static void TEST_copy_INT_RANGE()
     TEST_INT_EQ(30, dest[2]);
 }
 
-static void TEST_copy_n_DIFFERENT_TYPE()
+static void TEST_pod_copy_n_DIFFERENT_TYPE()
 {
     char const      src[] = { 'a', 'b', 'c' };
     unsigned char   dest[] = { 1, 2, 3 };
@@ -176,7 +176,7 @@ static void TEST_copy_n_DIFFERENT_TYPE()
     stlsoft::pod_copy_n(static_cast<unsigned char*>(NULL), static_cast<char const*>(NULL), 0);
 }
 
-static void TEST_move_n_0_NEITHER_READS_NOR_WRITES()
+static void TEST_pod_move_n_0_NEITHER_READS_NOR_WRITES()
 {
     int         dest[] = { 9, 8 };
     int         src[] = { 1, 2 };
@@ -199,7 +199,7 @@ static void TEST_move_n_0_NEITHER_READS_NOR_WRITES()
     stlsoft::pod_move_n(static_cast<unsigned char*>(NULL), static_cast<char const*>(NULL), 0);
 }
 
-static void TEST_move_n_OVERLAP()
+static void TEST_pod_move_n_OVERLAP()
 {
     char buf[] = { 'a', 'b', 'c', 'd' };
 
@@ -220,7 +220,7 @@ static void TEST_move_n_OVERLAP()
     TEST_INT_EQ(3, static_cast<int>(dest[2]));
 }
 
-static void TEST_move_EMPTY_RANGE()
+static void TEST_pod_move_EMPTY_RANGE()
 {
     char const  src[] = { 'a', 'b' };
     char        dest[] = { 'X', 'Y' };

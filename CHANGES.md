@@ -3,6 +3,8 @@
 
 ## 1.11.13 - 28th December 2026
 
+* testing:
+  * unit- and component-test case function names brought to the house `TEST_` form: construct names keep exact case, leftover prose is shouted, numbered scaffolding is replaced with descriptive names, and signatures are C `(void)` / C++ `()`;
 
 
 ## 1.11.12 - 14th December 2026

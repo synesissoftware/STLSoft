@@ -4,7 +4,7 @@
  * Purpose: Unit-tests for `winstl_C_SendMessage*`.
  *
  * Created: 9th August 2026
- * Updated: 12th December 2026
+ * Updated: 28th December 2026
  *
  * ////////////////////////////////////////////////////////////////////// */
 
@@ -27,7 +27,7 @@
  * forward declarations
  */
 
-static void TEST_winstl_C_SendMessage_trio(void);
+static void TEST_winstl_C_SendMessage_TRIO(void);
 
 
 /* /////////////////////////////////////////////////////////////////////////
@@ -43,7 +43,7 @@ int main(int argc, char* argv[])
 
     if (XTESTS_START_RUNNER(__FILE__, verbosity))
     {
-        XTESTS_RUN_CASE(TEST_winstl_C_SendMessage_trio);
+        XTESTS_RUN_CASE(TEST_winstl_C_SendMessage_TRIO);
 
         XTESTS_PRINT_RESULTS();
 
@@ -58,7 +58,7 @@ int main(int argc, char* argv[])
  * test function implementations
  */
 
-static void TEST_winstl_C_SendMessage_trio(void)
+static void TEST_winstl_C_SendMessage_TRIO(void)
 {
     HWND hwnd = GetDesktopWindow();
 

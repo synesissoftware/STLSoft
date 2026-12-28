@@ -4,7 +4,7 @@
  * Purpose: Unit-tests for `winstl::shell_allocator`.
  *
  * Created: 18th October 2024
- * Updated: 14th November 2026
+ * Updated: 28th December 2026
  *
  * ////////////////////////////////////////////////////////////////////// */
 
@@ -47,11 +47,11 @@
 
 namespace {
 
-    static void TEST_Alloc_0();
-    static void TEST_Alloc_SMALL();
-    static void TEST_Alloc_MEDIUM();
-    static void TEST_Alloc_LARGE();
-    static void TEST_Alloc_TOOLARGE();
+    static void TEST_allocate_WHEN_n_IS_0();
+    static void TEST_allocate_SMALL();
+    static void TEST_allocate_MEDIUM();
+    static void TEST_allocate_LARGE();
+    static void TEST_allocate_TOOLARGE();
 
     static void TEST_SPECIALISE_LIST();
     static void TEST_SPECIALISE_VECTOR();
@@ -71,11 +71,11 @@ int main(int argc, char *argv[])
 
     if (XTESTS_START_RUNNER("test.unit.winstl.memory.shell_allocator", verbosity))
     {
-        XTESTS_RUN_CASE(TEST_Alloc_0);
-        XTESTS_RUN_CASE(TEST_Alloc_SMALL);
-        XTESTS_RUN_CASE(TEST_Alloc_MEDIUM);
-        XTESTS_RUN_CASE(TEST_Alloc_LARGE);
-        XTESTS_RUN_CASE(TEST_Alloc_TOOLARGE);
+        XTESTS_RUN_CASE(TEST_allocate_WHEN_n_IS_0);
+        XTESTS_RUN_CASE(TEST_allocate_SMALL);
+        XTESTS_RUN_CASE(TEST_allocate_MEDIUM);
+        XTESTS_RUN_CASE(TEST_allocate_LARGE);
+        XTESTS_RUN_CASE(TEST_allocate_TOOLARGE);
 
         XTESTS_RUN_CASE(TEST_SPECIALISE_LIST);
         XTESTS_RUN_CASE(TEST_SPECIALISE_VECTOR);
@@ -119,7 +119,7 @@ static void exercise_allocate(allocator_t::size_type n)
     ator.deallocate(p, n);
 }
 
-static void TEST_Alloc_0()
+static void TEST_allocate_WHEN_n_IS_0()
 {
     allocator_t a1;
     allocator_t a2;
@@ -134,22 +134,22 @@ static void TEST_Alloc_0()
     a1.deallocate(p);
 }
 
-static void TEST_Alloc_SMALL()
+static void TEST_allocate_SMALL()
 {
     exercise_allocate(4);
 }
 
-static void TEST_Alloc_MEDIUM()
+static void TEST_allocate_MEDIUM()
 {
     exercise_allocate(256);
 }
 
-static void TEST_Alloc_LARGE()
+static void TEST_allocate_LARGE()
 {
     exercise_allocate(4096);
 }
 
-static void TEST_Alloc_TOOLARGE()
+static void TEST_allocate_TOOLARGE()
 {
     allocator_t                     ator;
     allocator_t::size_type const    too_large = ator.max_size() + 1;

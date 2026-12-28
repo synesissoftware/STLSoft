@@ -4,7 +4,7 @@
  * Purpose: Component-tests for `winstl::filesystem_traits`.
  *
  * Created: 31st December 2008
- * Updated: 25th October 2026
+ * Updated: 28th December 2026
  *
  * ////////////////////////////////////////////////////////////////////// */
 
@@ -45,8 +45,8 @@
 
 namespace {
 
-    static void TEST_FIND_FILE_1();
-    static void TEST_FIND_FILE_2();
+    static void TEST_find_first_file_WINDOWS_DIRECTORY();
+    static void TEST_find_first_file_ex_WINDOWS_DIRECTORY_LIMIT_TO_DIRECTORIES();
     static void TEST_get_current_directory_RESIZEABLE_auto_buffer();
     static void TEST_get_current_directory_RESIZEABLE_vector();
     static void TEST_get_full_path_name_RESIZEABLE_auto_buffer();
@@ -69,8 +69,8 @@ int main(int argc, char* argv[])
 
     if (XTESTS_START_RUNNER("test.component.winstl.filesystem.filesystem_traits", verbosity))
     {
-        XTESTS_RUN_CASE(TEST_FIND_FILE_1);
-        XTESTS_RUN_CASE(TEST_FIND_FILE_2);
+        XTESTS_RUN_CASE(TEST_find_first_file_WINDOWS_DIRECTORY);
+        XTESTS_RUN_CASE(TEST_find_first_file_ex_WINDOWS_DIRECTORY_LIMIT_TO_DIRECTORIES);
         XTESTS_RUN_CASE(TEST_get_current_directory_RESIZEABLE_auto_buffer);
         XTESTS_RUN_CASE(TEST_get_current_directory_RESIZEABLE_vector);
         XTESTS_RUN_CASE(TEST_get_full_path_name_RESIZEABLE_auto_buffer);
@@ -124,7 +124,7 @@ namespace {
 #endif
 
 
-static void TEST_FIND_FILE_1()
+static void TEST_find_first_file_WINDOWS_DIRECTORY()
 {
     {
         string_m_t  windir  =   get_windows_directory();
@@ -155,7 +155,7 @@ no_file_found:
     }
 }
 
-static void TEST_FIND_FILE_2()
+static void TEST_find_first_file_ex_WINDOWS_DIRECTORY_LIMIT_TO_DIRECTORIES()
 {
     {
         string_m_t  windir  =   get_windows_directory();

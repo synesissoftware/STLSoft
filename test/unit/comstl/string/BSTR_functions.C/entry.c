@@ -4,7 +4,7 @@
  * Purpose: Scratch test for BSTR functions.
  *
  * Created: 31st May 2010
- * Updated: 14th November 2026
+ * Updated: 28th December 2026
  *
  * ////////////////////////////////////////////////////////////////////// */
 
@@ -35,10 +35,10 @@
  * forward declarations
  */
 
-static void TEST_COMSTL_C__BSTR__CREATE_W_1(void);
-static void TEST_COMSTL_C__BSTR__CREATE_W_2(void);
-static void TEST_COMSTL_C__BSTR__CREATE_A_1(void);
-static void TEST_COMSTL_C__BSTR__CREATE_A_2(void);
+static void TEST_comstl_C_BSTR_create_w_NULL_AND_EMPTY(void);
+static void TEST_comstl_C_BSTR_create_w_CONTENT(void);
+static void TEST_comstl_C_BSTR_create_a_NULL_AND_EMPTY(void);
+static void TEST_comstl_C_BSTR_create_a_CONTENT(void);
 static void TEST_comstl_C_BSTR_create_len_w(void);
 static void TEST_comstl_C_BSTR_create_len_a(void);
 static void TEST_comstl_C_BSTR_compare(void);
@@ -60,10 +60,10 @@ int main(int argc, char **argv)
 
     if (XTESTS_START_RUNNER("test.unit.comstl.string.BSTR_functions.C", verbosity))
     {
-        XTESTS_RUN_CASE(TEST_COMSTL_C__BSTR__CREATE_W_1);
-        XTESTS_RUN_CASE(TEST_COMSTL_C__BSTR__CREATE_W_2);
-        XTESTS_RUN_CASE(TEST_COMSTL_C__BSTR__CREATE_A_1);
-        XTESTS_RUN_CASE(TEST_COMSTL_C__BSTR__CREATE_A_2);
+        XTESTS_RUN_CASE(TEST_comstl_C_BSTR_create_w_NULL_AND_EMPTY);
+        XTESTS_RUN_CASE(TEST_comstl_C_BSTR_create_w_CONTENT);
+        XTESTS_RUN_CASE(TEST_comstl_C_BSTR_create_a_NULL_AND_EMPTY);
+        XTESTS_RUN_CASE(TEST_comstl_C_BSTR_create_a_CONTENT);
         XTESTS_RUN_CASE(TEST_comstl_C_BSTR_create_len_w);
         XTESTS_RUN_CASE(TEST_comstl_C_BSTR_create_len_a);
         XTESTS_RUN_CASE(TEST_comstl_C_BSTR_compare);
@@ -99,7 +99,7 @@ static wchar_t const* m2w(char const* s)
 // to allocate the BSTR. In practice, however, this'll never happen
 // (unless we drive the system in/close to out-of-memory conditions).
 
-static void TEST_COMSTL_C__BSTR__CREATE_W_1()
+static void TEST_comstl_C_BSTR_create_w_NULL_AND_EMPTY(void)
 {
     {
         BSTR s = comstl_C_BSTR_create_w(NULL);
@@ -120,7 +120,7 @@ static void TEST_COMSTL_C__BSTR__CREATE_W_1()
     }
 }
 
-static void TEST_COMSTL_C__BSTR__CREATE_W_2()
+static void TEST_comstl_C_BSTR_create_w_CONTENT(void)
 {
     wchar_t const* const strings[] =
     {
@@ -143,7 +143,7 @@ static void TEST_COMSTL_C__BSTR__CREATE_W_2()
     }}
 }
 
-static void TEST_COMSTL_C__BSTR__CREATE_A_1()
+static void TEST_comstl_C_BSTR_create_a_NULL_AND_EMPTY(void)
 {
     {
         BSTR s = comstl_C_BSTR_create_a(NULL);
@@ -161,7 +161,7 @@ static void TEST_COMSTL_C__BSTR__CREATE_A_1()
     }
 }
 
-static void TEST_COMSTL_C__BSTR__CREATE_A_2()
+static void TEST_comstl_C_BSTR_create_a_CONTENT(void)
 {
     char const* const strings[] =
     {
@@ -216,7 +216,7 @@ static void TEST_comstl_C_BSTR_create_len_a(void)
     }}
 }
 
-static void TEST_comstl_C_BSTR_compare()
+static void TEST_comstl_C_BSTR_compare(void)
 {
     BSTR    abc =   SysAllocString(L"abc");
     BSTR    def =   SysAllocString(L"def");
@@ -237,7 +237,7 @@ static void TEST_comstl_C_BSTR_compare()
     comstl_C_BSTR_destroy(def);
 }
 
-static void TEST_comstl_C_BSTR_compare_EMPTY()
+static void TEST_comstl_C_BSTR_compare_EMPTY(void)
 {
     BSTR const empty = comstl_C_BSTR_create_w(L"");
     BSTR const a = comstl_C_BSTR_create_w(L"a");
@@ -255,7 +255,7 @@ static void TEST_comstl_C_BSTR_compare_EMPTY()
     comstl_C_BSTR_destroy(a);
 }
 
-static void TEST_comstl_C_BSTR_compare_EMBEDDED_NUL()
+static void TEST_comstl_C_BSTR_compare_EMBEDDED_NUL(void)
 {
     wchar_t const ax[] = { L'a', L'\0', L'x' };
     wchar_t const ay[] = { L'a', L'\0', L'y' };
@@ -273,7 +273,7 @@ static void TEST_comstl_C_BSTR_compare_EMBEDDED_NUL()
     comstl_C_BSTR_destroy(s_bx);
 }
 
-static void TEST_comstl_C_BSTR_compare_PREFIX_LENGTH()
+static void TEST_comstl_C_BSTR_compare_PREFIX_LENGTH(void)
 {
     wchar_t const abc[] = L"abc";
     BSTR const ab = comstl_C_BSTR_create_len_w(abc, 2);

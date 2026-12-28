@@ -220,7 +220,7 @@ Landed 14th December 2026. Scope: `format_bytes()` residuals; C-API defect clust
 * [ ] bring in some essential unit-tests from internal repo;
 * [ ] Terminology (further house-form sweeps);
 * [ ] Update **COMPONENTS-INVENTORY.md** and **README.md**;
-* [ ] Correct/ensure (and write coding guidelines for) test-function naming;
+* [x] ~~~Correct/ensure (and write coding guidelines for) test-function naming~~~ - ✅;
 
 
 ### 1.11.14
