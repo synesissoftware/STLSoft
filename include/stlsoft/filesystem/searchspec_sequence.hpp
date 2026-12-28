@@ -8,7 +8,7 @@
  *              one of the typedefs
  *
  * Created:     1st May 2004
- * Updated:     9th December 2026
+ * Updated:     28th December 2026
  *
  * Home:        http://stlsoft.org/
  *
@@ -49,7 +49,7 @@
  *
  * \brief [C++] Definition of the stlsoft::searchspec_sequence class
  *  template
- *   (\ref group__library__FileSystem "File System" Library).
+ *   (\ref group__library__FileSystem "Filesystem" Library).
  */
 
 #ifndef STLSOFT_INCL_STLSOFT_FILESYSTEM_HPP_SEARCHSPEC_SEQUENCE
@@ -59,7 +59,7 @@
 # define STLSOFT_VER_STLSOFT_FILESYSTEM_HPP_SEARCHSPEC_SEQUENCE_MAJOR       4
 # define STLSOFT_VER_STLSOFT_FILESYSTEM_HPP_SEARCHSPEC_SEQUENCE_MINOR       2
 # define STLSOFT_VER_STLSOFT_FILESYSTEM_HPP_SEARCHSPEC_SEQUENCE_REVISION    1
-# define STLSOFT_VER_STLSOFT_FILESYSTEM_HPP_SEARCHSPEC_SEQUENCE_EDIT        85
+# define STLSOFT_VER_STLSOFT_FILESYSTEM_HPP_SEARCHSPEC_SEQUENCE_EDIT        86
 #endif /* !STLSOFT_DOCUMENTATION_SKIP_SECTION */
 
 
@@ -161,7 +161,7 @@ public:
     typedef ss_typename_type_k find_sequence_type::size_type            size_type;
     /// The non-mutable (const) reference type
     typedef ss_typename_type_k find_sequence_type::const_reference      const_reference;
-    /// The non-mutating (const) iterator type
+    /// The nonmutating (const) iterator type.
     class                                                               const_iterator;
 private:
     typedef basic_simple_string<char_type>                              string_type;
@@ -495,13 +495,13 @@ public:
         return const_iterator();
     }
 
-    /// Non-mutating iterator at the start of the sequence.
+    /// Nonmutating iterator at the start of the sequence.
     const_iterator cbegin() const
     {
         return begin();
     }
 
-    /// Non-mutating iterator at the end of the sequence.
+    /// Nonmutating iterator at the end of the sequence.
     const_iterator cend() const
     {
         return end();

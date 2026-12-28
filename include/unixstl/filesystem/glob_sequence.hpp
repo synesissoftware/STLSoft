@@ -4,7 +4,7 @@
  * Purpose: glob_sequence class.
  *
  * Created: 15th January 2002
- * Updated: 7th December 2026
+ * Updated: 28th December 2026
  *
  * Thanks:  To Carlos Santander Bernal for helping with Mac compatibility.
  *          To Nevin Liber for pressing upon me the need to lead by example
@@ -48,7 +48,7 @@
 /** \file unixstl/filesystem/glob_sequence.hpp
  *
  * \brief [C++] Definition of the unixstl::glob_sequence class
- *   (\ref group__library__FileSystem "File System" Library).
+ *   (\ref group__library__FileSystem "Filesystem" Library).
  */
 
 #ifndef UNIXSTL_INCL_UNIXSTL_FILESYSTEM_HPP_GLOB_SEQUENCE
@@ -58,7 +58,7 @@
 # define UNIXSTL_VER_UNIXSTL_FILESYSTEM_HPP_GLOB_SEQUENCE_MAJOR     5
 # define UNIXSTL_VER_UNIXSTL_FILESYSTEM_HPP_GLOB_SEQUENCE_MINOR     7
 # define UNIXSTL_VER_UNIXSTL_FILESYSTEM_HPP_GLOB_SEQUENCE_REVISION  1
-# define UNIXSTL_VER_UNIXSTL_FILESYSTEM_HPP_GLOB_SEQUENCE_EDIT      198
+# define UNIXSTL_VER_UNIXSTL_FILESYSTEM_HPP_GLOB_SEQUENCE_EDIT      199
 #endif /* !STLSOFT_DOCUMENTATION_SKIP_SECTION */
 
 
@@ -341,9 +341,9 @@ public:
     typedef filesystem_traits<char_type>                    traits_type;
     /// The value type
     typedef char_type const*                                value_type;
-    /// The non-mutating (const) reference type
+    /// The nonmutating (const) reference type.
     typedef value_type const&                               const_reference;
-    /// The non-mutating (const) pointer type
+    /// The nonmutating (const) pointer type.
     typedef value_type const*                               const_pointer;
     /// The size type
     typedef us_size_t                                       size_type;
@@ -354,7 +354,7 @@ public:
         value_type
     >::allocator_type                                       allocator_type;
 
-    /// The non-mutating (const) iterator type
+    /// The nonmutating (const) iterator type.
     typedef STLSOFT_NS_QUAL(pointer_iterator)<
         value_type const
     ,   const_pointer
@@ -362,7 +362,7 @@ public:
     >::type                                                 const_iterator;
 #ifdef STLSOFT_LF_BIDIRECTIONAL_ITERATOR_SUPPORT
 
-    /// The type of the const (non-mutating) reverse iterator
+    /// The type of the const (nonmutating) reverse iterator.
     typedef STLSOFT_NS_QUAL(reverse_iterator_base)<
         const_iterator
     ,   value_type

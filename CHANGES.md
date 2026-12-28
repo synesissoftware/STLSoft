@@ -3,6 +3,8 @@
 
 ## 1.11.13 - 28th December 2026
 
+* documentation:
+  * Comment and Doxygen prose now spells **filesystem** (the two-word **file system** / **File System** forms are gone; Doxygen library titles use **Filesystem Library**) and **nonmutating** (the hyphenated **non-mutating** form is gone). No identifier or behaviour changed. **Updated:** is **28th December 2026**, and each touched header's EDIT counter advanced. **README.md** heading **Sub-projects** matches the existing **sub-projects** prose;
 * testing:
   * unit- and component-test case function names brought to the house `TEST_` form: construct names keep exact case, leftover prose is shouted, numbered scaffolding is replaced with descriptive names, and signatures are C `(void)` / C++ `()`;
 

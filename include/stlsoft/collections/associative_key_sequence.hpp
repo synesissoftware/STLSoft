@@ -4,7 +4,7 @@
  * Purpose: Adapts associative containers into a sequence of their values.
  *
  * Created: 28th January 2005
- * Updated: 9th December 2026
+ * Updated: 28th December 2026
  *
  * Home:    http://stlsoft.org/
  *
@@ -55,7 +55,7 @@
 # define STLSOFT_VER_STLSOFT_COLLECTIONS_HPP_ASSOCIATIVE_KEY_SEQUENCE_MAJOR     2
 # define STLSOFT_VER_STLSOFT_COLLECTIONS_HPP_ASSOCIATIVE_KEY_SEQUENCE_MINOR     2
 # define STLSOFT_VER_STLSOFT_COLLECTIONS_HPP_ASSOCIATIVE_KEY_SEQUENCE_REVISION  1
-# define STLSOFT_VER_STLSOFT_COLLECTIONS_HPP_ASSOCIATIVE_KEY_SEQUENCE_EDIT      49
+# define STLSOFT_VER_STLSOFT_COLLECTIONS_HPP_ASSOCIATIVE_KEY_SEQUENCE_EDIT      50
 #endif /* !STLSOFT_DOCUMENTATION_SKIP_SECTION */
 
 
@@ -156,7 +156,7 @@ public:
     typedef associative_select_iterator <   A_iterator_type
                                         ,   select_first_type
                                         >           iterator;
-    /// The non-mutating (const) iterator type
+    /// The nonmutating (const) iterator type.
     typedef associative_select_iterator <   A_const_iterator_type
                                         ,   select_first_type
                                         >           const_iterator;
@@ -170,7 +170,7 @@ public:
                                         ,   difference_type
                                         >           reverse_iterator;
 
-    /// The non-mutating (const) reverse iterator type
+    /// The nonmutating (const) reverse iterator type.
     typedef const_reverse_iterator_base <   const_iterator
                                         ,   value_type const
                                         ,   const_reference
@@ -211,10 +211,10 @@ public:
     /// \return A non-mutable (const) iterator representing the end of the sequence
     const_iterator          end() const;
 
-    /// Non-mutating iterator at the start of the sequence.
+    /// Nonmutating iterator at the start of the sequence.
     const_iterator          cbegin() const;
 
-    /// Non-mutating iterator at the end of the sequence.
+    /// Nonmutating iterator at the end of the sequence.
     const_iterator          cend() const;
 
 #if defined(STLSOFT_LF_BIDIRECTIONAL_ITERATOR_SUPPORT)
@@ -227,10 +227,10 @@ public:
     /// \return A non-mutable (const) iterator representing the end of the reverse sequence
     const_reverse_iterator  rend() const;
 
-    /// Non-mutating iterator at the start of the reverse sequence.
+    /// Nonmutating iterator at the start of the reverse sequence.
     const_reverse_iterator  crbegin() const;
 
-    /// Non-mutating iterator at the end of the reverse sequence.
+    /// Nonmutating iterator at the end of the reverse sequence.
     const_reverse_iterator  crend() const;
 #endif /* STLSOFT_LF_BIDIRECTIONAL_ITERATOR_SUPPORT */
 /// @}

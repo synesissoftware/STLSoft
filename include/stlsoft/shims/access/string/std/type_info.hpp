@@ -4,7 +4,7 @@
  * Purpose: Contains the string access shims for std::type_info.
  *
  * Created: 19th December 2011
- * Updated: 9th November 2026
+ * Updated: 28th December 2026
  *
  * Home:    http://stlsoft.org/
  *
@@ -55,7 +55,7 @@
 # define _STLSOFT_VER_STLSOFT_SHIMS_ACCESS_STRING_STD_HPP_TYPE_INFO_MAJOR       2
 # define _STLSOFT_VER_STLSOFT_SHIMS_ACCESS_STRING_STD_HPP_TYPE_INFO_MINOR       3
 # define _STLSOFT_VER_STLSOFT_SHIMS_ACCESS_STRING_STD_HPP_TYPE_INFO_REVISION    6
-# define _STLSOFT_VER_STLSOFT_SHIMS_ACCESS_STRING_STD_HPP_TYPE_INFO_EDIT        61
+# define _STLSOFT_VER_STLSOFT_SHIMS_ACCESS_STRING_STD_HPP_TYPE_INFO_EDIT        62
 #endif /* !STLSOFT_DOCUMENTATION_SKIP_SECTION */
 
 
@@ -160,7 +160,7 @@ public:
  *
  * \ingroup group__concept__Shim__string_access
  *
- * \return None-\c nullptr, non-mutating pointer to a C-style
+ * \return None-\c nullptr, nonmutating pointer to a C-style
  *   string of <code>char</code>.
  */
 inline
@@ -177,7 +177,7 @@ c_str_data_a(
  *
  * \ingroup group__concept__Shim__string_access
  *
- * \return None-\c nullptr, non-mutating pointer to a C-style
+ * \return None-\c nullptr, nonmutating pointer to a C-style
  *   string of <code>wchar_t</code>.
  */
 inline
@@ -224,7 +224,7 @@ c_str_data_w(STLSOFT_NS_QUAL_STD(type_info) const& ti)
  *
  * \ingroup group__concept__Shim__string_access
  *
- * \return None-\c nullptr, non-mutating pointer to a C-style string.
+ * \return None-\c nullptr, nonmutating pointer to a C-style string.
  */
 inline
 ss_char_a_t const*
@@ -313,7 +313,7 @@ c_str_len(
  *
  * \ingroup group__concept__Shim__string_access
  *
- * \return None-\c nullptr, non-mutating pointer to a nul-terminated C-style
+ * \return None-\c nullptr, nonmutating pointer to a nul-terminated C-style
  *   string of <code>char</code>.
  */
 inline
@@ -330,7 +330,7 @@ c_str_ptr_a(
  *
  * \ingroup group__concept__Shim__string_access
  *
- * \return None-\c nullptr, non-mutating pointer to a nul-terminated C-style
+ * \return None-\c nullptr, nonmutating pointer to a nul-terminated C-style
  *   string of <code>wchar_t</code>.
  */
 inline
@@ -345,7 +345,7 @@ c_str_ptr_w(STLSOFT_NS_QUAL_STD(type_info) const& ti)
  *
  * \ingroup group__concept__Shim__string_access
  *
- * \return None-\c nullptr, non-mutating pointer to a nul-terminated C-style
+ * \return None-\c nullptr, nonmutating pointer to a nul-terminated C-style
  *   string.
  */
 inline
@@ -370,7 +370,7 @@ c_str_ptr(
  *
  * \ingroup group__concept__Shim__string_access
  *
- * \return Possibly \c nullptr, non-mutating pointer to a nul-terminated
+ * \return Possibly \c nullptr, nonmutating pointer to a nul-terminated
  *   C-style string of <code>char</code>.
  */
 inline
@@ -387,7 +387,8 @@ c_str_ptr_null_a(
  *
  * \ingroup group__concept__Shim__string_access
  *
- * \return Possibly \c nullptr, non-mutating pointer to a nul-terminated C-style
+ * \return Possibly \c nullptr, nonmutating pointer to a nul-terminated
+ *   C-style
  *   string of <code>wchar_t</code>.
  */
 inline
@@ -434,7 +435,8 @@ c_str_ptr_null_w(STLSOFT_NS_QUAL_STD(type_info) const& ti)
  *
  * \ingroup group__concept__Shim__string_access
  *
- * \return Possibly \c nullptr, non-mutating pointer to a nul-terminated C-style
+ * \return Possibly \c nullptr, nonmutating pointer to a nul-terminated
+ *   C-style
  *   string.
  */
 inline

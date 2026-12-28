@@ -4,7 +4,7 @@
  * Purpose: Contains the stlsoft::mem_fun calling convention-aware function adaptors.
  *
  * Created: 13th June 1999
- * Updated: 11th November 2026
+ * Updated: 28th December 2026
  *
  * Home:    http://stlsoft.org/
  *
@@ -56,7 +56,7 @@
 # define STLSOFT_VER_STLSOFT_FUNCTIONAL_HPP_METHOD_ADAPTORS_MAJOR       4
 # define STLSOFT_VER_STLSOFT_FUNCTIONAL_HPP_METHOD_ADAPTORS_MINOR       1
 # define STLSOFT_VER_STLSOFT_FUNCTIONAL_HPP_METHOD_ADAPTORS_REVISION    8
-# define STLSOFT_VER_STLSOFT_FUNCTIONAL_HPP_METHOD_ADAPTORS_EDIT        77
+# define STLSOFT_VER_STLSOFT_FUNCTIONAL_HPP_METHOD_ADAPTORS_EDIT        78
 #endif /* !STLSOFT_DOCUMENTATION_SKIP_SECTION */
 
 
@@ -133,7 +133,8 @@ private:
 };
 
 /** A function class that invokes a <b>cdecl</b> calling convention
- *    0-parameter non-mutating (const) member function on its pointer argument.
+ *    0-parameter nonmutating (const) member function on its pointer
+ *    argument.
  *
  * \ingroup group__library__Functional
  */
@@ -267,7 +268,8 @@ private:
 };
 
 /** A function class that invokes a <b>cdecl</b> calling convention
- *    0-parameter non-mutating (const) member function on its pointer argument.
+ *    0-parameter nonmutating (const) member function on its pointer
+ *    argument.
  *
  * \ingroup group__library__Functional
  */
@@ -408,7 +410,8 @@ private:
 };
 
 /** A function class that invokes a <b>fastcall</b> calling convention
- *    0-parameter non-mutating (const) member function on its pointer argument.
+ *    0-parameter nonmutating (const) member function on its pointer
+ *    argument.
  *
  * \ingroup group__library__Functional
  */
@@ -550,7 +553,8 @@ private:
 };
 
 /** A function class that invokes a <b>stdcall</b> calling convention
- *    0-parameter non-mutating (const) member function on its pointer argument.
+ *    0-parameter nonmutating (const) member function on its pointer
+ *    argument.
  *
  * \ingroup group__library__Functional
  */
@@ -685,7 +689,8 @@ private:
 };
 
 /** A function class that invokes a <b>thiscall</b> calling convention
- *    0-parameter non-mutating (const) member function on its pointer argument.
+ *    0-parameter nonmutating (const) member function on its pointer
+ *    argument.
  *
  * \ingroup group__library__Functional
  */
@@ -812,7 +817,8 @@ private:
 };
 
 /** A function class that invokes a <b>cdecl</b> calling convention
- *    0-parameter non-mutating (const) member function on its pointer argument.
+ *    0-parameter nonmutating (const) member function on its pointer
+ *    argument.
  *
  * \ingroup group__library__Functional
  */
@@ -950,7 +956,8 @@ private:
 };
 
 /** A function class that invokes a <b>fastcall</b> calling convention
- *    0-parameter non-mutating (const) member function on its pointer argument.
+ *    0-parameter nonmutating (const) member function on its pointer
+ *    argument.
  *
  * \ingroup group__library__Functional
  */
@@ -1090,7 +1097,8 @@ private:
 };
 
 /** A function class that invokes a <b>stdcall</b> calling convention
- *    0-parameter non-mutating (const) member function on its pointer argument.
+ *    0-parameter nonmutating (const) member function on its pointer
+ *    argument.
  *
  * \ingroup group__library__Functional
  */
@@ -1258,7 +1266,7 @@ cdecl_mem_fun_void_t<T> mem_fun_void(void (STLSOFT_CDECL T::*func)())
 #endif /* STLSOFT_CF_COMPILER_SUPPORTS_RETURN_VOID */
 
 
-/** Creator function to adapt a pointer to a 0-parameter non-mutating
+/** Creator function to adapt a pointer to a 0-parameter nonmutating
  *    (const) member function, for use with a pointer to the class.
  *
  * \ingroup group__library__Functional
@@ -1391,7 +1399,7 @@ fastcall_mem_fun_void_t<T> mem_fun_void(void (STLSOFT_FASTCALL T::*func)())
 #endif /* STLSOFT_CF_FASTCALL_SUPPORTED */
 
 
-/** Creator function to adapt a pointer to a 0-parameter non-mutating
+/** Creator function to adapt a pointer to a 0-parameter nonmutating
  *    (const) member function, for use with a pointer to the class.
  *
  * \ingroup group__library__Functional
@@ -1527,7 +1535,7 @@ stdcall_mem_fun_void_t<T> mem_fun_void(void (STLSOFT_STDCALL T::*func)())
 #endif /* STLSOFT_CF_STDCALL_SUPPORTED */
 
 
-/** Creator function to adapt a pointer to a 0-parameter non-mutating
+/** Creator function to adapt a pointer to a 0-parameter nonmutating
  *    (const) member function, for use with a pointer to the class.
  *
  * \ingroup group__library__Functional
@@ -1645,7 +1653,7 @@ thiscall_mem_fun_ref_void_t<T> mem_fun_ref_void(void (T::*func)())
 #endif /* STLSOFT_CF_COMPILER_SUPPORTS_RETURN_VOID */
 
 
-/** Creator function to adapt a pointer to a 0-parameter non-mutating
+/** Creator function to adapt a pointer to a 0-parameter nonmutating
  *    (const) member function, for use with a reference to the class.
  *
  * \ingroup group__library__Functional
@@ -1758,7 +1766,7 @@ cdecl_mem_fun_ref_void_t<T> mem_fun_ref_void(void (STLSOFT_CDECL T::*func)())
 #endif /* STLSOFT_CF_COMPILER_SUPPORTS_RETURN_VOID */
 
 
-/** Creator function to adapt a pointer to a 0-parameter non-mutating
+/** Creator function to adapt a pointer to a 0-parameter nonmutating
  *    (const) member function, for use with a reference to the class.
  *
  * \ingroup group__library__Functional
@@ -1893,7 +1901,7 @@ fastcall_mem_fun_ref_void_t<T> mem_fun_ref_void(void (STLSOFT_FASTCALL T::*func)
 
 #ifdef STLSOFT_CF_FASTCALL_SUPPORTED
 
-/** Creator function to adapt a pointer to a 0-parameter non-mutating
+/** Creator function to adapt a pointer to a 0-parameter nonmutating
  *    (const) member function, for use with a reference to the class.
  *
  * \ingroup group__library__Functional
@@ -2029,7 +2037,7 @@ stdcall_mem_fun_ref_void_t<T> mem_fun_ref_void(void (STLSOFT_STDCALL T::*func)()
 
 #ifdef STLSOFT_CF_STDCALL_SUPPORTED
 
-/** Creator function to adapt a pointer to a 0-parameter non-mutating
+/** Creator function to adapt a pointer to a 0-parameter nonmutating
  *    (const) member function, for use with a reference to the class.
  *
  * \ingroup group__library__Functional

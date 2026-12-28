@@ -5,7 +5,7 @@
  *          it contains.
  *
  * Created: 1st October 2005
- * Updated: 13th November 2026
+ * Updated: 28th December 2026
  *
  * Home:    http://stlsoft.org/
  *
@@ -56,7 +56,7 @@
 # define STLSOFT_VER_STLSOFT_CONTAINERS_HPP_FREQUENCY_MAP_MAJOR     2
 # define STLSOFT_VER_STLSOFT_CONTAINERS_HPP_FREQUENCY_MAP_MINOR     10
 # define STLSOFT_VER_STLSOFT_CONTAINERS_HPP_FREQUENCY_MAP_REVISION  2
-# define STLSOFT_VER_STLSOFT_CONTAINERS_HPP_FREQUENCY_MAP_EDIT      60
+# define STLSOFT_VER_STLSOFT_CONTAINERS_HPP_FREQUENCY_MAP_EDIT      61
 #endif /* !STLSOFT_DOCUMENTATION_SKIP_SECTION */
 
 
@@ -173,7 +173,7 @@ struct frequency_map_traits_ordered
     ,   count_type
     ,   compare_type
     >                                                       map_type;
-    /// The non-mutating (const) reverse iterator type
+    /// The nonmutating (const) reverse iterator type.
     typedef ss_typename_type_k map_type::const_reverse_iterator
                                                             const_reverse_iterator;
 };
@@ -208,7 +208,7 @@ struct frequency_map_traits_unordered
     ,   hash_type
     ,   key_equal_type
     >                                                       map_type;
-    /// The non-mutating (const) reverse iterator type
+    /// The nonmutating (const) reverse iterator type.
     typedef void                                            const_reverse_iterator;
 };
 #endif /* C++11+ */
@@ -244,12 +244,12 @@ public:
     >                                                       class_type;
     /// The value type
     typedef ss_typename_type_k map_type_::value_type        value_type;
-    /// The non-mutating (const) iterator type
+    /// The nonmutating (const) iterator type.
     typedef ss_typename_type_k map_type_::const_iterator    const_iterator;
-    /// The non-mutating (const) reverse iterator type
+    /// The nonmutating (const) reverse iterator type.
     typedef ss_typename_type_k T_traits::const_reverse_iterator
                                                             const_reverse_iterator;
-    /// The non-mutating (const) reference type
+    /// The nonmutating (const) reference type.
     typedef ss_typename_type_k map_type_::const_reference   const_reference;
     /// The key type
     typedef ss_typename_type_k map_type_::key_type          key_type;
@@ -570,16 +570,16 @@ public: // attributes
     }
 
 public: // iteration
-    /// A non-mutating (const) iterator representing the start of the
-    /// sequence
+    /// A nonmutating (const) iterator representing the start of the
+    /// sequence.
     const_iterator begin() const
     {
         STLSOFT_ASSERT(is_valid());
 
         return m_map.begin();
     }
-    /// A non-mutating (const) iterator representing the end-point of the
-    /// sequence
+    /// A nonmutating (const) iterator representing the end-point of the
+    /// sequence.
     const_iterator end() const
     {
         STLSOFT_ASSERT(is_valid());
@@ -587,21 +587,21 @@ public: // iteration
         return m_map.end();
     }
 
-    /// A non-mutating (const) iterator representing the start of the
-    /// sequence
+    /// A nonmutating (const) iterator representing the start of the
+    /// sequence.
     const_iterator cbegin() const
     {
         return begin();
     }
-    /// A non-mutating (const) iterator representing the end-point of the
-    /// sequence
+    /// A nonmutating (const) iterator representing the end-point of the
+    /// sequence.
     const_iterator cend() const
     {
         return end();
     }
 
-    /// A non-mutating (const) iterator representing the start of the
-    /// reverse sequence
+    /// A nonmutating (const) iterator representing the start of the reverse
+    /// sequence.
     ///
     /// @note This method will not instantiate when the class template is
     ///  specialised for unordered storage
@@ -611,8 +611,8 @@ public: // iteration
 
         return m_map.rbegin();
     }
-    /// A non-mutating (const) iterator representing the end of the reverse
-    /// sequence
+    /// A nonmutating (const) iterator representing the end of the reverse
+    /// sequence.
     ///
     /// @note This method will not instantiate when the class template is
     ///  specialised for unordered storage
@@ -623,8 +623,8 @@ public: // iteration
         return m_map.rend();
     }
 
-    /// A non-mutating (const) iterator representing the start of the
-    /// reverse sequence
+    /// A nonmutating (const) iterator representing the start of the reverse
+    /// sequence.
     ///
     /// @note This method will not instantiate when the class template is
     ///  specialised for unordered storage
@@ -632,8 +632,8 @@ public: // iteration
     {
         return rbegin();
     }
-    /// A non-mutating (const) iterator representing the end of the reverse
-    /// sequence
+    /// A nonmutating (const) iterator representing the end of the reverse
+    /// sequence.
     ///
     /// @note This method will not instantiate when the class template is
     ///  specialised for unordered storage

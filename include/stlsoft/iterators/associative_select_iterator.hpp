@@ -5,7 +5,7 @@
  *          underlying iterator in order to obtain the key/mapped type.
  *
  * Created: 28th January 2005
- * Updated: 11th November 2026
+ * Updated: 28th December 2026
  *
  * Thanks:  To Manfred Ehrhart, for detecting issues with iterator
  *          member types and select_second().
@@ -59,7 +59,7 @@
 # define STLSOFT_VER_STLSOFT_ITERATORS_HPP_ASSOCIATIVE_SELECT_ITERATOR_MAJOR    2
 # define STLSOFT_VER_STLSOFT_ITERATORS_HPP_ASSOCIATIVE_SELECT_ITERATOR_MINOR    2
 # define STLSOFT_VER_STLSOFT_ITERATORS_HPP_ASSOCIATIVE_SELECT_ITERATOR_REVISION 6
-# define STLSOFT_VER_STLSOFT_ITERATORS_HPP_ASSOCIATIVE_SELECT_ITERATOR_EDIT     44
+# define STLSOFT_VER_STLSOFT_ITERATORS_HPP_ASSOCIATIVE_SELECT_ITERATOR_EDIT     45
 #endif /* !STLSOFT_DOCUMENTATION_SKIP_SECTION */
 
 
@@ -220,11 +220,11 @@ public:
     typedef associative_select_iterator<I, F>       class_type;
     /// The mutating (non-const) reference type
     typedef value_type&                             reference;
-    /// The non-mutating (const) reference type
+    /// The nonmutating (const) reference type.
     typedef value_type const&                       const_reference;
     /// The mutating (non-const) pointer type
     typedef value_type*                             pointer;
-    /// The non-mutating (const) pointer type
+    /// The nonmutating (const) pointer type.
     typedef value_type const*                       const_pointer;
 
 public:

@@ -4,7 +4,7 @@
  * Purpose: Path squeeze functions
  *
  * Created: 12th June 2006
- * Updated: 11th November 2026
+ * Updated: 28th December 2026
  *
  * Home:    http://stlsoft.org/
  *
@@ -44,7 +44,7 @@
 /** \file platformstl/filesystem/squeeze_functions.hpp
  *
  * \brief [C++] Path squeeze functions
- *   (\ref group__library__FileSystem "File System" Library).
+ *   (\ref group__library__FileSystem "Filesystem" Library).
  */
 
 #ifndef PLATFORMSTL_INCL_PLATFORMSTL_FILESYSTEM_HPP_SQUEEZE_FUNCTIONS
@@ -55,7 +55,7 @@
 # define PLATFORMSTL_VER_PLATFORMSTL_FILESYSTEM_HPP_SQUEEZE_FUNCTIONS_MAJOR     2
 # define PLATFORMSTL_VER_PLATFORMSTL_FILESYSTEM_HPP_SQUEEZE_FUNCTIONS_MINOR     0
 # define PLATFORMSTL_VER_PLATFORMSTL_FILESYSTEM_HPP_SQUEEZE_FUNCTIONS_REVISION  2
-# define PLATFORMSTL_VER_PLATFORMSTL_FILESYSTEM_HPP_SQUEEZE_FUNCTIONS_EDIT      24
+# define PLATFORMSTL_VER_PLATFORMSTL_FILESYSTEM_HPP_SQUEEZE_FUNCTIONS_EDIT      25
 #endif /* !STLSOFT_DOCUMENTATION_SKIP_SECTION */
 
 

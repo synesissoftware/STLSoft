@@ -4,7 +4,7 @@
  * Purpose: Simple class that represents a path.
  *
  * Created: 1st May 1993
- * Updated: 7th December 2026
+ * Updated: 28th December 2026
  *
  * Thanks:  Pablo Aguilar for reporting defect in push_ext() (which doesn't
  *          work for wide-string builds).
@@ -47,7 +47,7 @@
 /** \file unixstl/filesystem/path.hpp
  *
  * \brief [C++] Definition of the unixstl::basic_path class template
- *   (\ref group__library__FileSystem "File System" Library).
+ *   (\ref group__library__FileSystem "Filesystem" Library).
  */
 
 #ifndef UNIXSTL_INCL_UNIXSTL_FILESYSTEM_HPP_PATH
@@ -57,7 +57,7 @@
 # define UNIXSTL_VER_UNIXSTL_FILESYSTEM_HPP_PATH_MAJOR      7
 # define UNIXSTL_VER_UNIXSTL_FILESYSTEM_HPP_PATH_MINOR      2
 # define UNIXSTL_VER_UNIXSTL_FILESYSTEM_HPP_PATH_REVISION   3
-# define UNIXSTL_VER_UNIXSTL_FILESYSTEM_HPP_PATH_EDIT       289
+# define UNIXSTL_VER_UNIXSTL_FILESYSTEM_HPP_PATH_EDIT       290
 #endif /* !STLSOFT_DOCUMENTATION_SKIP_SECTION */
 
 
@@ -433,7 +433,7 @@ public:
     /// \note The behaviour is undefined if <code>index >= size()</code>.
     char_type const&    operator [](size_type index) const STLSOFT_NOEXCEPT;
 
-    /// Indicates whether the path represents an existing file system entry
+    /// Indicates whether the path represents an existing filesystem entry.
     bool_type           exists() const STLSOFT_NOEXCEPT;
     /// Indicates whether the path is rooted
     bool_type           is_rooted() const STLSOFT_NOEXCEPT;

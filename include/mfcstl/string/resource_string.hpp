@@ -4,7 +4,7 @@
  * Purpose: resource_string class.
  *
  * Created: 1st November 1994
- * Updated: 9th December 2026
+ * Updated: 28th December 2026
  *
  * Home:    http://stlsoft.org/
  *
@@ -54,7 +54,7 @@
 # define MFCSTL_VER_MFCSTL_STRING_HPP_RESOURCE_STRING_MAJOR     4
 # define MFCSTL_VER_MFCSTL_STRING_HPP_RESOURCE_STRING_MINOR     1
 # define MFCSTL_VER_MFCSTL_STRING_HPP_RESOURCE_STRING_REVISION  1
-# define MFCSTL_VER_MFCSTL_STRING_HPP_RESOURCE_STRING_EDIT      184
+# define MFCSTL_VER_MFCSTL_STRING_HPP_RESOURCE_STRING_EDIT      185
 #endif /* !STLSOFT_DOCUMENTATION_SKIP_SECTION */
 
 
@@ -127,7 +127,7 @@ private:
     typedef CString                                         parent_class_type;
     typedef resource_string                                 class_type;
 public:
-    /// The type of the const (non-mutating) iterator.
+    /// The type of the const (nonmutating) iterator.
     typedef LPCTSTR                                         const_iterator;
     /// The size type.
     typedef UINT                                            size_type;
@@ -172,10 +172,10 @@ public:
     /// \return An iterator representing the end of the sequence
     const_iterator  end() const;
 
-    /// Non-mutating iterator at the start of the sequence.
+    /// Nonmutating iterator at the start of the sequence.
     const_iterator  cbegin() const;
 
-    /// Non-mutating iterator at the end of the sequence.
+    /// Nonmutating iterator at the end of the sequence.
     const_iterator  cend() const;
 
 // Attributes

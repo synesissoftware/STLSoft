@@ -4,7 +4,7 @@
  * Purpose: Validation functions for Windows time structures.
  *
  * Created: 1st June 2014
- * Updated: 11th November 2026
+ * Updated: 28th December 2026
  *
  * Home:    http://stlsoft.org/
  *
@@ -54,7 +54,7 @@
 # define WINSTL_VER_WINSTL_TIME_H_VALIDATION_FUNCTIONS_MAJOR    2
 # define WINSTL_VER_WINSTL_TIME_H_VALIDATION_FUNCTIONS_MINOR    0
 # define WINSTL_VER_WINSTL_TIME_H_VALIDATION_FUNCTIONS_REVISION 3
-# define WINSTL_VER_WINSTL_TIME_H_VALIDATION_FUNCTIONS_EDIT     16
+# define WINSTL_VER_WINSTL_TIME_H_VALIDATION_FUNCTIONS_EDIT     17
 #endif /* !STLSOFT_DOCUMENTATION_SKIP_SECTION */
 
 
@@ -171,7 +171,7 @@ namespace winstl_project
 
 /** Validates the elements of a date structure
  *
- * \param st Non-mutating pointer to a SYSTEMTIME structure
+ * \param st Nonmutating pointer to a SYSTEMTIME structure;
  * \param details Optional mutating pointer to a variable into which
  *   the details of the validation are written
  *

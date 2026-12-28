@@ -4,7 +4,7 @@
  * Purpose: Contains the listbox_data_sequence class.
  *
  * Created: 16th March 2008
- * Updated: 9th December 2026
+ * Updated: 28th December 2026
  *
  * Home:    http://stlsoft.org/
  *
@@ -55,7 +55,7 @@
 # define WINSTL_VER_WINSTL_CONTROLS_HPP_LISTBOX_DATA_SEQUENCE_MAJOR     1
 # define WINSTL_VER_WINSTL_CONTROLS_HPP_LISTBOX_DATA_SEQUENCE_MINOR     3
 # define WINSTL_VER_WINSTL_CONTROLS_HPP_LISTBOX_DATA_SEQUENCE_REVISION  1
-# define WINSTL_VER_WINSTL_CONTROLS_HPP_LISTBOX_DATA_SEQUENCE_EDIT      29
+# define WINSTL_VER_WINSTL_CONTROLS_HPP_LISTBOX_DATA_SEQUENCE_EDIT      30
 #endif /* !STLSOFT_DOCUMENTATION_SKIP_SECTION */
 
 
@@ -145,7 +145,7 @@ class listbox_data_sequence
 public:
     /// The current specialisation of the type
     typedef listbox_data_sequence                                       class_type;
-    /// The non-mutating (const) iterator type
+    /// The nonmutating (const) iterator type.
     typedef listbox_data_const_iterator<listbox_data_sequence_traits>   const_iterator;
     /// The non-mutable (const) reference type
     typedef const_iterator::const_reference                             const_reference;
@@ -156,7 +156,7 @@ public:
     /// The difference type
     typedef const_iterator::difference_type                             difference_type;
 #if defined(STLSOFT_LF_BIDIRECTIONAL_ITERATOR_SUPPORT)
-    /// The non-mutating (const) reverse iterator type
+    /// The nonmutating (const) reverse iterator type.
     typedef const_iterator::const_reverse_iterator_type                 const_reverse_iterator;
 #endif /* STLSOFT_LF_BIDIRECTIONAL_ITERATOR_SUPPORT */
 private:
@@ -210,13 +210,13 @@ public:
         return const_iterator(m_hwnd, static_cast<int>(size()));
     }
 
-    /// Non-mutating iterator at the start of the sequence.
+    /// Nonmutating iterator at the start of the sequence.
     const_iterator  cbegin() const
     {
         return begin();
     }
 
-    /// Non-mutating iterator at the end of the sequence.
+    /// Nonmutating iterator at the end of the sequence.
     const_iterator  cend() const
     {
         return end();
@@ -238,13 +238,13 @@ public:
         return const_reverse_iterator(begin());
     }
 
-    /// Non-mutating iterator at the start of the reverse sequence.
+    /// Nonmutating iterator at the start of the reverse sequence.
     const_reverse_iterator crbegin() const
     {
         return rbegin();
     }
 
-    /// Non-mutating iterator at the end of the reverse sequence.
+    /// Nonmutating iterator at the end of the reverse sequence.
     const_reverse_iterator crend() const
     {
         return rend();

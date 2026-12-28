@@ -230,7 +230,7 @@ Stamped 28th December 2026 in-tree; not yet tagged (GitHub latest remains **1.11
 
 * [ ] Deeper API documentation on top of the Doxygen build that landed in **1.11.1** (**Doxyfile**, **generate_doxygen.sh**, **doc/mainpage.md**) — see also [**KNOWN_ISSUES.md**](./KNOWN_ISSUES.md);
 * [ ] bring in some essential unit-tests from internal repo;
-* [ ] Terminology (further house-form sweeps);
+* [x] ~~~Terminology (further house-form sweeps)~~~ - ✅ (comment and Doxygen prose: two-word **file system** / **File System** → **filesystem**; Doxygen library titles **Filesystem Library**; **non-mutating** → **nonmutating**; identifiers such as `non_mutating_operator_adaptor` and `group__library__FileSystem` unchanged; **README.md** heading **Sub-projects**);
 * [ ] Update **COMPONENTS-INVENTORY.md** and **README.md**;
 * [x] ~~~Correct/ensure (and write coding guidelines for) test-function naming~~~ - ✅;
 
@@ -361,6 +361,5 @@ From **1.12** onwards, every new component or feature must ship with an **exampl
 * [x] ~~~SourceSafe-era “do not branch the whole monorepo” note~~~ - ❌ (obsolete under Git; superseded by assessing the separate 1.12 internal repository for inclusion);
 * [x] ~~~Manual C/C++ dialect compatibility matrix in **TODO.md**~~~ - ❌ (CI is the record of actively exercised builds; automated/semi-automated reporting deferred to **1.12**);
 * [x] ~~~Migrate/deprecate **include/stlsoft/std/**`*` in parallel with `*printf.h`~~~ - ❌ (cut);
-
 
 <!-- ########################### end of file ########################### -->

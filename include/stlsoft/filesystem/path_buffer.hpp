@@ -4,7 +4,7 @@
  * Purpose: Contains the basic_path_buffer template class.
  *
  * Created: 27th May 2020
- * Updated: 7th December 2026
+ * Updated: 28th December 2026
  *
  * Home:    http://stlsoft.org/
  *
@@ -44,7 +44,7 @@
  *
  * \brief [C++] Definition of the stlsoft::basic_path_buffer class
  *  template
- *   (\ref group__library__FileSystem "File System" Library).
+ *   (\ref group__library__FileSystem "Filesystem" Library).
  */
 
 #ifndef STLSOFT_INCL_STLSOFT_FILESYSTEM_HPP_PATH_BUFFER
@@ -54,7 +54,7 @@
 # define STLSOFT_VER_STLSOFT_FILESYSTEM_HPP_PATH_BUFFER_MAJOR       1
 # define STLSOFT_VER_STLSOFT_FILESYSTEM_HPP_PATH_BUFFER_MINOR       3
 # define STLSOFT_VER_STLSOFT_FILESYSTEM_HPP_PATH_BUFFER_REVISION    6
-# define STLSOFT_VER_STLSOFT_FILESYSTEM_HPP_PATH_BUFFER_EDIT        19
+# define STLSOFT_VER_STLSOFT_FILESYSTEM_HPP_PATH_BUFFER_EDIT        20
 #endif /* !STLSOFT_DOCUMENTATION_SKIP_SECTION */
 
 
@@ -145,24 +145,24 @@ public: // types
     /// The reference type
     typedef ss_typename_type_k allocator_traits_type::value_type&
                                                             reference;
-    /// The non-mutating (const) reference type
+    /// The nonmutating (const) reference type.
     typedef ss_typename_type_k allocator_traits_type::value_type const&
                                                             const_reference;
     /// The pointer type
     typedef ss_typename_type_k allocator_traits_type::pointer
                                                             pointer;
-    /// The non-mutating (const) pointer type
+    /// The nonmutating (const) pointer type.
     typedef ss_typename_type_k allocator_traits_type::const_pointer
                                                             const_pointer;
 #else /* ? STLSOFT_LF_ALLOCATOR_TRAITS_SUPPORT */
     /// The mutating (non-const) reference type
     typedef ss_typename_type_k allocator_type::reference    reference;
-    /// The non-mutating (const) reference type
+    /// The nonmutating (const) reference type.
     typedef ss_typename_type_k allocator_type::const_reference
                                                             const_reference;
     /// The mutating (non-const) pointer type
     typedef ss_typename_type_k allocator_type::pointer      pointer;
-    /// The non-mutating (const) pointer type
+    /// The nonmutating (const) pointer type.
     typedef ss_typename_type_k allocator_type::const_pointer
                                                             const_pointer;
 #endif /* STLSOFT_LF_ALLOCATOR_TRAITS_SUPPORT */

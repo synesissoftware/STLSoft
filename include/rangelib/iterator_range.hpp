@@ -4,7 +4,7 @@
  * Purpose: Iterator range adaptor.
  *
  * Created: 4th November 2003
- * Updated: 9th December 2026
+ * Updated: 28th December 2026
  *
  * Home:    http://stlsoft.org/
  *
@@ -50,7 +50,7 @@
 # define RANGELIB_VER_RANGELIB_HPP_ITERATOR_RANGE_MAJOR     2
 # define RANGELIB_VER_RANGELIB_HPP_ITERATOR_RANGE_MINOR     7
 # define RANGELIB_VER_RANGELIB_HPP_ITERATOR_RANGE_REVISION  1
-# define RANGELIB_VER_RANGELIB_HPP_ITERATOR_RANGE_EDIT      63
+# define RANGELIB_VER_RANGELIB_HPP_ITERATOR_RANGE_EDIT      64
 #endif /* !STLSOFT_DOCUMENTATION_SKIP_SECTION */
 
 
@@ -150,12 +150,12 @@ private:
 public:
     /// The mutating (non-const) iterator type
     typedef I                                                                           iterator;
-    /// The non-mutating (const) iterator type
+    /// The nonmutating (const) iterator type.
     typedef ss_typename_type_k base_type_traits<iterator>::base_type const&             const_iterator;
     /// The mutating (non-const) refernce type
     typedef ss_typename_type_k select_first_type_if<base_value_type const&
                                                 ,   base_value_type &, is_const>::type  reference;
-    /// The non-mutating (const) reference type
+    /// The nonmutating (const) reference type.
     typedef base_value_type const&                                                      const_reference;
 // TODO: Stick in the member-finder stuff here, so can assume ptrdiff_t if none found
     /// The difference type
@@ -300,11 +300,11 @@ public:
     typedef ss_typename_type_k traits_type::value_type              value_type;
     /// The mutating (non-const) iterator type
     typedef ss_typename_type_k traits_type::iterator                iterator;
-    /// The non-mutating (const) iterator type
+    /// The nonmutating (const) iterator type.
     typedef ss_typename_type_k traits_type::const_iterator          const_iterator;
     /// The mutating (non-const) refernce type
     typedef ss_typename_type_k traits_type::reference               reference;
-    /// The non-mutating (const) reference type
+    /// The nonmutating (const) reference type.
     typedef ss_typename_type_k traits_type::const_reference         const_reference;
 /// @}
 
@@ -435,13 +435,13 @@ public:
         return m_last;
     }
 
-    /// Non-mutating iterator at the start of the sequence.
+    /// Nonmutating iterator at the start of the sequence.
     const_iterator cbegin() const
     {
         return begin();
     }
 
-    /// Non-mutating iterator at the end of the sequence.
+    /// Nonmutating iterator at the end of the sequence.
     const_iterator cend() const
     {
         return end();

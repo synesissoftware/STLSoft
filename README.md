@@ -16,7 +16,7 @@
 - [Introduction](#introduction)
 - [Installation](#installation)
 - [Components](#components)
-  - [Subprojects](#subprojects)
+  - [Sub-projects](#sub-projects)
   - [Libraries](#libraries)
   - [Notable components](#notable-components)
     - [New in 1.11](#new-in-111)
@@ -71,7 +71,7 @@ Option 3 is recommended.
 The components in **STLSoft** are organised as *sub-projects* (technology / platform facets) that share *libraries* (functional areas). Many libraries appear in more than one sub-project with *intersecting conformance* — for example **filesystem** and **dl** under **PlatformSTL**, **UnixSTL**, and **WinSTL**.
 
 
-### Subprojects
+### Sub-projects
 
 The following significant sub-projects are provided:
 
