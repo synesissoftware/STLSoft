@@ -4,8 +4,7 @@
  * Purpose: Unit-tests for UnixSTL `unixstl/filesystem/functionals.hpp`.
  *
  * Created: 9th August 2026
- * Updated: 18th December 2026
- * Note:    Auto-generated on 9th August 2026 (test initiative); regenerate via test/scripts/ rather than hand-editing layout.
+ * Updated: 28th December 2026
  *
  * ////////////////////////////////////////////////////////////////////// */
 

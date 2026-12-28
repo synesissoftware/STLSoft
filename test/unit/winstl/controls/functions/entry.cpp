@@ -5,7 +5,7 @@
  *          (`winstl/controls/functions.h`).
  *
  * Created: 11th December 2026
- * Updated: 12th December 2026
+ * Updated: 28th December 2026
  *
  * ////////////////////////////////////////////////////////////////////// */
 
@@ -364,5 +364,5 @@ static void TEST_listbox_getitemdata_LB_ERR_collision()
 }
 } // anonymous namespace
 
-
 /* ///////////////////////////// end of file //////////////////////////// */
+

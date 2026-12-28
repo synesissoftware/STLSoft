@@ -5,7 +5,7 @@
  *          (`winstl/controls/creation_functions.h`).
  *
  * Created: 11th December 2026
- * Updated: 12th December 2026
+ * Updated: 28th December 2026
  *
  * ////////////////////////////////////////////////////////////////////// */
 
@@ -241,5 +241,5 @@ static void TEST_CreateStaticFrame_default_id_is_not_0xFFFF()
 }
 } // anonymous namespace
 
-
 /* ///////////////////////////// end of file //////////////////////////// */
+

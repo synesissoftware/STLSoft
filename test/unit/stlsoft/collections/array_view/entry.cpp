@@ -4,7 +4,7 @@
  * Purpose: Unit-tests for `stlsoft/collections/array_view`.
  *
  * Created: 9th August 2026
- * Updated: 18th December 2026
+ * Updated: 28th December 2026
  *
  * ////////////////////////////////////////////////////////////////////// */
 

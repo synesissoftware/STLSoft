@@ -4,7 +4,7 @@
  * Purpose: Unit-tests for C++ `treeview_get*` wrappers.
  *
  * Created: 12th December 2026
- * Updated: 12th December 2026
+ * Updated: 28th December 2026
  *
  * ////////////////////////////////////////////////////////////////////// */
 
@@ -72,5 +72,5 @@ static void TEST_treeview_cpp_wrappers_null_hwnd()
 }
 } // anonymous namespace
 
-
 /* ///////////////////////////// end of file //////////////////////////// */
+

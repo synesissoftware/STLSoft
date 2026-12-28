@@ -4,7 +4,7 @@
  * Purpose: Unit-tests for `stlsoft::count_hexadecimal_digits`.
  *
  * Created: 18th October 2024
- * Updated: 18th December 2026
+ * Updated: 28th December 2026
  *
  * ////////////////////////////////////////////////////////////////////// */
 
@@ -24,13 +24,11 @@
  */
 
 /* xTests header files */
-#include <xtests/xtests.h>
 #include <xtests/terse-api.h>
+#include <xtests/xtests.h>
 
 /* STLSoft header files */
 #include <stlsoft/stlsoft.h>
-
-/* Standard C++ header files */
 
 /* Standard C header files */
 #include <stdlib.h>
@@ -45,6 +43,7 @@ namespace {
     static void TEST_count_hexadecimal_digits_WITH_uint16();
     static void TEST_count_hexadecimal_digits_WITH_uint32();
     static void TEST_count_hexadecimal_digits_WITH_uint64();
+    static void TEST_count_hexadecimal_digits_WITH_uint8();
 } // anonymous namespace
 
 
@@ -64,6 +63,7 @@ int main(int argc, char *argv[])
         XTESTS_RUN_CASE(TEST_count_hexadecimal_digits_WITH_uint16);
         XTESTS_RUN_CASE(TEST_count_hexadecimal_digits_WITH_uint32);
         XTESTS_RUN_CASE(TEST_count_hexadecimal_digits_WITH_uint64);
+        XTESTS_RUN_CASE(TEST_count_hexadecimal_digits_WITH_uint8);
 
         XTESTS_PRINT_RESULTS();
 
@@ -105,6 +105,8 @@ static void TEST_count_hexadecimal_digits_WITH_uint16()
     {
         TEST_INT_EQ(4, stlsoft::count_hexadecimal_digits(i));
     }
+
+    TEST_INT_EQ(4, stlsoft::count_hexadecimal_digits(uint_t(0xffff)));
 }
 
 static void TEST_count_hexadecimal_digits_WITH_uint32()
@@ -193,6 +195,28 @@ static void TEST_count_hexadecimal_digits_WITH_uint64()
 
     TEST_INT_EQ(12, stlsoft::count_hexadecimal_digits(uint_t(0x100000000000)));
     TEST_INT_EQ(12, stlsoft::count_hexadecimal_digits(uint_t(0xffffffffffff)));
+
+    TEST_INT_EQ(13, stlsoft::count_hexadecimal_digits(uint_t(0x1000000000000)));
+    TEST_INT_EQ(13, stlsoft::count_hexadecimal_digits(uint_t(0xfffffffffffff)));
+
+    TEST_INT_EQ(14, stlsoft::count_hexadecimal_digits(uint_t(0x10000000000000)));
+    TEST_INT_EQ(14, stlsoft::count_hexadecimal_digits(uint_t(0xffffffffffffff)));
+
+    TEST_INT_EQ(15, stlsoft::count_hexadecimal_digits(uint_t(0x100000000000000)));
+    TEST_INT_EQ(15, stlsoft::count_hexadecimal_digits(uint_t(0xfffffffffffffff)));
+
+    TEST_INT_EQ(16, stlsoft::count_hexadecimal_digits(uint_t(0x1000000000000000)));
+    TEST_INT_EQ(16, stlsoft::count_hexadecimal_digits(uint_t(0xffffffffffffffff)));
+}
+
+static void TEST_count_hexadecimal_digits_WITH_uint8()
+{
+    typedef stlsoft::ss_uint8_t                             uint_t;
+
+    TEST_INT_EQ(1, stlsoft::count_hexadecimal_digits(uint_t(0)));
+    TEST_INT_EQ(1, stlsoft::count_hexadecimal_digits(uint_t(0xf)));
+    TEST_INT_EQ(2, stlsoft::count_hexadecimal_digits(uint_t(0x10)));
+    TEST_INT_EQ(2, stlsoft::count_hexadecimal_digits(uint_t(0xff)));
 }
 } // anonymous namespace
 

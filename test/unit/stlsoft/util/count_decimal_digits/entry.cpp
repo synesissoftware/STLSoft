@@ -4,7 +4,7 @@
  * Purpose: Unit-tests for `stlsoft::count_decimal_digits`.
  *
  * Created: 18th October 2024
- * Updated: 18th December 2026
+ * Updated: 28th December 2026
  *
  * ////////////////////////////////////////////////////////////////////// */
 
@@ -24,13 +24,11 @@
  */
 
 /* xTests header files */
-#include <xtests/xtests.h>
 #include <xtests/terse-api.h>
+#include <xtests/xtests.h>
 
 /* STLSoft header files */
 #include <stlsoft/stlsoft.h>
-
-/* Standard C++ header files */
 
 /* Standard C header files */
 #include <stdlib.h>
@@ -45,6 +43,7 @@ namespace {
     static void TEST_count_decimal_digits_WITH_uint16();
     static void TEST_count_decimal_digits_WITH_uint32();
     static void TEST_count_decimal_digits_WITH_uint64();
+    static void TEST_count_decimal_digits_WITH_uint8();
 } // anonymous namespace
 
 
@@ -64,6 +63,7 @@ int main(int argc, char *argv[])
         XTESTS_RUN_CASE(TEST_count_decimal_digits_WITH_uint16);
         XTESTS_RUN_CASE(TEST_count_decimal_digits_WITH_uint32);
         XTESTS_RUN_CASE(TEST_count_decimal_digits_WITH_uint64);
+        XTESTS_RUN_CASE(TEST_count_decimal_digits_WITH_uint8);
 
         XTESTS_PRINT_RESULTS();
 
@@ -110,6 +110,8 @@ static void TEST_count_decimal_digits_WITH_uint16()
     {
         TEST_INT_EQ(5, stlsoft::count_decimal_digits(i));
     }
+
+    TEST_INT_EQ(5, stlsoft::count_decimal_digits(uint_t(65535)));
 }
 
 static void TEST_count_decimal_digits_WITH_uint32()
@@ -274,6 +276,18 @@ static void TEST_count_decimal_digits_WITH_uint64()
     {
         TEST_INT_EQ(20, stlsoft::count_decimal_digits(i));
     }
+}
+
+static void TEST_count_decimal_digits_WITH_uint8()
+{
+    typedef stlsoft::ss_uint8_t                             uint_t;
+
+    TEST_INT_EQ(1, stlsoft::count_decimal_digits(uint_t(0)));
+    TEST_INT_EQ(1, stlsoft::count_decimal_digits(uint_t(9)));
+    TEST_INT_EQ(2, stlsoft::count_decimal_digits(uint_t(10)));
+    TEST_INT_EQ(2, stlsoft::count_decimal_digits(uint_t(99)));
+    TEST_INT_EQ(3, stlsoft::count_decimal_digits(uint_t(100)));
+    TEST_INT_EQ(3, stlsoft::count_decimal_digits(uint_t(255)));
 }
 } // anonymous namespace
 

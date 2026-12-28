@@ -4,7 +4,7 @@
  * Purpose: Unit-tests for C++ GDI `get_object` / `get_object_helper`.
  *
  * Created: 12th December 2026
- * Updated: 13th December 2026
+ * Updated: 28th December 2026
  *
  * ////////////////////////////////////////////////////////////////////// */
 
@@ -84,5 +84,5 @@ static void TEST_get_object_helper_failure_value_initialises()
 }
 } // anonymous namespace
 
-
 /* ///////////////////////////// end of file //////////////////////////// */
+

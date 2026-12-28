@@ -4,7 +4,7 @@
  * Purpose: Unit-tests for `stlsoft/containers/static_array`.
  *
  * Created: 9th August 2026
- * Updated: 18th December 2026
+ * Updated: 28th December 2026
  *
  * ////////////////////////////////////////////////////////////////////// */
 
