@@ -229,7 +229,7 @@ Landed 14th December 2026. Scope: `format_bytes()` residuals; C-API defect clust
 Resizeable Buffer follow-ups moved to **1.11.14**.
 
 * [ ] Deeper API documentation on top of the Doxygen build that landed in **1.11.1** (**Doxyfile**, **generate_doxygen.sh**, **doc/mainpage.md**) — see also [**KNOWN_ISSUES.md**](./KNOWN_ISSUES.md);
-* [ ] bring in some essential unit-tests from internal repo;
+* [x] ~~~bring in some essential unit-tests from internal repo~~~ - ✅ (archive runtime cases restored for `split_functions`, `trim_functions`, `string_to_integer_range`, `integer_to_*_string`, iterator suites, `is_printf_type`, `limit_traits`, `integral_printf_traits`, `integral_format_width_limits`, `must_init` / `std_swap`, `slice_functions` / `tokeniser_functions` / `replace_functions`, `count_digits`, `clipboard_scope`, `method_cast`, VARIANT string shims, `winstl::path`, `path_functions`, memory-mapped-file family, `format_functions`, `elicitation_functions`, `time_cast`, `os_version`, `resource_id`, `wait_functions`, `error_functions`, `findfile_sequence`, `FILE_iterator`, `str_set`, FILETIME/SYSTEMTIME shims, `std.time` / `std.exception`, `sas_to_string`, and `union_cast`);
 * [ ] Terminology (further house-form sweeps);
 * [ ] Update **COMPONENTS-INVENTORY.md** and **README.md**;
 * [ ] Correct/ensure (and write coding guidelines for) test-function naming;
