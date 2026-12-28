@@ -6,6 +6,7 @@
 * documentation:
   * **generate_doxygen.sh** converts **doc/** and **include/** once, in a single Ruby process, to a line-preserving Full Group Form tree under `<build-dir>/doxygen/fgf/`, then runs Doxygen on that copy. The **Doxyfile** `INPUT_FILTER` is gone, so generation no longer starts **.dev/bin/convert-doxy-groups.rb** twice per input file. Line numbers stay aligned with the SGF sources; displayed include names stay relative to **include/**; `SOURCE_BROWSER` listings show the FGF copy. **strategy/DOXYGEN_GROUPS.md** describes the new generation path;
   * Completed the partial `\param` lists on the nine **WinSTL** control functions that Doxygen reported as documentation errors: `winstl_C_combobox_gettext()`, `winstl_C_listbox_gettext()`, `winstl_C_edit_getline_a()`, `winstl_C_edit_getline_w()`, `winstl_C_CreateStaticFrame()`, `winstl_C_CreateEditA()`, `winstl_C_CreateEditW()`, `winstl_C_CreateCheckboxA()`, and `winstl_C_CreateCheckboxW()`;
+  * **include/stlsoft/stlsoft.h** now defines `STLSOFT_FASTCALL` and `STLSOFT_STDCALL` on the `STLSOFT_DOCUMENTATION_SKIP_SECTION` path, immediately after their `\def` blocks, so Doxygen no longer reports documentation for an unknown define; the compiler-discrimination `#error` path is unchanged;
 
 
 ## 1.11.13 - 28th December 2026
