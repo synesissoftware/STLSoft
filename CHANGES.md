@@ -5,6 +5,7 @@
 
 * fixes:
   * **include/stlsoft/string/split_functions.hpp** — annotated the intentional Duff-device fall-through in the vector `split()` overloads with `STLSOFT_FALLTHROUGH()` so GCC `-Wimplicit-fallthrough` is not treated as an error once the restored unit tests instantiate those overloads;
+  * **include/winstl/filesystem/findfile_sequence.hpp** — the `(directory, patterns, delim, flags)` constructor now initialises `m_directory` with size 1, matching the other constructors; `auto_buffer` has no default constructor, so the restored multi-pattern directory tests could not compile that overload;
 * testing:
   * Restored runtime unit and component coverage from the internal **1.9-rel** / **1.10** / **1.12** archive testers, replacing compile-only, smoke, and numbered `TEST_1_N` scaffolds. Cases use house `TEST_` names. Empty numbered archive stubs were dropped. Dropped APIs stay unrestored (`sorted_eraser()`, `unsorted_eraser()`, `filter_end()`, and archive `util/resource_id` parse / format / compare);
   * **STLSoft** string — `split()` (including the vector-returning form), `trim_*()`, `left_view` / `right_view` / `mid_view` and `left` / `right` / `mid`, both `find_next_token()` overloads, and `replace()` (`std::string` and `wchar_t`);
