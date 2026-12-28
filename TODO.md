@@ -60,7 +60,7 @@ Released 27th October 2026. Coverage, **path-classify**, the CMake / helper-scri
 * [x] ~~~Add **test.performance.stlsoft.util.bit_functions**~~~ - ✅;
 * [x] ~~~`HAS_<Pkg>` / `HAS_<PKG>` for detected Synesis packages; drop `STLSOFT_HAS_CSTRING` and `STLSOFT_HAS_UNIXEM`~~~ - ✅;
 * [x] ~~~Opt-in **woad** (`--use-woad`) and coloured **test.scratch.versions.iostreams**~~~ - ✅;
-* [x] ~~~ASCII case-fold and `memchr` / `memcmp` in the counted-string functions; **strategy/performance/C_STRING.md**~~~ - ✅;
+* [x] ~~~ASCII case-fold and `memchr` / `memcmp` in the counted-string functions (`strnchr`, `strnicmp`, `strnistrn`, `strnstrn`); **test.performance.stlsoft.string.c_string**; **strategy/performance/C_STRING.md**~~~ - ✅;
 * [x] ~~~Subproject root headers require **STLSoft** 1.11.2 or later~~~ - ✅;
 
 
@@ -93,6 +93,24 @@ The enumerator-comma fix, the CMake program-name generator, the secure-CRT worke
 * [x] ~~~`platformstl::FILE_stream` implemented in terms of **stlsoft/api/internal/memfns.h**~~~ - ✅;
 * [x] ~~~Survey and improve API(External) functions~~~ - ✅;
 * [x] ~~~Survey and improve API(Internal) functions~~~ - ✅;
+
+Normalise C API (and related C-facing) identifier prefixes. **House rule**
+(documented in **c-cpp-standards** → *STLSoft C API identifier prefixes*):
+
+* **Functions**, **types**, and **enumerators** — lowercase `<subproject>_C_`;
+* **Macros** — ALL_UPPERCASE (including the project key);
+* Do not introduce mixed forms such as `WinSTL_C_` / `STLSoft_C_`;
+* When renaming, retain older public names (deprecated wrappers or
+  documentation-hidden `#define` aliases) until at least **STLSoft 1.13**.
+
+The **1.11** prefix work is complete. Removal of the deprecated aliases is **1.13**.
+
+* [x] ~~~Establish and document the rule (see **c-cpp-standards**)~~~ - ✅;
+* [x] ~~~Rename `STLSoft_C_string_copy*` / `STLSoft_C_string_copy_with_nul*` → `stlsoft_C_*` in **include/stlsoft/string/copy_functions.h** and all call sites (deprecated wrappers retained until at least **1.13**)~~~ - ✅;
+* [x] ~~~Rename `WinSTL_C_FileInformation_*` → `winstl_C_*` in **include/winstl/filesystem/file_information_functions.h** and call sites (deprecated wrappers retained until at least **1.13**)~~~ - ✅;
+* [x] ~~~Rename path-classify `PathType` enumerators: `WinSTL_C_PathType_*` → `winstl_C_PathType_*`, and `UNIXSTL_C_PathType_*` → `unixstl_C_PathType_*` (legacy names retained as documentation-hidden macros until at least **1.13**)~~~ - ✅;
+* [x] ~~~Rename path-classify impl macros `WINSTL_C_PATH_CLASSIFY_IMPL_*` / `UNIXSTL_C_PATH_CLASSIFY_IMPL_*` to lowercase~~~ - ❌ (ALL_UPPERCASE macros are house style; no rename);
+* [x] ~~~Decide policy for `STLSOFT_C_AUTO_BUFFER_*` / `STLSOFT_C_CAST`~~~ - ❌ (ALL_UPPERCASE is the house form; keep);
 
 
 ### 1.11.6
@@ -219,7 +237,7 @@ Resizeable Buffer follow-ups moved to **1.11.14**.
 
 ### 1.11.14
 
-Resizeable Buffer is the exclusive open concern of **1.11.14**. The earlier **1.11.14** prefix and c-string performance items below are already complete.
+Resizeable Buffer is the exclusive concern of **1.11.14**.
 
 * [ ] Resizeable Buffer — follow-ups deferred from the **1.11.1** concept/implementation lock (do **not** reopen C1–C5, D1–D4, G2, G3, G5–G7 without cause; gold contract is **CONCEPTS.md** — *The Resizeable Buffer concept* and *Contract for traits overloads that take an `rb`*; helper **stlsoft/util/resizeable_buffer_helpers.hpp**; exemplar `rb` overloads include `get_current_process_path(rb)` and winstl `get_module_directory(rb)`):
   * [ ] **G1** — unixstl `system_traits::expand_environment_strings` is **declare-only** (ANSI + wide; both the C-string `(src, buffer, cch)` and `rb` overloads have no definitions in **include/unixstl/system/system_traits.hpp**); WinSTL already implements both (incl. an `rb` overload); callers such as **include/platformstl/filesystem/cwd_stack.hpp** invoke it and will fail to link on UNIX if used — **either** implement (gold probe-then-fill; env/expansion demand must account for trailing NUL; resize failure → `ENOMEM`; unit/component tests) **or** undeclare/remove the stubs and fix/guard callers; same gap is noted under **1.11.6**;
@@ -229,27 +247,6 @@ Resizeable Buffer is the exclusive open concern of **1.11.14**. The earlier **1.
   * [ ] **P1** — several winstl `system_traits` `rb` overloads (e.g. `get_module_filename`, `get_home_directory`, `expand_environment_strings`) always perform a **second** fill API call even when the first call already succeeded with `rb.size() >= cchRequired`; prefer returning the first-call result when the buffer was already large enough (no behaviour change on the normative path) — measure/guard with existing unit coverage;
   * [ ] **P2** — unixstl `filesystem_traits` `rb` path helpers (notably relative `get_full_path_name(rb)`) **query twice** and/or allocate heavy scratch (`path_max()`-sized `auto_buffer`, large stack cwd) — reduce duplicate work (compute once into scratch then copy, or reuse probe data) without changing the public contract; add/extend component tests under **test/component/unixstl/filesystem/filesystem_traits/**;
   * [ ] **P3** — `ensure_dir_end(rb)` grows by exactly **+1**, which forces a heap realloc when an `auto_buffer` is already on its internal array boundary; internal callers often avoid the `rb` form for this reason — consider amortized growth or document that pointer/`&sz[0]` forms remain preferred for hot paths; cover with unit tests if behaviour changes;
-
-Misc:
-* [x] ~~~Bring in the `memchr` / `memcmp` and ASCII case-fold performance work for `strnchr`, `strnicmp`, `strnistrn`, and `strnstrn`, plus **test.performance.stlsoft.string.c_string**~~~ - ✅;
-
-Normalise C API (and related C-facing) identifier prefixes. **House rule**
-(documented in **c-cpp-standards** → *STLSoft C API identifier prefixes*):
-
-* **Functions**, **types**, and **enumerators** — lowercase `<subproject>_C_`;
-* **Macros** — ALL_UPPERCASE (including the project key);
-* Do not introduce mixed forms such as `WinSTL_C_` / `STLSoft_C_`;
-* When renaming, retain older public names (deprecated wrappers or
-  documentation-hidden `#define` aliases) until at least **STLSoft 1.13**.
-
-The **1.11** prefix work is complete. Removal of the deprecated aliases is **1.13**.
-
-* [x] ~~~Establish and document the rule (see **c-cpp-standards**)~~~ - ✅;
-* [x] ~~~Rename `STLSoft_C_string_copy*` / `STLSoft_C_string_copy_with_nul*` → `stlsoft_C_*` in **include/stlsoft/string/copy_functions.h** and all call sites (deprecated wrappers retained until at least **1.13**)~~~ - ✅;
-* [x] ~~~Rename `WinSTL_C_FileInformation_*` → `winstl_C_*` in **include/winstl/filesystem/file_information_functions.h** and call sites (deprecated wrappers retained until at least **1.13**)~~~ - ✅;
-* [x] ~~~Rename path-classify `PathType` enumerators: `WinSTL_C_PathType_*` → `winstl_C_PathType_*`, and `UNIXSTL_C_PathType_*` → `unixstl_C_PathType_*` (legacy names retained as documentation-hidden macros until at least **1.13**)~~~ - ✅;
-* [x] ~~~Rename path-classify impl macros `WINSTL_C_PATH_CLASSIFY_IMPL_*` / `UNIXSTL_C_PATH_CLASSIFY_IMPL_*` to lowercase~~~ - ❌ (ALL_UPPERCASE macros are house style; no rename);
-* [x] ~~~Decide policy for `STLSOFT_C_AUTO_BUFFER_*` / `STLSOFT_C_CAST`~~~ - ❌ (ALL_UPPERCASE is the house form; keep);
 
 
 
