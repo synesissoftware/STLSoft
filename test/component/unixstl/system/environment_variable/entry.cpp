@@ -85,6 +85,5 @@ static void TEST_environment_variable_PATH_MATCHES_getenv()
 }
 } // anonymous namespace
 
-
 /* ///////////////////////////// end of file //////////////////////////// */
 

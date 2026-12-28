@@ -557,6 +557,5 @@ static void TEST_RESIZEABLE_resize_FAILURE_LEAVES_rb_UNTOUCHED()
 }
 } // anonymous namespace
 
-
 /* ///////////////////////////// end of file //////////////////////////// */
 

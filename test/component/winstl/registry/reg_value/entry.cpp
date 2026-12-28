@@ -297,6 +297,5 @@ static void TEST_MULTISTRING_WIDE()
 }
 } // anonymous namespace
 
-
 /* ///////////////////////////// end of file //////////////////////////// */
 

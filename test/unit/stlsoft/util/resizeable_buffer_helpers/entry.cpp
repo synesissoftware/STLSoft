@@ -302,6 +302,5 @@ static void TEST_WITH_void_RETURNING_DEFAULT_ARG_STUB_SHRINK()
 
 } // anonymous namespace
 
-
 /* ///////////////////////////// end of file //////////////////////////// */
 

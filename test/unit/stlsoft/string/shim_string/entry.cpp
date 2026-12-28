@@ -886,6 +886,5 @@ static void TEST_INSERTION_FIELD_WIDTH()
 }
 } // anonymous namespace
 
-
 /* ///////////////////////////// end of file //////////////////////////// */
 

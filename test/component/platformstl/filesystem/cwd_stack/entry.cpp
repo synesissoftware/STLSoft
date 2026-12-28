@@ -25,3 +25,6 @@ static void TEST_DEFAULT_EMPTY()
     TEST_BOOLEAN_TRUE(stack.empty());
     TEST_INT_EQ(0, stack.size());
 }
+
+/* ///////////////////////////// end of file //////////////////////////// */
+

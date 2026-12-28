@@ -4,7 +4,7 @@
  * Purpose: Definition of stlsoft_C_wcstombs()
  *
  * Created: 28th October 2026
- * Updated: 9th November 2026
+ * Updated: 18th December 2026
  *
  * Home:    http://stlsoft.org/
  *
@@ -54,7 +54,7 @@
 # define STLSOFT_VER_STLSOFT_STRING_ENCODING_H_WCSTOMBS_MAJOR       1
 # define STLSOFT_VER_STLSOFT_STRING_ENCODING_H_WCSTOMBS_MINOR       0
 # define STLSOFT_VER_STLSOFT_STRING_ENCODING_H_WCSTOMBS_REVISION    2
-# define STLSOFT_VER_STLSOFT_STRING_ENCODING_H_WCSTOMBS_EDIT        3
+# define STLSOFT_VER_STLSOFT_STRING_ENCODING_H_WCSTOMBS_EDIT        4
 #endif /* !STLSOFT_DOCUMENTATION_SKIP_SECTION */
 
 
@@ -275,5 +275,4 @@ wcstombs(
 #endif /* !STLSOFT_INCL_STLSOFT_STRING_ENCODING_H_WCSTOMBS */
 
 /* ///////////////////////////// end of file //////////////////////////// */
-
 

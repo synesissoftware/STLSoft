@@ -5,7 +5,7 @@
  *          `stlsoft::fast_wcsftime()`.
  *
  * Created: 9th August 2026
- * Updated: 8th December 2026
+ * Updated: 18th December 2026
  *
  * ////////////////////////////////////////////////////////////////////// */
 

@@ -4,7 +4,7 @@
  * Purpose: Unit-tests for `platformstl::environment_variable_traits`.
  *
  * Created: 30th December 2024
- * Updated: 29th October 2026
+ * Updated: 18th December 2026
  *
  * ////////////////////////////////////////////////////////////////////// */
 
@@ -118,7 +118,6 @@ static void TEST_set_variable()
 }
 #endif /* PLATFORMSTL_ENVVAR_SET_SUPPORTED */
 } // anonymous namespace
-
 
 /* ///////////////////////////// end of file //////////////////////////// */
 

@@ -4,7 +4,7 @@
  * Purpose: Unit-tests for shell memory helper functions.
  *
  * Created: 9th August 2026
- * Updated: 12th December 2026
+ * Updated: 18th December 2026
  *
  * ////////////////////////////////////////////////////////////////////// */
 
@@ -111,5 +111,5 @@ static void TEST_SHMemDidAlloc_NULL()
 }
 } // anonymous namespace
 
-
 /* ///////////////////////////// end of file //////////////////////////// */
+

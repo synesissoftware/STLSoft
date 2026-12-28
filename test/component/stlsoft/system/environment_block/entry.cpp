@@ -124,6 +124,5 @@ static void TEST_CLEAR()
 }
 } // anonymous namespace
 
-
 /* ///////////////////////////// end of file //////////////////////////// */
 

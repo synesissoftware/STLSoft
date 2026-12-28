@@ -40,3 +40,6 @@ static void TEST_LOAD_SYSTEM_LIBRARY()
     TEST_PTR_NE(NULL, mod.get_symbol("malloc"));
 #endif
 }
+
+/* ///////////////////////////// end of file //////////////////////////// */
+

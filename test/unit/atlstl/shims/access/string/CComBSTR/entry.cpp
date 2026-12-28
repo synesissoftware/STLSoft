@@ -4,8 +4,7 @@
  * Purpose: Unit-tests for string-access-shims for `CComBSTR`.
  *
  * Created: 9th August 2026
- * Updated: 14th November 2026
- * Note:    Auto-generated on 9th August 2026 (test initiative); regenerate via test/scripts/ rather than hand-editing layout.
+ * Updated: 28th December 2026
  *
  * ////////////////////////////////////////////////////////////////////// */
 
@@ -132,5 +131,5 @@ static void TEST_NULL_BSTR_RETURNS_EMPTY_PTR()
 }
 } // anonymous namespace
 
-
 /* ///////////////////////////// end of file //////////////////////////// */
+

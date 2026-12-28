@@ -235,6 +235,8 @@ Stamped 28th December 2026 in-tree; not yet tagged (GitHub latest remains **1.11
   * [x] ~~~**strategy/COMPONENTS-INVENTORY.md**~~~ - ✅ (refreshed to **1.11.13**: headers added since **1.11.1-rc9**, sub-project versions, **enhanced** badges, includer counts, and changed library and description cells; the dead **COMPONENTS.md** citation is dropped);
   * [x] ~~~**README.md**~~~ - ✅ (**Developer Experience** section; component tables aligned with the ledger; current release **1.11.13**);
 * [x] ~~~Correct/ensure (and write coding guidelines for) test-function naming~~~ - ✅;
+* [x] ~~~Normalise `end of file` tails across **include/**, **examples/**, and **test/**~~~ - ✅ (`foss_eof -b 1`: one blank line before and one after the marker);
+* [x] ~~~Remove the `Note: Auto-generated on 9th August 2026` header line from test programs that exercise their component~~~ - ✅ (retained on placeholder and generic scaffold programs);
 
 
 ### 1.11.14

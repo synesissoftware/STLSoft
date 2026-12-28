@@ -3902,6 +3902,5 @@ static void TEST_read_from_iterator_range_flags_t_0_abc_CR_def_LF_ghi_CRLF_jkl()
 }
 } // anonymous namespace
 
-
 /* ///////////////////////////// end of file //////////////////////////// */
 

@@ -48,3 +48,6 @@ static void TEST_SCOPE_RESTORES()
     platformstl::current_directory_a const restored;
     TEST_MS_EQ(stlsoft::c_str_ptr_a(original), stlsoft::c_str_ptr_a(restored));
 }
+
+/* ///////////////////////////// end of file //////////////////////////// */
+

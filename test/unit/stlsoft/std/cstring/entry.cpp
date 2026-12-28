@@ -212,6 +212,5 @@ static void TEST_strncmp_SHIM()
 }
 } // anonymous namespace
 
-
 /* ///////////////////////////// end of file //////////////////////////// */
 

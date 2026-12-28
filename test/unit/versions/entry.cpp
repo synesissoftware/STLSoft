@@ -185,6 +185,5 @@ static void TEST__MFCSTL_VER()
 
 } // anonymous namespace
 
-
 /* ///////////////////////////// end of file //////////////////////////// */
 

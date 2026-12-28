@@ -245,6 +245,5 @@ static void TEST_winstl_C_diagnostics_output_debug_line_2_m_LONG(void)
     }}
 }
 
-
 /* ///////////////////////////// end of file //////////////////////////// */
 

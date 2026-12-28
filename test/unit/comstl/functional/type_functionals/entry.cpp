@@ -5,7 +5,6 @@
  *
  * Created: 9th August 2026
  * Updated: 28th December 2026
- * Note:    Auto-generated on 9th August 2026 (test initiative); regenerate via test/scripts/ rather than hand-editing layout.
  *
  * ////////////////////////////////////////////////////////////////////// */
 
@@ -111,5 +110,5 @@ static void TEST__VARIANT__CLOSE()
 }
 } // anonymous namespace
 
-
 /* ///////////////////////////// end of file //////////////////////////// */
+

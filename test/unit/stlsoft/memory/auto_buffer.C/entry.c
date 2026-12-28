@@ -331,6 +331,5 @@ static void TEST_STLSOFT_C_AUTO_BUFFER_DECLARE_int_EXTERNAL(void)
     }
 }
 
-
 /* ///////////////////////////// end of file //////////////////////////// */
 

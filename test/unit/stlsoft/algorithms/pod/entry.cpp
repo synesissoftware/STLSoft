@@ -278,6 +278,5 @@ static void TEST_fill_n_SETS_BYTES()
 }
 } // anonymous namespace
 
-
 /* ///////////////////////////// end of file //////////////////////////// */
 

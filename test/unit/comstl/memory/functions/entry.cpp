@@ -4,7 +4,7 @@
  * Purpose: Unit-tests for COM task memory helper functions.
  *
  * Created: 9th August 2026
- * Updated: 10th December 2026
+ * Updated: 18th December 2026
  *
  * ////////////////////////////////////////////////////////////////////// */
 
@@ -124,5 +124,5 @@ static void TEST_CoTaskMemHeapMinimise()
 
 } // anonymous namespace
 
-
 /* ///////////////////////////// end of file //////////////////////////// */
+

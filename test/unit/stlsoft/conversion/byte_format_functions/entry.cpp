@@ -784,6 +784,5 @@ static void TEST_FORMAT_HEX_IMPL_UINT256__CASE__AND__ORDER()
 #undef FORMAT_BYTES_EXPECT_
 } // anonymous namespace
 
-
 /* ///////////////////////////// end of file //////////////////////////// */
 

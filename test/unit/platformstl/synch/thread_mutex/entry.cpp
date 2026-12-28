@@ -48,3 +48,5 @@ static void TEST_lock_scope()
 }
 } // anonymous namespace
 
+/* ///////////////////////////// end of file //////////////////////////// */
+

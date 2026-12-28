@@ -314,6 +314,5 @@ static void TEST_stlsoft_C_wcsnicmp_HIGH_BIT(void)
     TEST_INT_GT(0, stlsoft_C_wcsnicmp(hi, lo, 1));
 }
 
-
 /* ///////////////////////////// end of file //////////////////////////// */
 

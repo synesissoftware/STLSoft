@@ -1410,6 +1410,5 @@ static void TEST_RBEGIN_AND_REND()
 }
 } // anonymous namespace
 
-
 /* ///////////////////////////// end of file //////////////////////////// */
 

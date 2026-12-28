@@ -6,7 +6,7 @@
  *          `test/component/unixstl/system/system_traits`.
  *
  * Created: 15th October 2026
- * Updated: 14th November 2026
+ * Updated: 18th December 2026
  *
  * ////////////////////////////////////////////////////////////////////// */
 
@@ -91,5 +91,5 @@ static void TEST_path_str_compare_W()
 }
 } // anonymous namespace
 
-
 /* ///////////////////////////// end of file //////////////////////////// */
+

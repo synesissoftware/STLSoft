@@ -176,6 +176,5 @@ static void TEST_integral_traits_UNDERLYING_ROUND_TRIP()
 }
 } // anonymous namespace
 
-
 /* ///////////////////////////// end of file //////////////////////////// */
 

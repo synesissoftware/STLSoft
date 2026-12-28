@@ -1628,6 +1628,5 @@ static void TEST_get_windows_directory()
 }
 } // anonymous namespace
 
-
 /* ///////////////////////////// end of file //////////////////////////// */
 

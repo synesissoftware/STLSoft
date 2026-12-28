@@ -723,6 +723,5 @@ namespace {
 #endif /* compiler */
 } // anonymous namespace
 
-
 /* ///////////////////////////// end of file //////////////////////////// */
 

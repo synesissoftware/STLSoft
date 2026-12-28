@@ -4,7 +4,7 @@
  * Purpose: Unit-tests for `platformstl::environment_variable_scope`.
  *
  * Created: 26th April 2025
- * Updated: 29th October 2026
+ * Updated: 18th December 2026
  *
  * ////////////////////////////////////////////////////////////////////// */
 
@@ -125,7 +125,6 @@ static void TEST_NON_EXISTING_NAME()
     TEST_MS_EQ(ev_PATH_0, ev_PATH_0_b);
 }
 } // anonymous namespace
-
 
 /* ///////////////////////////// end of file //////////////////////////// */
 

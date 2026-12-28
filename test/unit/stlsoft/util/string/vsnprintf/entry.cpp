@@ -506,5 +506,5 @@ static void TEST_VSNWPRINTF_ARRAY()
 #endif /* STLSOFT_vsnwprintf_SUPPORT */
 } // anonymous namespace
 
-
 /* ///////////////////////////// end of file //////////////////////////// */
+

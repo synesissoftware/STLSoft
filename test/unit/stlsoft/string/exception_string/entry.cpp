@@ -437,6 +437,5 @@ static void TEST_CTOR_CHAR_THEN_APPEND_DISABLED()
 #endif
 } // anonymous namespace
 
-
 /* ///////////////////////////// end of file //////////////////////////// */
 

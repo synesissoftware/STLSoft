@@ -186,6 +186,5 @@ static void TEST_SPECIALISE_VECTOR()
 }
 } // anonymous namespace
 
-
 /* ///////////////////////////// end of file //////////////////////////// */
 

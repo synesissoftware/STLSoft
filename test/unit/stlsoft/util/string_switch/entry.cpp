@@ -847,5 +847,5 @@ static void TEST_string_switch2_WCHAR_TEN_CASES()
 }
 } // anonymous namespace
 
-
 /* ///////////////////////////// end of file //////////////////////////// */
+

@@ -92,5 +92,5 @@ static void TEST_calc_RECT_INVERTED_NEGATIVE()
 }
 } // anonymous namespace
 
-
 /* ///////////////////////////// end of file //////////////////////////// */
+

@@ -1998,6 +1998,5 @@ static void TEST_str_fs_compare()
 }
 } // anonymous namespace
 
-
 /* ///////////////////////////// end of file //////////////////////////// */
 

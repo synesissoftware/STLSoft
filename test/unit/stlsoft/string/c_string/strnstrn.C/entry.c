@@ -333,5 +333,5 @@ static void TEST_stlsoft_C_wcsnstrn_FULL_SPAN(void)
     TEST_PTR_NULL(stlsoft_C_wcsnstrn(s, 4, L"abce", 4));
 }
 
-
 /* ///////////////////////////// end of file //////////////////////////// */
+

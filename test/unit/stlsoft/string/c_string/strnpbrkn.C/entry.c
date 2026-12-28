@@ -321,5 +321,5 @@ static void TEST_stlsoft_C_wcsnpbrkn_SET_LONGER_THAN_STRING(void)
     TEST_PTR_NULL(stlsoft_C_wcsnpbrkn(s, 1, L"xyza", 4));
 }
 
-
 /* ///////////////////////////// end of file //////////////////////////// */
+

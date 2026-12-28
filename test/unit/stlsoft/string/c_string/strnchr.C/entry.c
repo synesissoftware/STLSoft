@@ -254,5 +254,5 @@ static void TEST_stlsoft_C_wcsnchr_HIGH_BIT(void)
     TEST_PTR_NULL(stlsoft_C_wcsnchr(s, 3, L'x'));
 }
 
-
 /* ///////////////////////////// end of file //////////////////////////// */
+

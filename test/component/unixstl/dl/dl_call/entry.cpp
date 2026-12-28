@@ -297,6 +297,5 @@ static void TEST_dl_call_add10()
 }
 } // anonymous namespace
 
-
 /* ///////////////////////////// end of file //////////////////////////// */
 

@@ -2510,6 +2510,5 @@ static void TEST_CONST_ITERATORS()
 }
 } // anonymous namespace
 
-
 /* ///////////////////////////// end of file //////////////////////////// */
 
