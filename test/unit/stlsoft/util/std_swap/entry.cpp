@@ -246,4 +246,3 @@ static void TEST_std_swap_WITH_SWAP_METHOD()
 
 /* ///////////////////////////// end of file //////////////////////////// */
 
-
