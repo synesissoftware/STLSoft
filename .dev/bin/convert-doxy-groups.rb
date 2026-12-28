@@ -5,7 +5,8 @@
 #
 # Purpose:  Converts between the Full Group Form (FGF) and the Simplified
 #           Group Form (SGF) of Doxygen member groups in aggregate types
-#           (class, struct, union), and acts as a Doxygen INPUT_FILTER.
+#           (class, struct, union), and can write a converted tree for
+#           Doxygen generation.
 #
 #           FGF:
 #
@@ -28,7 +29,7 @@
 #           begins with '}' at the same or lesser indent).
 #
 # Created:  12th November 2026
-# Updated:  12th November 2026
+# Updated:  29th December 2026
 #
 # Author:   Matthew Wilson
 #
@@ -41,6 +42,7 @@
 # ######################################################################## #
 # requires
 
+require 'fileutils'
 require 'highline'
 require 'libclimate'
 
@@ -50,9 +52,16 @@ require 'libclimate'
 
 PROGRAM_VER_MAJOR = 0
 PROGRAM_VER_MINOR = 1
-PROGRAM_VER_PATCH = 0
+PROGRAM_VER_PATCH = 1
 
 DEFAULT_MAPPINGS_PATH = File.expand_path('../config/doc/group-section-mappings.PSV', __dir__)
+
+DOXYGEN_INPUT_EXTS = %w{
+  .cxx
+  .h
+  .hpp
+  .md
+}
 
 MODES = %w{
   expansive
@@ -149,7 +158,7 @@ end
 # functions
 
 # Colours text only when the stream is a terminal, so that output captured
-# by Doxygen (as an INPUT_FILTER) or by a pipe is free of escape codes.
+# by a pipe is free of escape codes.
 def colour_stderr(text, *styles)
 
   $stderr.tty? ? HighLine.color(text, *styles) : text
@@ -504,6 +513,28 @@ def validate(text, mappings, allow_triple = false)
   [ lines.join(eol), findings ]
 end
 
+# True if +path+ has a Doxygen input extension used by this project.
+def doxygen_input_file?(path)
+
+  DOXYGEN_INPUT_EXTS.include?(File.extname(path))
+end
+
+# Destination path of +file+ under +output_root+, preserving the path
+# relative to the current directory.
+def output_path_for(output_root, file)
+
+  abs = File.expand_path(file)
+  root = File.expand_path(Dir.pwd)
+  prefix = root.end_with?(File::SEPARATOR) ? root : "#{root}#{File::SEPARATOR}"
+
+  unless abs.start_with?(prefix)
+
+    raise ArgumentError, "'#{file}' is not under the current directory"
+  end
+
+  File.join(output_root, abs[prefix.length..-1])
+end
+
 
 # ######################################################################## #
 # command-line handling
@@ -516,6 +547,7 @@ options = {
   in_place: false,
   mappings: DEFAULT_MAPPINGS_PATH,
   mode: 'expansive',
+  output_root: nil,
   warn_only: false,
 }
 
@@ -539,6 +571,11 @@ climate = LibCLImate::Climate.new do |cl|
     options[:mode] = o.value
   end
 
+  cl.add_option('--output-root', help: 'Writes converted files under this directory, preserving each input path relative to the current directory. Directories are walked for *.cxx, *.h, *.hpp, and *.md') do |o, sp|
+
+    options[:output_root] = o.value
+  end
+
   cl.add_flag('--to-fgf', help: 'Converts SGF to FGF') do
 
     cl.abort "conversion direction already specified; use --help for usage" if options[:action]
@@ -560,7 +597,7 @@ climate = LibCLImate::Climate.new do |cl|
     options[:action] = :validate
   end
 
-  cl.add_flag('--warn-only', help: 'Always exits 0 when problems are reported (for use as a Doxygen INPUT_FILTER)') { options[:warn_only] = true }
+  cl.add_flag('--warn-only', help: 'Always exits 0 when problems are reported (for Doxygen generation)') { options[:warn_only] = true }
 
   cl.info_lines = [
     'STLSoft Development Tools',
@@ -571,12 +608,10 @@ climate = LibCLImate::Climate.new do |cl|
   ]
   cl.value_names = [ 'file' ]
   cl.constrain_values = (1..)
-  cl.usage_values = '<file-1> [ ... <file-N> ]'
+  cl.usage_values = '<file-or-directory-1> [ ... <file-or-directory-N> ]'
 end
 
 r = climate.run ARGV
-
-files = r.values
 
 climate.abort 'must specify --to-fgf, --to-sgf or --validate; use --help for usage' if options[:action].nil?
 climate.abort '--fix only applies to --validate; use --help for usage' if options[:fix] && :validate != options[:action]
@@ -584,7 +619,32 @@ climate.abort '--in-place and --check do not apply to --validate; use --fix or n
 climate.abort '--mode only applies to --to-fgf; use --help for usage' if :to_fgf != options[:action] && 'expansive' != options[:mode]
 climate.abort '--in-place and --check are mutually exclusive; use --help for usage' if options[:in_place] && options[:check]
 climate.abort '--in-place requires --mode expansive; use --help for usage' if options[:in_place] && 'expansive' != options[:mode]
-climate.abort 'more than one file requires --check or --in-place; use --help for usage' if files.size > 1 && !(options[:in_place] || options[:check] || :validate == options[:action])
+climate.abort '--output-root does not apply to --validate; use --help for usage' if options[:output_root] && :validate == options[:action]
+climate.abort '--output-root is mutually exclusive with --in-place and --check; use --help for usage' if options[:output_root] && (options[:in_place] || options[:check])
+climate.abort '--output-root requires --to-fgf or --to-sgf; use --help for usage' if options[:output_root] && !%i{ to_fgf to_sgf }.include?(options[:action])
+
+files = []
+
+r.values.each do |value|
+
+  if File.directory?(value)
+
+    climate.abort "'#{value}' is a directory; directories require --output-root; use --help for usage" unless options[:output_root]
+
+    Dir.glob(File.join(value, '**', '*')).sort.each do |path|
+
+      files << path if File.file?(path) && doxygen_input_file?(path)
+    end
+  elsif File.file?(value)
+
+    files << value
+  else
+
+    climate.abort "'#{value}' is not a file"
+  end
+end
+
+climate.abort 'more than one file requires --check, --in-place, --output-root, or --validate; use --help for usage' if files.size > 1 && !(options[:in_place] || options[:check] || options[:output_root] || :validate == options[:action])
 
 begin
 
@@ -604,11 +664,6 @@ problems = 0
 changed = 0
 
 files.each do |file|
-
-  unless File.file?(file)
-
-    climate.abort "'#{file}' is not a file"
-  end
 
   text = File.binread(file)
 
@@ -660,6 +715,18 @@ files.each do |file|
 
       changed += 1
     end
+  elsif options[:output_root]
+
+    begin
+
+      dest = output_path_for(options[:output_root], file)
+    rescue ArgumentError => x
+
+      climate.abort x.message
+    end
+
+    FileUtils.mkdir_p(File.dirname(dest))
+    File.binwrite(dest, result)
   else
 
     $stdout.write(result)
@@ -671,6 +738,5 @@ exit 1 if problems > 0
 exit 1 if options[:check] && changed > 0
 
 exit 0
-
 
 # ############################## end of file ############################# #

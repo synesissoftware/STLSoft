@@ -1,6 +1,6 @@
 # STLSoft - Doxygen Member Groups <!-- omit in toc -->
 
-Strategy note for **STLSoft** (this tree, **STLSoft.b**) defining the two forms in which member groups of aggregate types (`class`, `struct`, `union`) are written, and the tool that converts between them.
+Strategy note for **STLSoft** defining the two forms in which member groups of aggregate types (`class`, `struct`, `union`) are written, and the tool that converts between them.
 
 - [Forms](#forms)
   - [Full Group Form (FGF)](#full-group-form-fgf)
@@ -117,7 +117,7 @@ private: /// My Fields          // <-> /// \name My Fields
 | Mode | Output | Intended use |
 | --- | --- | --- |
 | `expansive` (default) | the canonical multi-line FGF, as hand-written | permanent source conversion; other projects' source |
-| `line-preserving` | the same number of lines as the input | Doxygen `INPUT_FILTER` |
+| `line-preserving` | the same number of lines as the input | Doxygen generation copy |
 
 In `line-preserving` mode the opener becomes a single line, and the closer is placed on an existing blank line, or appended to the last line of the group, or (when that line ends with a `//` comment) prefixed to the line that ends the group:
 
@@ -133,13 +133,13 @@ In `line-preserving` mode the opener becomes a single line, and the closer is pl
 
 ### Doxygen integration
 
-The **Doxyfile** sets:
+**generate_doxygen.sh** converts **doc/** and **include/** once, in a single Ruby process:
 
-```text
-INPUT_FILTER = "ruby .dev/bin/convert-doxy-groups.rb --to-fgf --mode line-preserving --warn-only"
+```bash
+ruby .dev/bin/convert-doxy-groups.rb --to-fgf --mode line-preserving --warn-only --output-root <build-dir>/doxygen/fgf doc include
 ```
 
-so that Doxygen sees FGF for all input, and reports warnings and source links at the original line numbers. `--warn-only` makes problems visible on standard error without failing the filter. `SOURCE_BROWSER` listings show the SGF source as written.
+It then runs Doxygen on that copy. Line-preserving conversion keeps warning and source-link line numbers aligned with the SGF sources. `--warn-only` makes problems visible on standard error without failing the conversion. `STRIP_FROM_PATH` is overridden so displayed include names stay relative to **include/** (for example `stlsoft/stlsoft.h`). `SOURCE_BROWSER` listings show the line-preserving FGF copy.
 
 ### Reversibility
 

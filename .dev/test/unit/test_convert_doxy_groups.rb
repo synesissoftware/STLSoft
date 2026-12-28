@@ -6,7 +6,7 @@
 # Purpose:  Unit tests for .dev/bin/convert-doxy-groups.rb
 #
 # Created:  12th November 2026
-# Updated:  12th November 2026
+# Updated:  29th December 2026
 #
 # Author:   Matthew Wilson
 #
@@ -16,6 +16,7 @@
 # ######################################################################## #
 
 
+require 'fileutils'
 require 'minitest/autorun'
 require 'open3'
 require 'tmpdir'
@@ -505,7 +506,79 @@ class Test_convert_doxy_groups < Minitest::Test
     assert_equal(0, status)
   end
 
-end
+  def test_output_root_writes_line_preserving_tree
 
+    Dir.mktmpdir do |dir|
+
+      src_root = File.join(dir, 'src')
+      include_dir = File.join(src_root, 'include', 'lib')
+      out_root = File.join(dir, 'fgf')
+
+      FileUtils.mkdir_p(include_dir)
+      File.binwrite(File.join(include_dir, 'a.hpp'), SGF)
+      File.binwrite(File.join(include_dir, 'skip.txt'), "not an input\n")
+
+      out, err, status = Dir.chdir(src_root) do
+
+        Open3.capture3(
+          'ruby', SCRIPT,
+          '--mappings', MAPPINGS,
+          '--to-fgf',
+          '--mode', 'line-preserving',
+          '--warn-only',
+          '--output-root', out_root,
+          'include',
+        )
+      end
+
+      dest = File.join(out_root, 'include', 'lib', 'a.hpp')
+
+      assert_equal('', out)
+      assert_equal('', err)
+      assert_equal(0, status.exitstatus)
+      assert_equal(LINE_PRESERVING, File.binread(dest))
+      refute(File.exist?(File.join(out_root, 'include', 'lib', 'skip.txt')))
+    end
+  end
+
+  def test_directory_requires_output_root
+
+    Dir.mktmpdir do |dir|
+
+      _, err, status = Open3.capture3(
+        'ruby', SCRIPT,
+        '--mappings', MAPPINGS,
+        '--to-fgf',
+        dir,
+      )
+
+      assert_match(/directories require --output-root/, err)
+      refute_equal(0, status.exitstatus)
+    end
+  end
+
+  def test_output_root_is_rejected_with_check
+
+    Dir.mktmpdir do |dir|
+
+      src = File.join(dir, 'input.hpp')
+
+      File.binwrite(src, SGF)
+
+      _, err, status = Open3.capture3(
+        'ruby', SCRIPT,
+        '--mappings', MAPPINGS,
+        '--to-fgf',
+        '--check',
+        '--output-root', File.join(dir, 'fgf'),
+        src,
+      )
+
+      assert_match(/--output-root is mutually exclusive with --in-place and --check/, err)
+      refute_equal(0, status.exitstatus)
+    end
+  end
+
+end
 
 # ############################## end of file ############################# #
