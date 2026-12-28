@@ -578,7 +578,6 @@ class Test_convert_doxy_groups < Minitest::Test
       refute_equal(0, status.exitstatus)
     end
   end
-
 end
 
 # ############################## end of file ############################# #

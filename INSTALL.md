@@ -153,6 +153,5 @@ This project comes with a number of scripts useful for building with **CMake**, 
 | **generate_doxygen.sh** | Generates HTML API documentation from the public headers via **Doxygen**.<br/><br/>Converts the **doc/** and **include/** trees once to line-preserving Full Group Form under `./_build/doxygen/fgf/`, then writes HTML to `./_build/doxygen/html/` (see **SIS_CMAKE_BUILD_DIR**). Requires `doxygen` and `ruby` on the `PATH`, and the gems named in the **Gemfile**.<br/><br/>Use `./generate_doxygen.sh --help` for further information. |
 | **remove_cmake_artefacts.sh** | Removes all known **CMake** artefacts.<br/><br/>Removes known **CMake** build artefacts from the build directory (currently `./_build`) to prepare for complete regeneration using `prepare_cmake.sh`.<br/><br/>Use `./remove_cmake_artefacts.sh --help` for further information. |
 
-
 <!-- ########################### end of file ########################### -->
 
