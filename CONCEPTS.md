@@ -119,10 +119,10 @@ it provides at least:
 | --- | --- |
 | `value_type` | Element type (typically `char` or `wchar_t`); |
 | `size_type` | Unsigned size type; |
-| `size() const` | Number of elements currently managed **including** the trailing `NUL` when the buffer is used as a C-string; |
+| `size() const` | Number of elements currently managed (**including** the trailing `NUL` when the buffer is used as a C-string); |
 | `empty() const` | Equivalent to `0 == size()`; |
-| `operator[](size_type)` | Mutable access; contiguous storage so that `&rb[0]` addresses the first element when `size() > 0`; |
-| `operator[](size_type) const` | Const access (needed by read-only helpers such as `has_dir_end`); |
+| `operator[](size_type)` | Mutable access; contiguous storage so that `&rb[0]` addresses the first element when `size() > 0`; invalid to call when `0 == size()`; |
+| `operator[](size_type) const` | Const access (needed by read-only helpers such as `has_dir_end`); invalid to call when `0 == size()`; |
 | `resize(size_type)` | Change the number of managed elements. May return `bool` (`true` on success) or `void` (failure via exception or as documented for that type); |
 
 **Invariants** assumed by path-oriented APIs:
@@ -138,10 +138,10 @@ it provides at least:
 
 | Type | Models? | Notes |
 | --- | --- | --- |
-| `stlsoft::auto_buffer<CharT>` | ✅ | Preferred; `resize` returns `bool`; |
-| `std::vector<CharT>` | ✅ | `resize` returns `void`; use `resizeable_buffer_resize`; |
-| `stlsoft::basic_path_buffer<…>` | ❌ | `size()` **excludes** the `NUL`; off-by-one if passed as an `rb`; |
-| `winstl::basic_file_path_buffer<…>` | ❌ | `resize` is a no-op in some specialisations; |
+| `stlsoft::auto_buffer<CharT>` | ✅ | Preferred; `resize` returns `bool`; use `resizeable_buffer_resize` for maximum flexibility; |
+| `std::vector<CharT>` | ✅ | `resize` returns `void`; use `resizeable_buffer_resize` for maximum flexibility; |
+| `stlsoft::basic_path_buffer<…>` | ❌ | `size()` **excludes** the `NUL`; off-by-one if passed as an `rb`; NOTE: this component to be deprecated soon; |
+| `winstl::basic_file_path_buffer<…>` | ❌ | `resize` is a no-op in some specialisations; NOTE: this component to be deprecated soon; |
 
 
 ### Helper: `resizeable_buffer_resize`
