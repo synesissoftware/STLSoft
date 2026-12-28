@@ -231,7 +231,9 @@ Stamped 28th December 2026 in-tree; not yet tagged (GitHub latest remains **1.11
 * [x] ~~~Deeper API documentation on top of the Doxygen build that landed in **1.11.1** (**Doxyfile**, **generate_doxygen.sh**, **doc/mainpage.md**)~~~ - ✅ (**generate_doxygen.sh** scrapes the version from **stlsoft.h** and exits with Doxygen’s status; **Doxyfile** excludes `internal/`, `api/`, and `*_X_.h`; **doc/mainpage.md** links the populated top-level groups; file-level markup on current public headers that lacked it; **RangeLib** file briefs; listed `\retval` / mixed-introducer defects repaired. Exhaustive per-member documentation remains **1.12** — see [**KNOWN_ISSUES.md**](./KNOWN_ISSUES.md));
 * [ ] bring in some essential unit-tests from internal repo;
 * [x] ~~~Terminology (further house-form sweeps)~~~ - ✅ (comment and Doxygen prose: two-word **file system** / **File System** → **filesystem**; Doxygen library titles **Filesystem Library**; **non-mutating** → **nonmutating**; identifiers such as `non_mutating_operator_adaptor` and `group__library__FileSystem` unchanged; **README.md** heading **Sub-projects**);
-* [ ] Update **COMPONENTS-INVENTORY.md** and **README.md**;
+* [ ] Update **COMPONENTS-INVENTORY.md** and **README.md**:
+  * [x] ~~~**strategy/COMPONENTS-INVENTORY.md**~~~ - ✅ (refreshed to **1.11.13**: headers added since **1.11.1-rc9**, sub-project versions, **enhanced** badges, includer counts, and changed library and description cells; the dead **COMPONENTS.md** citation is dropped);
+  * [ ] **README.md**;
 * [x] ~~~Correct/ensure (and write coding guidelines for) test-function naming~~~ - ✅;
 
 
