@@ -7,7 +7,7 @@
  *          in making these functions rather than macros.
  *
  * Created: 16th January 2002
- * Updated: 9th November 2026
+ * Updated: 28th December 2026
  *
  * Thanks:  To Jonathan Wakely for help with Solaris compatibility.
  *
@@ -59,8 +59,8 @@
 #ifndef STLSOFT_DOCUMENTATION_SKIP_SECTION
 # define STLSOFT_VER_STLSOFT_LIMITS_HPP_INTEGRAL_LIMITS_MAJOR       5
 # define STLSOFT_VER_STLSOFT_LIMITS_HPP_INTEGRAL_LIMITS_MINOR       0
-# define STLSOFT_VER_STLSOFT_LIMITS_HPP_INTEGRAL_LIMITS_REVISION    8
-# define STLSOFT_VER_STLSOFT_LIMITS_HPP_INTEGRAL_LIMITS_EDIT        77
+# define STLSOFT_VER_STLSOFT_LIMITS_HPP_INTEGRAL_LIMITS_REVISION    9
+# define STLSOFT_VER_STLSOFT_LIMITS_HPP_INTEGRAL_LIMITS_EDIT        78
 #endif /* !STLSOFT_DOCUMENTATION_SKIP_SECTION */
 
 
@@ -157,6 +157,21 @@ public:
     static const value_type maximum_value = true;
 # endif /* STLSOFT_CF_MEMBER_CONSTANT_SUPPORT */
 };
+
+/* C++17 inline definitions: odr-use of these members (for example binding a
+ * const reference) requires a definition. Header-only, so the definitions
+ * must be inline. Pre-C++17 translators keep the in-class initialisers
+ * only.
+ */
+# if defined(STLSOFT_CF_MEMBER_CONSTANT_SUPPORT) && \
+     defined(__cplusplus) && \
+     __cplusplus >= 201703L
+
+inline
+const ss_bool_t integral_limits<ss_bool_t>::minimum_value;
+inline
+const ss_bool_t integral_limits<ss_bool_t>::maximum_value;
+# endif /* C++17 member-constant definitions */
 #endif /* STLSOFT_CF_BUILTIN_bool_SUPPORT */
 
 STLSOFT_OPEN_WORKER_NS_(ximpl_stlsoft_integral_limits)
@@ -299,6 +314,49 @@ public:
 #  endif /* STLSOFT_CF_MEMBER_CONSTANT_SUPPORT */
 };
 #endif /* STLSOFT_CF_64BIT_INT_SUPPORT */
+
+# if defined(STLSOFT_CF_MEMBER_CONSTANT_SUPPORT) && \
+     defined(__cplusplus) && \
+     __cplusplus >= 201703L
+
+inline
+const ss_sint8_t limit_traits_fixed<ss_sint8_t>::minimum_value;
+inline
+const ss_sint8_t limit_traits_fixed<ss_sint8_t>::maximum_value;
+inline
+const ss_uint8_t limit_traits_fixed<ss_uint8_t>::minimum_value;
+inline
+const ss_uint8_t limit_traits_fixed<ss_uint8_t>::maximum_value;
+inline
+const ss_sint16_t limit_traits_fixed<ss_sint16_t>::minimum_value;
+inline
+const ss_sint16_t limit_traits_fixed<ss_sint16_t>::maximum_value;
+inline
+const ss_uint16_t limit_traits_fixed<ss_uint16_t>::minimum_value;
+inline
+const ss_uint16_t limit_traits_fixed<ss_uint16_t>::maximum_value;
+inline
+const ss_sint32_t limit_traits_fixed<ss_sint32_t>::minimum_value;
+inline
+const ss_sint32_t limit_traits_fixed<ss_sint32_t>::maximum_value;
+inline
+const ss_uint32_t limit_traits_fixed<ss_uint32_t>::minimum_value;
+inline
+const ss_uint32_t limit_traits_fixed<ss_uint32_t>::maximum_value;
+#  ifdef STLSOFT_CF_64BIT_INT_SUPPORT
+#   if !defined(STLSOFT_COMPILER_IS_BORLAND)
+
+inline
+const ss_sint64_t limit_traits_fixed<ss_sint64_t>::minimum_value;
+inline
+const ss_sint64_t limit_traits_fixed<ss_sint64_t>::maximum_value;
+inline
+const ss_uint64_t limit_traits_fixed<ss_uint64_t>::minimum_value;
+inline
+const ss_uint64_t limit_traits_fixed<ss_uint64_t>::maximum_value;
+#   endif /* !STLSOFT_COMPILER_IS_BORLAND */
+#  endif /* STLSOFT_CF_64BIT_INT_SUPPORT */
+# endif /* C++17 member-constant definitions */
 
 
 template<
