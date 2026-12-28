@@ -192,5 +192,5 @@ the allocated demand (typically at least length + 1).
   [`test/unit/stlsoft/util/resizeable_buffer_helpers/`](./test/unit/stlsoft/util/resizeable_buffer_helpers/);
 * [FAQ.md](./FAQ.md), [INSTALL.md](./INSTALL.md), [EXAMPLES.md](./EXAMPLES.md);
 
-
 <!-- ########################### end of file ########################### -->
+

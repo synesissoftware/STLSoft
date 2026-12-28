@@ -368,3 +368,4 @@ From **1.12** onwards, every new component or feature must ship with an **exampl
 * [x] ~~~Migrate/deprecate **include/stlsoft/std/**`*` in parallel with `*printf.h`~~~ - ❌ (cut);
 
 <!-- ########################### end of file ########################### -->
+

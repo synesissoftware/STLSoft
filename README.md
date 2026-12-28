@@ -634,3 +634,4 @@ Projects that depend on **STLSoft** — though for some it is only for tests —
 **STLSoft** is released under the 3-clause BSD license. See [LICENSE](./LICENSE) for details.
 
 <!-- ########################### end of file ########################### -->
+
