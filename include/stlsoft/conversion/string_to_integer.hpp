@@ -4,7 +4,7 @@
  * Purpose: String to integer conversions.
  *
  * Created: 18th November 2008
- * Updated: 9th November 2026
+ * Updated: 28th December 2026
  *
  * Thanks:  Chris Oldwood for righteous criticism of one of my hastily-
  *          written articles, which led to the creation of the
@@ -58,8 +58,8 @@
 #ifndef STLSOFT_DOCUMENTATION_SKIP_SECTION
 # define STLSOFT_VER_STLSOFT_CONVERSION_HPP_STRING_TO_INTEGER_MAJOR     3
 # define STLSOFT_VER_STLSOFT_CONVERSION_HPP_STRING_TO_INTEGER_MINOR     0
-# define STLSOFT_VER_STLSOFT_CONVERSION_HPP_STRING_TO_INTEGER_REVISION  4
-# define STLSOFT_VER_STLSOFT_CONVERSION_HPP_STRING_TO_INTEGER_EDIT      79
+# define STLSOFT_VER_STLSOFT_CONVERSION_HPP_STRING_TO_INTEGER_REVISION  5
+# define STLSOFT_VER_STLSOFT_CONVERSION_HPP_STRING_TO_INTEGER_EDIT      85
 #endif /* !STLSOFT_DOCUMENTATION_SKIP_SECTION */
 
 
@@ -136,6 +136,16 @@ namespace
 
 struct ximpl_string_to_integer_util_
 {
+    /** Converts a digit string, writing the end pointer.
+     *
+     * \param s The digit string;
+     * \param endptr Receives the first unconsumed character. Must not
+     *   be null;
+     *
+     * \return The converted value.
+     *
+     * \pre NULL != endptr
+     */
     template<
         ss_typename_param_k I
     ,   ss_typename_param_k C
@@ -180,6 +190,18 @@ struct ximpl_string_to_integer_util_
         return result;
     }
 
+    /** Converts a hexadecimal string of known length.
+     *
+     * \param s The digit string;
+     * \param len The number of characters. Must not be zero;
+     * \param endptr Receives the first unconsumed character. Must not
+     *   be null;
+     * \param result Receives the converted value;
+     *
+     * \return true when a value is converted.
+     *
+     * \pre NULL != endptr
+     */
     template<
         ss_typename_param_k I
     ,   ss_typename_param_k C
@@ -263,6 +285,19 @@ calc:
         return true;
     }
 
+    /** Converts a digit string of known length.
+     *
+     * \param s The digit string;
+     * \param len The number of characters. Must not be zero;
+     * \param endptr Receives the first unconsumed character. Must not
+     *   be null;
+     * \param result Receives the converted value;
+     * \param fail_value Value used when conversion fails;
+     *
+     * \return true when a value is converted.
+     *
+     * \pre NULL != endptr
+     */
     template<
         ss_typename_param_k I
     ,   ss_typename_param_k C
@@ -926,7 +961,7 @@ string_to_integer(
  *
  * \param s Pointer to first character in string to be interpreted;
  * \param len Number of characters in string to be interpreted;
- * \param ep Optional pointer to variable that receives the position of
+ * \param endptr Optional pointer to variable that receives the position of
  *   the character the caused the translation to fail; set to NULL
  *   otherwise;
  *
@@ -953,7 +988,7 @@ string_to_integer(
  *
  * \param s Pointer to first character in string to be interpreted;
  * \param len Number of characters in string to be interpreted;
- * \param ep Optional pointer to variable that receives the position of
+ * \param endptr Optional pointer to variable that receives the position of
  *   the character the caused the translation to fail; set to NULL
  *   otherwise;
  *
@@ -981,13 +1016,15 @@ string_to_integer(
 
 /* try_parse_to(S const&, I*) */
 
-/** Attempts to converts a decimal numeric string to an integer
+/** Attempts to convert a decimal numeric string to an integer.
  *
- * \param s Pointer to first character in string to be interpreted;
- * \param pi Pointer to variable into which to write the result;
+ * \param s The string to be interpreted;
+ * \param pi Pointer to the variable into which to write the result;
  *
- * \retval true The string \c s contains a decimal number and ends with
- * \retval false
+ * \retval true \c s contains a decimal number and the conversion consumed
+ *   the entire string;
+ * \retval false \c s is empty, is not a decimal number, or contains
+ *   trailing characters that were not consumed;
  */
 template <
     ss_typename_param_k I
@@ -1053,10 +1090,16 @@ inline bool try_parse_to(wchar_t const* s, unsigned long* pi) { return ximpl_str
 
 #ifdef STLSOFT_DOCUMENTATION_SKIP_SECTION
 
-/** Attempts to converts a decimal numeric string to an integer
+/** Attempts to convert a decimal numeric string to an integer.
  *
- * \retval true The string \c s contains a decimal number and ends with
- * \retval false
+ * \param s Pointer to the first character in the counted string;
+ * \param cch Number of characters in \c s;
+ * \param pi Pointer to the variable into which to write the result;
+ *
+ * \retval true \c s contains a decimal number and the conversion consumed
+ *   all \c cch characters;
+ * \retval false \c s is empty, is not a decimal number, or contains
+ *   trailing characters that were not consumed;
  */
 template <
     ss_typename_param_k I
@@ -1118,10 +1161,17 @@ inline bool try_parse_to(wchar_t const* s, ss_size_t cch, unsigned long* pi) { r
 
 /* try_parse_to(C const*, I*, C const**) */
 
-/** Attempts to converts a decimal numeric string to an integer
+/** Attempts to convert a decimal numeric string to an integer.
  *
- * \retval true The string \c s contains a decimal number and ends with
- * \retval false
+ * \param s Pointer to the first character in the string;
+ * \param pi Pointer to the variable into which to write the result;
+ * \param endptr Optional pointer to a variable that receives the position
+ *   at which conversion stopped. Left unchanged when \c s is empty;
+ *
+ * \retval true \c s contains a decimal number and the conversion consumed
+ *   the entire string;
+ * \retval false \c s is empty, is not a decimal number, or contains
+ *   trailing characters that were not consumed;
  */
 template <
     ss_typename_param_k I
@@ -1184,10 +1234,18 @@ inline bool try_parse_to(wchar_t const* s, unsigned long* pi, wchar_t const** en
 
 /* try_parse_to(C const*, size_t, I*, C const**) */
 
-/** Attempts to converts a decimal numeric string to an integer
+/** Attempts to convert a decimal numeric string to an integer.
  *
- * \retval true The string \c s contains a decimal number and ends with
- * \retval false
+ * \param s Pointer to the first character in the counted string;
+ * \param cch Number of characters in \c s;
+ * \param pi Pointer to the variable into which to write the result;
+ * \param endptr Pointer to a variable that receives the position at which
+ *   conversion stopped, or \c nullptr when \c cch is 0;
+ *
+ * \retval true \c s contains a decimal number and the conversion consumed
+ *   all \c cch characters;
+ * \retval false \c s is empty, is not a decimal number, or contains
+ *   trailing characters that were not consumed;
  */
 template <
     ss_typename_param_k I

@@ -4,7 +4,7 @@
  * Purpose: Random number range class.
  *
  * Created: 31st May 2004
- * Updated: 9th November 2026
+ * Updated: 28th December 2026
  *
  * Home:    http://stlsoft.org/
  *
@@ -41,16 +41,20 @@
  * ////////////////////////////////////////////////////////////////////// */
 
 
-/** \file rangelib/random_range.hpp Random number range class */
+/** \file rangelib/random_range.hpp
+ *
+ * \brief [C++] Random number range class
+ *   (\ref group__library__Range "Range" Library).
+ */
 
 #ifndef RANGELIB_INCL_RANGELIB_HPP_RANDOM_RANGE
 #define RANGELIB_INCL_RANGELIB_HPP_RANDOM_RANGE
 
 #ifndef STLSOFT_DOCUMENTATION_SKIP_SECTION
-# define RANGELIB_VER_RANGELIB_HPP_RANDOM_RANGE_MAJOR      2
-# define RANGELIB_VER_RANGELIB_HPP_RANDOM_RANGE_MINOR      2
-# define RANGELIB_VER_RANGELIB_HPP_RANDOM_RANGE_REVISION   11
-# define RANGELIB_VER_RANGELIB_HPP_RANDOM_RANGE_EDIT       47
+# define RANGELIB_VER_RANGELIB_HPP_RANDOM_RANGE_MAJOR       2
+# define RANGELIB_VER_RANGELIB_HPP_RANDOM_RANGE_MINOR       2
+# define RANGELIB_VER_RANGELIB_HPP_RANDOM_RANGE_REVISION    11
+# define RANGELIB_VER_RANGELIB_HPP_RANDOM_RANGE_EDIT        49
 #endif /* !STLSOFT_DOCUMENTATION_SKIP_SECTION */
 
 
@@ -132,7 +136,7 @@ namespace rangelib_project
 class random_range
     : public notional_range_tag
 {
-/// \name Types
+/// \name Member Types
 /// @{
 public:
     typedef int                 value_type;

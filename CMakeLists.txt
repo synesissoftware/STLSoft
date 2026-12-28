@@ -5,7 +5,7 @@
 # Purpose:  Top-level CMake lists file for STLSoft
 #
 # Created:  31st March 2021
-# Updated:  6th November 2026
+# Updated:  3rd December 2026
 #
 # ######################################################################## #
 
@@ -183,6 +183,8 @@ option(STLSOFT_FEATURE_TESTS_ONLY "Build only feature-library unit tests and the
 # - cstring - facilitates some C tests;
 # - shwild - enhances xTests for testing;
 # - UNIXem - required for examples/testing on Windows if USE_UNIXEM and WIN32 are defined;
+# - PThreads4W (pthreads-win32) - required with USE_UNIXEM on Windows for UNIXSTL
+#   synchronisation (not part of UNIXem; install via vcpkg `pthreads` or equivalent);
 # - woad - opt-in (USE_WOAD / --use-woad); reported by the scratch versions programs;
 
 
@@ -288,6 +290,10 @@ endif()
 
 # ############################
 # UNIXem
+#
+# On Windows, USE_UNIXEM synthesises a UNIX flavour (UNIXSTL). UNIXem does
+# not provide POSIX threads; PThreads4W (pthreads-win32) is required
+# alongside it so unixstl/synch (and PlatformSTL aliases) can build.
 
 if((USE_UNIXEM) AND (WIN32))
 
@@ -305,6 +311,46 @@ if((USE_UNIXEM) AND (WIN32))
 		)
 
 		add_compile_definitions(_STLSOFT_FORCE_ANY_COMPILER)
+
+		# PThreads4W: vcpkg package name is `pthreads`; CMake package is
+		# PThreads4W. Force-select PThreads for UNIXSTL feature detection
+		# (see unixstl/synch/util/features.h - Emulating UNIX on Win32).
+		#
+		# vcpkg's PThreads4WConfig.cmake only searches
+		# ${_VCPKG_INSTALLED_DIR}/${VCPKG_TARGET_TRIPLET}/... (NO_DEFAULT_PATH).
+		# Those variables are normally set by the vcpkg toolchain; when the
+		# installed tree is supplied via PTHREADS4W_ROOT / CMAKE_PREFIX_PATH
+		# alone, derive them so find_library/find_path succeed.
+		if(NOT DEFINED _VCPKG_INSTALLED_DIR)
+
+			if(DEFINED ENV{PTHREADS4W_ROOT} AND NOT "$ENV{PTHREADS4W_ROOT}" STREQUAL "")
+
+				file(TO_CMAKE_PATH "$ENV{PTHREADS4W_ROOT}" _PTHREADS4W_ROOT_NORM)
+			elseif(DEFINED PTHREADS4W_ROOT AND NOT "${PTHREADS4W_ROOT}" STREQUAL "")
+
+				file(TO_CMAKE_PATH "${PTHREADS4W_ROOT}" _PTHREADS4W_ROOT_NORM)
+			endif()
+
+			if(DEFINED _PTHREADS4W_ROOT_NORM)
+
+				get_filename_component(_VCPKG_INSTALLED_DIR "${_PTHREADS4W_ROOT_NORM}" DIRECTORY)
+				get_filename_component(VCPKG_TARGET_TRIPLET "${_PTHREADS4W_ROOT_NORM}" NAME)
+			endif()
+		endif()
+
+		find_package(PThreads4W REQUIRED)
+
+		# Config packages may not export *_FOUND into this scope; the link
+		# genex in TargetMacros.cmake keys off this.
+		set(PThreads4W_FOUND TRUE)
+
+		message("-- CMake package PThreads4W found (pthreads-win32 for USE_UNIXEM)")
+
+		add_compile_definitions(
+			HAS_PThreads4W
+			HAS_PTHREADS4W
+			UNIXSTL_FORCE_PTHREADS
+		)
 	endif()
 endif()
 

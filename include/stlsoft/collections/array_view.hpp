@@ -6,7 +6,7 @@
  *          problems.
  *
  * Created: 11th November 2002
- * Updated: 9th November 2026
+ * Updated: 28th December 2026
  *
  * Home:    http://stlsoft.org/
  *
@@ -55,9 +55,9 @@
 
 #ifndef STLSOFT_DOCUMENTATION_SKIP_SECTION
 # define STLSOFT_VER_STLSOFT_COLLECTIONS_HPP_ARRAY_VIEW_MAJOR       4
-# define STLSOFT_VER_STLSOFT_COLLECTIONS_HPP_ARRAY_VIEW_MINOR       1
-# define STLSOFT_VER_STLSOFT_COLLECTIONS_HPP_ARRAY_VIEW_REVISION    7
-# define STLSOFT_VER_STLSOFT_COLLECTIONS_HPP_ARRAY_VIEW_EDIT        89
+# define STLSOFT_VER_STLSOFT_COLLECTIONS_HPP_ARRAY_VIEW_MINOR       3
+# define STLSOFT_VER_STLSOFT_COLLECTIONS_HPP_ARRAY_VIEW_REVISION    1
+# define STLSOFT_VER_STLSOFT_COLLECTIONS_HPP_ARRAY_VIEW_EDIT        96
 #endif /* !STLSOFT_DOCUMENTATION_SKIP_SECTION */
 
 
@@ -100,9 +100,8 @@ namespace stlsoft
  * classes
  */
 
-/** Acts as a view for built-in arrays, ensuring functions passed
- *    array proxies have safe access to both array pointer and length, to
- *    avoid polymorphic array problems.
+/** Acts as a view over a built-in array, giving the callee the pointer and
+ *    the length together, and so avoiding polymorphic array problems.
  *
  * \ingroup group__library__Collection
  */
@@ -110,7 +109,7 @@ template <ss_typename_param_k T>
 class array_view
     : public stl_collection_tag
 {
-/// \name Types
+/// \name Member Types
 /// @{
 public:
     typedef T                                               value_type;
@@ -136,7 +135,7 @@ public:
                                         ,   pointer
                                         ,   reference
                                         >::type             iterator;
-    /// The non-mutating (const) iterator type
+    /// The nonmutating (const) iterator type.
     typedef
 # if !defined(STLSOFT_COMPILER_IS_BORLAND)
          ss_typename_type_k
@@ -154,7 +153,7 @@ public:
                                         ,   difference_type
                                         >                   reverse_iterator;
 
-    /// The non-mutating (const) reverse iterator type
+    /// The nonmutating (const) reverse iterator type.
     typedef const_reverse_iterator_base <   const_iterator
                                         ,   value_type const
                                         ,   const_reference
@@ -266,10 +265,16 @@ public:
 /// \name Subscripting
 /// @{
 public:
-    /// Returns the element at the given index
+    /// Returns the element at the given index.
     ///
-    /// \param index The offset of the requested element
-    /// \note No runtime checking of the validity of the index is provided in release builds, only a debug-time assert
+    /// \param index The offset of the requested element;
+    ///
+    /// \return The element at \c index.
+    ///
+    /// \pre !(size() < index)
+    ///
+    /// \note Release builds do not check \c index. A debug build
+    ///   asserts.
     reference operator [](size_type index)
     {
         STLSOFT_MESSAGE_ASSERT("index out of bounds, in array_view", !(size() < index));
@@ -278,10 +283,16 @@ public:
 
         return m_base[index];
     }
-    /// Returns the element at the given index
+    /// Returns the element at the given index.
     ///
-    /// \param index The offset of the requested element
-    /// \note No runtime checking of the validity of the index is provided in release builds, only a debug-time assert
+    /// \param index The offset of the requested element;
+    ///
+    /// \return The element at \c index.
+    ///
+    /// \pre !(size() < index)
+    ///
+    /// \note Release builds do not check \c index. A debug build
+    ///   asserts.
     const_reference operator [](size_type index) const
     {
         STLSOFT_MESSAGE_ASSERT("index out of bounds, in array_view", !(size() < index));
@@ -361,6 +372,18 @@ public:
         return begin() + size();
     }
 
+    /// Nonmutating iterator at the start of the sequence.
+    const_iterator cbegin() const
+    {
+        return begin();
+    }
+
+    /// Nonmutating iterator at the end of the sequence.
+    const_iterator cend() const
+    {
+        return end();
+    }
+
 #if defined(STLSOFT_LF_BIDIRECTIONAL_ITERATOR_SUPPORT)
     /// Begins the reverse iteration
     ///
@@ -375,6 +398,18 @@ public:
     const_reverse_iterator rend() const
     {
         return const_reverse_iterator(begin());
+    }
+
+    /// Nonmutating iterator at the start of the reverse sequence.
+    const_reverse_iterator crbegin() const
+    {
+        return rbegin();
+    }
+
+    /// Nonmutating iterator at the end of the reverse sequence.
+    const_reverse_iterator crend() const
+    {
+        return rend();
     }
     /// Begins the reverse iteration
     ///
@@ -415,13 +450,13 @@ private:
     {
         if (!(index < size()))
         {
-            STLSOFT_THROW_X(STLSOFT_NS_QUAL_STD(out_of_range)("array view index out of range"));
+            STLSOFT_THROW_X(STLSOFT_NS_QUAL_STD(out_of_range)("index out of range"));
         }
     }
 #endif /* STLSOFT_CF_EXCEPTION_SUPPORT */
 ///  @}
 
-/// \name Members
+/// \name Fields
 /// @{
 private:
     size_type   m_size;

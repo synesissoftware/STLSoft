@@ -5,7 +5,7 @@
  *          hexadecimal representation.
  *
  * Created: 7th April 2002
- * Updated: 9th November 2026
+ * Updated: 7th December 2026
  *
  * Home:    http://stlsoft.org/
  *
@@ -55,8 +55,8 @@
 #ifndef STLSOFT_DOCUMENTATION_SKIP_SECTION
 # define STLSOFT_VER_STLSOFT_CONVERSION_INTEGER_TO_STRING_HPP_INTEGER_TO_HEXADECIMAL_STRING_MAJOR       5
 # define STLSOFT_VER_STLSOFT_CONVERSION_INTEGER_TO_STRING_HPP_INTEGER_TO_HEXADECIMAL_STRING_MINOR       0
-# define STLSOFT_VER_STLSOFT_CONVERSION_INTEGER_TO_STRING_HPP_INTEGER_TO_HEXADECIMAL_STRING_REVISION    23
-# define STLSOFT_VER_STLSOFT_CONVERSION_INTEGER_TO_STRING_HPP_INTEGER_TO_HEXADECIMAL_STRING_EDIT        103
+# define STLSOFT_VER_STLSOFT_CONVERSION_INTEGER_TO_STRING_HPP_INTEGER_TO_HEXADECIMAL_STRING_REVISION    24
+# define STLSOFT_VER_STLSOFT_CONVERSION_INTEGER_TO_STRING_HPP_INTEGER_TO_HEXADECIMAL_STRING_EDIT        107
 #endif /* !STLSOFT_DOCUMENTATION_SKIP_SECTION */
 
 
@@ -266,7 +266,18 @@ unsigned_integer_to_hexadecimal_string(
     }
 }
 
-/* secondary conversion function (unsigned) that calculates numWritten */
+/** Converts an unsigned integer and records the characters written.
+ *
+ * \param buf Buffer that receives the conversion;
+ * \param cchBuf Capacity of \c buf, in characters;
+ * \param i The value to convert;
+ * \param numWritten Receives the number of characters written. Must not
+ *   be null;
+ *
+ * \return Pointer to the converted form within \c buf.
+ *
+ * \pre ss_nullptr_k != numWritten
+ */
 template<
     ss_typename_param_k I
 ,   ss_typename_param_k C
@@ -496,7 +507,18 @@ signed_integer_to_hexadecimal_string(
     }
 }
 
-/* secondary conversion function (signed) that calculates numWritten */
+/** Converts a signed integer and records the characters written.
+ *
+ * \param buf Buffer that receives the conversion;
+ * \param cchBuf Capacity of \c buf, in characters;
+ * \param i The value to convert;
+ * \param numWritten Receives the number of characters written. Must not
+ *   be null;
+ *
+ * \return Pointer to the converted form within \c buf.
+ *
+ * \pre ss_nullptr_k != numWritten
+ */
 template<
     ss_typename_param_k I
 ,   ss_typename_param_k C
@@ -639,6 +661,10 @@ integer_to_hexadecimal_string(
 {
     STLSOFT_MESSAGE_STATIC_ASSERT(0 != stlsoft::is_integral_type<I>::value, "value must be an integral type");
 
+    STLSOFT_ASSERT(ss_nullptr_k != buf);
+    STLSOFT_ASSERT(cchBuf > integral_format_width_limits<I>::maxHexadecimalWidth);
+    STLSOFT_ASSERT(ss_nullptr_k != numWritten);
+
     typedef ss_typename_type_k is_signed_type<I>::type signed_yesno_t;
 
     STLSOFT_COVER_MARK_LINE();
@@ -669,6 +695,9 @@ integer_to_hexadecimal_string(
 )
 {
     STLSOFT_MESSAGE_STATIC_ASSERT(0 != stlsoft::is_integral_type<I>::value, "value must be an integral type");
+
+    STLSOFT_ASSERT(ss_nullptr_k != buf);
+    STLSOFT_ASSERT(cchBuf > integral_format_width_limits<I>::maxHexadecimalWidth);
 
     typedef ss_typename_type_k is_signed_type<I>::type signed_yesno_t;
 

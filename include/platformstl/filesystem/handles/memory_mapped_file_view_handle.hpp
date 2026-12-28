@@ -1,13 +1,13 @@
 /* /////////////////////////////////////////////////////////////////////////
- * File:        platformstl/filesystem/handles/memory_mapped_file_view_handle.hpp
+ * File:    platformstl/filesystem/handles/memory_mapped_file_view_handle.hpp
  *
- * Purpose:     Platform header for the memory_mapped_file_view_handle
- *              components.
+ * Purpose: Platform header for the memory_mapped_file_view_handle
+ *          components.
  *
- * Created:     1st January 2017
- * Updated:     9th November 2026
+ * Created: 1st January 2017
+ * Updated: 28th December 2026
  *
- * Home:        http://stlsoft.org/
+ * Home:    http://stlsoft.org/
  *
  * Copyright (c) 2019-2026, Matthew Wilson and Synesis Information Systems
  * Copyright (c) 2017-2019, Matthew Wilson and Synesis Software
@@ -50,13 +50,13 @@
 # define PLATFORMSTL_VER_PLATFORMSTL_FILESYSTEM_HANDLES_HPP_MEMORY_MAPPED_FILE_VIEW_HANDLE_MAJOR    1
 # define PLATFORMSTL_VER_PLATFORMSTL_FILESYSTEM_HANDLES_HPP_MEMORY_MAPPED_FILE_VIEW_HANDLE_MINOR    0
 # define PLATFORMSTL_VER_PLATFORMSTL_FILESYSTEM_HANDLES_HPP_MEMORY_MAPPED_FILE_VIEW_HANDLE_REVISION 3
-# define PLATFORMSTL_VER_PLATFORMSTL_FILESYSTEM_HANDLES_HPP_MEMORY_MAPPED_FILE_VIEW_HANDLE_EDIT     8
+# define PLATFORMSTL_VER_PLATFORMSTL_FILESYSTEM_HANDLES_HPP_MEMORY_MAPPED_FILE_VIEW_HANDLE_EDIT     10
 #endif /* !STLSOFT_DOCUMENTATION_SKIP_SECTION */
 
 /** \file platformstl/filesystem/handles/memory_mapped_file_view_handle.hpp
  *
  * \brief [C++] Definition of the platformstl::memory_mapped_file_view_handle type
- *   (\ref group__library__FileSystem "File System" Library).
+ *   (\ref group__library__FileSystem "Filesystem" Library).
  *
  * When compiling on UNIX platforms, the platformstl::memory_mapped_file_view_handle
  * type resolves to the unixstl::memory_mapped_file_view_handle class. On Windows

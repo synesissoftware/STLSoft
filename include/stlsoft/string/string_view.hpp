@@ -4,7 +4,7 @@
  * Purpose: basic_string_view class.
  *
  * Created: 16th October 2004
- * Updated: 9th November 2026
+ * Updated: 28th December 2026
  *
  * Thanks:  Bjorn Karlsson and Scott Patterson for discussions on various
  *          naming and design issues. Thanks also to Pablo Aguilar for
@@ -57,9 +57,9 @@
 
 #ifndef STLSOFT_DOCUMENTATION_SKIP_SECTION
 # define STLSOFT_VER_STLSOFT_STRING_HPP_STRING_VIEW_MAJOR       4
-# define STLSOFT_VER_STLSOFT_STRING_HPP_STRING_VIEW_MINOR       1
+# define STLSOFT_VER_STLSOFT_STRING_HPP_STRING_VIEW_MINOR       2
 # define STLSOFT_VER_STLSOFT_STRING_HPP_STRING_VIEW_REVISION    1
-# define STLSOFT_VER_STLSOFT_STRING_HPP_STRING_VIEW_EDIT        126
+# define STLSOFT_VER_STLSOFT_STRING_HPP_STRING_VIEW_EDIT        134
 #endif /* !STLSOFT_DOCUMENTATION_SKIP_SECTION */
 
 
@@ -223,7 +223,7 @@ public:
     ,   reference
     >::type                                                 iterator;
 #endif /* 0 */
-    /// The non-mutating (const) iterator type
+    /// The nonmutating (const) iterator type.
     typedef
 #if !defined(STLSOFT_COMPILER_IS_BORLAND)
          ss_typename_type_k
@@ -246,7 +246,7 @@ public:
     >                                                       reverse_iterator;
 #endif /* 0 */
 
-    /// The non-mutating (const) reverse iterator type
+    /// The nonmutating (const) reverse iterator type.
     typedef const_reverse_iterator_base<
         const_iterator
     ,   value_type const
@@ -429,6 +429,12 @@ public:
     /// \return A non-mutable (const) iterator representing the end of the
     ///   sequence
     const_iterator          end() const;
+
+    /// Nonmutating iterator at the start of the sequence.
+    const_iterator          cbegin() const;
+
+    /// Nonmutating iterator at the end of the sequence.
+    const_iterator          cend() const;
 #if 0
 
     /// Begins the iteration
@@ -452,6 +458,12 @@ public:
     /// \return A non-mutable (const) iterator representing the end of the
     ///   reverse sequence
     const_reverse_iterator  rend() const;
+
+    /// Nonmutating iterator at the start of the reverse sequence.
+    const_reverse_iterator  crbegin() const;
+
+    /// Nonmutating iterator at the end of the reverse sequence.
+    const_reverse_iterator  crend() const;
 #if 0
 
     /// Begins the reverse iteration
@@ -506,7 +518,7 @@ private:
 #endif /* 0 */
 /// @}
 
-/// \name Members
+/// \name Fields
 /// @{
 private:
     size_type           m_length;  // The number of elements in the view
@@ -1162,6 +1174,13 @@ inline basic_string_view<C, T, A>::basic_string_view(basic_string_view<C, T, A> 
     STLSOFT_ASSERT(is_valid());
 }
 
+/** Constructs a view of \c rhs from \c pos to its end.
+ *
+ * \param rhs The view to slice;
+ * \param pos Start of the slice;
+ *
+ * \pre pos <= rhs.m_length
+ */
 template<
     ss_typename_param_k C
 ,   ss_typename_param_k T
@@ -1540,6 +1559,19 @@ inline ss_sint_t basic_string_view<C, T, A>::compare(ss_typename_type_k basic_st
     return compare_(m_base, lhs_len, rhs, rhs_len);
 }
 
+/** Compares a substring of this view with a substring of \c rhs.
+ *
+ * \param pos Start of the substring in this view;
+ * \param cch Length of the substring in this view;
+ * \param rhs The view to compare;
+ * \param posRhs Start of the substring in \c rhs;
+ * \param cchRhs Length of the substring in \c rhs;
+ *
+ * \return Less than 0, 0, or greater than 0.
+ *
+ * \pre pos <= size()
+ * \pre posRhs <= rhs.size()
+ */
 template<
     ss_typename_param_k C
 ,   ss_typename_param_k T
@@ -1659,6 +1691,14 @@ inline ss_typename_type_ret_k basic_string_view<C, T, A>::reference basic_string
 }
 #endif /* 0 */
 
+/** Returns the element at \c index.
+ *
+ * \param index Index into the string;
+ *
+ * \return The element at \c index.
+ *
+ * \pre index <= size()
+ */
 template<
     ss_typename_param_k C
 ,   ss_typename_param_k T
@@ -1960,6 +2000,30 @@ inline ss_typename_type_ret_k basic_string_view<C, T, A>::const_iterator basic_s
 
     return end_();
 }
+
+template<
+    ss_typename_param_k C
+,   ss_typename_param_k T
+,   ss_typename_param_k A
+>
+inline
+ss_typename_type_ret_k basic_string_view<C, T, A>::const_iterator
+basic_string_view<C, T, A>::cbegin() const
+{
+    return begin();
+}
+
+template<
+    ss_typename_param_k C
+,   ss_typename_param_k T
+,   ss_typename_param_k A
+>
+inline
+ss_typename_type_ret_k basic_string_view<C, T, A>::const_iterator
+basic_string_view<C, T, A>::cend() const
+{
+    return end();
+}
 #if 0
 
 template<
@@ -2010,6 +2074,30 @@ inline ss_typename_type_ret_k basic_string_view<C, T, A>::const_reverse_iterator
     STLSOFT_ASSERT(is_valid());
 
     return const_reverse_iterator(begin_());
+}
+
+template<
+    ss_typename_param_k C
+,   ss_typename_param_k T
+,   ss_typename_param_k A
+>
+inline
+ss_typename_type_ret_k basic_string_view<C, T, A>::const_reverse_iterator
+basic_string_view<C, T, A>::crbegin() const
+{
+    return rbegin();
+}
+
+template<
+    ss_typename_param_k C
+,   ss_typename_param_k T
+,   ss_typename_param_k A
+>
+inline
+ss_typename_type_ret_k basic_string_view<C, T, A>::const_reverse_iterator
+basic_string_view<C, T, A>::crend() const
+{
+    return rend();
 }
 #if 0
 

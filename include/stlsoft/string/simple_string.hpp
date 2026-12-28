@@ -4,7 +4,7 @@
  * Purpose: basic_simple_string class template.
  *
  * Created: 19th March 1993
- * Updated: 9th November 2026
+ * Updated: 28th December 2026
  *
  * Home:    http://stlsoft.org/
  *
@@ -53,9 +53,9 @@
 
 #ifndef STLSOFT_DOCUMENTATION_SKIP_SECTION
 # define STLSOFT_VER_STLSOFT_STRING_HPP_SIMPLE_STRING_MAJOR     5
-# define STLSOFT_VER_STLSOFT_STRING_HPP_SIMPLE_STRING_MINOR     1
+# define STLSOFT_VER_STLSOFT_STRING_HPP_SIMPLE_STRING_MINOR     3
 # define STLSOFT_VER_STLSOFT_STRING_HPP_SIMPLE_STRING_REVISION  1
-# define STLSOFT_VER_STLSOFT_STRING_HPP_SIMPLE_STRING_EDIT      290
+# define STLSOFT_VER_STLSOFT_STRING_HPP_SIMPLE_STRING_EDIT      301
 #endif /* !STLSOFT_DOCUMENTATION_SKIP_SECTION */
 
 
@@ -210,7 +210,7 @@ public:
     ,   pointer
     ,   reference
     >::type                                                 iterator;
-    /// The non-mutating (const) iterator type
+    /// The nonmutating (const) iterator type.
     typedef
 #if !defined(STLSOFT_COMPILER_IS_BORLAND)
          ss_typename_type_k
@@ -230,7 +230,7 @@ public:
     ,   pointer
     ,   difference_type
     >::type                                                 reverse_iterator;
-    /// The non-mutating (const) reverse iterator type
+    /// The nonmutating (const) reverse iterator type.
     typedef ss_typename_type_k const_reverse_iterator_generator<
         const_iterator
     ,   value_type
@@ -551,8 +551,26 @@ public:
     {
         return const_cast<class_type*>(this)->end_();
     }
+
+    /// Nonmutating iterator at the start of the sequence.
+    const_iterator          cbegin() const STLSOFT_NOEXCEPT
+    {
+        return begin();
+    }
+
+    /// Nonmutating iterator at the end of the sequence.
+    const_iterator          cend() const STLSOFT_NOEXCEPT
+    {
+        return end();
+    }
 #else /* ? STLSOFT_SIMPLE_STRING_ITERATOR_METHODS_INLINE */
     const_iterator          end() const STLSOFT_NOEXCEPT;
+
+    /// Nonmutating iterator at the start of the sequence.
+    const_iterator          cbegin() const STLSOFT_NOEXCEPT;
+
+    /// Nonmutating iterator at the end of the sequence.
+    const_iterator          cend() const STLSOFT_NOEXCEPT;
 #endif /* STLSOFT_SIMPLE_STRING_ITERATOR_METHODS_INLINE */
     /// Begins the iteration
     ///
@@ -572,6 +590,12 @@ public:
     ///
     /// \return A non-mutable (const) iterator representing the end of the reverse sequence
     const_reverse_iterator  rend() const STLSOFT_NOEXCEPT;
+
+    /// Nonmutating iterator at the start of the reverse sequence.
+    const_reverse_iterator  crbegin() const STLSOFT_NOEXCEPT;
+
+    /// Nonmutating iterator at the end of the reverse sequence.
+    const_reverse_iterator  crend() const STLSOFT_NOEXCEPT;
     /// Begins the reverse iteration
     ///
     /// \return An iterator representing the start of the reverse sequence
@@ -631,7 +655,7 @@ private:
     static void                 destroy_buffer_(string_buffer*) STLSOFT_NOEXCEPT;
     static void                 destroy_buffer_(char_type*) STLSOFT_NOEXCEPT;
 
-    // Iteration
+    // iteration
     pointer                     begin_() STLSOFT_NOEXCEPT;
     pointer                     end_() STLSOFT_NOEXCEPT;
 
@@ -748,7 +772,7 @@ private:
 #endif /* STLSOFT_CF_MEMBER_TEMPLATE_RANGE_METHOD_SUPPORT */
 /// @}
 
-/// \name Members
+/// \name Fields
 /// @{
 private:
     member_pointer  m_buffer;
@@ -1666,6 +1690,14 @@ basic_simple_string<C, T, A>::char_pointer_from_member_pointer_(ss_typename_type
 }
 
 
+/** Obtains the string buffer that contains \c m.
+ *
+ * \param m Member pointer into a string buffer. Must not be null;
+ *
+ * \return The buffer that contains \c m.
+ *
+ * \pre ss_nullptr_k != m
+ */
 template <
     ss_typename_param_k C
 ,   ss_typename_param_k T
@@ -1688,6 +1720,14 @@ basic_simple_string<C, T, A>::string_buffer_from_member_pointer_(ss_typename_typ
 #endif /* STLSOFT_SIMPLE_STRING_NO_PTR_ADJUST */
 }
 
+/** Obtains the string buffer that contains \c m.
+ *
+ * \param m Member pointer into a string buffer. Must not be null;
+ *
+ * \return The buffer that contains \c m.
+ *
+ * \pre ss_nullptr_k != m
+ */
 template <
     ss_typename_param_k C
 ,   ss_typename_param_k T
@@ -2440,6 +2480,18 @@ basic_simple_string<C, T, A>::equal_(
     return true;
 }
 
+/** Compares a substring with a character sequence.
+ *
+ * \param pos Start of the substring within this string;
+ * \param cch Length of the substring;
+ * \param s The character sequence. May be null only when \c cchRhs
+ *   is 0;
+ * \param cchRhs Length of \c s;
+ *
+ * \return true when the sequences compare equal.
+ *
+ * \pre 0 == cchRhs || ss_nullptr_k != s
+ */
 template <
     ss_typename_param_k C
 ,   ss_typename_param_k T
@@ -2470,7 +2522,7 @@ basic_simple_string<C, T, A>::equal(
     {
         if (0 != pos)
         {
-            STLSOFT_THROW_X(STLSOFT_NS_QUAL_STD(out_of_range)("`basic_simple_string#equal()` index out of range"));
+            STLSOFT_THROW_X(STLSOFT_NS_QUAL_STD(out_of_range)("index out of range"));
         }
 
         return false;
@@ -2535,7 +2587,7 @@ basic_simple_string<C, T, A>::equal(
                 if (pos > buffer->length ||
                     0 != lhs_n)
                 {
-                    STLSOFT_THROW_X(STLSOFT_NS_QUAL_STD(out_of_range)("`basic_simple_string#equal()` index out of range"));
+                    STLSOFT_THROW_X(STLSOFT_NS_QUAL_STD(out_of_range)("index out of range"));
                 }
             }
 
@@ -2606,14 +2658,14 @@ basic_simple_string<C, T, A>::equal(
     {
         if (0 != pos)
         {
-            STLSOFT_THROW_X(STLSOFT_NS_QUAL_STD(out_of_range)("`basic_simple_string#equal()` index out of range"));
+            STLSOFT_THROW_X(STLSOFT_NS_QUAL_STD(out_of_range)("index out of range"));
         }
 
         if (ss_nullptr_k == rhs.m_buffer)
         {
             if (0 != posRhs)
             {
-                STLSOFT_THROW_X(STLSOFT_NS_QUAL_STD(out_of_range)("`basic_simple_string#equal()` index out of range"));
+                STLSOFT_THROW_X(STLSOFT_NS_QUAL_STD(out_of_range)("index out of range"));
             }
         }
 
@@ -2629,7 +2681,7 @@ basic_simple_string<C, T, A>::equal(
         {
             if (0 != posRhs)
             {
-                STLSOFT_THROW_X(STLSOFT_NS_QUAL_STD(out_of_range)("`basic_simple_string#equal()` index out of range"));
+                STLSOFT_THROW_X(STLSOFT_NS_QUAL_STD(out_of_range)("index out of range"));
             }
 
             return 0 == cchRhs;
@@ -2680,7 +2732,7 @@ basic_simple_string<C, T, A>::equal(
             if (pos > lhs_buffer->length ||
                 0 != lhs_n)
             {
-                STLSOFT_THROW_X(STLSOFT_NS_QUAL_STD(out_of_range)("`basic_simple_string#equal()` index out of range"));
+                STLSOFT_THROW_X(STLSOFT_NS_QUAL_STD(out_of_range)("index out of range"));
             }
         }
 
@@ -3011,6 +3063,14 @@ basic_simple_string<C, T, A>::ends_with(ss_typename_type_k basic_simple_string<C
 }
 
 // Accessors
+/** Returns the element at \c index.
+ *
+ * \param index Index into the string;
+ *
+ * \return The element at \c index.
+ *
+ * \pre index < size()
+ */
 template <
     ss_typename_param_k C
 ,   ss_typename_param_k T
@@ -3027,6 +3087,14 @@ basic_simple_string<C, T, A>::operator [](ss_typename_type_k basic_simple_string
     return char_pointer_from_member_pointer_(m_buffer)[index];
 }
 
+/** Returns the element at \c index.
+ *
+ * \param index Index into the string;
+ *
+ * \return The element at \c index.
+ *
+ * \pre index < size() + 1
+ */
 template <
     ss_typename_param_k C
 ,   ss_typename_param_k T
@@ -3282,6 +3350,30 @@ basic_simple_string<C, T, A>::end() const STLSOFT_NOEXCEPT
 {
     return const_cast<class_type*>(this)->end_();
 }
+
+template <
+    ss_typename_param_k C
+,   ss_typename_param_k T
+,   ss_typename_param_k A
+>
+inline
+ss_typename_type_ret_k basic_simple_string<C, T, A>::const_iterator
+basic_simple_string<C, T, A>::cbegin() const STLSOFT_NOEXCEPT
+{
+    return begin();
+}
+
+template <
+    ss_typename_param_k C
+,   ss_typename_param_k T
+,   ss_typename_param_k A
+>
+inline
+ss_typename_type_ret_k basic_simple_string<C, T, A>::const_iterator
+basic_simple_string<C, T, A>::cend() const STLSOFT_NOEXCEPT
+{
+    return end();
+}
 #endif /* !STLSOFT_SIMPLE_STRING_ITERATOR_METHODS_INLINE */
 
 template <
@@ -3331,6 +3423,30 @@ ss_typename_type_ret_k basic_simple_string<C, T, A>::const_reverse_iterator
 basic_simple_string<C, T, A>::rend() const STLSOFT_NOEXCEPT
 {
     return const_reverse_iterator(begin());
+}
+
+template <
+    ss_typename_param_k C
+,   ss_typename_param_k T
+,   ss_typename_param_k A
+>
+inline
+ss_typename_type_ret_k basic_simple_string<C, T, A>::const_reverse_iterator
+basic_simple_string<C, T, A>::crbegin() const STLSOFT_NOEXCEPT
+{
+    return rbegin();
+}
+
+template <
+    ss_typename_param_k C
+,   ss_typename_param_k T
+,   ss_typename_param_k A
+>
+inline
+ss_typename_type_ret_k basic_simple_string<C, T, A>::const_reverse_iterator
+basic_simple_string<C, T, A>::crend() const STLSOFT_NOEXCEPT
+{
+    return rend();
 }
 
 template <

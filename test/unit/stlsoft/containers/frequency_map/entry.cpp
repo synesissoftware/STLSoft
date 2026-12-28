@@ -4,7 +4,7 @@
  * Purpose: Unit-tests for `stlsoft::frequency_map`.
  *
  * Created: 12th February 2024
- * Updated: 29th October 2026
+ * Updated: 28th December 2026
  *
  * ////////////////////////////////////////////////////////////////////// */
 
@@ -53,27 +53,27 @@
 
 namespace {
 
-    static void TEST_ctor_default();
+    static void TEST_CTOR_DEFAULT();
 #if __cplusplus >= 201103L
 
-    static void TEST_ctor_initializer_list_1();
-    static void TEST_ctor_initializer_list_2();
+    static void TEST_CTOR_INITIALIZER_LIST_EMPTY();
+    static void TEST_CTOR_INITIALIZER_LIST_NONEMPTY();
 #endif
-    static void TEST_ctor_range_pointers_1();
+    static void TEST_CTOR_RANGE_POINTERS();
 #if __cplusplus >= 201103L
 
-    static void TEST_ctor_range_list_iters_1();
+    static void TEST_CTOR_RANGE_LIST_ITERS();
 #endif
-    static void TEST_clear();
-    static void TEST_merge();
-    static void TEST_op_addassign();
-    static void TEST_op_add();
-    static void TEST_push();
-    static void TEST_swap_METHOD();
-    static void TEST_swap_BY_ADL();
-    static void TEST_swap_stlsoft();
-    static void TEST_swap_std();
-    static void TEST_iteration_order_1();
+    static void TEST_CLEAR();
+    static void TEST_MERGE();
+    static void TEST_OP_ADDASSIGN();
+    static void TEST_OP_ADD();
+    static void TEST_PUSH();
+    static void TEST_SWAP_MEMBER();
+    static void TEST_SWAP_BY_ADL();
+    static void TEST_SWAP_stlsoft_swap();
+    static void TEST_SWAP_USING_std_swap();
+    static void TEST_ITERATION_ORDER();
 } // anonymous namespace
 
 
@@ -90,27 +90,27 @@ int main(int argc, char *argv[])
 
     if (XTESTS_START_RUNNER("test.unit.stlsoft.containers.frequency_map", verbosity))
     {
-        XTESTS_RUN_CASE(TEST_ctor_default);
+        XTESTS_RUN_CASE(TEST_CTOR_DEFAULT);
 #if __cplusplus >= 201103L
 
-        XTESTS_RUN_CASE(TEST_ctor_initializer_list_1);
-        XTESTS_RUN_CASE(TEST_ctor_initializer_list_2);
+        XTESTS_RUN_CASE(TEST_CTOR_INITIALIZER_LIST_EMPTY);
+        XTESTS_RUN_CASE(TEST_CTOR_INITIALIZER_LIST_NONEMPTY);
 #endif
-        XTESTS_RUN_CASE(TEST_ctor_range_pointers_1);
+        XTESTS_RUN_CASE(TEST_CTOR_RANGE_POINTERS);
 #if __cplusplus >= 201103L
 
-        XTESTS_RUN_CASE(TEST_ctor_range_list_iters_1);
+        XTESTS_RUN_CASE(TEST_CTOR_RANGE_LIST_ITERS);
 #endif
-        XTESTS_RUN_CASE(TEST_clear);
-        XTESTS_RUN_CASE(TEST_merge);
-        XTESTS_RUN_CASE(TEST_op_addassign);
-        XTESTS_RUN_CASE(TEST_op_add);
-        XTESTS_RUN_CASE(TEST_push);
-        XTESTS_RUN_CASE(TEST_swap_METHOD);
-        XTESTS_RUN_CASE(TEST_swap_BY_ADL);
-        XTESTS_RUN_CASE(TEST_swap_stlsoft);
-        XTESTS_RUN_CASE(TEST_swap_std);
-        XTESTS_RUN_CASE(TEST_iteration_order_1);
+        XTESTS_RUN_CASE(TEST_CLEAR);
+        XTESTS_RUN_CASE(TEST_MERGE);
+        XTESTS_RUN_CASE(TEST_OP_ADDASSIGN);
+        XTESTS_RUN_CASE(TEST_OP_ADD);
+        XTESTS_RUN_CASE(TEST_PUSH);
+        XTESTS_RUN_CASE(TEST_SWAP_MEMBER);
+        XTESTS_RUN_CASE(TEST_SWAP_BY_ADL);
+        XTESTS_RUN_CASE(TEST_SWAP_stlsoft_swap);
+        XTESTS_RUN_CASE(TEST_SWAP_USING_std_swap);
+        XTESTS_RUN_CASE(TEST_ITERATION_ORDER);
 
         XTESTS_PRINT_RESULTS();
 
@@ -257,7 +257,7 @@ namespace {
 
 
 
-static void TEST_ctor_default()
+static void TEST_CTOR_DEFAULT()
 {
     {
         fm_ordered_int_t fm;
@@ -305,7 +305,7 @@ static void TEST_ctor_default()
 
 #if __cplusplus >= 201103L
 
-static void TEST_ctor_initializer_list_1()
+static void TEST_CTOR_INITIALIZER_LIST_EMPTY()
 {
     {
         fm_ordered_int_t fm = {};
@@ -440,7 +440,7 @@ static void TEST_ctor_initializer_list_1()
     }
 }
 
-static void TEST_ctor_initializer_list_2()
+static void TEST_CTOR_INITIALIZER_LIST_NONEMPTY()
 {
     {
         fm_ordered_int_t fm = { { 2, 2 }, { 3, 1 } };
@@ -538,7 +538,7 @@ static void TEST_ctor_initializer_list_2()
 }
 #endif
 
-static void TEST_ctor_range_pointers_1()
+static void TEST_CTOR_RANGE_POINTERS()
 {
     const int VALUES[] = { 0, 1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11, 12, 13, 14, 15, 16, 17, 18, 19, };
 
@@ -652,7 +652,7 @@ static void TEST_ctor_range_pointers_1()
 
 #if __cplusplus >= 201103L
 
-static void TEST_ctor_range_list_iters_1()
+static void TEST_CTOR_RANGE_LIST_ITERS()
 {
     std::list<int> VALUES = { 0, 1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11, 12, 13, 14, 15, 16, 17, 18, 19, };
 
@@ -756,7 +756,7 @@ static void TEST_ctor_range_list_iters_1()
 }
 #endif
 
-static void TEST_clear()
+static void TEST_CLEAR()
 {
     {
         fm_ordered_int_t    fm;
@@ -838,7 +838,7 @@ static void TEST_clear()
     }
 }
 
-static void TEST_merge()
+static void TEST_MERGE()
 {
     {
         fm_ordered_int_t    fm1;
@@ -1023,7 +1023,7 @@ static void TEST_merge()
 #endif /* C++ */
 }
 
-static void TEST_op_addassign()
+static void TEST_OP_ADDASSIGN()
 {
     {
 
@@ -1214,7 +1214,7 @@ static void TEST_op_addassign()
 #endif
 }
 
-static void TEST_op_add()
+static void TEST_OP_ADD()
 {
     {
         {
@@ -1313,7 +1313,7 @@ static void TEST_op_add()
 #endif
 }
 
-static void TEST_push()
+static void TEST_PUSH()
 {
     {
         fm_ordered_int_t        fm;
@@ -1564,7 +1564,7 @@ static void TEST_push()
 #endif /* C++ */
 }
 
-static void TEST_swap_METHOD()
+static void TEST_SWAP_MEMBER()
 {
     {
         fm_ordered_int_t    fm1;
@@ -1667,7 +1667,7 @@ static void TEST_swap_METHOD()
     }
 }
 
-static void TEST_swap_BY_ADL()
+static void TEST_SWAP_BY_ADL()
 {
     {
         fm_ordered_int_t    fm1;
@@ -1770,7 +1770,7 @@ static void TEST_swap_BY_ADL()
     }
 }
 
-static void TEST_swap_stlsoft()
+static void TEST_SWAP_stlsoft_swap()
 {
     {
         fm_ordered_int_t    fm1;
@@ -1873,7 +1873,7 @@ static void TEST_swap_stlsoft()
     }
 }
 
-static void TEST_swap_std()
+static void TEST_SWAP_USING_std_swap()
 {
     using std::swap;
 
@@ -2084,7 +2084,7 @@ static void TEST_swap_std()
 #endif
 }
 
-static void TEST_iteration_order_1()
+static void TEST_ITERATION_ORDER()
 {
 #if __cplusplus >= 201103L
 

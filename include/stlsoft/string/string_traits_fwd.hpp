@@ -4,7 +4,7 @@
  * Purpose: Forward declaration of the string_traits traits class.
  *
  * Created: 1st April 2005
- * Updated: 9th November 2026
+ * Updated: 28th December 2026
  *
  * Home:    http://stlsoft.org/
  *
@@ -52,10 +52,10 @@
 #define STLSOFT_INCL_STLSOFT_STRING_HPP_STRING_TRAITS_FWD
 
 #ifndef STLSOFT_DOCUMENTATION_SKIP_SECTION
-# define STLSOFT_VER_INCL_STLSOFT_STRING_HPP_STRING_TRAITS_FWD_MAJOR       2
-# define STLSOFT_VER_INCL_STLSOFT_STRING_HPP_STRING_TRAITS_FWD_MINOR       0
-# define STLSOFT_VER_INCL_STLSOFT_STRING_HPP_STRING_TRAITS_FWD_REVISION    6
-# define STLSOFT_VER_INCL_STLSOFT_STRING_HPP_STRING_TRAITS_FWD_EDIT        32
+# define STLSOFT_VER_INCL_STLSOFT_STRING_HPP_STRING_TRAITS_FWD_MAJOR    2
+# define STLSOFT_VER_INCL_STLSOFT_STRING_HPP_STRING_TRAITS_FWD_MINOR    0
+# define STLSOFT_VER_INCL_STLSOFT_STRING_HPP_STRING_TRAITS_FWD_REVISION 6
+# define STLSOFT_VER_INCL_STLSOFT_STRING_HPP_STRING_TRAITS_FWD_EDIT     34
 #endif /* !STLSOFT_DOCUMENTATION_SKIP_SECTION */
 
 
@@ -103,9 +103,9 @@ struct string_traits
     typedef C                                               char_type;      //!< The char type
     typedef ss_size_t                                       size_type;      //!< The size type
     typedef ???                                             string_type;    //!< The string type
-    typedef ???                                             iterator;       //!< The iterator type. Not defined for non-mutating type
+    typedef ???                                             iterator;       //!< The iterator type. Not defined for nonmutating type.
     typedef ???                                             const_iterator; //!< The const_iterator type
-    typedef ???                                             pointer;        //!< The pointer type. Not defined for non-mutating type
+    typedef ???                                             pointer;        //!< The pointer type. Not defined for nonmutating type.
     typedef ???                                             const_pointer;  //!< The const_pointer type
     enum
     {

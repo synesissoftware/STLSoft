@@ -4,7 +4,7 @@
  * Purpose: TOOLHELP process sequence class.
  *
  * Created: 21st May 2005
- * Updated: 9th November 2026
+ * Updated: 28th December 2026
  *
  * Thanks:  To Pablo for contributing this great library.
  *
@@ -48,7 +48,7 @@
  *
  * \brief [C++] Definition of the
  *  \link winstl::process_sequence process_sequence\endlink class
- *   (\ref group__library__Windows_Toolhelp "Windows ToolHelp" Library).
+ *   (\ref group__library__Windows_ToolHelp "Windows ToolHelp" Library).
  */
 
 #ifndef WINSTL_INCL_WINSTL_TOOLHELP_HPP_PROCESS_SEQUENCE
@@ -56,9 +56,9 @@
 
 #ifndef STLSOFT_DOCUMENTATION_SKIP_SECTION
 # define WINSTL_VER_WINSTL_TOOLHELP_HPP_PROCESS_SEQUENCE_MAJOR      1
-# define WINSTL_VER_WINSTL_TOOLHELP_HPP_PROCESS_SEQUENCE_MINOR      1
-# define WINSTL_VER_WINSTL_TOOLHELP_HPP_PROCESS_SEQUENCE_REVISION   5
-# define WINSTL_VER_WINSTL_TOOLHELP_HPP_PROCESS_SEQUENCE_EDIT       25
+# define WINSTL_VER_WINSTL_TOOLHELP_HPP_PROCESS_SEQUENCE_MINOR      2
+# define WINSTL_VER_WINSTL_TOOLHELP_HPP_PROCESS_SEQUENCE_REVISION   1
+# define WINSTL_VER_WINSTL_TOOLHELP_HPP_PROCESS_SEQUENCE_EDIT       28
 #endif /* !STLSOFT_DOCUMENTATION_SKIP_SECTION */
 
 
@@ -122,6 +122,12 @@ public: // construction
 public: // iteration
     const_iterator  begin() const;
     const_iterator  end() const;
+
+    /// Nonmutating iterator at the start of the sequence.
+    const_iterator  cbegin() const;
+
+    /// Nonmutating iterator at the end of the sequence.
+    const_iterator  cend() const;
 };
 
 #else /* ? STLSOFT_DOCUMENTATION_SKIP_SECTION */
@@ -137,13 +143,13 @@ public: // iteration
 
 /** An STL collection for accessing process information.
  *
- * \ingroup group__library__Windows_Toolhelp
+ * \ingroup group__library__Windows_ToolHelp
  */
 typedef th_sequence_base<PROCESSENTRY32>            process_sequence;
 
 /** Attribute shim for retrieving the process id associated with the PROCESSENTRY32 instance
  *
- * \ingroup group__library__Windows_Toolhelp
+ * \ingroup group__library__Windows_ToolHelp
  *
  * \param pe The PROCESSENTRY32 instance
  */
@@ -170,7 +176,14 @@ get_pid(PROCESSENTRY32 const& pe)
 # endif /* STLSOFT_NO_NAMESPACE */
 #endif /* !WINSTL_NO_NAMESPACE */
 
-/* ////////////////////////////////////////////////////////////////////// */
+
+/* /////////////////////////////////////////////////////////////////////////
+ * inclusion control
+ */
+
+#ifdef STLSOFT_PPF_pragma_message_SUPPORT
+# pragma once
+#endif /* STLSOFT_PPF_pragma_message_SUPPORT */
 
 #endif /* !WINSTL_INCL_WINSTL_TOOLHELP_HPP_PROCESS_SEQUENCE */
 

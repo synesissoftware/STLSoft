@@ -4,7 +4,7 @@
  * Purpose: Control Panel module/applet manipulation classes.
  *
  * Created: 1st April 2006
- * Updated: 9th November 2026
+ * Updated: 28th December 2026
  *
  * Home:    http://stlsoft.org/
  *
@@ -56,9 +56,9 @@
 
 #ifndef STLSOFT_DOCUMENTATION_SKIP_SECTION
 # define WINSTL_VER_WINSTL_CONTROL_PANEL_HPP_APPLET_MODULE_MAJOR    1
-# define WINSTL_VER_WINSTL_CONTROL_PANEL_HPP_APPLET_MODULE_MINOR    1
-# define WINSTL_VER_WINSTL_CONTROL_PANEL_HPP_APPLET_MODULE_REVISION 26
-# define WINSTL_VER_WINSTL_CONTROL_PANEL_HPP_APPLET_MODULE_EDIT     51
+# define WINSTL_VER_WINSTL_CONTROL_PANEL_HPP_APPLET_MODULE_MINOR    3
+# define WINSTL_VER_WINSTL_CONTROL_PANEL_HPP_APPLET_MODULE_REVISION 1
+# define WINSTL_VER_WINSTL_CONTROL_PANEL_HPP_APPLET_MODULE_EDIT     56
 #endif /* !STLSOFT_DOCUMENTATION_SKIP_SECTION */
 
 
@@ -243,7 +243,7 @@ public:
     LPARAM          get_data() const;
 /// @}
 
-/// \name Members
+/// \name Fields
 /// @{
 private:
     applet_module_base* const   m_module;
@@ -337,7 +337,7 @@ private:
 public:
     /// The mutating (non-const) iterator type
     typedef applets_type_::iterator                     iterator;
-    /// The non-mutating (const) iterator type
+    /// The nonmutating (const) iterator type.
     typedef applets_type_::const_iterator               const_iterator;
 
 #ifdef STLSOFT_CF_CDECL_SUPPORTED
@@ -464,6 +464,12 @@ public:
     ///
     /// \return An iterator representing the end of the sequence
     const_iterator  end() const;
+
+    /// Nonmutating iterator at the start of the sequence.
+    const_iterator  cbegin() const;
+
+    /// Nonmutating iterator at the end of the sequence.
+    const_iterator  cend() const;
 /// @}
 
 /// \name Implementation
@@ -472,7 +478,7 @@ private:
     void init_(int flags, HWND hwndParent);
 /// @}
 
-/// \name Members
+/// \name Fields
 /// @{
 private:
     const string_type   m_path;
@@ -508,7 +514,7 @@ inline applet::applet(applet_module_base* am, applet::index_type index)
         0 == (m_module->m_flags & applet_module::dontExpectNonZeroInit))
     {
 #ifdef STLSOFT_CF_EXCEPTION_SUPPORT
-        STLSOFT_THROW_X(control_panel_exception("Applet initialisation failed", WINSTL_API_EXTERNAL_ErrorHandling_GetLastError()));
+        STLSOFT_THROW_X(control_panel_exception("failed to initialise applet", WINSTL_API_EXTERNAL_ErrorHandling_GetLastError()));
 #else /* ? STLSOFT_CF_EXCEPTION_SUPPORT */
         WINSTL_API_EXTERNAL_ErrorHandling_SetLastError(ERROR_DLL_INIT_FAILED);
 
@@ -533,7 +539,7 @@ inline applet::applet(applet_module_base* am, applet::index_type index)
                     applet_module::ignoreIconLoadFailures == (m_module->m_flags & applet_module::ignoreIconLoadFailures))
                 {
 #ifdef STLSOFT_CF_EXCEPTION_SUPPORT
-                    STLSOFT_THROW_X(resource_exception("Could not load the applet icon", WINSTL_API_EXTERNAL_ErrorHandling_GetLastError(), MAKEINTRESOURCE(info.idIcon), RT_ICON));
+                    STLSOFT_THROW_X(resource_exception("failed to load the applet icon", WINSTL_API_EXTERNAL_ErrorHandling_GetLastError(), MAKEINTRESOURCE(info.idIcon), RT_ICON));
 #endif /* STLSOFT_CF_EXCEPTION_SUPPORT */
                 }
             }
@@ -745,7 +751,7 @@ inline void applet_module::init_(int flags, HWND hwndParent)
     if (NULL == m_module.get_symbol("CPlApplet", m_pfn))
     {
 #ifdef STLSOFT_CF_EXCEPTION_SUPPORT
-        STLSOFT_THROW_X(control_panel_exception("Control panel entry point not found", WINSTL_API_EXTERNAL_ErrorHandling_GetLastError()));
+        STLSOFT_THROW_X(control_panel_exception("failed to find control panel entry point", WINSTL_API_EXTERNAL_ErrorHandling_GetLastError()));
 #endif /* STLSOFT_CF_EXCEPTION_SUPPORT */
     }
     else
@@ -842,6 +848,16 @@ inline applet_module::const_iterator applet_module::begin() const
 inline applet_module::const_iterator applet_module::end() const
 {
     return m_applets.end();
+}
+
+inline applet_module::const_iterator applet_module::cbegin() const
+{
+    return begin();
+}
+
+inline applet_module::const_iterator applet_module::cend() const
+{
+    return end();
 }
 
 #endif /* !STLSOFT_DOCUMENTATION_SKIP_SECTION */

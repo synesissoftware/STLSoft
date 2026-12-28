@@ -4,7 +4,7 @@
  * Purpose: Unit-tests for `stlsoft::try_parse_to`.
  *
  * Created: 18th November 2008
- * Updated: 29th October 2026
+ * Updated: 28th December 2026
  *
  * ////////////////////////////////////////////////////////////////////// */
 
@@ -63,37 +63,37 @@
 namespace
 {
 
-    static void TEST_2PARAM_ccs_pi(void);
-    static void TEST_2PARAM_ccs_pi_WITH_TRAILING_ALPHA(void);
-    static void TEST_3PARAM_ccs_n_pi(void);
-    static void TEST_3PARAM_ccs_n_pi_WITH_TRAILING_ALPHA(void);
-    static void test_try_5_int(void);
-    static void test_try_6_int(void);
-    static void test_try_7_int(void);
-    static void test_try_8_int(void);
-    static void test_try_9_int(void);
-    static void test_try_10_int(void);
-    static void test_try_11_int(void);
-    static void test_try_12_int(void);
+    static void TEST_try_parse_to_ccs_pi();
+    static void TEST_try_parse_to_ccs_pi_WITH_TRAILING_ALPHA();
+    static void TEST_try_parse_to_ccs_n_pi();
+    static void TEST_try_parse_to_ccs_n_pi_WITH_TRAILING_ALPHA();
+    static void TEST_try_parse_to_int_COUNTED_WITH_ENDPTR();
+    static void TEST_try_parse_to_int_COUNTED_TRAILING_ALPHA_NO_ENDPTR_FAILS();
+    static void TEST_try_parse_to_int_COUNTED_NO_ENDPTR();
+    static void TEST_try_parse_to_int_COUNTED_PREFIX_TRAILING_ALPHA_NO_ENDPTR();
+    static void TEST_try_parse_to_int_COUNTED_SKIP_a_NO_ENDPTR();
+    static void TEST_try_parse_to_int_COUNTED_SKIP_MISMATCH_WITH_ENDPTR_FAILS();
+    static void TEST_try_parse_to_int_SIGNED_SKIP_DISABLED();
+    static void TEST_try_parse_to_int_SIGNED_WHITESPACE_AND_ENDPTR();
 
-    static void test_try_1_uint64(void);
-    static void test_try_2_uint64(void);
-    static void test_try_3_uint64(void);
-    static void test_try_4_uint64(void);
-    static void test_try_5_uint64(void);
-    static void test_try_6_uint64(void);
-    static void test_try_7_uint64(void);
-    static void test_try_8_uint64(void);
-    static void test_try_9_uint64(void);
-    static void test_try_10_uint64(void);
+    static void TEST_try_parse_to_uint64_t_WHOLE_STRING();
+    static void TEST_try_parse_to_uint64_t_TRAILING_ALPHA_FAILS();
+    static void TEST_try_parse_to_uint64_t_COUNTED();
+    static void TEST_try_parse_to_uint64_t_COUNTED_PREFIX();
+    static void TEST_try_parse_to_uint64_t_COUNTED_NO_ENDPTR();
+    static void TEST_try_parse_to_uint64_t_COUNTED_TRAILING_ALPHA_NO_ENDPTR_FAILS();
+    static void TEST_try_parse_to_uint64_t_COUNTED_WITH_ENDPTR();
+    static void TEST_try_parse_to_uint64_t_COUNTED_TRAILING_ALPHA_WITH_ENDPTR_FAILS();
+    static void TEST_try_parse_to_uint64_t_COUNTED_SKIP_a_WITH_ENDPTR();
+    static void TEST_try_parse_to_uint64_t_COUNTED_SKIP_MISMATCH_WITH_ENDPTR_FAILS();
 
-    static void test_try_hex_1_int(void);
-    static void test_try_hex_2_int(void);
-    static void test_try_hex_3_int(void);
-    static void test_try_hex_4_int(void);
-    static void test_try_hex_5_int(void);
-    static void test_try_hex_6_int(void);
-    static void test_try_hex_7_int(void);
+    static void TEST_try_parse_to_uint64_t_HEX_ZERO();
+    static void TEST_try_parse_to_uint64_t_HEX_0x_ZERO();
+    static void TEST_try_parse_to_uint64_t_HEX_PLUS_0x_ZERO();
+    static void TEST_try_parse_to_sint64_t_HEX_MINUS_0x_ZERO();
+    static void TEST_try_parse_to_uint64_t_HEX_0x10();
+    static void TEST_try_parse_to_sint64_t_HEX_MINUS_0x0a();
+    static void TEST_try_parse_to_sint64_t_HEX_MINUS_0x0a_TRAILING_Z();
 
 } // anonymous namespace
 
@@ -111,37 +111,37 @@ int main(int argc, char **argv)
 
     if (XTESTS_START_RUNNER("test.unit.stlsoft.conversion.try_parse_to", verbosity))
     {
-        XTESTS_RUN_CASE(TEST_2PARAM_ccs_pi);
-        XTESTS_RUN_CASE(TEST_2PARAM_ccs_pi_WITH_TRAILING_ALPHA);
-        XTESTS_RUN_CASE(TEST_3PARAM_ccs_n_pi);
-        XTESTS_RUN_CASE(TEST_3PARAM_ccs_n_pi_WITH_TRAILING_ALPHA);
-        XTESTS_RUN_CASE(test_try_5_int);
-        XTESTS_RUN_CASE(test_try_6_int);
-        XTESTS_RUN_CASE(test_try_7_int);
-        XTESTS_RUN_CASE(test_try_8_int);
-        XTESTS_RUN_CASE(test_try_9_int);
-        XTESTS_RUN_CASE(test_try_10_int);
-        XTESTS_RUN_CASE(test_try_11_int);
-        XTESTS_RUN_CASE(test_try_12_int);
+        XTESTS_RUN_CASE(TEST_try_parse_to_ccs_pi);
+        XTESTS_RUN_CASE(TEST_try_parse_to_ccs_pi_WITH_TRAILING_ALPHA);
+        XTESTS_RUN_CASE(TEST_try_parse_to_ccs_n_pi);
+        XTESTS_RUN_CASE(TEST_try_parse_to_ccs_n_pi_WITH_TRAILING_ALPHA);
+        XTESTS_RUN_CASE(TEST_try_parse_to_int_COUNTED_WITH_ENDPTR);
+        XTESTS_RUN_CASE(TEST_try_parse_to_int_COUNTED_TRAILING_ALPHA_NO_ENDPTR_FAILS);
+        XTESTS_RUN_CASE(TEST_try_parse_to_int_COUNTED_NO_ENDPTR);
+        XTESTS_RUN_CASE(TEST_try_parse_to_int_COUNTED_PREFIX_TRAILING_ALPHA_NO_ENDPTR);
+        XTESTS_RUN_CASE(TEST_try_parse_to_int_COUNTED_SKIP_a_NO_ENDPTR);
+        XTESTS_RUN_CASE(TEST_try_parse_to_int_COUNTED_SKIP_MISMATCH_WITH_ENDPTR_FAILS);
+        XTESTS_RUN_CASE(TEST_try_parse_to_int_SIGNED_SKIP_DISABLED);
+        XTESTS_RUN_CASE(TEST_try_parse_to_int_SIGNED_WHITESPACE_AND_ENDPTR);
 
-        XTESTS_RUN_CASE(test_try_1_uint64);
-        XTESTS_RUN_CASE(test_try_2_uint64);
-        XTESTS_RUN_CASE(test_try_3_uint64);
-        XTESTS_RUN_CASE(test_try_4_uint64);
-        XTESTS_RUN_CASE(test_try_5_uint64);
-        XTESTS_RUN_CASE(test_try_6_uint64);
-        XTESTS_RUN_CASE(test_try_7_uint64);
-        XTESTS_RUN_CASE(test_try_8_uint64);
-        XTESTS_RUN_CASE(test_try_9_uint64);
-        XTESTS_RUN_CASE(test_try_10_uint64);
+        XTESTS_RUN_CASE(TEST_try_parse_to_uint64_t_WHOLE_STRING);
+        XTESTS_RUN_CASE(TEST_try_parse_to_uint64_t_TRAILING_ALPHA_FAILS);
+        XTESTS_RUN_CASE(TEST_try_parse_to_uint64_t_COUNTED);
+        XTESTS_RUN_CASE(TEST_try_parse_to_uint64_t_COUNTED_PREFIX);
+        XTESTS_RUN_CASE(TEST_try_parse_to_uint64_t_COUNTED_NO_ENDPTR);
+        XTESTS_RUN_CASE(TEST_try_parse_to_uint64_t_COUNTED_TRAILING_ALPHA_NO_ENDPTR_FAILS);
+        XTESTS_RUN_CASE(TEST_try_parse_to_uint64_t_COUNTED_WITH_ENDPTR);
+        XTESTS_RUN_CASE(TEST_try_parse_to_uint64_t_COUNTED_TRAILING_ALPHA_WITH_ENDPTR_FAILS);
+        XTESTS_RUN_CASE(TEST_try_parse_to_uint64_t_COUNTED_SKIP_a_WITH_ENDPTR);
+        XTESTS_RUN_CASE(TEST_try_parse_to_uint64_t_COUNTED_SKIP_MISMATCH_WITH_ENDPTR_FAILS);
 
-        XTESTS_RUN_CASE(test_try_hex_1_int);
-        XTESTS_RUN_CASE(test_try_hex_2_int);
-        XTESTS_RUN_CASE(test_try_hex_3_int);
-        XTESTS_RUN_CASE(test_try_hex_4_int);
-        XTESTS_RUN_CASE(test_try_hex_5_int);
-        XTESTS_RUN_CASE(test_try_hex_6_int);
-        XTESTS_RUN_CASE(test_try_hex_7_int);
+        XTESTS_RUN_CASE(TEST_try_parse_to_uint64_t_HEX_ZERO);
+        XTESTS_RUN_CASE(TEST_try_parse_to_uint64_t_HEX_0x_ZERO);
+        XTESTS_RUN_CASE(TEST_try_parse_to_uint64_t_HEX_PLUS_0x_ZERO);
+        XTESTS_RUN_CASE(TEST_try_parse_to_sint64_t_HEX_MINUS_0x_ZERO);
+        XTESTS_RUN_CASE(TEST_try_parse_to_uint64_t_HEX_0x10);
+        XTESTS_RUN_CASE(TEST_try_parse_to_sint64_t_HEX_MINUS_0x0a);
+        XTESTS_RUN_CASE(TEST_try_parse_to_sint64_t_HEX_MINUS_0x0a_TRAILING_Z);
 
         XTESTS_PRINT_RESULTS();
 
@@ -162,7 +162,7 @@ namespace
     using stlsoft::uint64_t;
 
 
-static void TEST_2PARAM_ccs_pi()
+static void TEST_try_parse_to_ccs_pi()
 {
     {
         short i;
@@ -249,7 +249,7 @@ static void TEST_2PARAM_ccs_pi()
     }
 }
 
-static void TEST_2PARAM_ccs_pi_WITH_TRAILING_ALPHA()
+static void TEST_try_parse_to_ccs_pi_WITH_TRAILING_ALPHA()
 {
     int i;
 
@@ -257,7 +257,7 @@ static void TEST_2PARAM_ccs_pi_WITH_TRAILING_ALPHA()
     TEST_INT_EQ(10, i);
 }
 
-static void TEST_3PARAM_ccs_n_pi()
+static void TEST_try_parse_to_ccs_n_pi()
 {
     {
         short i;
@@ -362,7 +362,7 @@ static void TEST_3PARAM_ccs_n_pi()
     }
 }
 
-static void TEST_3PARAM_ccs_n_pi_WITH_TRAILING_ALPHA()
+static void TEST_try_parse_to_ccs_n_pi_WITH_TRAILING_ALPHA()
 {
     {
         short i;
@@ -467,7 +467,7 @@ static void TEST_3PARAM_ccs_n_pi_WITH_TRAILING_ALPHA()
     }
 }
 
-static void test_try_5_int()
+static void TEST_try_parse_to_int_COUNTED_WITH_ENDPTR()
 {
     int i;
     char const* endptr = NULL;
@@ -477,7 +477,7 @@ static void test_try_5_int()
     TEST_MS_EQ("", endptr);
 }
 
-static void test_try_6_int()
+static void TEST_try_parse_to_int_COUNTED_TRAILING_ALPHA_NO_ENDPTR_FAILS()
 {
     int i;
 
@@ -485,7 +485,7 @@ static void test_try_6_int()
     TEST_INT_EQ(10, i);
 }
 
-static void test_try_7_int()
+static void TEST_try_parse_to_int_COUNTED_NO_ENDPTR()
 {
     int i;
 
@@ -493,7 +493,7 @@ static void test_try_7_int()
     TEST_INT_EQ(10, i);
 }
 
-static void test_try_8_int()
+static void TEST_try_parse_to_int_COUNTED_PREFIX_TRAILING_ALPHA_NO_ENDPTR()
 {
     int i;
 
@@ -501,7 +501,7 @@ static void test_try_8_int()
     TEST_INT_EQ(10, i);
 }
 
-static void test_try_9_int()
+static void TEST_try_parse_to_int_COUNTED_SKIP_a_NO_ENDPTR()
 {
     int i;
 
@@ -509,7 +509,7 @@ static void test_try_9_int()
     TEST_INT_EQ(10, i);
 }
 
-static void test_try_10_int()
+static void TEST_try_parse_to_int_COUNTED_SKIP_MISMATCH_WITH_ENDPTR_FAILS()
 {
     int i;
     char const* endptr = NULL;
@@ -519,7 +519,7 @@ static void test_try_10_int()
     TEST_MS_EQ("a", endptr);
 }
 
-static void test_try_11_int()
+static void TEST_try_parse_to_int_SIGNED_SKIP_DISABLED()
 {
 #if 0
 
@@ -541,7 +541,7 @@ static void test_try_11_int()
 #endif
 }
 
-static void test_try_12_int()
+static void TEST_try_parse_to_int_SIGNED_WHITESPACE_AND_ENDPTR()
 {
 #if 1
 
@@ -594,7 +594,7 @@ static void test_try_12_int()
 #endif
 }
 
-static void test_try_1_uint64()
+static void TEST_try_parse_to_uint64_t_WHOLE_STRING()
 {
     uint64_t i;
 
@@ -602,7 +602,7 @@ static void test_try_1_uint64()
     TEST_INT_EQ(10, i);
 }
 
-static void test_try_2_uint64()
+static void TEST_try_parse_to_uint64_t_TRAILING_ALPHA_FAILS()
 {
     uint64_t i;
 
@@ -610,7 +610,7 @@ static void test_try_2_uint64()
     TEST_INT_EQ(10, i);
 }
 
-static void test_try_3_uint64()
+static void TEST_try_parse_to_uint64_t_COUNTED()
 {
     uint64_t i;
 
@@ -628,7 +628,7 @@ static void test_try_3_uint64()
 #endif
 }
 
-static void test_try_4_uint64()
+static void TEST_try_parse_to_uint64_t_COUNTED_PREFIX()
 {
     uint64_t i;
 
@@ -646,7 +646,7 @@ static void test_try_4_uint64()
 #endif
 }
 
-static void test_try_5_uint64()
+static void TEST_try_parse_to_uint64_t_COUNTED_NO_ENDPTR()
 {
     uint64_t i;
 
@@ -654,7 +654,7 @@ static void test_try_5_uint64()
     TEST_INT_EQ(10, i);
 }
 
-static void test_try_6_uint64()
+static void TEST_try_parse_to_uint64_t_COUNTED_TRAILING_ALPHA_NO_ENDPTR_FAILS()
 {
     uint64_t i;
 
@@ -662,7 +662,7 @@ static void test_try_6_uint64()
     TEST_INT_EQ(10, i);
 }
 
-static void test_try_7_uint64()
+static void TEST_try_parse_to_uint64_t_COUNTED_WITH_ENDPTR()
 {
     uint64_t i;
     char const* endptr = NULL;
@@ -672,7 +672,7 @@ static void test_try_7_uint64()
     TEST_MS_EQ("", endptr);
 }
 
-static void test_try_8_uint64()
+static void TEST_try_parse_to_uint64_t_COUNTED_TRAILING_ALPHA_WITH_ENDPTR_FAILS()
 {
     uint64_t i;
     char const* endptr = NULL;
@@ -683,7 +683,7 @@ static void test_try_8_uint64()
     TEST_CHAR_EQ('a', *endptr);
 }
 
-static void test_try_9_uint64()
+static void TEST_try_parse_to_uint64_t_COUNTED_SKIP_a_WITH_ENDPTR()
 {
     uint64_t i;
     char const* endptr = NULL;
@@ -693,7 +693,7 @@ static void test_try_9_uint64()
     TEST_MS_EQ("a", endptr);
 }
 
-static void test_try_10_uint64()
+static void TEST_try_parse_to_uint64_t_COUNTED_SKIP_MISMATCH_WITH_ENDPTR_FAILS()
 {
     uint64_t i;
     char const* endptr = NULL;
@@ -703,7 +703,7 @@ static void test_try_10_uint64()
     TEST_MS_EQ("a", endptr);
 }
 
-static void test_try_hex_1_int()
+static void TEST_try_parse_to_uint64_t_HEX_ZERO()
 {
     uint64_t i;
     char const* endptr = NULL;
@@ -713,7 +713,7 @@ static void test_try_hex_1_int()
     TEST_MS_EQ("", endptr);
 }
 
-static void test_try_hex_2_int()
+static void TEST_try_parse_to_uint64_t_HEX_0x_ZERO()
 {
     uint64_t i;
     char const* endptr = NULL;
@@ -723,7 +723,7 @@ static void test_try_hex_2_int()
     TEST_MS_EQ("", endptr);
 }
 
-static void test_try_hex_3_int()
+static void TEST_try_parse_to_uint64_t_HEX_PLUS_0x_ZERO()
 {
     uint64_t i;
     char const* endptr = NULL;
@@ -733,7 +733,7 @@ static void test_try_hex_3_int()
     TEST_MS_EQ("", endptr);
 }
 
-static void test_try_hex_4_int()
+static void TEST_try_parse_to_sint64_t_HEX_MINUS_0x_ZERO()
 {
     sint64_t i;
     char const* endptr = NULL;
@@ -743,7 +743,7 @@ static void test_try_hex_4_int()
     TEST_MS_EQ("", endptr);
 }
 
-static void test_try_hex_5_int()
+static void TEST_try_parse_to_uint64_t_HEX_0x10()
 {
     uint64_t i;
     char const* endptr = NULL;
@@ -753,7 +753,7 @@ static void test_try_hex_5_int()
     TEST_MS_EQ("", endptr);
 }
 
-static void test_try_hex_6_int()
+static void TEST_try_parse_to_sint64_t_HEX_MINUS_0x0a()
 {
     sint64_t i;
     char const* endptr = NULL;
@@ -763,7 +763,7 @@ static void test_try_hex_6_int()
     TEST_MS_EQ("", endptr);
 }
 
-static void test_try_hex_7_int()
+static void TEST_try_parse_to_sint64_t_HEX_MINUS_0x0a_TRAILING_Z()
 {
     sint64_t i;
     char const* endptr = NULL;

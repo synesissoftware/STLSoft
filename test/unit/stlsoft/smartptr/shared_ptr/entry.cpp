@@ -4,7 +4,7 @@
  * Purpose: Unit-tests for `stlsoft::shared_ptr`.
  *
  * Created: 7th October 2024
- * Updated: 29th October 2026
+ * Updated: 28th December 2026
  *
  * ////////////////////////////////////////////////////////////////////// */
 
@@ -28,6 +28,7 @@
 #include <stlsoft/stlsoft.h>
 
 /* Standard C++ header files */
+#include <sstream>
 #include <string>
 
 /* Standard C header files */
@@ -40,20 +41,21 @@
 
 namespace {
 
-    static void TEST_types_exist();
+    static void TEST_TYPES_EXIST();
 
-    static void TEST_ctor_default();
-    static void TEST_ctor_nullptr();
-    static void TEST_ctor_conversion();
-    static void TEST_ctor_copy();
+    static void TEST_CTOR_DEFAULT();
+    static void TEST_CTOR_NULLPTR();
+    static void TEST_CTOR_CONVERSION();
+    static void TEST_CTOR_COPY();
 #ifdef STLSOFT_CF_RVALUE_REFERENCES_SUPPORT
 
-    static void TEST_ctor_move();
+    static void TEST_CTOR_MOVE();
 #endif
-    static void TEST_swap_METHOD();
-    static void TEST_swap_BY_ADL();
-    static void TEST_swap_stlsoft();
-    static void TEST_std_swap();
+    static void TEST_SWAP_MEMBER();
+    static void TEST_SWAP_BY_ADL();
+    static void TEST_SWAP_stlsoft_swap();
+    static void TEST_SWAP_USING_std_swap();
+    static void TEST_STREAM_INSERTION();
 } // anonymous namespace
 
 
@@ -70,20 +72,21 @@ int main(int argc, char* argv[])
 
     if (XTESTS_START_RUNNER("test.unit.stlsoft.smartptr.shared_ptr", verbosity))
     {
-        XTESTS_RUN_CASE(TEST_types_exist);
+        XTESTS_RUN_CASE(TEST_TYPES_EXIST);
 
-        XTESTS_RUN_CASE(TEST_ctor_default);
-        XTESTS_RUN_CASE(TEST_ctor_nullptr);
-        XTESTS_RUN_CASE(TEST_ctor_conversion);
-        XTESTS_RUN_CASE(TEST_ctor_copy);
+        XTESTS_RUN_CASE(TEST_CTOR_DEFAULT);
+        XTESTS_RUN_CASE(TEST_CTOR_NULLPTR);
+        XTESTS_RUN_CASE(TEST_CTOR_CONVERSION);
+        XTESTS_RUN_CASE(TEST_CTOR_COPY);
 #ifdef STLSOFT_CF_RVALUE_REFERENCES_SUPPORT
 
-        XTESTS_RUN_CASE(TEST_ctor_move);
+        XTESTS_RUN_CASE(TEST_CTOR_MOVE);
 #endif
-        XTESTS_RUN_CASE(TEST_swap_METHOD);
-        XTESTS_RUN_CASE(TEST_swap_BY_ADL);
-        XTESTS_RUN_CASE(TEST_swap_stlsoft);
-        XTESTS_RUN_CASE(TEST_std_swap);
+        XTESTS_RUN_CASE(TEST_SWAP_MEMBER);
+        XTESTS_RUN_CASE(TEST_SWAP_BY_ADL);
+        XTESTS_RUN_CASE(TEST_SWAP_stlsoft_swap);
+        XTESTS_RUN_CASE(TEST_SWAP_USING_std_swap);
+        XTESTS_RUN_CASE(TEST_STREAM_INSERTION);
 
         XTESTS_PRINT_RESULTS();
 
@@ -127,7 +130,7 @@ namespace {
 
 namespace {
 
-static void TEST_types_exist()
+static void TEST_TYPES_EXIST()
 {
     STLSOFT_SUPPRESS_UNUSED(typeid(stlsoft::shared_ptr<char*>));
 #if 0
@@ -138,7 +141,7 @@ static void TEST_types_exist()
     TEST_PASSED();
 }
 
-static void TEST_ctor_default()
+static void TEST_CTOR_DEFAULT()
 {
     {
         stlsoft::shared_ptr<int> ptr;
@@ -165,7 +168,7 @@ static void TEST_ctor_default()
     }
 }
 
-static void TEST_ctor_nullptr()
+static void TEST_CTOR_NULLPTR()
 {
     {
         stlsoft::shared_ptr<int> ptr(ss_nullptr_k);
@@ -192,7 +195,7 @@ static void TEST_ctor_nullptr()
     }
 }
 
-static void TEST_ctor_conversion()
+static void TEST_CTOR_CONVERSION()
 {
     {
         stlsoft::shared_ptr<int> ptr(new int(123));
@@ -232,7 +235,7 @@ static void TEST_ctor_conversion()
     }
 }
 
-static void TEST_ctor_copy()
+static void TEST_CTOR_COPY()
 {
     {
         stlsoft::shared_ptr<int> ptr(new int(123));
@@ -325,7 +328,7 @@ static void TEST_ctor_copy()
 
 #ifdef STLSOFT_CF_RVALUE_REFERENCES_SUPPORT
 
-static void TEST_ctor_move()
+static void TEST_CTOR_MOVE()
 {
     {
         stlsoft::shared_ptr<int> ptr(new int(123));
@@ -408,7 +411,7 @@ static void TEST_ctor_move()
 }
 #endif
 
-static void TEST_swap_METHOD()
+static void TEST_SWAP_MEMBER()
 {
     {
         stlsoft::shared_ptr<int> ptr(new int(123));
@@ -496,7 +499,7 @@ static void TEST_swap_METHOD()
     }
 }
 
-static void TEST_swap_BY_ADL()
+static void TEST_SWAP_BY_ADL()
 {
     {
         stlsoft::shared_ptr<int> ptr(new int(123));
@@ -584,7 +587,7 @@ static void TEST_swap_BY_ADL()
     }
 }
 
-static void TEST_swap_stlsoft()
+static void TEST_SWAP_stlsoft_swap()
 {
     {
         stlsoft::shared_ptr<int> ptr(new int(123));
@@ -672,7 +675,7 @@ static void TEST_swap_stlsoft()
     }
 }
 
-static void TEST_std_swap()
+static void TEST_SWAP_USING_std_swap()
 {
     using std::swap;
 
@@ -724,6 +727,16 @@ static void TEST_std_swap()
         TEST_MS_EQ("123", *ptr2);
         TEST_INT_EQ(3u, ptr2->size());
     }
+}
+
+static void TEST_STREAM_INSERTION()
+{
+    stlsoft::shared_ptr<int> const  ptr(new int(123));
+    std::ostringstream              stm;
+
+    stm << ptr;
+
+    TEST_MS_EQ("123", stm.str().c_str());
 }
 } // anonymous namespace
 

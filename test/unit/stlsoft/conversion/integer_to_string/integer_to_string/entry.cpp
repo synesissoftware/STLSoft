@@ -1,25 +1,36 @@
 /* /////////////////////////////////////////////////////////////////////////
  * File:    test/unit/stlsoft/conversion/integer_to_string/integer_to_string/entry.cpp
  *
- * Purpose: Unit-tests for `stlsoft/conversion/integer_to_string/integer_to_string`.
+ * Purpose: Unit tests for deprecated `stlsoft::integer_to_string()`.
  *
  * Created: 9th August 2026
- * Updated: 7th November 2026
- * Note:    Auto-generated on 9th August 2026 (test initiative); regenerate via test/scripts/ rather than hand-editing layout.
+ * Updated: 28th December 2026
  *
  * ////////////////////////////////////////////////////////////////////// */
-
 
 
 /* /////////////////////////////////////////////////////////////////////////
  * includes
  */
 
+/* /////////////////////////////////////
+ * test component header file include(s)
+ */
+
 #include <stlsoft/conversion/integer_to_string/integer_to_string.hpp>
-#include <string.h>
-#include <xtests/xtests.h>
+
+/* /////////////////////////////////////
+ * general includes
+ */
+
+/* xTests header files */
 #include <xtests/terse-api.h>
+#include <xtests/xtests.h>
+
+/* STLSoft header files */
 #include <stlsoft/stlsoft.h>
+
+/* Standard C header files */
 #include <stdlib.h>
 
 
@@ -29,7 +40,9 @@
 
 namespace {
 
-    static void test_conversion_compile(void);
+    static void TEST_ARRAY_FORM();
+    static void TEST_LENGTH_AND_N();
+    static void TEST_POINTER_LENGTH();
 } // anonymous namespace
 
 
@@ -46,7 +59,9 @@ int main(int argc, char* argv[])
 
     if (XTESTS_START_RUNNER(__FILE__, verbosity))
     {
-        XTESTS_RUN_CASE(test_conversion_compile);
+        XTESTS_RUN_CASE(TEST_ARRAY_FORM);
+        XTESTS_RUN_CASE(TEST_LENGTH_AND_N);
+        XTESTS_RUN_CASE(TEST_POINTER_LENGTH);
 
         XTESTS_PRINT_RESULTS();
 
@@ -63,11 +78,94 @@ int main(int argc, char* argv[])
 
 namespace {
 
-static void test_conversion_compile()
+static void TEST_ARRAY_FORM()
 {
-    TEST_INTEGER_EQUAL(42, 42);
+#ifdef STLSOFT_CF_STATIC_ARRAY_SIZE_DETERMINATION_SUPPORT
+    {
+        char                sz[21];
+        char const* const   s = stlsoft::integer_to_string(sz, 0);
+
+        TEST_MS_EQ("0", s);
+    }
+
+    {
+        char                sz[21];
+        char const* const   s = stlsoft::integer_to_string(sz, -123);
+
+        TEST_MS_EQ("-123", s);
+    }
+
+    {
+        char                sz[21];
+        char const* const   s = stlsoft::integer_to_string(sz, +123);
+
+        TEST_MS_EQ("123", s);
+    }
+#endif /* STLSOFT_CF_STATIC_ARRAY_SIZE_DETERMINATION_SUPPORT */
+}
+
+static void TEST_LENGTH_AND_N()
+{
+    {
+        char                sz[21];
+        size_t              n;
+        char const* const   s = stlsoft::integer_to_string(&sz[0], STLSOFT_NUM_ELEMENTS(sz), 0, &n);
+
+        TEST_INT_EQ(1u, n);
+        TEST_MS_EQ("0", s);
+    }
+
+    {
+        char                sz[21];
+        size_t              n;
+        char const* const   s = stlsoft::integer_to_string(&sz[0], STLSOFT_NUM_ELEMENTS(sz), -123, &n);
+
+        TEST_INT_EQ(4u, n);
+        TEST_MS_EQ("-123", s);
+    }
+
+    {
+        char                sz[21];
+        size_t              n;
+        char const* const   s = stlsoft::integer_to_string(&sz[0], STLSOFT_NUM_ELEMENTS(sz), +123, &n);
+
+        TEST_INT_EQ(3u, n);
+        TEST_MS_EQ("123", s);
+    }
+}
+
+static void TEST_POINTER_LENGTH()
+{
+    {
+        char                sz[21];
+        char const* const   s = stlsoft::integer_to_string(&sz[0], STLSOFT_NUM_ELEMENTS(sz), 0);
+
+        TEST_MS_EQ("0", s);
+    }
+
+    {
+        char                sz[21];
+        char const* const   s = stlsoft::integer_to_string(&sz[0], STLSOFT_NUM_ELEMENTS(sz), -123);
+
+        TEST_MS_EQ("-123", s);
+    }
+
+    {
+        char                sz[21];
+        char const* const   s = stlsoft::integer_to_string(&sz[0], STLSOFT_NUM_ELEMENTS(sz), +123);
+
+        TEST_MS_EQ("123", s);
+    }
+
+    {
+        char                    sz[21];
+        unsigned int const      value = 123u;
+        char const* const       s = stlsoft::integer_to_string(&sz[0], STLSOFT_NUM_ELEMENTS(sz), value);
+
+        TEST_MS_EQ("123", s);
+    }
 }
 } // anonymous namespace
 
-
 /* ///////////////////////////// end of file //////////////////////////// */
+

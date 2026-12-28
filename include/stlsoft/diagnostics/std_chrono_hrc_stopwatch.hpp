@@ -4,7 +4,7 @@
  * Purpose: stopwatch class based on std::chrono::high_resolution_clock.
  *
  * Created: 17th March 2024
- * Updated: 9th November 2026
+ * Updated: 7th December 2026
  *
  * Home:    http://stlsoft.org/
  *
@@ -46,7 +46,7 @@
 /** \file stlsoft/diagnostics/std_chrono_hrc_stopwatch.hpp
  *
  * \brief [C++] Definition of the
- *  \link stlsoft::stopwatch stopwatch\endlink class
+ *  \link stlsoft::std_chrono_hrc_stopwatch std_chrono_hrc_stopwatch\endlink class
  *   (\ref group__library__Diagnostic "Diagnostic" Library).
  */
 
@@ -56,8 +56,8 @@
 #ifndef STLSOFT_DOCUMENTATION_SKIP_SECTION
 # define STLSOFT_VER_STLSOFT_DIAGNOSTICS_HPP_STD_CHRONO_HRC_STOPWATCH_MAJOR     1
 # define STLSOFT_VER_STLSOFT_DIAGNOSTICS_HPP_STD_CHRONO_HRC_STOPWATCH_MINOR     1
-# define STLSOFT_VER_STLSOFT_DIAGNOSTICS_HPP_STD_CHRONO_HRC_STOPWATCH_REVISION  2
-# define STLSOFT_VER_STLSOFT_DIAGNOSTICS_HPP_STD_CHRONO_HRC_STOPWATCH_EDIT      7
+# define STLSOFT_VER_STLSOFT_DIAGNOSTICS_HPP_STD_CHRONO_HRC_STOPWATCH_REVISION  3
+# define STLSOFT_VER_STLSOFT_DIAGNOSTICS_HPP_STD_CHRONO_HRC_STOPWATCH_EDIT      11
 #endif /* !STLSOFT_DOCUMENTATION_SKIP_SECTION */
 
 
@@ -123,7 +123,7 @@ public: // construction
     {}
 #endif /* !STLSOFT_DOCUMENTATION_SKIP_SECTION */
 
-public: // Operations
+public: // operations
     /// Starts measurement
     ///
     /// Begins the measurement period
@@ -209,7 +209,6 @@ private: // fields
     epoch_type      m_pause;
     /// Stores the (cumulate) pause time (in nanoseconds)
     interval_type   m_paused_ns;
-/// @}
 };
 
 /* /////////////////////////////////////////////////////////////////////////
@@ -266,6 +265,15 @@ std_chrono_hrc_stopwatch::get_epoch()
     return clock_type_::now();
 }
 
+/** Measures the interval from \c start to \c end.
+ *
+ * \param start The earlier epoch;
+ * \param end The later epoch;
+ *
+ * \return The interval, in seconds.
+ *
+ * \pre start <= end
+ */
 inline
 /* static */
 std_chrono_hrc_stopwatch::interval_type
@@ -279,6 +287,15 @@ std_chrono_hrc_stopwatch::get_seconds(
     return std::chrono::duration_cast<std::chrono::seconds>(end - start).count();
 }
 
+/** Measures the interval from \c start to \c end.
+ *
+ * \param start The earlier epoch;
+ * \param end The later epoch;
+ *
+ * \return The interval, in milliseconds.
+ *
+ * \pre start <= end
+ */
 inline
 /* static */
 std_chrono_hrc_stopwatch::interval_type
@@ -292,6 +309,15 @@ std_chrono_hrc_stopwatch::get_milliseconds(
     return std::chrono::duration_cast<std::chrono::milliseconds>(end - start).count();
 }
 
+/** Measures the interval from \c start to \c end.
+ *
+ * \param start The earlier epoch;
+ * \param end The later epoch;
+ *
+ * \return The interval, in microseconds.
+ *
+ * \pre start <= end
+ */
 inline
 /* static */
 std_chrono_hrc_stopwatch::interval_type
@@ -305,6 +331,15 @@ std_chrono_hrc_stopwatch::get_microseconds(
     return std::chrono::duration_cast<std::chrono::microseconds>(end - start).count();
 }
 
+/** Measures the interval from \c start to \c end.
+ *
+ * \param start The earlier epoch;
+ * \param end The later epoch;
+ *
+ * \return The interval, in nanoseconds.
+ *
+ * \pre start <= end
+ */
 inline
 /* static */
 std_chrono_hrc_stopwatch::interval_type

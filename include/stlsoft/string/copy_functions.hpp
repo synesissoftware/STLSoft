@@ -4,7 +4,7 @@
  * Purpose: String utility functions for copying.
  *
  * Created: 13th June 2006
- * Updated: 9th November 2026
+ * Updated: 7th December 2026
  *
  * Home:    http://stlsoft.org/
  *
@@ -54,7 +54,7 @@
 # define STLSOFT_VER_INCL_STLSOFT_STRING_HPP_COPY_FUNCTIONS_MAJOR       1
 # define STLSOFT_VER_INCL_STLSOFT_STRING_HPP_COPY_FUNCTIONS_MINOR       0
 # define STLSOFT_VER_INCL_STLSOFT_STRING_HPP_COPY_FUNCTIONS_REVISION    8
-# define STLSOFT_VER_INCL_STLSOFT_STRING_HPP_COPY_FUNCTIONS_EDIT        27
+# define STLSOFT_VER_INCL_STLSOFT_STRING_HPP_COPY_FUNCTIONS_EDIT        30
 #endif /* !STLSOFT_DOCUMENTATION_SKIP_SECTION */
 
 
@@ -85,20 +85,24 @@ namespace stlsoft
 
 /* ////////////////////////////////////////////////////////////////////// */
 
-/** Utility function for copying C-string contents into a caller
- *   supplied buffer, which may be \c nullptr to measure the required extent.
+/** Copies C-string contents into a caller-supplied buffer, which may
+ *   be \c nullptr to measure the required extent.
  *
  * \ingroup group__library__String
  *
  * \param dest Pointer to a character buffer that will receive the
  *   contents. May be \c nullptr, in which case the function returns
- *   \c cchSource.
+ *   \c cchSource;
  * \param cchDest The maximum number of characters to be written into
- *  \c dest.
- * \param src Pointer to character buffer whose contents will be copied into
- *   \c dest. May not be \c nullptr.
- * \param cchSource The number of characters in \c src.
+ *   \c dest;
+ * \param src Pointer to character buffer whose contents will be copied
+ *   into \c dest. May not be \c nullptr;
+ * \param cchSource The number of characters in \c src;
  *
+ * \return The number of characters copied, or the required size when
+ *   \c dest is null.
+ *
+ * \pre NULL != src
  */
 template <ss_typename_param_k C>
 inline

@@ -4,7 +4,7 @@
  * Purpose: Contains the listview_sequence class template.
  *
  * Created: 8th May 2003
- * Updated: 9th November 2026
+ * Updated: 28th December 2026
  *
  * Thanks:  To Pablo Aguilar for making the requisite feature requests.
  *
@@ -54,9 +54,9 @@
 
 #ifndef STLSOFT_DOCUMENTATION_SKIP_SECTION
 # define WINSTL_VER_WINSTL_CONTROLS_HPP_LISTVIEW_SEQUENCE_MAJOR     4
-# define WINSTL_VER_WINSTL_CONTROLS_HPP_LISTVIEW_SEQUENCE_MINOR     3
-# define WINSTL_VER_WINSTL_CONTROLS_HPP_LISTVIEW_SEQUENCE_REVISION  11
-# define WINSTL_VER_WINSTL_CONTROLS_HPP_LISTVIEW_SEQUENCE_EDIT      97
+# define WINSTL_VER_WINSTL_CONTROLS_HPP_LISTVIEW_SEQUENCE_MINOR     4
+# define WINSTL_VER_WINSTL_CONTROLS_HPP_LISTVIEW_SEQUENCE_REVISION  1
+# define WINSTL_VER_WINSTL_CONTROLS_HPP_LISTVIEW_SEQUENCE_EDIT      102
 #endif /* !STLSOFT_DOCUMENTATION_SKIP_SECTION */
 
 
@@ -421,14 +421,13 @@ public:
             return distance(rhs);
         }
 
-    // Members
-    private:
+    private: // fields
         HWND    m_hwndListView;
         int     m_index;
     };
 
 #if defined(STLSOFT_LF_BIDIRECTIONAL_ITERATOR_SUPPORT)
-    /// The non-mutating (const) reverse iterator type
+    /// The nonmutating (const) reverse iterator type.
     typedef STLSOFT_NS_QUAL(const_reverse_iterator_base)<   const_iterator
                                                         ,   value_type
                                                         ,   value_type  // By-Value Temporary reference category
@@ -466,6 +465,18 @@ public:
         return const_iterator(m_hwndListView, static_cast<int>(size()));
     }
 
+    /// Nonmutating iterator at the start of the sequence.
+    const_iterator  cbegin() const
+    {
+        return begin();
+    }
+
+    /// Nonmutating iterator at the end of the sequence.
+    const_iterator  cend() const
+    {
+        return end();
+    }
+
 #if defined(STLSOFT_LF_BIDIRECTIONAL_ITERATOR_SUPPORT)
     /// Begins the reverse iteration
     ///
@@ -480,6 +491,18 @@ public:
     const_reverse_iterator rend() const
     {
         return const_reverse_iterator(begin());
+    }
+
+    /// Nonmutating iterator at the start of the reverse sequence.
+    const_reverse_iterator crbegin() const
+    {
+        return rbegin();
+    }
+
+    /// Nonmutating iterator at the end of the reverse sequence.
+    const_reverse_iterator crend() const
+    {
+        return rend();
     }
 #endif /* STLSOFT_LF_BIDIRECTIONAL_ITERATOR_SUPPORT */
 
@@ -547,11 +570,16 @@ inline ws_size_t c_str_len(listview_sequence_item const& lvi)
 
 template<   ss_typename_param_k S
         >
-inline S& operator <<(S& s, listview_sequence_item const& lvi)
+inline
+S&
+operator <<(
+    S&                              stm
+,   listview_sequence_item const&   lvi
+)
 {
-    s << lvi.text();
+    stm << lvi.text();
 
-    return s;
+    return stm;
 }
 
 

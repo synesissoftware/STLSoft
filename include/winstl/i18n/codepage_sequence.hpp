@@ -4,7 +4,7 @@
  * Purpose: Process Id sequence class.
  *
  * Created: 15th August 2025
- * Updated: 9th November 2026
+ * Updated: 28th December 2026
  *
  * Home:    http://stlsoft.org/
  *
@@ -51,9 +51,9 @@
 
 #ifndef STLSOFT_DOCUMENTATION_SKIP_SECTION
 # define WINSTL_VER_WINSTL_I18N_HPP_CODEPAGE_SEQUENCE_MAJOR     1
-# define WINSTL_VER_WINSTL_I18N_HPP_CODEPAGE_SEQUENCE_MINOR     0
-# define WINSTL_VER_WINSTL_I18N_HPP_CODEPAGE_SEQUENCE_REVISION  3
-# define WINSTL_VER_WINSTL_I18N_HPP_CODEPAGE_SEQUENCE_EDIT      4
+# define WINSTL_VER_WINSTL_I18N_HPP_CODEPAGE_SEQUENCE_MINOR     2
+# define WINSTL_VER_WINSTL_I18N_HPP_CODEPAGE_SEQUENCE_REVISION  1
+# define WINSTL_VER_WINSTL_I18N_HPP_CODEPAGE_SEQUENCE_EDIT      9
 #endif /* !STLSOFT_DOCUMENTATION_SKIP_SECTION */
 
 
@@ -152,11 +152,11 @@ public:
     typedef processheap_allocator<value_type>               allocator_type;
     /// The class type
     typedef codepage_sequence                               class_type;
-    /// The non-mutating (const) pointer type
+    /// The nonmutating (const) pointer type.
     typedef value_type const*                               const_pointer;
-    /// The non-mutating (const) reference type
+    /// The nonmutating (const) reference type.
     typedef value_type const&                               const_reference;
-    /// The non-mutating (const) iterator type
+    /// The nonmutating (const) iterator type.
     typedef STLSOFT_NS_QUAL(pointer_iterator)<
         value_type
     ,   const_pointer
@@ -167,7 +167,7 @@ public:
     /// The difference type
     typedef ws_ptrdiff_t                                    difference_type;
 #if defined(STLSOFT_LF_BIDIRECTIONAL_ITERATOR_SUPPORT)
-    /// The non-mutating (const) reverse iterator type
+    /// The nonmutating (const) reverse iterator type.
     typedef STLSOFT_NS_QUAL(const_reverse_bidirectional_iterator_base)<
         const_iterator
     ,   value_type
@@ -227,6 +227,12 @@ public:
     ///
     /// \return An iterator representing the end of the reverse sequence
     const_reverse_iterator  rend() const;
+
+    /// Nonmutating iterator at the start of the reverse sequence.
+    const_reverse_iterator  crbegin() const;
+
+    /// Nonmutating iterator at the end of the reverse sequence.
+    const_reverse_iterator  crend() const;
 #endif /* STLSOFT_LF_BIDIRECTIONAL_ITERATOR_SUPPORT */
 /// @}
 
@@ -250,7 +256,7 @@ public:
     size_type   size() const STLSOFT_NOEXCEPT;
 /// @}
 
-/// \name Members
+/// \name Fields
 /// @{
 private:
     buffer_type_    m_cpids;
@@ -283,7 +289,7 @@ codepage_sequence::codepage_sequence()
     {
         char    msg[201];
 
-        stlsoft_C_snprintf(msg, STLSOFT_NUM_ELEMENTS(msg), "could not open registry key 'HKLM\\%s'", keyPath);
+        stlsoft_C_snprintf(msg, STLSOFT_NUM_ELEMENTS(msg), "failed to open registry key 'HKLM\\%s'", keyPath);
 
         if (ERROR_ACCESS_DENIED == r1)
         {
@@ -389,6 +395,20 @@ codepage_sequence::const_reverse_iterator
 codepage_sequence::rend() const
 {
     return const_reverse_iterator(begin());
+}
+
+inline
+codepage_sequence::const_reverse_iterator
+codepage_sequence::crbegin() const
+{
+    return rbegin();
+}
+
+inline
+codepage_sequence::const_reverse_iterator
+codepage_sequence::crend() const
+{
+    return rend();
 }
 #endif /* STLSOFT_LF_BIDIRECTIONAL_ITERATOR_SUPPORT */
 

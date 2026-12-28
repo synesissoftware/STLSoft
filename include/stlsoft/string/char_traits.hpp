@@ -4,7 +4,7 @@
  * Purpose: char_traits classes.
  *
  * Created: 19th November 1998
- * Updated: 9th November 2026
+ * Updated: 7th December 2026
  *
  * Home:    http://stlsoft.org/
  *
@@ -54,8 +54,8 @@
 #ifndef STLSOFT_DOCUMENTATION_SKIP_SECTION
 # define STLSOFT_VER_STLSOFT_STRING_HPP_CHAR_TRAITS_MAJOR       4
 # define STLSOFT_VER_STLSOFT_STRING_HPP_CHAR_TRAITS_MINOR       3
-# define STLSOFT_VER_STLSOFT_STRING_HPP_CHAR_TRAITS_REVISION    6
-# define STLSOFT_VER_STLSOFT_STRING_HPP_CHAR_TRAITS_EDIT        106
+# define STLSOFT_VER_STLSOFT_STRING_HPP_CHAR_TRAITS_REVISION    7
+# define STLSOFT_VER_STLSOFT_STRING_HPP_CHAR_TRAITS_EDIT        112
 #endif /* !STLSOFT_DOCUMENTATION_SKIP_SECTION */
 
 
@@ -191,7 +191,11 @@ public:
         lhs = rhs;
     }
 
-    /// Assigns \c cch characters of value \c c to \c dest
+    /// Assigns \c cch characters of value \c c to \c dest.
+    ///
+    /// \return \c dest.
+    ///
+    /// \pre 0 == cch || NULL != dest
     static
     char_type*
     assign(
@@ -234,15 +238,18 @@ public:
         return lhs < rhs;
     }
 
-    /// Compares \c cch characters of \c s1 with \c s2
+    /// Compares \c cch characters of \c s1 with \c s2.
     ///
-    /// \param s1 The first string to compare
-    /// \param s2 The second string to compare
-    /// \param cch The number of characters to compare \c s1 with \c s2
+    /// \param s1 The first string to compare;
+    /// \param s2 The second string to compare;
+    /// \param cch The number of characters to compare \c s1 with \c s2;
     ///
-    /// \retval <0 s1 is lexicographically less than s2
-    /// \retval 0 s1 is lexicographically equal to s2
-    /// \retval >0 s1 is lexicographically more than s2
+    /// \retval <0 s1 is lexicographically less than s2;
+    /// \retval 0 s1 is lexicographically equal to s2;
+    /// \retval >0 s1 is lexicographically more than s2;
+    ///
+    /// \pre 0 == cch || NULL != s1
+    /// \pre 0 == cch || NULL != s2
     static
     int_type
     compare(
@@ -265,16 +272,19 @@ public:
         return 0;
     }
 
-    /// Compares up to \c cch characters of \c s1 with \c, stopping at the
-    /// first difference or until the NUL character is reached.
+    /// Compares up to \c cch characters of \c s1 with \c s2, stopping at
+    /// the first difference or until the NUL character is reached.
     ///
-    /// \param s1 The first string to compare
-    /// \param s2 The second string to compare
-    /// \param cch The number of characters to compare \c s1 with \c s2
+    /// \param s1 The first string to compare;
+    /// \param s2 The second string to compare;
+    /// \param cch The number of characters to compare \c s1 with \c s2;
     ///
-    /// \retval <0 s1 is lexicographically less than s2
-    /// \retval 0 s1 is lexicographically equal to s2
-    /// \retval >0 s1 is lexicographically more than s2
+    /// \retval <0 s1 is lexicographically less than s2;
+    /// \retval 0 s1 is lexicographically equal to s2;
+    /// \retval >0 s1 is lexicographically more than s2;
+    ///
+    /// \pre 0 == cch || NULL != s1
+    /// \pre 0 == cch || NULL != s2
     // TODO: rename this to something much discoverable, e.g. `compare_maybe_nul()`
     static
     int_type
@@ -348,7 +358,11 @@ public:
         return result;
     }
 
-    /// Evaluates the length of the string \c s
+    /// Evaluates the length of the string \c s.
+    ///
+    /// \return The number of characters before the terminating nul.
+    ///
+    /// \pre NULL != s
     static
     size_type
     length(
@@ -377,11 +391,14 @@ public:
         return (NULL != s) ? length(s) : 0;
     }
 
-    /// Evaluates the length of the string \c s up to a given number of characters
+    /// Evaluates the length of \c s up to \c limit characters.
     ///
-    /// \param s The string to be evaluated. It may <b>not</b> be null
-    /// \param limit The maximum number of characters to evaluate
-    /// \return The length of the string (in characters) not including the null-terminator
+    /// \param s The string to evaluate. Must not be null;
+    /// \param limit The maximum number of characters to evaluate;
+    ///
+    /// \return The number of characters before the nul, at most \c limit.
+    ///
+    /// \pre NULL != s
     static
     size_type
     length_max(
@@ -416,7 +433,12 @@ public:
         return (NULL != s) ? length_max(s, limit) : 0;
     }
 
-    /// Copies \c cch characters from \c src to \c dest
+    /// Copies \c cch characters from \c src to \c dest.
+    ///
+    /// \return \c dest.
+    ///
+    /// \pre 0 == cch || NULL != dest
+    /// \pre 0 == cch || NULL != src
     static
     char_type*
     copy(
@@ -443,7 +465,13 @@ public:
         return ret;
     }
 
-    /// Copies \c cch characters from \c src to \c dest, accounting for whether the ranges overlap
+    /// Copies \c cch characters from \c src to \c dest, accounting for
+    ///   whether the ranges overlap.
+    ///
+    /// \return \c dest.
+    ///
+    /// \pre 0 == cch || NULL != dest
+    /// \pre 0 == cch || NULL != src
     static
     char_type*
     move(
@@ -476,8 +504,12 @@ public:
         return ret;
     }
 
-    /// Finds the first \c c in \c cch elements in \c s, or \c nullptr if
-    /// not found
+    /// Finds the first \c c in \c cch elements of \c s, or \c nullptr if
+    ///   it is not found.
+    ///
+    /// \return A pointer to the match, or null when it is absent.
+    ///
+    /// \pre 0 == cch || NULL != s
     static
     char_type const*
     find(
@@ -602,7 +634,11 @@ public:
         parent_class_type::assign(lhs, rhs);
     }
 
-    /// Assigns \c cch characters of value \c c to \c dest
+    /// Assigns \c cch characters of value \c c to \c dest.
+    ///
+    /// \return \c dest.
+    ///
+    /// \pre NULL != dest
     static
     char_type*
     assign(
@@ -748,7 +784,12 @@ public:
         return length_null(s);
     }
 
-    /// Copies \c cch characters from \c src to \c dest
+    /// Copies \c cch characters from \c src to \c dest.
+    ///
+    /// \return \c dest.
+    ///
+    /// \pre NULL != dest
+    /// \pre NULL != src
     static
     char_type*
     copy(
@@ -763,7 +804,13 @@ public:
         return parent_class_type::copy(dest, src, cch);
     }
 
-    /// Copies \c cch characters from \c src to \c dest, accounting for whether the ranges overlap
+    /// Copies \c cch characters from \c src to \c dest, accounting for
+    ///   whether the ranges overlap.
+    ///
+    /// \return \c dest.
+    ///
+    /// \pre NULL != dest
+    /// \pre NULL != src
     static
     char_type*
     move(
@@ -954,6 +1001,17 @@ stlsoft_char_traits<char>::assign(
     return static_cast<char*>(STLSOFT_API_INTERNAL_memfns_memset(dest, c, cch));
 }
 
+/** Compares two character sequences.
+ *
+ * \param s1 First sequence. May be null only when \c cch is 0;
+ * \param s2 Second sequence. May be null only when \c cch is 0;
+ * \param cch Number of characters to compare;
+ *
+ * \return Less than 0, 0, or greater than 0.
+ *
+ * \pre 0 == cch || NULL != s1
+ * \pre 0 == cch || NULL != s2
+ */
 STLSOFT_TEMPLATE_SPECIALISATION
 inline
 ss_int_t
@@ -986,6 +1044,16 @@ stlsoft_char_traits<char>::compare_max(
     return STLSOFT_NS_GLOBAL(strncmp)(s1, s2, cch);
 }
 
+/** Finds a character in a sequence.
+ *
+ * \param s The sequence. May be null only when \c cch is 0;
+ * \param cch Number of characters to search;
+ * \param c The character to find;
+ *
+ * \return A pointer to the match, or null when it is absent.
+ *
+ * \pre 0 == cch || NULL != s
+ */
 STLSOFT_TEMPLATE_SPECIALISATION
 inline
 char const*
@@ -1066,6 +1134,17 @@ stlsoft_char_traits<wchar_t>::assign(
     return STLSOFT_API_INTERNAL_memfns_wmemset(dest, c, cch);
 }
 
+/** Compares two wide-character sequences.
+ *
+ * \param s1 First sequence. May be null only when \c cch is 0;
+ * \param s2 Second sequence. May be null only when \c cch is 0;
+ * \param cch Number of characters to compare;
+ *
+ * \return Less than 0, 0, or greater than 0.
+ *
+ * \pre 0 == cch || NULL != s1
+ * \pre 0 == cch || NULL != s2
+ */
 STLSOFT_TEMPLATE_SPECIALISATION
 inline
 ss_int_t
@@ -1098,6 +1177,16 @@ stlsoft_char_traits<wchar_t>::compare_max(
     return STLSOFT_NS_GLOBAL(wcsncmp)(s1, s2, cch);
 }
 
+/** Finds a character in a wide-character sequence.
+ *
+ * \param s The sequence. May be null only when \c cch is 0;
+ * \param cch Number of characters to search;
+ * \param c The character to find;
+ *
+ * \return A pointer to the match, or null when it is absent.
+ *
+ * \pre 0 == cch || NULL != s
+ */
 STLSOFT_TEMPLATE_SPECIALISATION
 inline
 wchar_t const*

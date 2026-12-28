@@ -1,12 +1,12 @@
 /* /////////////////////////////////////////////////////////////////////////
- * File:        acestl/shims/access/string/time_value.hpp
+ * File:    acestl/shims/access/string/time_value.hpp
  *
- * Purpose:     Helper functions for the ACE_Time_Value class.
+ * Purpose: Helper functions for the ACE_Time_Value class.
  *
- * Created:     2nd December 2004
- * Updated:     9th November 2026
+ * Created: 2nd December 2004
+ * Updated: 15th November 2026
  *
- * Home:        http://stlsoft.org/
+ * Home:    http://stlsoft.org/
  *
  * Copyright (c) 2019-2026, Matthew Wilson and Synesis Information Systems
  * Copyright (c) 2004-2019, Matthew Wilson and Synesis Software
@@ -55,7 +55,7 @@
 # define ACESTL_VER_ACESTL_SHIMS_ACCESS_STRING_HPP_TIME_VALUE_MAJOR     2
 # define ACESTL_VER_ACESTL_SHIMS_ACCESS_STRING_HPP_TIME_VALUE_MINOR     0
 # define ACESTL_VER_ACESTL_SHIMS_ACCESS_STRING_HPP_TIME_VALUE_REVISION  14
-# define ACESTL_VER_ACESTL_SHIMS_ACCESS_STRING_HPP_TIME_VALUE_EDIT      60
+# define ACESTL_VER_ACESTL_SHIMS_ACCESS_STRING_HPP_TIME_VALUE_EDIT      62
 #endif /* !STLSOFT_DOCUMENTATION_SKIP_SECTION */
 
 
@@ -345,12 +345,18 @@ inline ::stlsoft::basic_shim_string<ACE_TCHAR> c_str_ptr_null(ACE_Time_Value con
  * \ingroup group__concept__Shim__stream_insertion
  */
 template <ss_typename_param_k S>
-inline S& operator <<(S& s, ACE_Time_Value const& t)
+inline
+S&
+operator <<(
+    S&                      stm
+,   ACE_Time_Value const&   t
+)
 {
-    acestl_time_access_string_util::stream_insert(s, t);
+    acestl_time_access_string_util::stream_insert(stm, t);
 
-    return s;
+    return stm;
 }
+
 
 /* /////////////////////////////////////////////////////////////////////////
  * namespace
@@ -370,11 +376,16 @@ inline S& operator <<(S& s, ACE_Time_Value const& t)
  * \ingroup group__concept__Shim__stream_insertion
  */
 template <ss_typename_param_k S>
-inline S& operator <<(S& s, ACE_Time_Value const& t)
+inline
+S&
+operator <<(
+    S&                      stm
+,   ACE_Time_Value const&   t
+)
 {
-    ::acestl::acestl_time_access_string_util::stream_insert(s, t);
+    ::acestl::acestl_time_access_string_util::stream_insert(stm, t);
 
-    return s;
+    return stm;
 }
 
 namespace stlsoft
@@ -395,9 +406,7 @@ namespace stlsoft
     using ::acestl::c_str_ptr_null;
     using ::acestl::c_str_ptr_null_a;
     using ::acestl::c_str_ptr_null_w;
-
 } // namespace stlsoft
-
 #endif /* !ACESTL_NO_NAMESPACE */
 
 

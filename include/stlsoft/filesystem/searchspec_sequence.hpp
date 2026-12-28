@@ -1,5 +1,5 @@
 /* /////////////////////////////////////////////////////////////////////////
- * File:        stlsoft/filesystem/searchspec_sequence.hpp
+ * File:    stlsoft/filesystem/searchspec_sequence.hpp
  *
  * Purpose:     Contains the searchspec_sequence template class, and ANSI
  *              and Unicode specialisations thereof.
@@ -8,7 +8,7 @@
  *              one of the typedefs
  *
  * Created:     1st May 2004
- * Updated:     9th November 2026
+ * Updated:     28th December 2026
  *
  * Home:        http://stlsoft.org/
  *
@@ -49,7 +49,7 @@
  *
  * \brief [C++] Definition of the stlsoft::searchspec_sequence class
  *  template
- *   (\ref group__library__FileSystem "File System" Library).
+ *   (\ref group__library__FileSystem "Filesystem" Library).
  */
 
 #ifndef STLSOFT_INCL_STLSOFT_FILESYSTEM_HPP_SEARCHSPEC_SEQUENCE
@@ -57,9 +57,9 @@
 
 #ifndef STLSOFT_DOCUMENTATION_SKIP_SECTION
 # define STLSOFT_VER_STLSOFT_FILESYSTEM_HPP_SEARCHSPEC_SEQUENCE_MAJOR       4
-# define STLSOFT_VER_STLSOFT_FILESYSTEM_HPP_SEARCHSPEC_SEQUENCE_MINOR       1
-# define STLSOFT_VER_STLSOFT_FILESYSTEM_HPP_SEARCHSPEC_SEQUENCE_REVISION    12
-# define STLSOFT_VER_STLSOFT_FILESYSTEM_HPP_SEARCHSPEC_SEQUENCE_EDIT        79
+# define STLSOFT_VER_STLSOFT_FILESYSTEM_HPP_SEARCHSPEC_SEQUENCE_MINOR       2
+# define STLSOFT_VER_STLSOFT_FILESYSTEM_HPP_SEARCHSPEC_SEQUENCE_REVISION    1
+# define STLSOFT_VER_STLSOFT_FILESYSTEM_HPP_SEARCHSPEC_SEQUENCE_EDIT        86
 #endif /* !STLSOFT_DOCUMENTATION_SKIP_SECTION */
 
 
@@ -111,6 +111,13 @@ namespace stlsoft
  * functions
  */
 
+/** Invokes a member and then clears the pointer.
+ *
+ * \param pt Pointer to the object. Must not be null;
+ * \param F Member function to invoke on \c *pt;
+ *
+ * \pre NULL != pt
+ */
 template <ss_typename_param_k T>
 inline void call_set_null(T *&pt, void (T::*F)())
 {
@@ -126,7 +133,8 @@ inline void call_set_null(T *&pt, void (T::*F)())
  * classes
  */
 
-/** Provides multi-pattern functionality over a file-system search sequence class
+/** Provides multi-pattern functionality over a filesystem search sequence
+ * class.
  *
  * \ingroup group__library__FileSystem
  */
@@ -153,7 +161,7 @@ public:
     typedef ss_typename_type_k find_sequence_type::size_type            size_type;
     /// The non-mutable (const) reference type
     typedef ss_typename_type_k find_sequence_type::const_reference      const_reference;
-    /// The non-mutating (const) iterator type
+    /// The nonmutating (const) iterator type.
     class                                                               const_iterator;
 private:
     typedef basic_simple_string<char_type>                              string_type;
@@ -486,6 +494,18 @@ public:
     {
         return const_iterator();
     }
+
+    /// Nonmutating iterator at the start of the sequence.
+    const_iterator cbegin() const
+    {
+        return begin();
+    }
+
+    /// Nonmutating iterator at the end of the sequence.
+    const_iterator cend() const
+    {
+        return end();
+    }
 /// @}
 
 /// \name Attributes
@@ -509,7 +529,7 @@ private:
     }
 /// @}
 
-/// \name Members
+/// \name Fields
 /// @{
 private:
     string_type m_rootDir;

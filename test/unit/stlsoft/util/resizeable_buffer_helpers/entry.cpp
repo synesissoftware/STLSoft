@@ -4,7 +4,7 @@
  * Purpose: Unit-tests for `stlsoft::resizeable_buffer_resize`.
  *
  * Created: 15th October 2026
- * Updated: 16th October 2026
+ * Updated: 28th December 2026
  *
  * ////////////////////////////////////////////////////////////////////// */
 
@@ -48,14 +48,14 @@ namespace {
     static void TEST_WITH_auto_buffer_GROW();
     static void TEST_WITH_auto_buffer_SHRINK();
     static void TEST_WITH_auto_buffer_TO_ZERO();
-    static void TEST_WITH_bool_returning_stub_FAILURE();
-    static void TEST_WITH_bool_returning_stub_SUCCESS();
+    static void TEST_WITH_bool_RETURNING_STUB_FAILURE();
+    static void TEST_WITH_bool_RETURNING_STUB_SUCCESS();
     static void TEST_WITH_vector_GROW();
     static void TEST_WITH_vector_SHRINK();
     static void TEST_WITH_vector_TO_ZERO();
-    static void TEST_WITH_void_returning_default_arg_stub_GROW();
-    static void TEST_WITH_void_returning_default_arg_stub_SHRINK();
-    static void TEST_WITH_void_returning_stub_SUCCESS();
+    static void TEST_WITH_void_RETURNING_DEFAULT_ARG_STUB_GROW();
+    static void TEST_WITH_void_RETURNING_DEFAULT_ARG_STUB_SHRINK();
+    static void TEST_WITH_void_RETURNING_STUB_SUCCESS();
 } // anonymous namespace
 
 
@@ -75,14 +75,14 @@ int main(int argc, char* argv[])
         XTESTS_RUN_CASE(TEST_WITH_auto_buffer_GROW);
         XTESTS_RUN_CASE(TEST_WITH_auto_buffer_SHRINK);
         XTESTS_RUN_CASE(TEST_WITH_auto_buffer_TO_ZERO);
-        XTESTS_RUN_CASE(TEST_WITH_bool_returning_stub_FAILURE);
-        XTESTS_RUN_CASE(TEST_WITH_bool_returning_stub_SUCCESS);
+        XTESTS_RUN_CASE(TEST_WITH_bool_RETURNING_STUB_FAILURE);
+        XTESTS_RUN_CASE(TEST_WITH_bool_RETURNING_STUB_SUCCESS);
         XTESTS_RUN_CASE(TEST_WITH_vector_GROW);
         XTESTS_RUN_CASE(TEST_WITH_vector_SHRINK);
         XTESTS_RUN_CASE(TEST_WITH_vector_TO_ZERO);
-        XTESTS_RUN_CASE(TEST_WITH_void_returning_default_arg_stub_GROW);
-        XTESTS_RUN_CASE(TEST_WITH_void_returning_default_arg_stub_SHRINK);
-        XTESTS_RUN_CASE(TEST_WITH_void_returning_stub_SUCCESS);
+        XTESTS_RUN_CASE(TEST_WITH_void_RETURNING_DEFAULT_ARG_STUB_GROW);
+        XTESTS_RUN_CASE(TEST_WITH_void_RETURNING_DEFAULT_ARG_STUB_SHRINK);
+        XTESTS_RUN_CASE(TEST_WITH_void_RETURNING_STUB_SUCCESS);
 
         XTESTS_PRINT_RESULTS();
 
@@ -257,7 +257,7 @@ static void TEST_WITH_vector_TO_ZERO()
     TEST_INT_EQ(0, rb.size());
 }
 
-static void TEST_WITH_bool_returning_stub_SUCCESS()
+static void TEST_WITH_bool_RETURNING_STUB_SUCCESS()
 {
     bool_returning_stub rb;
 
@@ -265,7 +265,7 @@ static void TEST_WITH_bool_returning_stub_SUCCESS()
     TEST_INT_EQ(10, rb.size());
 }
 
-static void TEST_WITH_bool_returning_stub_FAILURE()
+static void TEST_WITH_bool_RETURNING_STUB_FAILURE()
 {
     bool_returning_stub rb;
 
@@ -275,7 +275,7 @@ static void TEST_WITH_bool_returning_stub_FAILURE()
     TEST_INT_EQ(0, rb.size());
 }
 
-static void TEST_WITH_void_returning_stub_SUCCESS()
+static void TEST_WITH_void_RETURNING_STUB_SUCCESS()
 {
     void_returning_stub rb;
 
@@ -283,7 +283,7 @@ static void TEST_WITH_void_returning_stub_SUCCESS()
     TEST_INT_EQ(10, rb.size());
 }
 
-static void TEST_WITH_void_returning_default_arg_stub_GROW()
+static void TEST_WITH_void_RETURNING_DEFAULT_ARG_STUB_GROW()
 {
     void_returning_default_arg_stub rb;
 
@@ -291,7 +291,7 @@ static void TEST_WITH_void_returning_default_arg_stub_GROW()
     TEST_INT_EQ(32, rb.size());
 }
 
-static void TEST_WITH_void_returning_default_arg_stub_SHRINK()
+static void TEST_WITH_void_RETURNING_DEFAULT_ARG_STUB_SHRINK()
 {
     void_returning_default_arg_stub rb;
 

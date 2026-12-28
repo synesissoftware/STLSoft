@@ -4,7 +4,7 @@
  * Purpose: Component-tests for UnixSTL `unixstl/system/console_functions.h`.
  *
  * Created: 9th August 2026
- * Updated: 7th November 2026
+ * Updated: 3rd December 2026
  * Note:    Auto-generated on 9th August 2026 (test initiative); regenerate via test/scripts/ rather than hand-editing layout.
  *
  * ////////////////////////////////////////////////////////////////////// */
@@ -28,7 +28,7 @@
 
 namespace {
 
-    static void test_get_console_width(void);
+    static void TEST_get_console_width();
 } // anonymous namespace
 
 
@@ -45,7 +45,7 @@ int main(int argc, char* argv[])
 
     if (XTESTS_START_RUNNER(__FILE__, verbosity))
     {
-        XTESTS_RUN_CASE(test_get_console_width);
+        XTESTS_RUN_CASE(TEST_get_console_width);
 
         XTESTS_PRINT_RESULTS();
 
@@ -62,9 +62,10 @@ int main(int argc, char* argv[])
 
 namespace {
 
-static void test_get_console_width()
+static void TEST_get_console_width()
 {
-    int const w = unixstl::get_console_width();
+    /* us_size_t API; ~0 => "no width". Narrow so sentinel is -1 (C4267). */
+    int const w = STLSOFT_STATIC_CAST(int, unixstl::get_console_width());
 
     if (w >= 0)
     {

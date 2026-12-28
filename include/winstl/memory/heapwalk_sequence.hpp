@@ -10,7 +10,7 @@
  *          regretably now implemented as independent classes.
  *
  * Created: 15th January 2002
- * Updated: 9th November 2026
+ * Updated: 28th December 2026
  *
  * Home:    http://stlsoft.org/
  *
@@ -58,9 +58,9 @@
 
 #ifndef STLSOFT_DOCUMENTATION_SKIP_SECTION
 # define WINSTL_VER_WINSTL_MEMORY_HPP_HEAPWALK_SEQUENCE_MAJOR       4
-# define WINSTL_VER_WINSTL_MEMORY_HPP_HEAPWALK_SEQUENCE_MINOR       0
-# define WINSTL_VER_WINSTL_MEMORY_HPP_HEAPWALK_SEQUENCE_REVISION    15
-# define WINSTL_VER_WINSTL_MEMORY_HPP_HEAPWALK_SEQUENCE_EDIT        86
+# define WINSTL_VER_WINSTL_MEMORY_HPP_HEAPWALK_SEQUENCE_MINOR       1
+# define WINSTL_VER_WINSTL_MEMORY_HPP_HEAPWALK_SEQUENCE_REVISION    1
+# define WINSTL_VER_WINSTL_MEMORY_HPP_HEAPWALK_SEQUENCE_EDIT        90
 #endif /* !STLSOFT_DOCUMENTATION_SKIP_SECTION */
 
 
@@ -165,9 +165,9 @@ public:
     typedef heapwalk_sequence                   class_type;
     /// The value type
     typedef entry_type const&                   value_type;
-    /// The non-mutating (const) iterator type
+    /// The nonmutating (const) iterator type.
     typedef heapwalk_sequence_const_iterator    const_iterator;
-    /// The non-mutating (const) reference type
+    /// The nonmutating (const) reference type.
     typedef entry_type const&                   const_reference;
 /// @}
 
@@ -198,6 +198,12 @@ public:
     ///
     /// \return An iterator representing the end of the sequence
     const_iterator  end() const;
+
+    /// Nonmutating iterator at the start of the sequence.
+    const_iterator  cbegin() const;
+
+    /// Nonmutating iterator at the end of the sequence.
+    const_iterator  cend() const;
 /// @}
 
 /// \name Implementation
@@ -206,7 +212,7 @@ private:
     friend class heapwalk_sequence_const_iterator;
 /// @}
 
-/// \name Members
+/// \name Fields
 /// @{
 private:
     HANDLE  m_hHeap;
@@ -278,7 +284,7 @@ private:
     friend class heapwalk_sequence;
 /// @}
 
-/// \name Members
+/// \name Fields
 /// @{
 private:
     heapwalk_sequence const* const  m_list;
@@ -325,6 +331,16 @@ inline heapwalk_sequence::const_iterator heapwalk_sequence::begin() const
 inline heapwalk_sequence::const_iterator heapwalk_sequence::end() const
 {
     return const_iterator(*this);
+}
+
+inline heapwalk_sequence::const_iterator heapwalk_sequence::cbegin() const
+{
+    return begin();
+}
+
+inline heapwalk_sequence::const_iterator heapwalk_sequence::cend() const
+{
+    return end();
 }
 
 // heapwalk_sequence_const_iterator

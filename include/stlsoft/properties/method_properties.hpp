@@ -1,12 +1,12 @@
 /* /////////////////////////////////////////////////////////////////////////
- * File:        stlsoft/properties/method_properties.hpp
+ * File:    stlsoft/properties/method_properties.hpp
  *
- * Purpose:     Method-based properties.
+ * Purpose: Method-based properties.
  *
- * Created:     6th October 2003
- * Updated:     9th November 2026
+ * Created: 6th October 2003
+ * Updated: 6th December 2026
  *
- * Home:        http://stlsoft.org/
+ * Home:    http://stlsoft.org/
  *
  * Copyright (c) 2019-2026, Matthew Wilson and Synesis Information Systems
  * Copyright (c) 2003-2019, Matthew Wilson and Synesis Software
@@ -41,6 +41,7 @@
  * ////////////////////////////////////////////////////////////////////// */
 
 
+/* STLSOFT:FILE_DEPRECATED */
 /* STLSOFT:C++98:FILE_DEPRECATED */
 /* STLSOFT:C++03:FILE_DEPRECATED */
 
@@ -71,7 +72,7 @@
 # define STLSOFT_VER_STLSOFT_PROPERTIES_HPP_METHOD_PROPERTIES_MAJOR     4
 # define STLSOFT_VER_STLSOFT_PROPERTIES_HPP_METHOD_PROPERTIES_MINOR     0
 # define STLSOFT_VER_STLSOFT_PROPERTIES_HPP_METHOD_PROPERTIES_REVISION  9
-# define STLSOFT_VER_STLSOFT_PROPERTIES_HPP_METHOD_PROPERTIES_EDIT      76
+# define STLSOFT_VER_STLSOFT_PROPERTIES_HPP_METHOD_PROPERTIES_EDIT      79
 #endif /* !STLSOFT_DOCUMENTATION_SKIP_SECTION */
 
 
@@ -85,6 +86,10 @@
 #ifdef STLSOFT_TRACE_INCLUDE
 # pragma message(__FILE__)
 #endif /* STLSOFT_TRACE_INCLUDE */
+
+#ifdef STLSOFT_PPF_pragma_message_SUPPORT
+# pragma message(STLSOFT_FILELINE_MESSAGE("This file and the method property components are deprecated, and will be removed from a future version"))
+#endif /* STLSOFT_PPF_pragma_message_SUPPORT */
 
 #if defined(STLSOFT_COMPILER_IS_MSVC) && \
     _MSC_VER < 1200
@@ -601,7 +606,7 @@ public:
     }
 /// @}
 
-/// \name Members
+/// \name Fields
 /// @{
 private:
     value_type  m_value;
@@ -708,7 +713,7 @@ public:
     }
 /// @}
 
-/// \name Members
+/// \name Fields
 /// @{
 private:
     value_type  m_value;
@@ -823,7 +828,7 @@ public:
     }
 /// @}
 
-/// \name Members
+/// \name Fields
 /// @{
 private:
     value_type  m_value;
@@ -1123,7 +1128,7 @@ public:
     }
 /// @}
 
-/// \name Members
+/// \name Fields
 /// @{
 private:
     value_type  m_value;
@@ -1184,7 +1189,7 @@ public:
     }
 /// @}
 
-/// \name Members
+/// \name Fields
 /// @{
 private:
     value_type  m_value;
@@ -1242,7 +1247,7 @@ public:
     }
 /// @}
 
-/// \name Members
+/// \name Fields
 /// @{
 private:
     value_type  m_value;
@@ -1382,16 +1387,20 @@ template<   ss_typename_param_k V
 #endif /* STLSOFT_CF_MEM_FUNC_AS_TEMPLATE_PARAM_SUPPORT */
         ,   ss_typename_param_k S
         >
-inline S& operator <<(  S& s
+inline
+S&
+operator <<(
+    S&  stm
 #ifdef STLSOFT_CF_MEM_FUNC_AS_TEMPLATE_PARAM_SUPPORT
-                    ,   method_property_getset<V, RG, RS, C, PFnOff, PFnGet, PFnSet> const& prop)
+,   method_property_getset<V, RG, RS, C, PFnOff, PFnGet, PFnSet> const& prop
 #else /* ? STLSOFT_CF_MEM_FUNC_AS_TEMPLATE_PARAM_SUPPORT */
-                    ,   method_property_getset<V, RG, RS, C, PFnOff> const&                 prop)
+,   method_property_getset<V, RG, RS, C, PFnOff> const&                 prop
 #endif /* STLSOFT_CF_MEM_FUNC_AS_TEMPLATE_PARAM_SUPPORT */
+)
 {
-    s << static_cast<RG>(prop);
+    stm << static_cast<RG>(prop);
 
-    return s;
+    return stm;
 }
 
 // method_property_get
@@ -1405,16 +1414,20 @@ template<   ss_typename_param_k V
 #endif /* STLSOFT_CF_MEM_FUNC_AS_TEMPLATE_PARAM_SUPPORT */
         ,   ss_typename_param_k S
         >
-inline S& operator <<(  S& s
+inline
+S&
+operator <<(
+    S&  stm
 #ifdef STLSOFT_CF_MEM_FUNC_AS_TEMPLATE_PARAM_SUPPORT
-                    ,   method_property_get<V, R, C, PFnOff, PFnGet> const& prop)
+,   method_property_get<V, R, C, PFnOff, PFnGet> const& prop
 #else /* ? STLSOFT_CF_MEM_FUNC_AS_TEMPLATE_PARAM_SUPPORT */
-                    ,   method_property_get<V, R, C, PFnOff> const&         prop)
+,   method_property_get<V, R, C, PFnOff> const&         prop
 #endif /* STLSOFT_CF_MEM_FUNC_AS_TEMPLATE_PARAM_SUPPORT */
+)
 {
-    s << static_cast<R>(prop);
+    stm << static_cast<R>(prop);
 
-    return s;
+    return stm;
 }
 
 // method_property_getset_external
@@ -1429,16 +1442,20 @@ template<   ss_typename_param_k RG
 #endif /* STLSOFT_CF_MEM_FUNC_AS_TEMPLATE_PARAM_SUPPORT */
         ,   ss_typename_param_k S
         >
-inline S& operator <<(  S& s
+inline
+S&
+operator <<(
+    S&  stm
 #ifdef STLSOFT_CF_MEM_FUNC_AS_TEMPLATE_PARAM_SUPPORT
-                    ,   method_property_getset_external<RG, RS, C, PFnOff, PFnGet, PFnSet> const&   prop)
+,   method_property_getset_external<RG, RS, C, PFnOff, PFnGet, PFnSet> const&   prop
 #else /* ? STLSOFT_CF_MEM_FUNC_AS_TEMPLATE_PARAM_SUPPORT */
-                    ,   method_property_getset_external<RG, RS, C, PFnOff> const&                   prop)
+,   method_property_getset_external<RG, RS, C, PFnOff> const&                   prop
 #endif /* STLSOFT_CF_MEM_FUNC_AS_TEMPLATE_PARAM_SUPPORT */
+)
 {
-    s << static_cast<RG>(prop);
+    stm << static_cast<RG>(prop);
 
-    return s;
+    return stm;
 }
 
 // method_property_get_external
@@ -1451,16 +1468,20 @@ template<   ss_typename_param_k R
 #endif /* STLSOFT_CF_MEM_FUNC_AS_TEMPLATE_PARAM_SUPPORT */
         ,   ss_typename_param_k S
         >
-inline S& operator <<(  S& s
+inline
+S&
+operator <<(
+    S&  stm
 #ifdef STLSOFT_CF_MEM_FUNC_AS_TEMPLATE_PARAM_SUPPORT
-                    ,   method_property_get_external<R, C, PFnOff, PFnGet> const&   prop)
+,   method_property_get_external<R, C, PFnOff, PFnGet> const&   prop
 #else /* ? STLSOFT_CF_MEM_FUNC_AS_TEMPLATE_PARAM_SUPPORT */
-                    ,   method_property_get_external<R, C, PFnOff> const&           prop)
+,   method_property_get_external<R, C, PFnOff> const&           prop
 #endif /* STLSOFT_CF_MEM_FUNC_AS_TEMPLATE_PARAM_SUPPORT */
+)
 {
-    s << static_cast<R>(prop);
+    stm << static_cast<R>(prop);
 
-    return s;
+    return stm;
 }
 
 /* /////////////////////////////////////////////////////////////////////////

@@ -1,12 +1,12 @@
 /* /////////////////////////////////////////////////////////////////////////
- * File:        winstl/filesystem/file_creation_functions.h
+ * File:    winstl/filesystem/file_creation_functions.h
  *
- * Purpose:     File creation functions.
+ * Purpose: File creation functions.
  *
- * Created:     12th September 2005
- * Updated:     9th November 2026
+ * Created: 12th September 2005
+ * Updated: 28th December 2026
  *
- * Home:        http://stlsoft.org/
+ * Home:    http://stlsoft.org/
  *
  * Copyright (c) 2019-2026, Matthew Wilson and Synesis Information Systems
  * Copyright (c) 2005-2019, Matthew Wilson and Synesis Software
@@ -44,7 +44,7 @@
 /** \file winstl/filesystem/file_creation_functions.h
  *
  * \brief [C, C++] File creation functions
- *   (\ref group__library__FileSystem "File System" Library).
+ *   (\ref group__library__FileSystem "Filesystem" Library).
  */
 
 #ifndef WINSTL_INCL_WINSTL_H_FILE_CREATION_FUNCTIONS
@@ -54,7 +54,7 @@
 # define WINSTL_VER_WINSTL_H_FILE_CREATION_FUNCTIONS_MAJOR      3
 # define WINSTL_VER_WINSTL_H_FILE_CREATION_FUNCTIONS_MINOR      1
 # define WINSTL_VER_WINSTL_H_FILE_CREATION_FUNCTIONS_REVISION   3
-# define WINSTL_VER_WINSTL_H_FILE_CREATION_FUNCTIONS_EDIT       30
+# define WINSTL_VER_WINSTL_H_FILE_CREATION_FUNCTIONS_EDIT       32
 #endif /* !STLSOFT_DOCUMENTATION_SKIP_SECTION */
 
 

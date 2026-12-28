@@ -4,7 +4,7 @@
  * Purpose: TOOLHELP sequence_base class template.
  *
  * Created: 21st May 2005
- * Updated: 9th November 2026
+ * Updated: 28th December 2026
  *
  * Thanks:  To Pablo for contributing this great library.
  *
@@ -48,7 +48,7 @@
  *
  * \brief [C++] Definition of the
  *  \link winstl::th_sequence_base th_sequence_base\endlink class
- *   (\ref group__library__Windows_Toolhelp "Windows ToolHelp" Library).
+ *   (\ref group__library__Windows_ToolHelp "Windows ToolHelp" Library).
  */
 
 #ifndef WINSTL_INCL_WINSTL_TOOLHELP_HPP_SEQUENCE_BASE
@@ -56,9 +56,9 @@
 
 #ifndef STLSOFT_DOCUMENTATION_SKIP_SECTION
 # define WINSTL_VER_WINSTL_TOOLHELP_HPP_SEQUENCE_BASE_MAJOR     1
-# define WINSTL_VER_WINSTL_TOOLHELP_HPP_SEQUENCE_BASE_MINOR     1
-# define WINSTL_VER_WINSTL_TOOLHELP_HPP_SEQUENCE_BASE_REVISION  17
-# define WINSTL_VER_WINSTL_TOOLHELP_HPP_SEQUENCE_BASE_EDIT      40
+# define WINSTL_VER_WINSTL_TOOLHELP_HPP_SEQUENCE_BASE_MINOR     2
+# define WINSTL_VER_WINSTL_TOOLHELP_HPP_SEQUENCE_BASE_REVISION  1
+# define WINSTL_VER_WINSTL_TOOLHELP_HPP_SEQUENCE_BASE_EDIT      44
 #endif /* !STLSOFT_DOCUMENTATION_SKIP_SECTION */
 
 
@@ -148,7 +148,7 @@ struct th_sequence_value_traits;
 
 /** Iterator class for the th_sequence_base class template and its specialisations.
  *
- * \ingroup group__library__Windows_Toolhelp
+ * \ingroup group__library__Windows_ToolHelp
  */
 template <ss_typename_param_k V>
 class th_sequence_const_iterator
@@ -247,7 +247,7 @@ public:
     }
 /// @}
 
-/// \name Members
+/// \name Fields
 /// @{
 private:
     handle_type m_snapshot;
@@ -258,7 +258,7 @@ private:
 /** [IMPLEMENTATION] A utility class template that is used to
  *   to block the non-default constructor for specialisations of
  *   th_sequence_base that do not require the process Id.
- * \ingroup group__library__Windows_Toolhelp
+ * \ingroup group__library__Windows_ToolHelp
  */
 template <typename V>
 #ifndef STLSOFT_DOCUMENTATION_SKIP_SECTION
@@ -269,7 +269,7 @@ struct sequence_doesnt_use_pid {};
 
 /** Class template for TOOLHELP STL collections.
  *
- * \ingroup group__library__Windows_Toolhelp
+ * \ingroup group__library__Windows_ToolHelp
  */
 template<   ss_typename_param_k V
         ,   ss_typename_param_k E = throw_exception_policy<toolhelp_exception>
@@ -281,13 +281,13 @@ class th_sequence_base
 public:
     /// The size type.
     typedef th_sequence_base<V>                                 class_type;
-    /// The non-mutating (const) iterator type.
+    /// The nonmutating (const) iterator type.
     typedef th_sequence_const_iterator<V>                       const_iterator;
     /// The value type.
     typedef ss_typename_type_k const_iterator::value_type       value_type;
     /// The mutating (non-const) reference type.
     typedef ss_typename_type_k const_iterator::reference        reference;
-    /// The non-mutating (const) type.
+    /// The nonmutating (const) type.
     typedef ss_typename_type_k const_iterator::const_reference  const_reference;
     /// The handle type.
     typedef ss_typename_type_k const_iterator::handle_type      handle_type;
@@ -357,6 +357,18 @@ public:
     {
         return const_iterator();
     }
+
+    /// Nonmutating iterator at the start of the sequence.
+    const_iterator cbegin() const
+    {
+        return begin();
+    }
+
+    /// Nonmutating iterator at the end of the sequence.
+    const_iterator cend() const
+    {
+        return end();
+    }
 /// @}
 
 /// \name Attributes
@@ -372,7 +384,7 @@ public:
     }
 /// @}
 
-/// \name Members
+/// \name Fields
 /// @{
 private:
     handle_type m_snapshot;

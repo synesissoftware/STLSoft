@@ -5,7 +5,7 @@
  *          types.
  *
  * Created: 1st November 1994
- * Updated: 9th November 2026
+ * Updated: 7th December 2026
  *
  * Thanks:  Adi Shavit, for requesting the indirect functionality
  *
@@ -58,7 +58,7 @@
 # define STLSOFT_VER_STLSOFT_SMARTPTR_SCOPED_HANDLE_HPP_SCOPED_HANDLE_CC_MAJOR      5
 # define STLSOFT_VER_STLSOFT_SMARTPTR_SCOPED_HANDLE_HPP_SCOPED_HANDLE_CC_MINOR      7
 # define STLSOFT_VER_STLSOFT_SMARTPTR_SCOPED_HANDLE_HPP_SCOPED_HANDLE_CC_REVISION   4
-# define STLSOFT_VER_STLSOFT_SMARTPTR_SCOPED_HANDLE_HPP_SCOPED_HANDLE_CC_EDIT       696
+# define STLSOFT_VER_STLSOFT_SMARTPTR_SCOPED_HANDLE_HPP_SCOPED_HANDLE_CC_EDIT       700
 #endif /* !STLSOFT_DOCUMENTATION_SKIP_SECTION */
 
 
@@ -148,7 +148,7 @@ public:
     }
 /// @}
 
-/// \name Member Variables
+/// \name Fields
 /// @{
 public:
     union
@@ -368,7 +368,7 @@ public:
 template <ss_typename_param_k H>
 class scoped_handle
 {
-/// \name Types
+/// \name Member Types
 /// @{
 private:
     typedef void                            (STLSOFT_CDECL* degenerate_function_type)();
@@ -388,7 +388,12 @@ public:
 #ifdef STLSOFT_CF_CDECL_SUPPORTED
 # if !defined(STLSOFT_CF_MEMBER_TEMPLATE_CTOR_SUPPORT) || \
      defined(STLSOFT_CF_MEMBER_TEMPLATE_CTOR_OVERLOAD_DISCRIMINATED)
-    /// Construct from a resource handle and a clean-up function with void return type
+    /// Construct from a resource handle and a clean-up function with void
+    ///   return type.
+    ///
+    /// \param f Clean-up function. Must not be null;
+    ///
+    /// \pre NULL != f
     scoped_handle(  resource_type   h
                 ,   void            (STLSOFT_CDECL *f)(resource_type)
                 ,   resource_type   hNull = 0)
@@ -400,7 +405,12 @@ public:
         STLSOFT_MESSAGE_ASSERT("Precondition violation: cannot initialise with a NULL function pointer", NULL != f);
     }
 
-    /// Construct from a resource handle and an indirect clean-up function with void return type
+    /// Construct from a resource handle and an indirect clean-up function
+    ///   with void return type.
+    ///
+    /// \param f Clean-up function. Must not be null;
+    ///
+    /// \pre NULL != f
     scoped_handle(  resource_type*  ph
                 ,   void            (STLSOFT_CDECL *f)(resource_type*)
                 ,   resource_type   hNull = 0)
@@ -414,7 +424,12 @@ public:
 # endif /* !STLSOFT_CF_MEMBER_TEMPLATE_CTOR_SUPPORT || STLSOFT_CF_MEMBER_TEMPLATE_CTOR_OVERLOAD_DISCRIMINATED */
 
 # if defined(STLSOFT_CF_MEMBER_TEMPLATE_CTOR_SUPPORT)
-    /// Construct from a resource handle and a clean-up function with non-void return type
+    /// Construct from a resource handle and a clean-up function with
+    ///   non-void return type.
+    ///
+    /// \param f Clean-up function. Must not be null;
+    ///
+    /// \pre NULL != f
     template <ss_typename_param_k R>
     scoped_handle(  resource_type   h
                 ,   R               (STLSOFT_CDECL *f)(resource_type)
@@ -426,7 +441,12 @@ public:
     {
         STLSOFT_MESSAGE_ASSERT("Precondition violation: cannot initialise with a NULL function pointer", NULL != f);
     }
-    /// Construct from a resource handle and an indirect clean-up function with non-void return type
+    /// Construct from a resource handle and an indirect clean-up function
+    ///   with non-void return type.
+    ///
+    /// \param f Clean-up function. Must not be null;
+    ///
+    /// \pre NULL != f
     template <ss_typename_param_k R>
     scoped_handle(  resource_type*  ph
                 ,   R               (STLSOFT_CDECL *f)(resource_type*)
@@ -444,7 +464,12 @@ public:
 #ifdef STLSOFT_CF_FASTCALL_SUPPORTED
 # if !defined(STLSOFT_CF_MEMBER_TEMPLATE_CTOR_SUPPORT) || \
      defined(STLSOFT_CF_MEMBER_TEMPLATE_CTOR_OVERLOAD_DISCRIMINATED)
-    /// Construct from a resource handle and a clean-up "fastcall" function with void return type
+    /// Construct from a resource handle and a clean-up "fastcall" function
+    ///   with void return type.
+    ///
+    /// \param f Clean-up function. Must not be null;
+    ///
+    /// \pre NULL != f
     scoped_handle(  resource_type   h
                 ,   void            (STLSOFT_FASTCALL *f)(resource_type)
                 ,   resource_type   hNull = 0)
@@ -455,7 +480,12 @@ public:
     {
         STLSOFT_MESSAGE_ASSERT("Precondition violation: cannot initialise with a NULL function pointer", NULL != f);
     }
-    /// Construct from a resource handle and an indirect clean-up "fastcall" function with void return type
+    /// Construct from a resource handle and an indirect clean-up "fastcall"
+    ///   function with void return type.
+    ///
+    /// \param f Clean-up function. Must not be null;
+    ///
+    /// \pre NULL != f
     scoped_handle(  resource_type   h
                 ,   void            (STLSOFT_FASTCALL *f)(resource_type *)
                 ,   resource_type   hNull = 0)
@@ -469,7 +499,12 @@ public:
 # endif /* !STLSOFT_CF_MEMBER_TEMPLATE_CTOR_SUPPORT || STLSOFT_CF_MEMBER_TEMPLATE_CTOR_OVERLOAD_DISCRIMINATED */
 
 # if defined(STLSOFT_CF_MEMBER_TEMPLATE_CTOR_SUPPORT)
-    /// Construct from a resource handle and a clean-up "fastcall" function with non-void return type
+    /// Construct from a resource handle and a clean-up "fastcall" function
+    ///   with non-void return type.
+    ///
+    /// \param f Clean-up function. Must not be null;
+    ///
+    /// \pre NULL != f
     template <ss_typename_param_k R>
     scoped_handle(  resource_type   h
                 ,   R               (STLSOFT_FASTCALL *f)(resource_type)
@@ -481,7 +516,12 @@ public:
     {
         STLSOFT_MESSAGE_ASSERT("Precondition violation: cannot initialise with a NULL function pointer", NULL != f);
     }
-    /// Construct from a resource handle and an indirect clean-up "fastcall" function with non-void return type
+    /// Construct from a resource handle and an indirect clean-up "fastcall"
+    ///   function with non-void return type.
+    ///
+    /// \param f Clean-up function. Must not be null;
+    ///
+    /// \pre NULL != f
     template <ss_typename_param_k R>
     scoped_handle(  resource_type*  ph
                 ,   R               (STLSOFT_FASTCALL *f)(resource_type*)
@@ -500,7 +540,12 @@ public:
 #ifdef STLSOFT_CF_STDCALL_SUPPORTED
 # if !defined(STLSOFT_CF_MEMBER_TEMPLATE_CTOR_SUPPORT) || \
      defined(STLSOFT_CF_MEMBER_TEMPLATE_CTOR_OVERLOAD_DISCRIMINATED)
-    /// Construct from a resource handle and a clean-up "stdcall" function with void return type
+    /// Construct from a resource handle and a clean-up "stdcall" function
+    ///   with void return type.
+    ///
+    /// \param f Clean-up function. Must not be null;
+    ///
+    /// \pre NULL != f
     scoped_handle(  resource_type   h
                 ,   void            (STLSOFT_STDCALL *f)(resource_type)
                 ,   resource_type   hNull = 0)
@@ -511,7 +556,12 @@ public:
     {
         STLSOFT_MESSAGE_ASSERT("Precondition violation: cannot initialise with a NULL function pointer", NULL != f);
     }
-    /// Construct from a resource handle and an indirect clean-up "stdcall" function with void return type
+    /// Construct from a resource handle and an indirect clean-up "stdcall"
+    ///   function with void return type.
+    ///
+    /// \param f Clean-up function. Must not be null;
+    ///
+    /// \pre NULL != f
     scoped_handle(  resource_type*  ph
                 ,   void            (STLSOFT_STDCALL *f)(resource_type*)
                 ,   resource_type   hNull = 0)
@@ -525,7 +575,12 @@ public:
 # endif /* !STLSOFT_CF_MEMBER_TEMPLATE_CTOR_SUPPORT || STLSOFT_CF_MEMBER_TEMPLATE_CTOR_OVERLOAD_DISCRIMINATED */
 
 # if defined(STLSOFT_CF_MEMBER_TEMPLATE_CTOR_SUPPORT)
-    /// Construct from a resource handle and a clean-up "stdcall" function with non-void return type
+    /// Construct from a resource handle and a clean-up "stdcall" function
+    ///   with non-void return type.
+    ///
+    /// \param f Clean-up function. Must not be null;
+    ///
+    /// \pre NULL != f
     template <ss_typename_param_k R>
     scoped_handle(  resource_type   h
                 ,   R               (STLSOFT_STDCALL *f)(resource_type)
@@ -537,7 +592,12 @@ public:
     {
         STLSOFT_MESSAGE_ASSERT("Precondition violation: cannot initialise with a NULL function pointer", NULL != f);
     }
-    /// Construct from a resource handle and an indirect clean-up "stdcall" function with non-void return type
+    /// Construct from a resource handle and an indirect clean-up "stdcall"
+    ///   function with non-void return type.
+    ///
+    /// \param f Clean-up function. Must not be null;
+    ///
+    /// \pre NULL != f
     template <ss_typename_param_k R>
     scoped_handle(  resource_type*  ph
                 ,   R               (STLSOFT_STDCALL *f)(resource_type*)
@@ -664,7 +724,7 @@ private:
     }
 /// @}
 
-/// \name Members
+/// \name Fields
 /// @{
 private:
     holder_type                 m_hh;                                           //!< The handle to the managed resource
@@ -682,7 +742,7 @@ private:
 STLSOFT_TEMPLATE_SPECIALISATION
 class scoped_handle<void>
 {
-/// \name Types
+/// \name Member Types
 /// @{
 private:
     typedef void                            (STLSOFT_CDECL* degenerate_function_type)();
@@ -701,7 +761,12 @@ public:
 #ifdef STLSOFT_CF_CDECL_SUPPORTED
 # if !defined(STLSOFT_CF_MEMBER_TEMPLATE_CTOR_SUPPORT) || \
      defined(STLSOFT_CF_MEMBER_TEMPLATE_CTOR_OVERLOAD_DISCRIMINATED)
-    /// Construct from a resource handle and a clean-up function with void return type
+    /// Construct from a resource handle and a clean-up function with void
+    ///   return type.
+    ///
+    /// \param f Clean-up function. Must not be null;
+    ///
+    /// \pre NULL != f
     scoped_handle(  void            (STLSOFT_CDECL *f)())
         : m_bInvoked(false)
         , m_tfn(&function_translator_cdecl_void<void>::translate)
@@ -712,7 +777,12 @@ public:
 # endif /* !STLSOFT_CF_MEMBER_TEMPLATE_CTOR_SUPPORT || STLSOFT_CF_MEMBER_TEMPLATE_CTOR_OVERLOAD_DISCRIMINATED */
 
 # if defined(STLSOFT_CF_MEMBER_TEMPLATE_CTOR_SUPPORT)
-    /// Construct from a resource handle and a clean-up function with non-void return type
+    /// Construct from a resource handle and a clean-up function with
+    ///   non-void return type.
+    ///
+    /// \param f Clean-up function. Must not be null;
+    ///
+    /// \pre NULL != f
     template <ss_typename_param_k R>
     scoped_handle(  R               (STLSOFT_CDECL *f)())
         : m_bInvoked(false)
@@ -727,7 +797,12 @@ public:
 #ifdef STLSOFT_CF_FASTCALL_SUPPORTED
 # if !defined(STLSOFT_CF_MEMBER_TEMPLATE_CTOR_SUPPORT) || \
      defined(STLSOFT_CF_MEMBER_TEMPLATE_CTOR_OVERLOAD_DISCRIMINATED)
-    /// Construct from a resource handle and a clean-up "fastcall" function with void return type
+    /// Construct from a resource handle and a clean-up "fastcall" function
+    ///   with void return type.
+    ///
+    /// \param f Clean-up function. Must not be null;
+    ///
+    /// \pre NULL != f
     scoped_handle(  void            (STLSOFT_FASTCALL *f)())
         : m_bInvoked(false)
         , m_tfn(&function_translator_fastcall_void<void>::translate)
@@ -738,7 +813,12 @@ public:
 # endif /* !STLSOFT_CF_MEMBER_TEMPLATE_CTOR_SUPPORT || STLSOFT_CF_MEMBER_TEMPLATE_CTOR_OVERLOAD_DISCRIMINATED */
 
 # if defined(STLSOFT_CF_MEMBER_TEMPLATE_CTOR_SUPPORT)
-    /// Construct from a resource handle and a clean-up "fastcall" function with non-void return type
+    /// Construct from a resource handle and a clean-up "fastcall" function
+    ///   with non-void return type.
+    ///
+    /// \param f Clean-up function. Must not be null;
+    ///
+    /// \pre NULL != f
     template <ss_typename_param_k R>
     scoped_handle(  R               (STLSOFT_FASTCALL *f)())
         : m_bInvoked(false)
@@ -754,7 +834,12 @@ public:
 #ifdef STLSOFT_CF_STDCALL_SUPPORTED
 # if !defined(STLSOFT_CF_MEMBER_TEMPLATE_CTOR_SUPPORT) || \
      defined(STLSOFT_CF_MEMBER_TEMPLATE_CTOR_OVERLOAD_DISCRIMINATED)
-    /// Construct from a resource handle and a clean-up "stdcall" function with void return type
+    /// Construct from a resource handle and a clean-up "stdcall" function
+    ///   with void return type.
+    ///
+    /// \param f Clean-up function. Must not be null;
+    ///
+    /// \pre NULL != f
     scoped_handle(  void            (STLSOFT_STDCALL *f)())
         : m_bInvoked(false)
         , m_tfn(&function_translator_stdcall_void<void>::translate)
@@ -765,7 +850,12 @@ public:
 # endif /* !STLSOFT_CF_MEMBER_TEMPLATE_CTOR_SUPPORT || STLSOFT_CF_MEMBER_TEMPLATE_CTOR_OVERLOAD_DISCRIMINATED */
 
 # if defined(STLSOFT_CF_MEMBER_TEMPLATE_CTOR_SUPPORT)
-    /// Construct from a resource handle and a clean-up "stdcall" function with non-void return type
+    /// Construct from a resource handle and a clean-up "stdcall" function
+    ///   with non-void return type.
+    ///
+    /// \param f Clean-up function. Must not be null;
+    ///
+    /// \pre NULL != f
     template <ss_typename_param_k R>
     scoped_handle(  R               (STLSOFT_STDCALL *f)())
         : m_bInvoked(false)
@@ -859,7 +949,7 @@ public:
     }
 /// @}
 
-/// \name Members
+/// \name Fields
 /// @{
 private:
     ss_bool_t                   m_bInvoked;                         //!< Indicates whether the cleanup function has been invoked

@@ -1,15 +1,15 @@
 /* /////////////////////////////////////////////////////////////////////////
- * File:        stlsoft/iterator/transformer.hpp
+ * File:    stlsoft/iterator/transformer.hpp
  *
- * Purpose:     Forwarding header for the transform_iterator
- *              class template.
+ * Purpose: Forwarding header for the transform_iterator
+ *          class template.
  *
- * Created:     2nd September 2010
- * Updated:     13th December 2023
+ * Created: 2nd September 2010
+ * Updated: 28th December 2026
  *
- * Home:        http://stlsoft.org/
+ * Home:    http://stlsoft.org/
  *
- * Copyright (c) 2019-2023, Matthew Wilson and Synesis Information Systems
+ * Copyright (c) 2019-2026, Matthew Wilson and Synesis Information Systems
  * Copyright (c) 2010-2019, Matthew Wilson and Synesis Software
  * All rights reserved.
  *
@@ -40,6 +40,14 @@
  * SOFTWARE, EVEN IF ADVISED OF THE POSSIBILITY OF SUCH DAMAGE.
  *
  * ////////////////////////////////////////////////////////////////////// */
+
+
+/** \file stlsoft/iterator/transformer.hpp
+ *
+ * \brief [C++] Forwarding header for
+ *   stlsoft/iterators/transform_iterator.hpp
+ *   (\ref group__library__Iterator "Iterator" Library).
+ */
 
 
 /* /////////////////////////////////////////////////////////////////////////

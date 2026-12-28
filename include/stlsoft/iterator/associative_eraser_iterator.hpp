@@ -4,7 +4,7 @@
  * Purpose: Eraser iterator for associative containers.
  *
  * Created: 28th January 2005
- * Updated: 9th November 2026
+ * Updated: 7th December 2026
  *
  * Home:    http://stlsoft.org/
  *
@@ -45,7 +45,7 @@
  *
  * \brief [C++] Definition of the stlsoft::associative_eraser_iterator
  *   class template
- *   (\ref group__library__iterators "Iterators" Library).
+ *   (\ref group__library__Iterator "Iterator" Library).
  */
 
 #ifndef STLSOFT_INCL_STLSOFT_ITERATOR_HPP_ASSOCIATIVE_ERASE_ITERATOR
@@ -55,7 +55,7 @@
 # define STLSOFT_VER_STLSOFT_ITERATOR_HPP_ASSOCIATIVE_ERASE_ITERATOR_MAJOR      1
 # define STLSOFT_VER_STLSOFT_ITERATOR_HPP_ASSOCIATIVE_ERASE_ITERATOR_MINOR      3
 # define STLSOFT_VER_STLSOFT_ITERATOR_HPP_ASSOCIATIVE_ERASE_ITERATOR_REVISION   7
-# define STLSOFT_VER_STLSOFT_ITERATOR_HPP_ASSOCIATIVE_ERASE_ITERATOR_EDIT       35
+# define STLSOFT_VER_STLSOFT_ITERATOR_HPP_ASSOCIATIVE_ERASE_ITERATOR_EDIT       39
 #endif /* !STLSOFT_DOCUMENTATION_SKIP_SECTION */
 
 
@@ -161,6 +161,17 @@ private:
 /// \name Construction
 /// @{
 public:
+    /** Creates an iterator that erases from \c container.
+     *
+     * \param container The container from which elements are erased;
+     * \param hits Receives the number of successful erasures. Must not
+     *   be null;
+     * \param misses Receives the number of absent keys. Must not be
+     *   null;
+     *
+     * \pre NULL != hits
+     * \pre NULL != misses
+     */
     ss_explicit_k
     associative_eraser_iterator(
         container_type& container
@@ -244,7 +255,7 @@ public:
     }
 /// @}
 
-/// \name Members
+/// \name Fields
 /// @{
 private:
     container_type* m_container;

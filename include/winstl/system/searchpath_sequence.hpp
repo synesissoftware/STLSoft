@@ -5,7 +5,7 @@
  *          and Unicode specialisations thereof.
  *
  * Created: 12th July 2002
- * Updated: 9th November 2026
+ * Updated: 28th December 2026
  *
  * Home:    http://stlsoft.org/
  *
@@ -54,9 +54,9 @@
 
 #ifndef STLSOFT_DOCUMENTATION_SKIP_SECTION
 # define WINSTL_VER_SYSTEM_HPP_SEARCHPATH_SEQUENCE_MAJOR    4
-# define WINSTL_VER_SYSTEM_HPP_SEARCHPATH_SEQUENCE_MINOR    2
-# define WINSTL_VER_SYSTEM_HPP_SEARCHPATH_SEQUENCE_REVISION 15
-# define WINSTL_VER_SYSTEM_HPP_SEARCHPATH_SEQUENCE_EDIT     122
+# define WINSTL_VER_SYSTEM_HPP_SEARCHPATH_SEQUENCE_MINOR    3
+# define WINSTL_VER_SYSTEM_HPP_SEARCHPATH_SEQUENCE_REVISION 1
+# define WINSTL_VER_SYSTEM_HPP_SEARCHPATH_SEQUENCE_EDIT     126
 #endif /* !STLSOFT_DOCUMENTATION_SKIP_SECTION */
 
 
@@ -167,7 +167,7 @@ public:
     typedef ws_size_t                                               size_type;
     /// The difference type
     typedef ws_ptrdiff_t                                            difference_type;
-    /// The non-mutating (const) iterator type
+    /// The nonmutating (const) iterator type.
 #if defined(STLSOFT_COMPILER_IS_BORLAND)
     typedef                   STLSOFT_NS_QUAL(pointer_iterator)<
 #else /* ? compiler */
@@ -178,7 +178,7 @@ public:
 ,   const_reference
 >::type                                                             const_iterator;
 #if defined(STLSOFT_LF_BIDIRECTIONAL_ITERATOR_SUPPORT)
-    /// The non-mutating (const) reverse iterator type
+    /// The nonmutating (const) reverse iterator type.
     typedef STLSOFT_NS_QUAL(const_reverse_iterator_base)<
         const_iterator
     ,   value_type
@@ -221,6 +221,12 @@ public:
     /// \return An iterator representing the end of the sequence
     const_iterator  end() const;
 
+    /// Nonmutating iterator at the start of the sequence.
+    const_iterator  cbegin() const;
+
+    /// Nonmutating iterator at the end of the sequence.
+    const_iterator  cend() const;
+
 #if defined(STLSOFT_LF_BIDIRECTIONAL_ITERATOR_SUPPORT)
     /// Begins the reverse iteration
     ///
@@ -230,6 +236,12 @@ public:
     ///
     /// \return An iterator representing the end of the reverse sequence
     const_reverse_iterator  rend() const;
+
+    /// Nonmutating iterator at the start of the reverse sequence.
+    const_reverse_iterator  crbegin() const;
+
+    /// Nonmutating iterator at the end of the reverse sequence.
+    const_reverse_iterator  crend() const;
 #endif /* STLSOFT_LF_BIDIRECTIONAL_ITERATOR_SUPPORT */
 
 // State
@@ -680,6 +692,28 @@ basic_searchpath_sequence<C, T>::end() const
     return m_end;
 }
 
+template<
+    ss_typename_param_k C
+,   ss_typename_param_k T
+>
+inline
+ss_typename_type_ret_k basic_searchpath_sequence<C, T>::const_iterator
+basic_searchpath_sequence<C, T>::cbegin() const
+{
+    return begin();
+}
+
+template<
+    ss_typename_param_k C
+,   ss_typename_param_k T
+>
+inline
+ss_typename_type_ret_k basic_searchpath_sequence<C, T>::const_iterator
+basic_searchpath_sequence<C, T>::cend() const
+{
+    return end();
+}
+
 #if defined(STLSOFT_LF_BIDIRECTIONAL_ITERATOR_SUPPORT)
 template<   ss_typename_param_k C
         ,   ss_typename_param_k T
@@ -699,6 +733,28 @@ ss_typename_type_ret_k basic_searchpath_sequence<C, T>::const_reverse_iterator
 basic_searchpath_sequence<C, T>::rend() const
 {
     return const_reverse_iterator(begin());
+}
+
+template<
+    ss_typename_param_k C
+,   ss_typename_param_k T
+>
+inline
+ss_typename_type_ret_k basic_searchpath_sequence<C, T>::const_reverse_iterator
+basic_searchpath_sequence<C, T>::crbegin() const
+{
+    return rbegin();
+}
+
+template<
+    ss_typename_param_k C
+,   ss_typename_param_k T
+>
+inline
+ss_typename_type_ret_k basic_searchpath_sequence<C, T>::const_reverse_iterator
+basic_searchpath_sequence<C, T>::crend() const
+{
+    return rend();
 }
 #endif /* STLSOFT_LF_BIDIRECTIONAL_ITERATOR_SUPPORT */
 

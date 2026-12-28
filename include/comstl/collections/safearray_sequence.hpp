@@ -4,7 +4,7 @@
  * Purpose: STL sequence for COM collection interfaces.
  *
  * Created: 17th April 2004
- * Updated: 9th November 2026
+ * Updated: 28th December 2026
  *
  * Home:    http://stlsoft.org/
  *
@@ -53,9 +53,9 @@
 
 #ifndef STLSOFT_DOCUMENTATION_SKIP_SECTION
 # define COMSTL_VER_COMSTL_COLLECTIONS_HPP_SAFEARRAY_SEQUENCE_MAJOR     4
-# define COMSTL_VER_COMSTL_COLLECTIONS_HPP_SAFEARRAY_SEQUENCE_MINOR     2
-# define COMSTL_VER_COMSTL_COLLECTIONS_HPP_SAFEARRAY_SEQUENCE_REVISION  12
-# define COMSTL_VER_COMSTL_COLLECTIONS_HPP_SAFEARRAY_SEQUENCE_EDIT      84
+# define COMSTL_VER_COMSTL_COLLECTIONS_HPP_SAFEARRAY_SEQUENCE_MINOR     4
+# define COMSTL_VER_COMSTL_COLLECTIONS_HPP_SAFEARRAY_SEQUENCE_REVISION  1
+# define COMSTL_VER_COMSTL_COLLECTIONS_HPP_SAFEARRAY_SEQUENCE_EDIT      90
 #endif /* !STLSOFT_DOCUMENTATION_SKIP_SECTION */
 
 
@@ -151,7 +151,7 @@ public:
                                     ,   pointer
                                     ,   reference
                                     >::type                 iterator;
-    /// The non-mutating (const) iterator type
+    /// The nonmutating (const) iterator type.
     typedef
 #if !defined(STLSOFT_COMPILER_IS_BORLAND)
          ss_typename_type_k
@@ -161,7 +161,7 @@ public:
                                     ,   const_reference
                                     >::type                 const_iterator;
 
-    /// The non-mutating (const) reverse iterator type
+    /// The nonmutating (const) reverse iterator type.
 #if defined(STLSOFT_LF_BIDIRECTIONAL_ITERATOR_SUPPORT)
     typedef STLSOFT_NS_QUAL(reverse_iterator_base)< iterator
                                                 ,   value_type
@@ -198,6 +198,12 @@ public:
     ///
     /// \return An iterator representing the end of the sequence
     const_iterator          end() const;
+
+    /// Nonmutating iterator at the start of the sequence.
+    const_iterator          cbegin() const;
+
+    /// Nonmutating iterator at the end of the sequence.
+    const_iterator          cend() const;
 #if defined(STLSOFT_LF_BIDIRECTIONAL_ITERATOR_SUPPORT)
     /// Begins the reverse iteration
     ///
@@ -207,6 +213,12 @@ public:
     ///
     /// \return An iterator representing the end of the reverse sequence
     const_reverse_iterator  rend() const;
+
+    /// Nonmutating iterator at the start of the reverse sequence.
+    const_reverse_iterator  crbegin() const;
+
+    /// Nonmutating iterator at the end of the reverse sequence.
+    const_reverse_iterator  crend() const;
 #endif /* STLSOFT_LF_BIDIRECTIONAL_ITERATOR_SUPPORT */
 
     /// Begins the iteration
@@ -252,7 +264,7 @@ private:
     static DWORD    calc_size_(LPCSAFEARRAY array);
 /// @}
 
-/// \name Members
+/// \name Fields
 /// @{
 private:
     LPCSAFEARRAY    m_sa;
@@ -268,15 +280,19 @@ private:
 #ifndef STLSOFT_DOCUMENTATION_SKIP_SECTION
 
 template <ss_typename_param_k T>
-inline /* static */ bool safearray_sequence<T>::type_is_compatible_(LPCSAFEARRAY array)
+inline
+/* static */ bool
+safearray_sequence<T>::type_is_compatible_(LPCSAFEARRAY array)
 {
     return sizeof(value_type) == array->cbElements;
 }
 
 template <ss_typename_param_k T>
-inline /* static */ DWORD safearray_sequence<T>::calc_size_(LPCSAFEARRAY array)
+inline
+/* static */ DWORD
+safearray_sequence<T>::calc_size_(LPCSAFEARRAY array)
 {
-    DWORD   cItems  =   1;
+    DWORD cItems = 1;
 
     for (USHORT dim = 0; dim < array->cDims; ++dim)
     {
@@ -296,70 +312,122 @@ safearray_sequence<T>::safearray_sequence(
 {
     if (!type_is_compatible_(array))
     {
-        STLSOFT_THROW_X(variant_type_exception("initialising safearray_sequence from safe array to incompatible type", DISP_E_BADVARTYPE));
+        STLSOFT_THROW_X(variant_type_exception("failed to initialise safearray_sequence from SAFEARRAY of incompatible type", DISP_E_BADVARTYPE));
     }
 }
 
 template <ss_typename_param_k T>
-inline ss_typename_type_ret_k safearray_sequence<T>::const_iterator safearray_sequence<T>::begin() const
+inline
+ss_typename_type_ret_k safearray_sequence<T>::const_iterator
+safearray_sequence<T>::begin() const
 {
     return static_cast<pointer>(m_sa->pvData);
 }
 
 template <ss_typename_param_k T>
-inline ss_typename_type_ret_k safearray_sequence<T>::const_iterator safearray_sequence<T>::end() const
+inline
+ss_typename_type_ret_k safearray_sequence<T>::const_iterator
+safearray_sequence<T>::end() const
 {
     return static_cast<pointer>(m_sa->pvData) + size();
 }
 
+template <ss_typename_param_k T>
+inline
+ss_typename_type_ret_k safearray_sequence<T>::const_iterator
+safearray_sequence<T>::cbegin() const
+{
+    return begin();
+}
+
+template <ss_typename_param_k T>
+inline
+ss_typename_type_ret_k safearray_sequence<T>::const_iterator
+safearray_sequence<T>::cend() const
+{
+    return end();
+}
+
 #if defined(STLSOFT_LF_BIDIRECTIONAL_ITERATOR_SUPPORT)
 template <ss_typename_param_k T>
-inline ss_typename_type_ret_k safearray_sequence<T>::const_reverse_iterator safearray_sequence<T>::rbegin() const
+inline
+ss_typename_type_ret_k safearray_sequence<T>::const_reverse_iterator
+safearray_sequence<T>::rbegin() const
 {
     return const_reverse_iterator(end());
 }
 
 template <ss_typename_param_k T>
-inline ss_typename_type_ret_k safearray_sequence<T>::const_reverse_iterator safearray_sequence<T>::rend() const
+inline
+ss_typename_type_ret_k safearray_sequence<T>::const_reverse_iterator
+safearray_sequence<T>::rend() const
 {
     return const_reverse_iterator(begin());
+}
+
+template <ss_typename_param_k T>
+inline
+ss_typename_type_ret_k safearray_sequence<T>::const_reverse_iterator
+safearray_sequence<T>::crbegin() const
+{
+    return rbegin();
+}
+
+template <ss_typename_param_k T>
+inline
+ss_typename_type_ret_k safearray_sequence<T>::const_reverse_iterator
+safearray_sequence<T>::crend() const
+{
+    return rend();
 }
 #endif /* STLSOFT_LF_BIDIRECTIONAL_ITERATOR_SUPPORT */
 
 template <ss_typename_param_k T>
-inline ss_typename_type_ret_k safearray_sequence<T>::iterator safearray_sequence<T>::begin()
+inline
+ss_typename_type_ret_k safearray_sequence<T>::iterator
+safearray_sequence<T>::begin()
 {
     return static_cast<pointer>(m_sa->pvData);
 }
 
 template <ss_typename_param_k T>
-inline ss_typename_type_ret_k safearray_sequence<T>::iterator safearray_sequence<T>::end()
+inline
+ss_typename_type_ret_k safearray_sequence<T>::iterator
+safearray_sequence<T>::end()
 {
     return static_cast<pointer>(m_sa->pvData) + size();
 }
 
 #if defined(STLSOFT_LF_BIDIRECTIONAL_ITERATOR_SUPPORT)
 template <ss_typename_param_k T>
-inline ss_typename_type_ret_k safearray_sequence<T>::reverse_iterator safearray_sequence<T>::rbegin()
+inline
+ss_typename_type_ret_k safearray_sequence<T>::reverse_iterator
+safearray_sequence<T>::rbegin()
 {
     return reverse_iterator(end());
 }
 
 template <ss_typename_param_k T>
-inline ss_typename_type_ret_k safearray_sequence<T>::reverse_iterator safearray_sequence<T>::rend()
+inline
+ss_typename_type_ret_k safearray_sequence<T>::reverse_iterator
+safearray_sequence<T>::rend()
 {
     return reverse_iterator(begin());
 }
 #endif /* STLSOFT_LF_BIDIRECTIONAL_ITERATOR_SUPPORT */
 
 template <ss_typename_param_k T>
-inline ss_typename_type_ret_k safearray_sequence<T>::size_type safearray_sequence<T>::size() const
+inline
+ss_typename_type_ret_k safearray_sequence<T>::size_type
+safearray_sequence<T>::size() const
 {
     return m_cItems;
 }
 
 template <ss_typename_param_k T>
-inline bool safearray_sequence<T>::empty() const
+inline
+bool
+safearray_sequence<T>::empty() const
 {
     return 0 == size();
 }

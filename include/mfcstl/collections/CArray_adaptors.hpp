@@ -5,7 +5,7 @@
  *          CArray_iadaptor class templates.
  *
  * Created: 1st December 2002
- * Updated: 9th November 2026
+ * Updated: 28th December 2026
  *
  * Thanks:  Nevin Liber and Scott Meyers for kicking my lazy behind, and
  *          requiring that I implement the full complement of standard
@@ -58,9 +58,9 @@
 
 #ifndef STLSOFT_DOCUMENTATION_SKIP_SECTION
 # define MFCSTL_VER_MFCSTL_COLLECTIONS_HPP_CARRAY_ADAPTORS_MAJOR    4
-# define MFCSTL_VER_MFCSTL_COLLECTIONS_HPP_CARRAY_ADAPTORS_MINOR    3
-# define MFCSTL_VER_MFCSTL_COLLECTIONS_HPP_CARRAY_ADAPTORS_REVISION 15
-# define MFCSTL_VER_MFCSTL_COLLECTIONS_HPP_CARRAY_ADAPTORS_EDIT     110
+# define MFCSTL_VER_MFCSTL_COLLECTIONS_HPP_CARRAY_ADAPTORS_MINOR    5
+# define MFCSTL_VER_MFCSTL_COLLECTIONS_HPP_CARRAY_ADAPTORS_REVISION 1
+# define MFCSTL_VER_MFCSTL_COLLECTIONS_HPP_CARRAY_ADAPTORS_EDIT     115
 #endif /* !STLSOFT_DOCUMENTATION_SKIP_SECTION */
 
 
@@ -210,24 +210,24 @@ public:
     /// The reference type
     typedef ss_typename_type_k allocator_traits_type::value_type&
                                                             reference;
-    /// The non-mutating (const) reference type
+    /// The nonmutating (const) reference type.
     typedef ss_typename_type_k allocator_traits_type::value_type const&
                                                             const_reference;
     /// The pointer type
     typedef ss_typename_type_k allocator_traits_type::pointer
                                                             pointer;
-    /// The non-mutating (const) pointer type
+    /// The nonmutating (const) pointer type.
     typedef ss_typename_type_k allocator_traits_type::const_pointer
                                                             const_pointer;
 #else /* ? STLSOFT_LF_ALLOCATOR_TRAITS_SUPPORT */
     /// The mutating (non-const) reference type
     typedef ss_typename_type_k allocator_type::reference    reference;
-    /// The non-mutating (const) reference type
+    /// The nonmutating (const) reference type.
     typedef ss_typename_type_k allocator_type::const_reference
                                                             const_reference;
     /// The mutating (non-const) pointer type
     typedef ss_typename_type_k allocator_type::pointer      pointer;
-    /// The non-mutating (const) pointer type
+    /// The nonmutating (const) pointer type.
     typedef ss_typename_type_k allocator_type::const_pointer
                                                             const_pointer;
 #endif /* STLSOFT_LF_ALLOCATOR_TRAITS_SUPPORT */
@@ -241,7 +241,7 @@ public:
                         ,   pointer
                         ,   reference
                         >::type                             iterator;
-    /// The non-mutating (const) iterator type
+    /// The nonmutating (const) iterator type.
     typedef
 # if !defined(STLSOFT_COMPILER_IS_BORLAND)
          ss_typename_type_k
@@ -267,7 +267,7 @@ public:
     ,   difference_type
     >::type                                                 reverse_iterator;
 
-    /// The non-mutating (const) reverse iterator type
+    /// The nonmutating (const) reverse iterator type.
     typedef ss_typename_type_k const_reverse_iterator_generator<
         const_iterator
     ,   value_type
@@ -299,7 +299,7 @@ public:
     {
         return static_cast<interface_class_type*>(this)->get_actual_array();
     }
-    /// Returns a non-mutating (const) reference to the underlying array
+    /// Returns a nonmutating (const) reference to the underlying array.
     array_type const    &get_CArray() const
     {
         return static_cast<interface_class_type const*>(this)->get_actual_array();
@@ -543,7 +543,7 @@ public:
     }
 /// @}
 
-/// \name Element access
+/// \name Element Access
 /// @{
 public:
     /// Returns a mutable (non-const) reference to the element at the given index
@@ -576,7 +576,7 @@ public:
     {
         if (n >= size())
         {
-            STLSOFT_THROW_X(STLSOFT_NS_QUAL_STD(out_of_range)("Invalid index specified"));
+            STLSOFT_THROW_X(STLSOFT_NS_QUAL_STD(out_of_range)("invalid index"));
         }
 
         return (*this)[n];
@@ -589,7 +589,7 @@ public:
     {
         if (n >= size())
         {
-            STLSOFT_THROW_X(STLSOFT_NS_QUAL_STD(out_of_range)("Invalid index specified"));
+            STLSOFT_THROW_X(STLSOFT_NS_QUAL_STD(out_of_range)("invalid index"));
         }
         return (*this)[n];
     }
@@ -650,6 +650,18 @@ public:
     {
         return begin() + size();
     }
+
+    /// Nonmutating iterator at the start of the sequence.
+    const_iterator cbegin() const
+    {
+        return begin();
+    }
+
+    /// Nonmutating iterator at the end of the sequence.
+    const_iterator cend() const
+    {
+        return end();
+    }
 #ifdef STLSOFT_LF_BIDIRECTIONAL_ITERATOR_SUPPORT
     /// Returns a mutable (non-const) reverse iterator representing the start of the array
     reverse_iterator rbegin()
@@ -670,6 +682,18 @@ public:
     const_reverse_iterator rend() const
     {
         return const_reverse_iterator(begin());
+    }
+
+    /// Nonmutating iterator at the start of the reverse sequence.
+    const_reverse_iterator crbegin() const
+    {
+        return rbegin();
+    }
+
+    /// Nonmutating iterator at the end of the reverse sequence.
+    const_reverse_iterator crend() const
+    {
+        return rend();
     }
 #endif /* STLSOFT_LF_BIDIRECTIONAL_ITERATOR_SUPPORT */
 /// @}
@@ -1240,15 +1264,15 @@ public:
     typedef ss_typename_type_k parent_class_type::allocator_type    allocator_type;
     /// The mutating (non-const) reference type
     typedef ss_typename_type_k parent_class_type::reference         reference;
-    /// The non-mutating (const) reference type
+    /// The nonmutating (const) reference type.
     typedef ss_typename_type_k parent_class_type::const_reference   const_reference;
     /// The mutating (non-const) pointer type
     typedef ss_typename_type_k parent_class_type::pointer           pointer;
-    /// The non-mutating (const) pointer type
+    /// The nonmutating (const) pointer type.
     typedef ss_typename_type_k parent_class_type::const_pointer     const_pointer;
     /// The mutating (non-const) iterator type
     typedef ss_typename_type_k parent_class_type::iterator          iterator;
-    /// The non-mutating (const) iterator type
+    /// The nonmutating (const) iterator type.
     typedef ss_typename_type_k parent_class_type::const_iterator    const_iterator;
     /// The size type
     typedef ss_typename_type_k parent_class_type::size_type         size_type;
@@ -1412,15 +1436,15 @@ public:
     typedef ss_typename_type_k parent_class_type::allocator_type    allocator_type;
     /// The mutating (non-const) reference type
     typedef ss_typename_type_k parent_class_type::reference         reference;
-    /// The non-mutating (const) reference type
+    /// The nonmutating (const) reference type.
     typedef ss_typename_type_k parent_class_type::const_reference   const_reference;
     /// The mutating (non-const) pointer type
     typedef ss_typename_type_k parent_class_type::pointer           pointer;
-    /// The non-mutating (const) pointer type
+    /// The nonmutating (const) pointer type.
     typedef ss_typename_type_k parent_class_type::const_pointer     const_pointer;
     /// The mutating (non-const) iterator type
     typedef ss_typename_type_k parent_class_type::iterator          iterator;
-    /// The non-mutating (const) iterator type
+    /// The nonmutating (const) iterator type.
     typedef ss_typename_type_k parent_class_type::const_iterator    const_iterator;
     /// The size type
     typedef ss_typename_type_k parent_class_type::size_type         size_type;
@@ -1485,7 +1509,7 @@ private:
     void operator =(class_type const&) STLSOFT_COPY_ASSIGNMENT_PROSCRIBED;
 /// @}
 
-/// \name Members
+/// \name Fields
 /// @{
 private:
     array_type  *m_pArray;

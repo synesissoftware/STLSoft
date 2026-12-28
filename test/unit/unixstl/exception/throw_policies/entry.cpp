@@ -4,7 +4,7 @@
  * Purpose: Unit-tests for UnixSTL `unixstl/exception/throw_policies.hpp`.
  *
  * Created: 9th August 2026
- * Updated: 7th November 2026
+ * Updated: 3rd December 2026
  * Note:    Auto-generated on 9th August 2026 (test initiative); regenerate via test/scripts/ rather than hand-editing layout.
  *
  * ////////////////////////////////////////////////////////////////////// */
@@ -28,7 +28,7 @@
 
 namespace {
 
-    static void test_unix_exception_policy_throws(void);
+    static void TEST_unix_exception_policy_THROWS();
 } // anonymous namespace
 
 
@@ -45,7 +45,7 @@ int main(int argc, char* argv[])
 
     if (XTESTS_START_RUNNER(__FILE__, verbosity))
     {
-        XTESTS_RUN_CASE(test_unix_exception_policy_throws);
+        XTESTS_RUN_CASE(TEST_unix_exception_policy_THROWS);
 
         XTESTS_PRINT_RESULTS();
 
@@ -62,27 +62,45 @@ int main(int argc, char* argv[])
 
 namespace {
 
-static void test_unix_exception_policy_throws()
+static void TEST_unix_exception_policy_THROWS()
 {
 #ifdef STLSOFT_CF_EXCEPTION_SUPPORT
-    try
+    /* Do not place statements after the throwing call inside the try:
+     * STLSOFT_THROW_X is noreturn on MSVC, so a following TEST_FAIL is
+     * C4702 (unreachable) under /WX.
+     */
     {
-        unixstl::unix_exception_policy()(ENOENT);
-        TEST_FAIL("expected exception");
-    }
-    catch (unixstl::unixstl_exception const& x)
-    {
-        TEST_INT_EQ(ENOENT, x.status_code());
+        bool threw = false;
+
+        try
+        {
+            unixstl::unix_exception_policy()(ENOENT);
+        }
+        catch (unixstl::unixstl_exception const& x)
+        {
+            threw = true;
+
+            TEST_INT_EQ(ENOENT, x.status_code());
+        }
+
+        TEST_BOOLEAN_TRUE(threw);
     }
 
-    try
     {
-        unixstl::unix_exception_policy()("reason", EACCES);
-        TEST_FAIL("expected exception");
-    }
-    catch (unixstl::unixstl_exception const& x)
-    {
-        TEST_INT_EQ(EACCES, x.status_code());
+        bool threw = false;
+
+        try
+        {
+            unixstl::unix_exception_policy()("reason", EACCES);
+        }
+        catch (unixstl::unixstl_exception const& x)
+        {
+            threw = true;
+
+            TEST_INT_EQ(EACCES, x.status_code());
+        }
+
+        TEST_BOOLEAN_TRUE(threw);
     }
 #endif
 }

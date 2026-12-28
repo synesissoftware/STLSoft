@@ -4,26 +4,48 @@
  * Purpose: Component-tests for UnixSTL `unixstl/filesystem/current_directory_scope.hpp`.
  *
  * Created: 9th August 2026
- * Updated: 7th November 2026
+ * Updated: 6th December 2026
  * Note:    Auto-generated on 9th August 2026 (test initiative); regenerate via test/scripts/ rather than hand-editing layout.
  *
  * ////////////////////////////////////////////////////////////////////// */
-
 
 
 /* /////////////////////////////////////////////////////////////////////////
  * includes
  */
 
+/* /////////////////////////////////////
+ * test component header file include(s)
+ */
+
 #include <unixstl/filesystem/current_directory_scope.hpp>
 #include <unixstl/filesystem/path.hpp>
+
+/* /////////////////////////////////////
+ * general includes
+ */
+
+/* xTests header files */
 #include <xtests/xtests.h>
 #include <xtests/terse-api.h>
 #include <xtests/util/temp_directory.hpp>
+
+/* STLSoft header files */
 #include <stlsoft/stlsoft.h>
-#include <string>
+
+/* UNIX header files */
 #include <unistd.h>
+
+/* Standard C++ header files */
+#include <sstream>
+#include <string>
+
+/* Standard C header files */
 #include <stdlib.h>
+
+#if !defined(PATH_MAX)
+# define PATH_MAX                                           (4096)
+#endif
 
 
 /* /////////////////////////////////////////////////////////////////////////
@@ -32,7 +54,7 @@
 
 namespace {
 
-    static void test_scope_restores_directory(void);
+    static void TEST_SCOPE_RESTORES_DIRECTORY();
 } // anonymous namespace
 
 
@@ -49,7 +71,7 @@ int main(int argc, char* argv[])
 
     if (XTESTS_START_RUNNER(__FILE__, verbosity))
     {
-        XTESTS_RUN_CASE(test_scope_restores_directory);
+        XTESTS_RUN_CASE(TEST_SCOPE_RESTORES_DIRECTORY);
 
         XTESTS_PRINT_RESULTS();
 
@@ -76,7 +98,7 @@ using xtests::cpp::util::temp_directory;
 
 namespace {
 
-static void test_scope_restores_directory()
+static void TEST_SCOPE_RESTORES_DIRECTORY()
 {
     char original[PATH_MAX];
     XTESTS_REQUIRE(TEST(NULL != getcwd(original, sizeof(original))));
@@ -89,6 +111,14 @@ static void test_scope_restores_directory()
 
         char now[PATH_MAX];
         XTESTS_REQUIRE(TEST(NULL != getcwd(now, sizeof(now))));
+
+        {
+            std::ostringstream stm;
+
+            stm << scope;
+
+            TEST_MS_EQ(scope.get_previous(), stm.str().c_str());
+        }
 
         char resolved_td[PATH_MAX];
         char resolved_now[PATH_MAX];
@@ -103,5 +133,5 @@ static void test_scope_restores_directory()
 }
 } // anonymous namespace
 
-
 /* ///////////////////////////// end of file //////////////////////////// */
+

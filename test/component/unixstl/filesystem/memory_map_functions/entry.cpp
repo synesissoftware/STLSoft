@@ -4,7 +4,7 @@
  * Purpose: Component-tests for UnixSTL `unixstl/filesystem/memory_map_functions.h`.
  *
  * Created: 9th August 2026
- * Updated: 7th November 2026
+ * Updated: 3rd December 2026
  * Note:    Auto-generated on 9th August 2026 (test initiative); regenerate via test/scripts/ rather than hand-editing layout.
  *
  * ////////////////////////////////////////////////////////////////////// */
@@ -33,7 +33,7 @@
 
 namespace {
 
-    static void test_unmap_view_of_file(void);
+    static void TEST_unmap_view_of_file();
 } // anonymous namespace
 
 
@@ -50,7 +50,7 @@ int main(int argc, char* argv[])
 
     if (XTESTS_START_RUNNER(__FILE__, verbosity))
     {
-        XTESTS_RUN_CASE(test_unmap_view_of_file);
+        XTESTS_RUN_CASE(TEST_unmap_view_of_file);
 
         XTESTS_PRINT_RESULTS();
 
@@ -77,7 +77,7 @@ using xtests::cpp::util::temp_directory;
 
 namespace {
 
-static void test_unmap_view_of_file()
+static void TEST_unmap_view_of_file()
 {
     temp_directory td(temp_directory::EmptyOnOpen | temp_directory::RemoveOnClose);
 
@@ -88,9 +88,10 @@ static void test_unmap_view_of_file()
     XTESTS_REQUIRE(TEST(-1 != fd));
 
     char const payload[] = "mmap-payload";
-    XTESTS_REQUIRE(TEST((ssize_t)sizeof(payload) == ::write(fd, payload, sizeof(payload))));
+    XTESTS_REQUIRE(TEST(static_cast<int>(sizeof(payload)) == static_cast<int>(::write(fd, payload, sizeof(payload)))));
 
-    void* p = ::mmap(NULL, sizeof(payload), PROT_READ, MAP_SHARED, fd, 0);
+    /* MAP_PRIVATE: UNIXem omits MAP_SHARED; matches library mmap use. */
+    void* p = ::mmap(NULL, sizeof(payload), PROT_READ, MAP_PRIVATE, fd, 0);
     XTESTS_REQUIRE(TEST(MAP_FAILED != p));
 
     TEST_MS_EQ(payload, static_cast<char const*>(p));

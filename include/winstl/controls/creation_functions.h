@@ -4,7 +4,7 @@
  * Purpose: Control creation functions.
  *
  * Created: 7th May 2000
- * Updated: 9th November 2026
+ * Updated: 11th December 2026
  *
  * Home:    http://stlsoft.org/
  *
@@ -53,8 +53,8 @@
 #ifndef STLSOFT_DOCUMENTATION_SKIP_SECTION
 # define WINSTL_VER_WINSTL_CONTROL_H_CREATION_FUNCTIONS_MAJOR       2
 # define WINSTL_VER_WINSTL_CONTROL_H_CREATION_FUNCTIONS_MINOR       0
-# define WINSTL_VER_WINSTL_CONTROL_H_CREATION_FUNCTIONS_REVISION    12
-# define WINSTL_VER_WINSTL_CONTROL_H_CREATION_FUNCTIONS_EDIT        39
+# define WINSTL_VER_WINSTL_CONTROL_H_CREATION_FUNCTIONS_REVISION    14
+# define WINSTL_VER_WINSTL_CONTROL_H_CREATION_FUNCTIONS_EDIT        41
 #endif /* !STLSOFT_DOCUMENTATION_SKIP_SECTION */
 
 
@@ -130,9 +130,12 @@ winstl_C_control_creation_functions_Id2HMENU_(
  * functions
  */
 
-/**
+/** Applies the parent window's font to a child control.
  *
  * \ingroup group__library__Windows_Control
+ *
+ * \param hwnd The child window that receives the font;
+ * \param hwndParent The parent whose font is copied;
  */
 STLSOFT_INLINE
 void
@@ -141,13 +144,20 @@ winstl_C_setchildfont_(
 ,   HWND    hwndParent
 )
 {
-    STLSOFT_SUPPRESS_UNUSED(hwnd);
-    STLSOFT_SUPPRESS_UNUSED(hwndParent);
+    HFONT const hfont = stlsoft_reinterpret_cast(
+        HFONT
+    ,   STLSOFT_NS_GLOBAL(SendMessage)(hwndParent, WM_GETFONT, 0, 0L)
+    );
 
-    /* ::SendMessage(hwndParent, WM_SETFONT, ::SendMessage(hwnd, WM_GETFONT, 0, 0L), 1); */
+    STLSOFT_NS_GLOBAL(SendMessage)(
+        hwnd
+    ,   WM_SETFONT
+    ,   stlsoft_reinterpret_cast(WPARAM, hfont)
+    ,   1
+    );
 }
 
-/**
+/** Creates an ANSI static control as a child of \c hwndParent.
  *
  * \ingroup group__library__Windows_Control
  */
@@ -170,7 +180,7 @@ winstl_C_CreateStaticA(
     return hwnd;
 }
 
-/**
+/** Creates a Unicode static control as a child of \c hwndParent.
  *
  * \ingroup group__library__Windows_Control
  */
@@ -193,9 +203,13 @@ winstl_C_CreateStaticW(
     return hwnd;
 }
 
-/**
+/** Creates a static frame control as a child of \c hwndParent.
  *
  * \ingroup group__library__Windows_Control
+ *
+ * \param frameStyle One of \c SS_BLACKFRAME, \c SS_GRAYFRAME,
+ *   \c SS_WHITEFRAME, or \c SS_ETCHEDFRAME;
+ * \param id Child control identifier; use \c 0 for no id;
  */
 STLSOFT_INLINE
 HWND
@@ -220,9 +234,13 @@ winstl_C_CreateStaticFrame(
     return hwnd;
 }
 
-/**
+/** Creates an ANSI edit control as a child of \c hwndParent.
  *
  * \ingroup group__library__Windows_Control
+ *
+ * \param editStyle Edit-control and window styles combined with
+ *   \c WS_CHILD, \c WS_VISIBLE, and \c WS_TABSTOP; high-word styles such as
+ *   \c WS_BORDER are retained;
  */
 STLSOFT_INLINE
 HWND
@@ -237,12 +255,16 @@ winstl_C_CreateEditA(
 ,   int                 id
 )
 {
-    return winstl_C_CreateWindowA("EDIT", text, WS_CHILD | WS_VISIBLE | WS_TABSTOP | (0xFFFF & editStyle), x, y, cx, cy, hwndParent, winstl_C_control_creation_functions_Id2HMENU_(id), NULL, NULL);
+    return winstl_C_CreateWindowA("EDIT", text, WS_CHILD | WS_VISIBLE | WS_TABSTOP | editStyle, x, y, cx, cy, hwndParent, winstl_C_control_creation_functions_Id2HMENU_(id), NULL, NULL);
 }
 
-/**
+/** Creates a Unicode edit control as a child of \c hwndParent.
  *
  * \ingroup group__library__Windows_Control
+ *
+ * \param editStyle Edit-control and window styles combined with
+ *   \c WS_CHILD, \c WS_VISIBLE, and \c WS_TABSTOP; high-word styles such as
+ *   \c WS_BORDER are retained;
  */
 STLSOFT_INLINE
 HWND
@@ -257,12 +279,16 @@ winstl_C_CreateEditW(
 ,   int                 id
 )
 {
-    return winstl_C_CreateWindowW(L"EDIT", text, WS_CHILD | WS_VISIBLE | WS_TABSTOP | (0xFFFF & editStyle), x, y, cx, cy, hwndParent, winstl_C_control_creation_functions_Id2HMENU_(id), NULL, NULL);
+    return winstl_C_CreateWindowW(L"EDIT", text, WS_CHILD | WS_VISIBLE | WS_TABSTOP | editStyle, x, y, cx, cy, hwndParent, winstl_C_control_creation_functions_Id2HMENU_(id), NULL, NULL);
 }
 
-/**
+/** Creates an ANSI checkbox control as a child of \c hwndParent.
  *
  * \ingroup group__library__Windows_Control
+ *
+ * \param buttonStyle Button-control and window styles combined with
+ *   \c WS_CHILD, \c WS_VISIBLE, and \c WS_TABSTOP; high-word styles such as
+ *   \c WS_GROUP are retained;
  */
 STLSOFT_INLINE
 HWND
@@ -277,12 +303,16 @@ winstl_C_CreateCheckboxA(
 ,   int                 id
 )
 {
-    return winstl_C_CreateWindowA("BUTTON", name, WS_CHILD | WS_VISIBLE | WS_TABSTOP | (0xFFFF & buttonStyle), x, y, cx, cy, hwndParent, winstl_C_control_creation_functions_Id2HMENU_(id), NULL, NULL);
+    return winstl_C_CreateWindowA("BUTTON", name, WS_CHILD | WS_VISIBLE | WS_TABSTOP | buttonStyle, x, y, cx, cy, hwndParent, winstl_C_control_creation_functions_Id2HMENU_(id), NULL, NULL);
 }
 
-/**
+/** Creates a Unicode checkbox control as a child of \c hwndParent.
  *
  * \ingroup group__library__Windows_Control
+ *
+ * \param buttonStyle Button-control and window styles combined with
+ *   \c WS_CHILD, \c WS_VISIBLE, and \c WS_TABSTOP; high-word styles such as
+ *   \c WS_GROUP are retained;
  */
 STLSOFT_INLINE
 HWND
@@ -297,7 +327,7 @@ winstl_C_CreateCheckboxW(
 ,   int                 id
 )
 {
-    return winstl_C_CreateWindowW(L"BUTTON", name, WS_CHILD | WS_VISIBLE | WS_TABSTOP | (0xFFFF & buttonStyle), x, y, cx, cy, hwndParent, winstl_C_control_creation_functions_Id2HMENU_(id), NULL, NULL);
+    return winstl_C_CreateWindowW(L"BUTTON", name, WS_CHILD | WS_VISIBLE | WS_TABSTOP | buttonStyle, x, y, cx, cy, hwndParent, winstl_C_control_creation_functions_Id2HMENU_(id), NULL, NULL);
 }
 
 
@@ -317,7 +347,7 @@ namespace winstl
 
 #ifdef __cplusplus
 
-/**
+/** C++ overload of winstl_C_CreateStaticA().
  *
  * \ingroup group__library__Windows_Control
  */
@@ -336,7 +366,7 @@ winstl_C_CreateStatic(
     return winstl_C_CreateStaticA(hwndParent, name, x, y, cx, cy, id);
 }
 
-/**
+/** C++ overload of winstl_C_CreateStaticW().
  *
  * \ingroup group__library__Windows_Control
  */
@@ -356,7 +386,7 @@ winstl_C_CreateStatic(
 }
 
 
-/**
+/** C++ overload of winstl_C_CreateEditA().
  *
  * \ingroup group__library__Windows_Control
  */
@@ -376,7 +406,7 @@ winstl_C_CreateEdit(
     return winstl_C_CreateEditA(hwndParent, text, editStyle, x, y, cx, cy, id);
 }
 
-/**
+/** C++ overload of winstl_C_CreateEditW().
  *
  * \ingroup group__library__Windows_Control
  */
@@ -397,7 +427,7 @@ winstl_C_CreateEdit(
 }
 
 
-/**
+/** C++ overload of winstl_C_CreateCheckboxA().
  *
  * \ingroup group__library__Windows_Control
  */
@@ -417,7 +447,7 @@ winstl_C_CreateCheckbox(
     return winstl_C_CreateCheckboxA(hwndParent, name, buttonStyle, x, y, cx, cy, id);
 }
 
-/**
+/** C++ overload of winstl_C_CreateCheckboxW().
  *
  * \ingroup group__library__Windows_Control
  */
@@ -438,7 +468,7 @@ winstl_C_CreateCheckbox(
 }
 
 
-/**
+/** Creates a static control from a string-like name.
  *
  * \ingroup group__library__Windows_Control
  */
@@ -458,7 +488,7 @@ CreateStatic(
     return winstl_C_CreateStatic(hwndParent, STLSOFT_NS_QUAL(c_str_ptr)(name), x, y, cx, cy, id);
 }
 
-/**
+/** Creates a static control from a string-like name and a \c RECT.
  *
  * \ingroup group__library__Windows_Control
  */
@@ -476,14 +506,14 @@ CreateStatic(
 }
 
 
-/**
+/** Creates an edit control from a string-like initial text value.
  *
  * \ingroup group__library__Windows_Control
  */
 template <ss_typename_param_k S>
 inline
 HWND
-CreateEdit
+CreateEdit(
     HWND        hwndParent
 ,   S const&    text
 ,   DWORD       editStyle
@@ -497,7 +527,8 @@ CreateEdit
     return winstl_C_CreateEdit(hwndParent, STLSOFT_NS_QUAL(c_str_ptr)(text), editStyle, x, y, cx, cy, id);
 }
 
-/**
+/** Creates an edit control from a string-like initial text value and a
+ * \c RECT.
  *
  * \ingroup group__library__Windows_Control
  */
@@ -516,7 +547,7 @@ CreateEdit(
 }
 
 
-/**
+/** Creates a static frame control; default \c id is \c 0 (no id).
  *
  * \ingroup group__library__Windows_Control
  */
@@ -529,13 +560,13 @@ CreateStaticFrame(
 ,   int     y
 ,   int     cx
 ,   int     cy
-,   int     id = -1
+,   int     id = 0
 )
 {
     return winstl_C_CreateStaticFrame(hwndParent, frameStyle, x, y, cx, cy, id);
 }
 
-/**
+/** Creates a static frame control from a \c RECT; default \c id is \c 0.
  *
  * \ingroup group__library__Windows_Control
  */
@@ -545,13 +576,13 @@ CreateStaticFrame(
     HWND        hwndParent
 ,   DWORD       frameStyle
 ,   RECT const& rc
-,   int         id = -1
+,   int         id = 0
 )
 {
     return CreateStaticFrame(hwndParent, frameStyle, rc.left, rc.top, (rc.right - rc.left), (rc.bottom - rc.top), id);
 }
 
-/**
+/** Creates a checkbox control from a string-like name.
  *
  * \ingroup group__library__Windows_Control
  */
@@ -572,7 +603,7 @@ CreateCheckbox(
     return winstl_C_CreateCheckbox(hwndParent, STLSOFT_NS_QUAL(c_str_ptr)(name), buttonStyle, x, y, cx, cy, id);
 }
 
-/**
+/** Creates a checkbox control from a string-like name and a \c RECT.
  *
  * \ingroup group__library__Windows_Control
  */

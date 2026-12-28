@@ -1,12 +1,12 @@
 /* /////////////////////////////////////////////////////////////////////////
- * File:        stlsoft/conversion/integer_to_string/integer_to_string.hpp (formerly stlsoft/conversion/integer_to_string.hpp; originally stlsoft_integer_to_string.h)
+ * File:    stlsoft/conversion/integer_to_string/integer_to_string.hpp (formerly stlsoft/conversion/integer_to_string.hpp; originally stlsoft_integer_to_string.h)
  *
- * Purpose:     Very efficient integer to string conversion functions.
+ * Purpose: Very efficient integer to string conversion functions.
  *
- * Created:     7th April 2002
- * Updated:     9th November 2026
+ * Created: 7th April 2002
+ * Updated: 7th December 2026
  *
- * Home:        http://stlsoft.org/
+ * Home:    http://stlsoft.org/
  *
  * Copyright (c) 2019-2026, Matthew Wilson and Synesis Information Systems
  * Copyright (c) 2002-2019, Matthew Wilson and Synesis Software
@@ -54,7 +54,7 @@
 # define STLSOFT_VER_STLSOFT_CONVERSION_INTEGER_TO_STRING_HPP_INTEGER_TO_STRING_MAJOR       5
 # define STLSOFT_VER_STLSOFT_CONVERSION_INTEGER_TO_STRING_HPP_INTEGER_TO_STRING_MINOR       1
 # define STLSOFT_VER_STLSOFT_CONVERSION_INTEGER_TO_STRING_HPP_INTEGER_TO_STRING_REVISION    9
-# define STLSOFT_VER_STLSOFT_CONVERSION_INTEGER_TO_STRING_HPP_INTEGER_TO_STRING_EDIT        100
+# define STLSOFT_VER_STLSOFT_CONVERSION_INTEGER_TO_STRING_HPP_INTEGER_TO_STRING_EDIT        104
 #endif /* !STLSOFT_DOCUMENTATION_SKIP_SECTION */
 
 
@@ -662,6 +662,16 @@ integer_to_string(C* buf, ss_size_t cchBuf, ss_char_w_t i);
 /** Highly efficient conversion of integer to string.
  *
  * \ingroup group__library__Conversion
+ *
+ * \param buf Buffer that receives the decimal form;
+ * \param cchBuf Capacity of \c buf, in characters;
+ * \param i The value to convert;
+ * \param pcchRes Receives the number of characters written. Must not
+ *   be null;
+ *
+ * \return Pointer to the converted form within \c buf.
+ *
+ * \pre NULL != pcchRes
  */
 template <ss_typename_param_k C>
 #if _STLSOFT_VER >= 0x010a0000
@@ -688,6 +698,16 @@ integer_to_string(C* buf, ss_size_t cchBuf, ss_sint8_t i, ss_size_t& cchRes)
 /** Highly efficient conversion of integer to string.
  *
  * \ingroup group__library__Conversion
+ *
+ * \param buf Buffer that receives the decimal form;
+ * \param cchBuf Capacity of \c buf, in characters;
+ * \param i The value to convert;
+ * \param pcchRes Receives the number of characters written. Must not
+ *   be null;
+ *
+ * \return Pointer to the converted form within \c buf.
+ *
+ * \pre NULL != pcchRes
  */
 template <ss_typename_param_k C>
 #if _STLSOFT_VER >= 0x010a0000
@@ -714,6 +734,16 @@ integer_to_string(C* buf, ss_size_t cchBuf, ss_uint8_t i, ss_size_t& cchRes)
 /** Highly efficient conversion of integer to string.
  *
  * \ingroup group__library__Conversion
+ *
+ * \param buf Buffer that receives the decimal form;
+ * \param cchBuf Capacity of \c buf, in characters;
+ * \param i The value to convert;
+ * \param pcchRes Receives the number of characters written. Must not
+ *   be null;
+ *
+ * \return Pointer to the converted form within \c buf.
+ *
+ * \pre NULL != pcchRes
  */
 template <ss_typename_param_k C>
 #if _STLSOFT_VER >= 0x010a0000
@@ -740,6 +770,16 @@ integer_to_string(C* buf, ss_size_t cchBuf, ss_sint16_t i, ss_size_t& cchRes)
 /** Highly efficient conversion of integer to string.
  *
  * \ingroup group__library__Conversion
+ *
+ * \param buf Buffer that receives the decimal form;
+ * \param cchBuf Capacity of \c buf, in characters;
+ * \param i The value to convert;
+ * \param pcchRes Receives the number of characters written. Must not
+ *   be null;
+ *
+ * \return Pointer to the converted form within \c buf.
+ *
+ * \pre NULL != pcchRes
  */
 template <ss_typename_param_k C>
 #if _STLSOFT_VER >= 0x010a0000
@@ -766,6 +806,16 @@ integer_to_string(C* buf, ss_size_t cchBuf, ss_uint16_t i, ss_size_t& cchRes)
 /** Highly efficient conversion of integer to string.
  *
  * \ingroup group__library__Conversion
+ *
+ * \param buf Buffer that receives the decimal form;
+ * \param cchBuf Capacity of \c buf, in characters;
+ * \param i The value to convert;
+ * \param pcchRes Receives the number of characters written. Must not
+ *   be null;
+ *
+ * \return Pointer to the converted form within \c buf.
+ *
+ * \pre NULL != pcchRes
  */
 template <ss_typename_param_k C>
 #if _STLSOFT_VER >= 0x010a0000
@@ -792,6 +842,16 @@ integer_to_string(C* buf, ss_size_t cchBuf, ss_sint32_t i, ss_size_t& cchRes)
 /** Highly efficient conversion of integer to string.
  *
  * \ingroup group__library__Conversion
+ *
+ * \param buf Buffer that receives the decimal form;
+ * \param cchBuf Capacity of \c buf, in characters;
+ * \param i The value to convert;
+ * \param pcchRes Receives the number of characters written. Must not
+ *   be null;
+ *
+ * \return Pointer to the converted form within \c buf.
+ *
+ * \pre NULL != pcchRes
  */
 template <ss_typename_param_k C>
 #if _STLSOFT_VER >= 0x010a0000
@@ -819,6 +879,16 @@ integer_to_string(C* buf, ss_size_t cchBuf, ss_uint32_t i, ss_size_t& cchRes)
 /** Highly efficient conversion of integer to string.
  *
  * \ingroup group__library__Conversion
+ *
+ * \param buf Buffer that receives the decimal form;
+ * \param cchBuf Capacity of \c buf, in characters;
+ * \param i The value to convert;
+ * \param pcchRes Receives the number of characters written. Must not
+ *   be null;
+ *
+ * \return Pointer to the converted form within \c buf.
+ *
+ * \pre NULL != pcchRes
  */
 template <ss_typename_param_k C>
 #if _STLSOFT_VER >= 0x010a0000
@@ -845,6 +915,16 @@ integer_to_string(C* buf, ss_size_t cchBuf, ss_sint64_t const& i, ss_size_t& cch
 /** Highly efficient conversion of integer to string.
  *
  * \ingroup group__library__Conversion
+ *
+ * \param buf Buffer that receives the decimal form;
+ * \param cchBuf Capacity of \c buf, in characters;
+ * \param i The value to convert;
+ * \param pcchRes Receives the number of characters written. Must not
+ *   be null;
+ *
+ * \return Pointer to the converted form within \c buf.
+ *
+ * \pre NULL != pcchRes
  */
 template <ss_typename_param_k C>
 #if _STLSOFT_VER >= 0x010a0000
@@ -870,6 +950,20 @@ integer_to_string(C* buf, ss_size_t cchBuf, ss_uint64_t const& i, ss_size_t& cch
 #endif /* STLSOFT_CF_64BIT_INT_SUPPORT */
 
 #ifdef STLSOFT_CF_SHORT_DISTINCT_INT_TYPE
+/** Converts an integer to a decimal string.
+ *
+ * \ingroup group__library__Conversion
+ *
+ * \param buf Buffer that receives the decimal form;
+ * \param cchBuf Capacity of \c buf, in characters;
+ * \param i The value to convert;
+ * \param pcchRes Receives the number of characters written. Must not
+ *   be null;
+ *
+ * \return Pointer to the converted form within \c buf.
+ *
+ * \pre NULL != pcchRes
+ */
 template <ss_typename_param_k C>
 inline
 C const*
@@ -879,6 +973,20 @@ integer_to_string(C* buf, ss_size_t cchBuf, signed short i, ss_size_t* pcchRes)
 
     return integer_to_decimal_string(buf, cchBuf, i, pcchRes);
 }
+/** Converts an integer to a decimal string.
+ *
+ * \ingroup group__library__Conversion
+ *
+ * \param buf Buffer that receives the decimal form;
+ * \param cchBuf Capacity of \c buf, in characters;
+ * \param i The value to convert;
+ * \param pcchRes Receives the number of characters written. Must not
+ *   be null;
+ *
+ * \return Pointer to the converted form within \c buf.
+ *
+ * \pre NULL != pcchRes
+ */
 template <ss_typename_param_k C>
 inline
 C const*
@@ -894,6 +1002,16 @@ integer_to_string(C* buf, ss_size_t cchBuf, unsigned short i, ss_size_t* pcchRes
 /** Highly efficient conversion of integer to string.
  *
  * \ingroup group__library__Conversion
+ *
+ * \param buf Buffer that receives the decimal form;
+ * \param cchBuf Capacity of \c buf, in characters;
+ * \param i The value to convert;
+ * \param pcchRes Receives the number of characters written. Must not
+ *   be null;
+ *
+ * \return Pointer to the converted form within \c buf.
+ *
+ * \pre NULL != pcchRes
  */
 template <ss_typename_param_k C>
 #if _STLSOFT_VER >= 0x010a0000
@@ -920,6 +1038,16 @@ integer_to_string(C* buf, ss_size_t cchBuf, int i, ss_size_t& cchRes)
 /** Highly efficient conversion of integer to string.
  *
  * \ingroup group__library__Conversion
+ *
+ * \param buf Buffer that receives the decimal form;
+ * \param cchBuf Capacity of \c buf, in characters;
+ * \param i The value to convert;
+ * \param pcchRes Receives the number of characters written. Must not
+ *   be null;
+ *
+ * \return Pointer to the converted form within \c buf.
+ *
+ * \pre NULL != pcchRes
  */
 template <ss_typename_param_k C>
 #if _STLSOFT_VER >= 0x010a0000
@@ -948,6 +1076,16 @@ integer_to_string(C *buf, ss_size_t cchBuf, unsigned int i, ss_size_t& cchRes)
 /** Highly efficient conversion of integer to string.
  *
  * \ingroup group__library__Conversion
+ *
+ * \param buf Buffer that receives the decimal form;
+ * \param cchBuf Capacity of \c buf, in characters;
+ * \param i The value to convert;
+ * \param pcchRes Receives the number of characters written. Must not
+ *   be null;
+ *
+ * \return Pointer to the converted form within \c buf.
+ *
+ * \pre NULL != pcchRes
  */
 template <ss_typename_param_k C>
 #if _STLSOFT_VER >= 0x010a0000
@@ -974,6 +1112,16 @@ integer_to_string(C* buf, ss_size_t cchBuf, long i, ss_size_t& cchRes)
 /** Highly efficient conversion of integer to string.
  *
  * \ingroup group__library__Conversion
+ *
+ * \param buf Buffer that receives the decimal form;
+ * \param cchBuf Capacity of \c buf, in characters;
+ * \param i The value to convert;
+ * \param pcchRes Receives the number of characters written. Must not
+ *   be null;
+ *
+ * \return Pointer to the converted form within \c buf.
+ *
+ * \pre NULL != pcchRes
  */
 template <ss_typename_param_k C>
 #if _STLSOFT_VER >= 0x010a0000

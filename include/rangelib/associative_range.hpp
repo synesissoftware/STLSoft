@@ -1,12 +1,12 @@
 /* /////////////////////////////////////////////////////////////////////////
- * File:        rangelib/associative_range.hpp
+ * File:    rangelib/associative_range.hpp
  *
- * Purpose:     Associative container range adaptor.
+ * Purpose: Associative container range adaptor.
  *
- * Created:     1st October 2004
- * Updated:     9th November 2026
+ * Created: 1st October 2004
+ * Updated: 28th December 2026
  *
- * Home:        http://stlsoft.org/
+ * Home:    http://stlsoft.org/
  *
  * Copyright (c) 2019-2026, Matthew Wilson and Synesis Information Systems
  * Copyright (c) 2004-2019, Matthew Wilson and Synesis Software
@@ -41,16 +41,20 @@
  * ////////////////////////////////////////////////////////////////////// */
 
 
-/** \file rangelib/associative_range.hpp Sequence container range adaptor */
+/** \file rangelib/associative_range.hpp
+ *
+ * \brief [C++] Associative container range adaptor
+ *   (\ref group__library__Range "Range" Library).
+ */
 
 #ifndef RANGELIB_INCL_RANGELIB_HPP_ASSOCIATIVE_RANGE
 #define RANGELIB_INCL_RANGELIB_HPP_ASSOCIATIVE_RANGE
 
 #ifndef STLSOFT_DOCUMENTATION_SKIP_SECTION
-# define RANGELIB_VER_RANGELIB_HPP_ASSOCIATIVE_RANGE_MAJOR       1
-# define RANGELIB_VER_RANGELIB_HPP_ASSOCIATIVE_RANGE_MINOR       4
-# define RANGELIB_VER_RANGELIB_HPP_ASSOCIATIVE_RANGE_REVISION    12
-# define RANGELIB_VER_RANGELIB_HPP_ASSOCIATIVE_RANGE_EDIT        50
+# define RANGELIB_VER_RANGELIB_HPP_ASSOCIATIVE_RANGE_MAJOR      1
+# define RANGELIB_VER_RANGELIB_HPP_ASSOCIATIVE_RANGE_MINOR      5
+# define RANGELIB_VER_RANGELIB_HPP_ASSOCIATIVE_RANGE_REVISION   1
+# define RANGELIB_VER_RANGELIB_HPP_ASSOCIATIVE_RANGE_EDIT       56
 #endif /* !STLSOFT_DOCUMENTATION_SKIP_SECTION */
 
 
@@ -149,14 +153,14 @@ public:
                                                 ,   ss_typename_type_k associative_type::iterator
                                                 ,   B_CONST
                                                 >::type             iterator;
-    /// The non-mutating (const) iterator type
+    /// The nonmutating (const) iterator type.
     typedef ss_typename_type_k associative_type::const_iterator     const_iterator;
     /// The mutating (non-const) reference type
     typedef ss_typename_type_k select_first_type_if<   ss_typename_type_k associative_type::const_reference
                                                 ,   ss_typename_type_k associative_type::reference
                                                 ,   B_CONST
                                                 >::type             reference;
-    /// The non-mutating (const) reference type
+    /// The nonmutating (const) reference type.
     typedef ss_typename_type_k associative_type::const_reference    const_reference;
 // TODO: Stick in the member-finder stuff here, so can assume ptrdiff_t if none found
     /// The difference type
@@ -309,11 +313,11 @@ public:
     typedef ss_typename_type_k traits_type::value_type                  value_type;
     /// The mutating (non-const) iterator type
     typedef ss_typename_type_k traits_type::iterator                    iterator;
-    /// The non-mutating (const) iterator type
+    /// The nonmutating (const) iterator type.
     typedef ss_typename_type_k traits_type::const_iterator              const_iterator;
     /// The mutating (non-const) reference type
     typedef ss_typename_type_k traits_type::reference                   reference;
-    /// The non-mutating (const) reference type
+    /// The nonmutating (const) reference type.
     typedef ss_typename_type_k traits_type::const_reference             const_reference;
     /// The difference type
     typedef ss_typename_type_k traits_type::difference_type             difference_type;
@@ -476,6 +480,18 @@ public:
     const_iterator end() const
     {
         return m_last;
+    }
+
+    /// Nonmutating iterator at the start of the sequence.
+    const_iterator cbegin() const
+    {
+        return begin();
+    }
+
+    /// Nonmutating iterator at the end of the sequence.
+    const_iterator cend() const
+    {
+        return end();
     }
 /// @}
 

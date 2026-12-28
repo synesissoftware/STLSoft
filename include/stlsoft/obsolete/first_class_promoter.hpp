@@ -5,7 +5,7 @@
  *          treated as 1st-class types.
  *
  * Created: 8th September 2002
- * Updated: 9th November 2026
+ * Updated: 28th December 2026
  *
  * Home:    http://stlsoft.org/
  *
@@ -50,10 +50,10 @@
 #define STLSOFT_INCL_STLSOFT_OBSOLETE_HPP_FIRST_CLASS_PROMOTER
 
 #ifndef STLSOFT_DOCUMENTATION_SKIP_SECTION
-# define STLSOFT_VER_STLSOFT_OBSOLETE_HPP_FIRST_CLASS_PROMOTER_MAJOR     4
-# define STLSOFT_VER_STLSOFT_OBSOLETE_HPP_FIRST_CLASS_PROMOTER_MINOR     0
-# define STLSOFT_VER_STLSOFT_OBSOLETE_HPP_FIRST_CLASS_PROMOTER_REVISION  11
-# define STLSOFT_VER_STLSOFT_OBSOLETE_HPP_FIRST_CLASS_PROMOTER_EDIT      70
+# define STLSOFT_VER_STLSOFT_OBSOLETE_HPP_FIRST_CLASS_PROMOTER_MAJOR    4
+# define STLSOFT_VER_STLSOFT_OBSOLETE_HPP_FIRST_CLASS_PROMOTER_MINOR    0
+# define STLSOFT_VER_STLSOFT_OBSOLETE_HPP_FIRST_CLASS_PROMOTER_REVISION 11
+# define STLSOFT_VER_STLSOFT_OBSOLETE_HPP_FIRST_CLASS_PROMOTER_EDIT     73
 #endif /* !STLSOFT_DOCUMENTATION_SKIP_SECTION */
 
 
@@ -180,7 +180,7 @@ struct first_class_promoter_traits
  *
  * \param T The basic type
  *
- * \obsolete
+ * \deprecated
  */
 template<   ss_typename_param_k T
         ,   ss_bool_t           INIT    =   false
@@ -194,11 +194,11 @@ public:
     typedef first_class_promoter<T>                         class_type;
     /// The pointer type
     typedef T*                                              pointer;
-    /// The non-mutating (const) pointer type
+    /// The nonmutating (const) pointer type.
     typedef T const*                                        const_pointer;
     /// The reference type
     typedef T&                                              reference;
-    /// The non-mutating (const) reference type
+    /// The nonmutating (const) reference type.
     typedef T const&                                        const_reference;
 
 // Construction

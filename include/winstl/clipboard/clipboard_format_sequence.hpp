@@ -4,7 +4,7 @@
  * Purpose: Enumerates clipboard formats.
  *
  * Created: 11th May 2003
- * Updated: 9th November 2026
+ * Updated: 28th December 2026
  *
  * Thanks:  To Martin Moene for reporting the lack of iterator traits of the
  *          const_iterator nested class; wiluite for a defect report.
@@ -56,9 +56,9 @@
 
 #ifndef STLSOFT_DOCUMENTATION_SKIP_SECTION
 # define WINSTL_VER_WINSTL_CLIPBOARD_HPP_CLIPBOARD_FORMAT_SEQUENCE_MAJOR    4
-# define WINSTL_VER_WINSTL_CLIPBOARD_HPP_CLIPBOARD_FORMAT_SEQUENCE_MINOR    0
-# define WINSTL_VER_WINSTL_CLIPBOARD_HPP_CLIPBOARD_FORMAT_SEQUENCE_REVISION 13
-# define WINSTL_VER_WINSTL_CLIPBOARD_HPP_CLIPBOARD_FORMAT_SEQUENCE_EDIT     55
+# define WINSTL_VER_WINSTL_CLIPBOARD_HPP_CLIPBOARD_FORMAT_SEQUENCE_MINOR    1
+# define WINSTL_VER_WINSTL_CLIPBOARD_HPP_CLIPBOARD_FORMAT_SEQUENCE_REVISION 1
+# define WINSTL_VER_WINSTL_CLIPBOARD_HPP_CLIPBOARD_FORMAT_SEQUENCE_EDIT     59
 #endif /* !STLSOFT_DOCUMENTATION_SKIP_SECTION */
 
 
@@ -176,7 +176,7 @@ private:
 /// \name Iteration
 /// @{
 public:
-    /// Non-mutating iterator class
+    /// Nonmutating iterator class.
     class const_iterator
         : public STLSOFT_NS_QUAL(iterator_base)<STLSOFT_NS_QUAL_STD(input_iterator_tag)
                                             ,   value_type
@@ -267,8 +267,7 @@ public:
             return !operator ==(rhs);
         }
 
-    /// Members
-    private:
+    private: // fields
         UINT    m_nextFmt;
     };
 
@@ -285,6 +284,18 @@ public:
     const_iterator  end() const
     {
         return const_iterator(0);
+    }
+
+    /// Nonmutating iterator at the start of the sequence.
+    const_iterator  cbegin() const
+    {
+        return begin();
+    }
+
+    /// Nonmutating iterator at the end of the sequence.
+    const_iterator  cend() const
+    {
+        return end();
     }
 
     /// Indicates whether the search sequence is empty
@@ -308,7 +319,7 @@ public:
     }
 /// @}
 
-/// \name Members
+/// \name Fields
 /// @{
 private:
     ws_bool_t   m_bOpen;

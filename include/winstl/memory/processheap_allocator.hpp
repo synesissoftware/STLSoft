@@ -1,12 +1,12 @@
 /* /////////////////////////////////////////////////////////////////////////
- * File:        winstl/memory/processheap_allocator.hpp
+ * File:    winstl/memory/processheap_allocator.hpp
  *
- * Purpose:     processheap_allocator class.
+ * Purpose: processheap_allocator class.
  *
- * Created:     25th February 2002
- * Updated:     9th November 2026
+ * Created: 25th February 2002
+ * Updated: 28th December 2026
  *
- * Home:        http://stlsoft.org/
+ * Home:    http://stlsoft.org/
  *
  * Copyright (c) 2019-2026, Matthew Wilson and Synesis Information Systems
  * Copyright (c) 2002-2019, Matthew Wilson and Synesis Software
@@ -54,7 +54,7 @@
 # define WINSTL_VER_WINSTL_MEMORY_HPP_PROCESSHEAP_ALLOCATOR_MAJOR       4
 # define WINSTL_VER_WINSTL_MEMORY_HPP_PROCESSHEAP_ALLOCATOR_MINOR       1
 # define WINSTL_VER_WINSTL_MEMORY_HPP_PROCESSHEAP_ALLOCATOR_REVISION    11
-# define WINSTL_VER_WINSTL_MEMORY_HPP_PROCESSHEAP_ALLOCATOR_EDIT        104
+# define WINSTL_VER_WINSTL_MEMORY_HPP_PROCESSHEAP_ALLOCATOR_EDIT        106
 #endif /* !STLSOFT_DOCUMENTATION_SKIP_SECTION */
 
 
@@ -121,11 +121,11 @@ public:
     typedef ss_typename_type_k parent_class_type::value_type        value_type;
     /// The pointer type
     typedef ss_typename_type_k parent_class_type::pointer           pointer;
-    /// The non-mutating (const) pointer type
+    /// The nonmutating (const) pointer type.
     typedef ss_typename_type_k parent_class_type::const_pointer     const_pointer;
     /// The reference type
     typedef ss_typename_type_k parent_class_type::reference         reference;
-    /// The non-mutating (const) reference type
+    /// The nonmutating (const) reference type.
     typedef ss_typename_type_k parent_class_type::const_reference   const_reference;
     /// The difference type
     typedef ss_typename_type_k parent_class_type::difference_type   difference_type;

@@ -4,7 +4,7 @@
  * Purpose: Allocator commmon features.
  *
  * Created: 20th August 2003
- * Updated: 9th November 2026
+ * Updated: 28th December 2026
  *
  * Home:    http://stlsoft.org/
  *
@@ -55,7 +55,7 @@
 # define STLSOFT_VER_STLSOFT_MEMORY_HPP_ALLOCATOR_BASE_MAJOR    4
 # define STLSOFT_VER_STLSOFT_MEMORY_HPP_ALLOCATOR_BASE_MINOR    1
 # define STLSOFT_VER_STLSOFT_MEMORY_HPP_ALLOCATOR_BASE_REVISION 18
-# define STLSOFT_VER_STLSOFT_MEMORY_HPP_ALLOCATOR_BASE_EDIT     73
+# define STLSOFT_VER_STLSOFT_MEMORY_HPP_ALLOCATOR_BASE_EDIT     78
 #endif /* !STLSOFT_DOCUMENTATION_SKIP_SECTION */
 
 
@@ -149,7 +149,7 @@ template<   ss_typename_param_k T
         >
 class allocator_base
 {
-/// \name Types
+/// \name Member Types
 /// @{
 public:
     /// The value type
@@ -158,11 +158,11 @@ public:
     typedef allocator_base<T, A>                            class_type;
     /// The pointer type
     typedef value_type*                                     pointer;
-    /// The non-mutating (const) pointer type
+    /// The nonmutating (const) pointer type.
     typedef value_type const*                               const_pointer;
     /// The reference type
     typedef value_type&                                     reference;
-    /// The non-mutating (const) reference type
+    /// The nonmutating (const) reference type.
     typedef value_type const&                               const_reference;
     /// The difference type
     typedef ss_ptrdiff_t                                    difference_type;
@@ -297,10 +297,14 @@ public:
 /// \name Object initialisation
 /// @{
 public:
-    /// In-place constructs an instance of the \c value_type, with the given value
+    /// In-place constructs an instance of the \c value_type, with the given
+    ///   value.
     ///
-    /// \param p The location in which to construct the instance
-    /// \param x The value with which to copy construct the instance
+    /// \param p The location in which to construct the instance.
+    ///   Must not be null;
+    /// \param x The value with which to copy construct the instance;
+    ///
+    /// \pre NULL != p
     void construct(pointer p, value_type const& x)
     {
         STLSOFT_ASSERT(NULL != p);
@@ -308,9 +312,12 @@ public:
         new(p) value_type(x);
     }
 
-    /// In-place constructs an instance of the \c value_type
+    /// In-place constructs an instance of the \c value_type.
     ///
-    /// \param p The location in which to construct the instance
+    /// \param p The location in which to construct the instance.
+    ///   Must not be null;
+    ///
+    /// \pre NULL != p
     void construct(pointer p)
     {
         STLSOFT_ASSERT(NULL != p);
@@ -318,9 +325,12 @@ public:
         new(p) value_type();
     }
 
-    /// In-place destroys an instance
+    /// In-place destroys an instance.
     ///
-    /// \param p The instance whose destructor is to be called
+    /// \param p The instance whose destructor is to be called. Must
+    ///   not be null;
+    ///
+    /// \pre NULL != p
     void destroy(pointer p) STLSOFT_NOEXCEPT
     {
         STLSOFT_ASSERT(NULL != p);

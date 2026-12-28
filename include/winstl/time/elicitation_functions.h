@@ -1,12 +1,12 @@
 /* /////////////////////////////////////////////////////////////////////////
- * File:        winstl/time/elicitation_functions.h
+ * File:    winstl/time/elicitation_functions.h
  *
- * Purpose:     Elicitation functions for Windows time structures.
+ * Purpose: Elicitation functions for Windows time structures.
  *
- * Created:     26th May 2014
- * Updated:     9th November 2026
+ * Created: 26th May 2014
+ * Updated: 7th December 2026
  *
- * Home:        http://stlsoft.org/
+ * Home:    http://stlsoft.org/
  *
  * Copyright (c) 2019-2026, Matthew Wilson and Synesis Information Systems
  * Copyright (c) 2014-2019, Matthew Wilson and Synesis Software
@@ -53,8 +53,8 @@
 #ifndef STLSOFT_DOCUMENTATION_SKIP_SECTION
 # define WINSTL_VER_WINSTL_TIME_H_ELICITATION_FUNCTIONS_MAJOR       2
 # define WINSTL_VER_WINSTL_TIME_H_ELICITATION_FUNCTIONS_MINOR       0
-# define WINSTL_VER_WINSTL_TIME_H_ELICITATION_FUNCTIONS_REVISION    2
-# define WINSTL_VER_WINSTL_TIME_H_ELICITATION_FUNCTIONS_EDIT        15
+# define WINSTL_VER_WINSTL_TIME_H_ELICITATION_FUNCTIONS_REVISION    3
+# define WINSTL_VER_WINSTL_TIME_H_ELICITATION_FUNCTIONS_EDIT        17
 #endif /* !STLSOFT_DOCUMENTATION_SKIP_SECTION */
 
 
@@ -251,8 +251,6 @@ get_local_time_as_FILETIME(
 /** Elicits the current time as UTC time, as a SYSTEMTIME
  *
  * \ingroup group__library__Time
- *
- * \pre nullptr != st
  */
 inline
 SYSTEMTIME
@@ -268,8 +266,6 @@ get_UTC_time_as_SYSTEMTIME()
 /** Elicits the current time as UTC time, as a FILETIME
  *
  * \ingroup group__library__Time
- *
- * \pre nullptr != ft
  */
 inline
 FILETIME
@@ -285,8 +281,6 @@ get_UTC_time_as_FILETIME()
 /** Elicits the current time as local time, as a SYSTEMTIME
  *
  * \ingroup group__library__Time
- *
- * \pre nullptr != st
  */
 inline
 SYSTEMTIME
@@ -302,8 +296,6 @@ get_local_time_as_SYSTEMTIME()
 /** Elicits the current time as local time, as a FILETIME
  *
  * \ingroup group__library__Time
- *
- * \pre nullptr != ft
  */
 inline
 FILETIME

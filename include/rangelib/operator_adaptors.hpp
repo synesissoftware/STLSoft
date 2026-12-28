@@ -1,13 +1,13 @@
 /* /////////////////////////////////////////////////////////////////////////
- * File:        rangelib/operator_adaptors.hpp
+ * File:    rangelib/operator_adaptors.hpp
  *
- * Purpose:     Definition of the mutating_operator_adaptor and
- *              non_mutating_operator_adaptor classes.
+ * Purpose: Definition of the mutating_operator_adaptor and
+ *          non_mutating_operator_adaptor classes.
  *
- * Created:     4th November 2003
- * Updated:     9th November 2026
+ * Created: 4th November 2003
+ * Updated: 28th December 2026
  *
- * Home:        http://stlsoft.org/
+ * Home:    http://stlsoft.org/
  *
  * Copyright (c) 2019-2026, Matthew Wilson and Synesis Information Systems
  * Copyright (c) 2003-2019, Matthew Wilson and Synesis Software
@@ -54,10 +54,10 @@
 #define RANGELIB_INCL_RANGELIB_HPP_OPERATOR_ADAPTORS
 
 #ifndef STLSOFT_DOCUMENTATION_SKIP_SECTION
-# define RANGELIB_VER_RANGELIB_HPP_OPERATOR_ADAPTORS_MAJOR       1
-# define RANGELIB_VER_RANGELIB_HPP_OPERATOR_ADAPTORS_MINOR       5
-# define RANGELIB_VER_RANGELIB_HPP_OPERATOR_ADAPTORS_REVISION    9
-# define RANGELIB_VER_RANGELIB_HPP_OPERATOR_ADAPTORS_EDIT        47
+# define RANGELIB_VER_RANGELIB_HPP_OPERATOR_ADAPTORS_MAJOR      1
+# define RANGELIB_VER_RANGELIB_HPP_OPERATOR_ADAPTORS_MINOR      5
+# define RANGELIB_VER_RANGELIB_HPP_OPERATOR_ADAPTORS_REVISION   9
+# define RANGELIB_VER_RANGELIB_HPP_OPERATOR_ADAPTORS_EDIT       50
 #endif /* !STLSOFT_DOCUMENTATION_SKIP_SECTION */
 
 
@@ -131,7 +131,7 @@ template<   ss_typename_param_k CR
 struct operator_adaptor_specific_traits
 {
 public:
-    /// The non-mutating (const) reference type
+    /// The nonmutating (const) reference type.
     typedef CR              const_reference;
     /// The mutating (non-const) reference type
     typedef R               reference;
@@ -139,7 +139,7 @@ public:
 
 
 /** This class is a reverse bolt-in, which provides mutating and
- * non-mutating Range operators based on the method forms of its
+ * nonmutating Range operators based on the method forms of its
  * specialising (and deriving) class
  *
  * \ingroup group__library__Range
@@ -163,7 +163,7 @@ public:
     typedef mutating_operator_adaptor<R, T>                 class_type;
     /// The mutating (non-const) reference type
     typedef ss_typename_type_k traits_type::reference       reference;
-    /// The non-mutating (const) reference type
+    /// The nonmutating (const) reference type.
     typedef ss_typename_type_k traits_type::const_reference const_reference;
 
 protected:
@@ -212,7 +212,7 @@ public:
 /// @}
 };
 
-/** This class is a reverse bolt-in, which provides non-mutating Range
+/** This class is a reverse bolt-in, which provides nonmutating Range
  * operators based on the method forms of its specialising (and deriving)
  * class
  *
@@ -235,7 +235,7 @@ public:
     typedef T                                               traits_type;
     /// The type of this instantiation
     typedef non_mutating_operator_adaptor<R, T>             class_type;
-    /// The non-mutating (const) reference type
+    /// The nonmutating (const) reference type.
     typedef ss_typename_type_k traits_type::const_reference const_reference;
 
 protected:
@@ -303,7 +303,7 @@ struct fixer_mutating_operator_adaptor<R, T, false>
 
 # endif /* !STLSOFT_DOCUMENTATION_SKIP_SECTION */
 
-/** This type is used to select the mutating or non-mutating form of the
+/** This type is used to select the mutating or nonmutating form of the
  * operator adaptor
  *
  * \ingroup group__library__Range

@@ -4,7 +4,7 @@
  * Purpose: Platform header for the readdir_sequence components.
  *
  * Created: 29th April 2006
- * Updated: 9th November 2026
+ * Updated: 28th December 2026
  *
  * Home:    http://stlsoft.org/
  *
@@ -45,7 +45,7 @@
  *
  * \brief [C++] Definition of the winstl::readdir_sequence
  *  type
- *   (\ref group__library__FileSystem "File System" Library).
+ *   (\ref group__library__FileSystem "Filesystem" Library).
  */
 
 #ifndef WINSTL_INCL_WINSTL_FILESYSTEM_HPP_READDIR_SEQUENCE
@@ -54,9 +54,9 @@
 /* File version */
 #ifndef STLSOFT_DOCUMENTATION_SKIP_SECTION
 # define WINSTL_VER_WINSTL_FILESYSTEM_HPP_READDIR_SEQUENCE_MAJOR    3
-# define WINSTL_VER_WINSTL_FILESYSTEM_HPP_READDIR_SEQUENCE_MINOR    2
+# define WINSTL_VER_WINSTL_FILESYSTEM_HPP_READDIR_SEQUENCE_MINOR    3
 # define WINSTL_VER_WINSTL_FILESYSTEM_HPP_READDIR_SEQUENCE_REVISION 1
-# define WINSTL_VER_WINSTL_FILESYSTEM_HPP_READDIR_SEQUENCE_EDIT     44
+# define WINSTL_VER_WINSTL_FILESYSTEM_HPP_READDIR_SEQUENCE_EDIT     49
 #endif /* !STLSOFT_DOCUMENTATION_SKIP_SECTION */
 
 
@@ -118,7 +118,7 @@ public:
 public:
     // The size type
     typedef ws_size_t                                       size_type;
-    // The non-mutating (const) iterator type
+    // The nonmutating (const) iterator type
     class                                                   const_iterator;
     // The value type
     typedef char_type const*                                value_type;
@@ -152,29 +152,34 @@ public:
 /// \name Construction
 /// @{
 public:
-    /// Constructs a sequence according to the given criteria
-    ///
-    /// The constructor initialises a readdir_sequence instance on the given
-    /// directory with the given flags.
+    /// Constructs a sequence that searches the given directory for
+    /// directories and files
     ///
     /// \param directory The directory whose contents are to be searched
-    /// \param flags Flags to alter the behaviour of the search
     ///
-    /// \note The \c flags parameter defaults to <code>directories | files</code> because
-    /// this reflects the default behaviour of \c readdir(), and also because it is the
-    /// most efficient.
+    /// \note Equivalent to constructing with flags
+    ///   <code>directories | files</code>, which reflects the default
+    ///   behaviour of \c readdir() and is also the most efficient.
     template <ss_typename_param_k S>
     ss_explicit_k readdir_sequence(S const& directory)
         : m_ffs(STLSOFT_NS_QUAL(c_str_ptr)(directory), "*.*", translate_flags_(directories | files))
         , m_flags(validate_flags_(directories | files))
     {}
 
+    /// Constructs a sequence according to the given criteria
+    ///
+    /// \param directory The directory whose contents are to be searched
+    /// \param flags Flags to alter the behaviour of the search
     template <ss_typename_param_k S>
     readdir_sequence(S const& directory, flags_type flags)
         : m_ffs(STLSOFT_NS_QUAL(c_str_ptr)(directory), "*.*", translate_flags_(flags))
         , m_flags(validate_flags_(flags))
     {}
 
+    /// Constructs a sequence according to the given criteria
+    ///
+    /// \param directory The directory whose contents are to be searched
+    /// \param flags Flags to alter the behaviour of the search
     template <ss_typename_param_k S>
     readdir_sequence(S const& directory, search_flags flags)
         : m_ffs(STLSOFT_NS_QUAL(c_str_ptr)(directory), "*.*", translate_flags_(flags))
@@ -196,6 +201,12 @@ public:
     ///
     /// \return An iterator representing the end of the sequence
     const_iterator  end() const;
+
+    /// Nonmutating iterator at the start of the sequence.
+    const_iterator  cbegin() const;
+
+    /// Nonmutating iterator at the end of the sequence.
+    const_iterator  cend() const;
 /// @}
 
 /// \name Attributes
@@ -230,7 +241,7 @@ private:
     static flags_type   translate_flags_(flags_type flags);
 /// @}
 
-/// \name Members
+/// \name Fields
 /// @{
 private:
     underlying_sequence_type const  m_ffs;
@@ -240,7 +251,8 @@ private:
 
 /// Iterator for readdir_sequence class
 ///
-/// This class performs as a non-mutating iterator (aka const iterator) for the
+/// This class performs as a nonmutating iterator (aka const iterator) for
+/// the
 /// readdir_sequence class.
 
 class readdir_sequence::const_iterator
@@ -251,7 +263,7 @@ class readdir_sequence::const_iterator
                                         ,   readdir_sequence::value_type
                                         >
 {
-/// \name Members
+/// \name Fields
 /// @{
 public:
     /// The class type
@@ -342,7 +354,7 @@ public:
     }
 /// @}
 
-/// \name Members
+/// \name Fields
 /// @{
 private:
     underlying_sequence_const_iterator_type m_it;
@@ -436,6 +448,20 @@ readdir_sequence::const_iterator
 readdir_sequence::end() const
 {
     return const_iterator(m_ffs.end(), m_flags);
+}
+
+inline
+readdir_sequence::const_iterator
+readdir_sequence::cbegin() const
+{
+    return begin();
+}
+
+inline
+readdir_sequence::const_iterator
+readdir_sequence::cend() const
+{
+    return end();
 }
 
 inline

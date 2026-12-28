@@ -1,12 +1,12 @@
 /* /////////////////////////////////////////////////////////////////////////
- * File:        stlsoft/collections/associative_container_veneer.hpp
+ * File:    stlsoft/collections/associative_container_veneer.hpp
  *
- * Purpose:     RRID veneer for associative containers
+ * Purpose: RRID veneer for associative containers
  *
- * Created:     2nd October 2002
- * Updated:     9th November 2026
+ * Created: 2nd October 2002
+ * Updated: 15th November 2026
  *
- * Home:        http://stlsoft.org/
+ * Home:    http://stlsoft.org/
  *
  * Copyright (c) 2019-2026, Matthew Wilson and Synesis Information Systems
  * Copyright (c) 2002-2019, Matthew Wilson and Synesis Software
@@ -55,7 +55,7 @@
 # define STLSOFT_VER_STLSOFT_COLLECTIONS_HPP_ASSOCIATIVE_CONTAINER_VENEER_MAJOR     4
 # define STLSOFT_VER_STLSOFT_COLLECTIONS_HPP_ASSOCIATIVE_CONTAINER_VENEER_MINOR     0
 # define STLSOFT_VER_STLSOFT_COLLECTIONS_HPP_ASSOCIATIVE_CONTAINER_VENEER_REVISION  10
-# define STLSOFT_VER_STLSOFT_COLLECTIONS_HPP_ASSOCIATIVE_CONTAINER_VENEER_EDIT      68
+# define STLSOFT_VER_STLSOFT_COLLECTIONS_HPP_ASSOCIATIVE_CONTAINER_VENEER_EDIT      70
 #endif /* !STLSOFT_DOCUMENTATION_SKIP_SECTION */
 
 
@@ -99,13 +99,16 @@ namespace stlsoft
  * classes
  */
 
-/** Applies per-item functions to an associative container's items at its destruction
+/** Applies per-item functions to an associative container's items at its
+ * destruction.
  *
  * \ingroup group__library__Collection
  *
- * \param T The sequence container type
- * \param FV The function class applied to the values of the container
- * \param FK The function class applied to the keys of the container. For translators that support default template arguments this defaults to noop_function<T::key_type>
+ * \param T The associative container type;
+ * \param FV The function class applied to the values of the container;
+ * \param FK The function class applied to the keys of the container. For
+ *   translators that support default template arguments this defaults to
+ *   noop_function<T::key_type>;
  *
  * \ingroup concepts_veneer
  */
@@ -122,24 +125,26 @@ class associative_container_veneer
     , public stl_collection_tag
 {
 public:
-    /// The container type
-    typedef T                                                       container_type;
-    /// The function class applied to the container's values
-    typedef FV                                                      value_destruction_function_type;
-    /// The function class applied to the container's keys
-    typedef FK                                                      key_destruction_function_type;
-    /// The current specialisation of the type
-    typedef associative_container_veneer<T, FV, FK>                 class_type;
-    /// The parent class type
+    /// The container type.
+    typedef T                                               container_type;
+    /// The function class applied to the container's values.
+    typedef FV                                              value_destruction_function_type;
+    /// The function class applied to the container's keys.
+    typedef FK                                              key_destruction_function_type;
+    /// The current specialisation of the type.
+    typedef associative_container_veneer<T, FV, FK>         class_type;
+    /// The parent class type.
 private:
-    typedef T                                                       parent_class_type;
+    typedef T                                               parent_class_type;
 public:
-    /// The container's \c key_compare type
-    typedef ss_typename_type_k parent_class_type::key_compare       key_compare;
-    /// The container's \c allocator_type type
-    typedef ss_typename_type_k parent_class_type::allocator_type    allocator_type;
-    /// The container's \c size_type type
-    typedef ss_typename_type_k parent_class_type::size_type         size_type;
+    /// The container's \c key_compare type.
+    typedef ss_typename_type_k parent_class_type::key_compare
+                                                            key_compare;
+    /// The container's \c allocator_type type.
+    typedef ss_typename_type_k parent_class_type::allocator_type
+                                                            allocator_type;
+    /// The container's \c size_type type.
+    typedef ss_typename_type_k parent_class_type::size_type size_type;
 
 // Construction
 public:
@@ -228,7 +233,7 @@ public:
 #endif // STLSOFT_CF_MEMBER_TEMPLATE_FUNCTION_SUPPORT
                             >   destruction_function_t;
 
-        // Simply iterate through the sequence contents and call
+        // Simply iterate through the container contents and call
         // the destruction functions on each item in turn.
 
         ss_typename_type_k container_type::iterator b   =   container_type::begin();
@@ -268,6 +273,7 @@ protected:
     void operator delete(void*)
     {}
 };
+
 
 /* /////////////////////////////////////////////////////////////////////////
  * namespace

@@ -4,7 +4,7 @@
  * Purpose: Shell memory functions.
  *
  * Created: 2nd March 1996
- * Updated: 9th November 2026
+ * Updated: 12th December 2026
  *
  * Home:    http://stlsoft.org/
  *
@@ -53,8 +53,8 @@
 #ifndef STLSOFT_DOCUMENTATION_SKIP_SECTION
 # define WINSTL_VER_WINSTL_SHELL_MEMORY_H_FUNCTIONS_MAJOR       6
 # define WINSTL_VER_WINSTL_SHELL_MEMORY_H_FUNCTIONS_MINOR       0
-# define WINSTL_VER_WINSTL_SHELL_MEMORY_H_FUNCTIONS_REVISION    12
-# define WINSTL_VER_WINSTL_SHELL_MEMORY_H_FUNCTIONS_EDIT        73
+# define WINSTL_VER_WINSTL_SHELL_MEMORY_H_FUNCTIONS_REVISION    13
+# define WINSTL_VER_WINSTL_SHELL_MEMORY_H_FUNCTIONS_EDIT        77
 #endif /* !STLSOFT_DOCUMENTATION_SKIP_SECTION */
 
 
@@ -109,13 +109,14 @@ namespace winstl_project
  *
  * This function uses the shell allocator to allocate a memory block.
  *
- * \param cb The size, in bytes, of the memory block to be allocated.
+ * \param cb The size, in bytes, of the memory block to be allocated;
+ *
  * \return Pointer to the allocated memory block, or \c nullptr if the
  *   request failed.
  *
  * \note On failure, the function will set the thread error information,
  *   which may be retrieved by the Win32 API function
- *   <code>::GetLastError()</code>
+ *   <code>::GetLastError()</code>.
  *
  * \note [C++] This function is wrapped by the winstl::SHMemAlloc()
  *   function.
@@ -154,13 +155,13 @@ winstl_C_SHMemAlloc(ws_size_t cb)
  *
  * \ingroup group__library__Memory
  *
- * This function uses the shell allocator to allocate a memory block.
+ * This function uses the shell allocator to free a memory block.
  *
- * \param pv Pointer to the memory block to be deallocated
+ * \param pv Pointer to the memory block to be deallocated;
  *
  * \note On failure, the function will set the thread error information,
  *   which may be retrieved by the Win32 API function
- *   <code>::GetLastError()</code>
+ *   <code>::GetLastError()</code>.
  *
  * \note [C++] This function is wrapped by the winstl::SHMemFree() function.
  */
@@ -214,19 +215,24 @@ DECLARE_INTERFACE_(IMallocGcc32,IUnknown)
  *
  * \ingroup group__library__Memory
  *
- * This function uses the shell allocator to allocate a memory block.
+ * This function uses the shell allocator to reallocate a memory block.
  *
  * \param pv Pointer to the memory block to be reallocated. Can be
- *   \c nullptr, in which case the function acts like SHMemAlloc()
+ *   \c nullptr, in which case the function acts like SHMemAlloc();
  * \param cb The size, in bytes, of the memory block to be reallocated. Can
  *   be 0, in which case the function acts like SHMemFree() (if pv is not
- *   \c nullptr), or like SHMemAlloc() (if pv is \c nullptr).
- * \return Pointer to the allocated memory block, or \c nullptr if the
- *   request failed or cb is 0 and pv is not \c nullptr.
+ *   \c nullptr), or like SHMemAlloc() (if pv is \c nullptr);
  *
- * \note On failure, the function will set the thread error information,
- *   which may be retrieved by the Win32 API function
- *   <code>::GetLastError()</code>
+ * \return Pointer to the allocated memory block, or \c nullptr if the
+ *   request failed or cb is 0 and pv is not \c nullptr. If the request
+ *   fails (including when <code>SHGetMalloc</code> fails) and pv was not
+ *   \c nullptr, the original block remains allocated and valid. The
+ *   caller must continue to use (and eventually free) pv.
+ *
+ * \note On a failed resize (\c nullptr return with non-null pv and non-zero
+ *   cb), the original block is unchanged and still allocated. The function
+ *   sets the thread error information, which may be retrieved by the Win32
+ *   API function <code>::GetLastError()</code>.
  *
  * \note [C++] This function is wrapped by the winstl::SHMemRealloc()
  *   function.
@@ -271,15 +277,19 @@ winstl_C_SHMemRealloc(
     return pvNew;
 }
 
-/** [C] Gives the size of a memory block
+/** [C] Gives the size of a memory block.
  *
  * \ingroup group__library__Memory
  *
- * This function returns the size of a memory block relative to the COM task
- * alloctor, as per <code>IMalloc::GetSize()</code>
+ * This function returns the size of a memory block relative to the shell
+ * allocator, as per <code>IMalloc::GetSize()</code>.
  *
- * \param pv Pointer to the memory block
- * \return The size of the memory block (in bytes)
+ * \param pv Pointer to the memory block;
+ *
+ * \return The size of the memory block (in bytes). A zero-length block
+ *   returns \c 0. If <code>SHGetMalloc</code> fails, returns
+ *   <code>(ws_size_t)-1</code> and sets the last-error to the failure
+ *   <code>HRESULT</code> (distinct from a zero-sized block).
  *
  * \note [C++] This function is wrapped by the winstl::SHMemGetSize()
  *   function.
@@ -300,26 +310,31 @@ winstl_C_SHMemGetSize(void* pv)
     else
     {
         WINSTL_API_EXTERNAL_ErrorHandling_SetLastError(stlsoft_static_cast(DWORD, hr));
-        ulRet = 0;
+        ulRet = stlsoft_static_cast(ws_size_t, -1);
     }
 
     return ulRet;
 }
 
-/** [C] Determines allocation ownership of a memory block
+/** [C] Determines allocation ownership of a memory block.
  *
  * \ingroup group__library__Memory
  *
  * This function returns a value indicating whether a memory block was
- * allocated by the COM task allocator, as per
- * <code>IMalloc::DidAlloc()</code>
+ * allocated by the shell allocator, as per
+ * <code>IMalloc::DidAlloc()</code>.
  *
- * \param pv Pointer to the memory block
- * \return Result indicating ownership
- * \retval 1 The memory block was allocated by the task allocator
- * \retval 0 The memory block was <i>not</i> allocated by the task allocator
- * \retval -1 SHMemDidAlloc() cannot determine whether the memory block was
- *   allocated by the task allocator
+ * \param pv Pointer to the memory block;
+ *
+ * \return Result indicating ownership.
+ * \retval 1 The memory block was allocated by the shell allocator;
+ * \retval 0 The memory block was <i>not</i> allocated by the shell
+ *   allocator;
+ * \retval -1 Ownership cannot be determined (including when
+ *   <code>SHGetMalloc</code> fails). On <code>SHGetMalloc</code> failure
+ *   the last-error is set to the failure <code>HRESULT</code>. Treat
+ *   \c -1 as non-ownership for free decisions (require \c 1 before
+ *   freeing);
  *
  * \note [C++] This function is wrapped by the winstl::SHMemDidAlloc()
  *   function.
@@ -346,13 +361,14 @@ winstl_C_SHMemDidAlloc(void* pv)
     return iRet;
 }
 
-/** [C] Minimises the heap
+/** [C] Minimises the heap.
  *
  * \ingroup group__library__Memory
  *
- * This function minimises the heap as much as possible by releasing unused
- * memory to the operating system, coalescing adjacent free blocks and
- * committing free pages, as as per <code>IMalloc::HeapMinimize()</code>.
+ * This function uses the shell allocator (from <code>SHGetMalloc()</code>)
+ * to minimise the heap as much as possible by releasing unused memory to
+ * the operating system, coalescing adjacent free blocks and committing free
+ * pages, as per <code>IMalloc::HeapMinimize()</code>.
  *
  * \note [C++] This function is wrapped by the winstl::SHMemHeapMinimise()
  *   function.
@@ -398,7 +414,8 @@ namespace winstl
  *
  * This function is a wrapper for winstl_C_SHMemAlloc().
  *
- * \param cb The size, in bytes, of the memory block to be allocated.
+ * \param cb The size, in bytes, of the memory block to be allocated;
+ *
  * \return Pointer to the allocated memory block, or \c nullptr if the
  *   request failed.
  */
@@ -415,7 +432,7 @@ SHMemAlloc(ws_size_t cb)
  *
  * This function is a wrapper for winstl_C_SHMemFree().
  *
- * \param pv Pointer to the memory block to be deallocated
+ * \param pv Pointer to the memory block to be deallocated;
  */
 inline
 void
@@ -431,12 +448,14 @@ SHMemFree(void* pv)
  * This function is a wrapper for winstl_C_SHMemRealloc().
  *
  * \param pv Pointer to the memory block to be reallocated. Can be
- *   \c nullptr, in which case the function acts like SHMemAlloc()
+ *   \c nullptr, in which case the function acts like SHMemAlloc();
  * \param cb The size, in bytes, of the memory block to be reallocated. Can
  *   be 0, in which case the function acts like SHMemFree() (if pv is not
- *   \c nullptr), or like SHMemAlloc() (if pv is \c nullptr).
+ *   \c nullptr), or like SHMemAlloc() (if pv is \c nullptr);
+ *
  * \return Pointer to the allocated memory block, or \c nullptr if the
- *   request failed or cb is 0 and pv is not \c nullptr.
+ *   request failed or cb is 0 and pv is not \c nullptr. See
+ *   winstl_C_SHMemRealloc() for the failed-resize original-block contract.
  */
 inline
 void*
@@ -448,14 +467,17 @@ SHMemRealloc(
     return winstl_C_SHMemRealloc(pv, cb);
 }
 
-/** Gives the size of a memory block
+/** Gives the size of a memory block.
  *
  * \ingroup group__library__Memory
  *
  * This function is a wrapper for winstl_C_SHMemGetSize().
  *
- * \param pv Pointer to the memory block
- * \return The size of the memory block (in bytes)
+ * \param pv Pointer to the memory block;
+ *
+ * \return The size of the memory block (in bytes). See
+ *   winstl_C_SHMemGetSize() for the <code>SHGetMalloc</code>-failure
+ *   sentinel.
  */
 inline
 ws_size_t
@@ -464,18 +486,20 @@ SHMemGetSize(void* pv)
     return winstl_C_SHMemGetSize(pv);
 }
 
-/** Determines allocation ownership of a memory block
+/** Determines allocation ownership of a memory block.
  *
  * \ingroup group__library__Memory
  *
  * This function is a wrapper for winstl_C_SHMemDidAlloc().
  *
- * \param pv Pointer to the memory block
- * \return Result indicating ownership
- * \retval 1 The memory block was allocated by the task allocator
- * \retval 0 The memory block was <i>not</i> allocated by the task allocator
- * \retval -1 SHMemDidAlloc() cannot determine whether the memory block was
- *   allocated by the task allocator
+ * \param pv Pointer to the memory block;
+ *
+ * \return Result indicating ownership.
+ * \retval 1 The memory block was allocated by the shell allocator;
+ * \retval 0 The memory block was <i>not</i> allocated by the shell
+ *   allocator;
+ * \retval -1 Ownership cannot be determined (including when
+ *   <code>SHGetMalloc</code> fails);
  */
 inline
 ws_sint_t
@@ -484,7 +508,7 @@ SHMemDidAlloc(void* pv)
     return winstl_C_SHMemDidAlloc(pv);
 }
 
-/** Minimises the heap
+/** Minimises the heap.
  *
  * \ingroup group__library__Memory
  *
@@ -497,7 +521,7 @@ SHMemHeapMinimise()
     winstl_C_SHMemHeapMinimise();
 }
 
-/** Minimises the heap
+/** Minimises the heap.
  *
  * \ingroup group__library__Memory
  *

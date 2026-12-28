@@ -4,7 +4,7 @@
  * Purpose: Helper for accessing version information.
  *
  * Created: 16th February 1998
- * Updated: 9th November 2026
+ * Updated: 28th December 2026
  *
  * Home:    http://stlsoft.org/
  *
@@ -53,9 +53,9 @@
 
 #ifndef STLSOFT_DOCUMENTATION_SKIP_SECTION
 # define WINSTL_VER_WINSTL_SYSTEM_HPP_VERSION_INFO_MAJOR    5
-# define WINSTL_VER_WINSTL_SYSTEM_HPP_VERSION_INFO_MINOR    3
-# define WINSTL_VER_WINSTL_SYSTEM_HPP_VERSION_INFO_REVISION 21
-# define WINSTL_VER_WINSTL_SYSTEM_HPP_VERSION_INFO_EDIT     161
+# define WINSTL_VER_WINSTL_SYSTEM_HPP_VERSION_INFO_MINOR    5
+# define WINSTL_VER_WINSTL_SYSTEM_HPP_VERSION_INFO_REVISION 1
+# define WINSTL_VER_WINSTL_SYSTEM_HPP_VERSION_INFO_EDIT     166
 #endif /* !STLSOFT_DOCUMENTATION_SKIP_SECTION */
 
 
@@ -433,7 +433,7 @@ public: // construction
     /// The key
     wchar_t const* Key() const;
 
-    /// The non-mutating (const) iterator
+    /// The nonmutating (const) iterator.
     class const_iterator
         : public STLSOFT_NS_QUAL(iterator_base)<
                 STLSOFT_NS_QUAL_STD(forward_iterator_tag)
@@ -474,6 +474,12 @@ public: // construction
     const_iterator begin() const;
 
     const_iterator end() const;
+
+    /// Nonmutating iterator at the start of the sequence.
+    const_iterator cbegin() const;
+
+    /// Nonmutating iterator at the end of the sequence.
+    const_iterator cend() const;
 
 private: // fields
     resource_type_ const*   m_p;
@@ -548,6 +554,12 @@ public: // construction
 
     const_iterator end() const;
 
+    /// Nonmutating iterator at the start of the sequence.
+    const_iterator cbegin() const;
+
+    /// Nonmutating iterator at the end of the sequence.
+    const_iterator cend() const;
+
 private: // fields
     resource_type_ const*   m_p;
     void const*             m_vars;
@@ -581,7 +593,7 @@ public: // construction
     /// The key of the StringFileInfo block
     wchar_t const* Key() const;
 
-    /// Non-mutating (const) iterator type for the StringFileInfo block
+    /// Nonmutating (const) iterator type for the StringFileInfo block.
     ///
     /// \note The value type is \c VsStringTable
     class const_iterator
@@ -624,6 +636,12 @@ public: // construction
     const_iterator begin() const;
 
     const_iterator end() const;
+
+    /// Nonmutating iterator at the start of the sequence.
+    const_iterator cbegin() const;
+
+    /// Nonmutating iterator at the end of the sequence.
+    const_iterator cend() const;
 
 private: // fields
     resource_type_ const*   m_p;
@@ -729,7 +747,7 @@ public: // accessors
     /// The StringFileInfo part of the block
     VsStringFileInfo    StringFileInfo() const;
 
-private: // implemementation
+private: // implementation
     static mem_block_type_ const        retrieve_module_info_block_(ws_char_a_t const* moduleName);
 
     static mem_block_type_ const        retrieve_module_info_block_(ws_char_w_t const* moduleName);
@@ -742,7 +760,6 @@ private: // implemementation
 
     static WORD const*                  calc_children_(VS_FIXEDFILEINFO const* ffi);
 
-private: // implementation
     void init_();
 
 private: // fields
@@ -1015,6 +1032,20 @@ VsStringTable::end() const
 }
 
 inline
+VsStringTable::const_iterator
+VsStringTable::cbegin() const
+{
+    return begin();
+}
+
+inline
+VsStringTable::const_iterator
+VsStringTable::cend() const
+{
+    return end();
+}
+
+inline
 VsVarFileInfo::VsVarFileInfo(resource_type_ const* p)
     : m_p(p)
 {
@@ -1097,6 +1128,20 @@ VsVarFileInfo::end() const
 }
 
 inline
+VsVarFileInfo::const_iterator
+VsVarFileInfo::cbegin() const
+{
+    return begin();
+}
+
+inline
+VsVarFileInfo::const_iterator
+VsVarFileInfo::cend() const
+{
+    return end();
+}
+
+inline
 VsStringFileInfo::VsStringFileInfo(resource_type_ const* p)
     : m_p(p)
 {
@@ -1176,6 +1221,20 @@ VsStringFileInfo::const_iterator
 VsStringFileInfo::end() const
 {
     return const_iterator(STLSOFT_WORKER_NS_QUAL_(ximpl_winstl_version_info_, rounded_ptr)(m_p, m_p->wLength, 4));
+}
+
+inline
+VsStringFileInfo::const_iterator
+VsStringFileInfo::cbegin() const
+{
+    return begin();
+}
+
+inline
+VsStringFileInfo::const_iterator
+VsStringFileInfo::cend() const
+{
+    return end();
 }
 
 inline
@@ -1334,7 +1393,7 @@ version_info::retrieve_module_info_block_(
         {
 #ifdef STLSOFT_CF_EXCEPTION_SUPPORT
 
-            STLSOFT_THROW_X(version_info_exception("Could not obtain executing module path", WINSTL_API_EXTERNAL_ErrorHandling_GetLastError()));
+            STLSOFT_THROW_X(version_info_exception("failed to obtain executing module path", WINSTL_API_EXTERNAL_ErrorHandling_GetLastError()));
 #else /* ? STLSOFT_CF_EXCEPTION_SUPPORT */
 
             return mem_block_type_();
@@ -1355,7 +1414,7 @@ version_info::retrieve_module_info_block_(
         {
 #ifdef STLSOFT_CF_EXCEPTION_SUPPORT
 
-            STLSOFT_THROW_X(version_info_exception("Could not elicit version information from module", WINSTL_API_EXTERNAL_ErrorHandling_GetLastError()));
+            STLSOFT_THROW_X(version_info_exception("failed to elicit version information from module", WINSTL_API_EXTERNAL_ErrorHandling_GetLastError()));
 #else /* ? STLSOFT_CF_EXCEPTION_SUPPORT */
 
             return mem_block_type_();
@@ -1391,7 +1450,7 @@ version_info::retrieve_module_info_block_(
 
 #ifdef STLSOFT_CF_EXCEPTION_SUPPORT
 
-        STLSOFT_THROW_X(version_info_exception("Could not elicit version information from module", WINSTL_API_EXTERNAL_ErrorHandling_GetLastError()));
+        STLSOFT_THROW_X(version_info_exception("failed to elicit version information from module", WINSTL_API_EXTERNAL_ErrorHandling_GetLastError()));
 #else /* ? STLSOFT_CF_EXCEPTION_SUPPORT */
 
         return version_info::mem_block_type_();
@@ -1445,7 +1504,7 @@ version_info::retrieve_module_info_block_(
         {
 #ifdef STLSOFT_CF_EXCEPTION_SUPPORT
 
-            STLSOFT_THROW_X(version_info_exception("Could not elicit version information from module", WINSTL_API_EXTERNAL_ErrorHandling_GetLastError()));
+            STLSOFT_THROW_X(version_info_exception("failed to elicit version information from module", WINSTL_API_EXTERNAL_ErrorHandling_GetLastError()));
 #else /* ? STLSOFT_CF_EXCEPTION_SUPPORT */
 
             return mem_block_type_();
@@ -1477,7 +1536,7 @@ version_info::retrieve_module_info_block_(
 
 #ifdef STLSOFT_CF_EXCEPTION_SUPPORT
 
-        STLSOFT_THROW_X((version_info_exception("Could not elicit version information from module", WINSTL_API_EXTERNAL_ErrorHandling_GetLastError())));
+        STLSOFT_THROW_X((version_info_exception("failed to elicit version information from module", WINSTL_API_EXTERNAL_ErrorHandling_GetLastError())));
 #else /* ? STLSOFT_CF_EXCEPTION_SUPPORT */
 
         return version_info::mem_block_type_();

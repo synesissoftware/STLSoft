@@ -4,7 +4,7 @@
  * Purpose: Windows console functions.
  *
  * Created: 3rd December 2005
- * Updated: 9th November 2026
+ * Updated: 7th December 2026
  *
  * Home:    http://stlsoft.org/
  *
@@ -53,8 +53,8 @@
 #ifndef STLSOFT_DOCUMENTATION_SKIP_SECTION
 # define WINSTL_VER_WINSTL_SYSTEM_H_CONSOLE_FUNCTIONS_MAJOR     2
 # define WINSTL_VER_WINSTL_SYSTEM_H_CONSOLE_FUNCTIONS_MINOR     6
-# define WINSTL_VER_WINSTL_SYSTEM_H_CONSOLE_FUNCTIONS_REVISION  3
-# define WINSTL_VER_WINSTL_SYSTEM_H_CONSOLE_FUNCTIONS_EDIT      58
+# define WINSTL_VER_WINSTL_SYSTEM_H_CONSOLE_FUNCTIONS_REVISION  4
+# define WINSTL_VER_WINSTL_SYSTEM_H_CONSOLE_FUNCTIONS_EDIT      59
 #endif /* !STLSOFT_DOCUMENTATION_SKIP_SECTION */
 
 
@@ -685,6 +685,8 @@ write_console_string(
 ,   ws_size_t           n
 ) STLSOFT_NOEXCEPT
 {
+    WINSTL_ASSERT(0 == n || NULL != s);
+
     stlsoft_C_string_slice_m_t const slice { n, s };
 
     return 0 != winstl_C_write_console_string_m(hConsole, &slice);
@@ -706,6 +708,8 @@ write_console_string(
 ,   ws_size_t           n
 ) STLSOFT_NOEXCEPT
 {
+    WINSTL_ASSERT(0 == n || NULL != s);
+
     stlsoft_C_string_slice_w_t const slice { n, s };
 
     return 0 != winstl_C_write_console_string_w(hConsole, &slice);
@@ -728,6 +732,8 @@ write_console_line(
 ,   ws_size_t           n
 ) STLSOFT_NOEXCEPT
 {
+    WINSTL_ASSERT(0 == n || NULL != s);
+
     stlsoft_C_string_slice_m_t const slice { n, s };
 
     return 0 != winstl_C_write_console_line_m(hConsole, &slice);
@@ -750,6 +756,8 @@ write_console_line(
 ,   ws_size_t           n
 ) STLSOFT_NOEXCEPT
 {
+    WINSTL_ASSERT(0 == n || NULL != s);
+
     stlsoft_C_string_slice_w_t const slice { n, s };
 
     return 0 != winstl_C_write_console_line_w(hConsole, &slice);

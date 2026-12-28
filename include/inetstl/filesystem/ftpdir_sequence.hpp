@@ -1,13 +1,13 @@
 /* /////////////////////////////////////////////////////////////////////////
- * File:        inetstl/filesystem/ftpdir_sequence.hpp
+ * File:    inetstl/filesystem/ftpdir_sequence.hpp
  *
- * Purpose:     Contains the basic_ftpdir_sequence template class, and ANSI
- *              and Unicode specialisations thereof.
+ * Purpose: Contains the basic_ftpdir_sequence template class, and ANSI
+ *          and Unicode specialisations thereof.
  *
- * Created:     18th January 2006
- * Updated:     9th November 2026
+ * Created: 18th January 2006
+ * Updated: 28th December 2026
  *
- * Home:        http://stlsoft.org/
+ * Home:    http://stlsoft.org/
  *
  * Copyright (c) 2019-2026, Matthew Wilson and Synesis Information Systems
  * Copyright (c) 2006-2019, Matthew Wilson and Synesis Software
@@ -46,17 +46,17 @@
  *
  * \brief [C++] Definition of the inetstl::ftpdir_sequence
  *   class template
- *   (\ref group__library__FileSystem "File System" Library).
+ *   (\ref group__library__FileSystem "Filesystem" Library).
  */
 
 #ifndef INETSTL_INCL_INETSTL_FILESYSTEM_HPP_FTPDIR_SEQUENCE
 #define INETSTL_INCL_INETSTL_FILESYSTEM_HPP_FTPDIR_SEQUENCE
 
 #ifndef STLSOFT_DOCUMENTATION_SKIP_SECTION
-# define INETSTL_VER_INETSTL_FILESYSTEM_HPP_FTPDIR_SEQUENCE_MAJOR      2
-# define INETSTL_VER_INETSTL_FILESYSTEM_HPP_FTPDIR_SEQUENCE_MINOR      1
-# define INETSTL_VER_INETSTL_FILESYSTEM_HPP_FTPDIR_SEQUENCE_REVISION   10
-# define INETSTL_VER_INETSTL_FILESYSTEM_HPP_FTPDIR_SEQUENCE_EDIT       46
+# define INETSTL_VER_INETSTL_FILESYSTEM_HPP_FTPDIR_SEQUENCE_MAJOR       2
+# define INETSTL_VER_INETSTL_FILESYSTEM_HPP_FTPDIR_SEQUENCE_MINOR       2
+# define INETSTL_VER_INETSTL_FILESYSTEM_HPP_FTPDIR_SEQUENCE_REVISION    1
+# define INETSTL_VER_INETSTL_FILESYSTEM_HPP_FTPDIR_SEQUENCE_EDIT        51
 #endif /* !STLSOFT_DOCUMENTATION_SKIP_SECTION */
 
 
@@ -226,7 +226,7 @@ public:
 #endif /* STLSOFT_DOCUMENTATION_SKIP_SECTION */
 /// @}
 
-/// \name Element access
+/// \name Element Access
 /// @{
 public:
     const_reference operator [](size_type index) const
@@ -248,6 +248,18 @@ public:
     {
         return m_values.end();
     }
+
+    /// Nonmutating iterator at the start of the sequence.
+    const_iterator          cbegin() const
+    {
+        return begin();
+    }
+
+    /// Nonmutating iterator at the end of the sequence.
+    const_iterator          cend() const
+    {
+        return end();
+    }
     const_reverse_iterator  rbegin() const
     {
         return m_values.rbegin();
@@ -255,6 +267,18 @@ public:
     const_reverse_iterator  rend() const
     {
         return m_values.rend();
+    }
+
+    /// Nonmutating iterator at the start of the reverse sequence.
+    const_reverse_iterator  crbegin() const
+    {
+        return rbegin();
+    }
+
+    /// Nonmutating iterator at the end of the reverse sequence.
+    const_reverse_iterator  crend() const
+    {
+        return rend();
     }
 /// @}
 
@@ -271,7 +295,7 @@ public:
     }
 /// @}
 
-/// \name Members
+/// \name Fields
 /// @{
 private:
     values_type_    m_values;

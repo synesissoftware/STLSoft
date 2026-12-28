@@ -1,12 +1,12 @@
 /* /////////////////////////////////////////////////////////////////////////
- * File:        rangelib/cstring_range.hpp
+ * File:    rangelib/cstring_range.hpp
  *
- * Purpose:     Range adaptor for C-strings.
+ * Purpose: Range adaptor for C-strings.
  *
- * Created:     17th May 2004
- * Updated:     9th November 2026
+ * Created: 17th May 2004
+ * Updated: 28th December 2026
  *
- * Home:        http://stlsoft.org/
+ * Home:    http://stlsoft.org/
  *
  * Copyright (c) 2019-2026, Matthew Wilson and Synesis Information Systems
  * Copyright (c) 2004-2019, Matthew Wilson and Synesis Software
@@ -41,20 +41,26 @@
  * ////////////////////////////////////////////////////////////////////// */
 
 
-/** \file rangelib/cstring_range.hpp Range adaptor for C-strings */
+/** \file rangelib/cstring_range.hpp
+ *
+ * \brief [C++] Range adaptor for C-strings
+ *   (\ref group__library__Range "Range" Library).
+ */
 
 #ifndef RANGELIB_INCL_RANGELIB_HPP_CSTRING_RANGE
 #define RANGELIB_INCL_RANGELIB_HPP_CSTRING_RANGE
 
 #ifndef STLSOFT_DOCUMENTATION_SKIP_SECTION
-# define RANGELIB_VER_RANGELIB_HPP_CSTRING_RANGE_MAJOR     2
-# define RANGELIB_VER_RANGELIB_HPP_CSTRING_RANGE_MINOR     3
-# define RANGELIB_VER_RANGELIB_HPP_CSTRING_RANGE_REVISION  9
-# define RANGELIB_VER_RANGELIB_HPP_CSTRING_RANGE_EDIT      53
+# define RANGELIB_VER_RANGELIB_HPP_CSTRING_RANGE_MAJOR      2
+# define RANGELIB_VER_RANGELIB_HPP_CSTRING_RANGE_MINOR      3
+# define RANGELIB_VER_RANGELIB_HPP_CSTRING_RANGE_REVISION   10
+# define RANGELIB_VER_RANGELIB_HPP_CSTRING_RANGE_EDIT       58
 #endif /* !STLSOFT_DOCUMENTATION_SKIP_SECTION */
 
 
 /* /////////////////////////////////////////////////////////////////////////
+ * includes
+ */
 
 #ifndef RANGELIB_INCL_RANGELIB_HPP_RANGELIB
 # include <rangelib/rangelib.hpp>
@@ -117,7 +123,7 @@ namespace rangelib_project
 template <ss_typename_param_k C>
 struct cstring_range_traits
 {
-/// \name Types
+/// \name Member Types
 /// @{
 public:
     /// The value type
@@ -150,7 +156,7 @@ class cstring_range
                                         >       // This provides the operator forms of the methods
     , public notional_range_tag
 {
-/// \name Types
+/// \name Member Types
 /// @{
 public:
     /// The value type
@@ -166,9 +172,13 @@ public:
 /// \name Construction
 /// @{
 public:
-    /// Constructor
-    ///
-    /// \param s The C-string for which this instance will act as a range
+    /** Creates a range over a C-string
+     *
+     * \param s The C-string for which this instance will act as a range.
+     *   Must not be null;
+     *
+     * \pre NULL != s
+     */
     cstring_range(value_type const* s)
         : m_s(s)
     {
