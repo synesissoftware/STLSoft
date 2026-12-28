@@ -226,7 +226,7 @@ Landed 14th December 2026. Scope: `format_bytes()` residuals; C-API defect clust
 
 ### 1.11.13
 
-Resizeable Buffer follow-ups moved to **1.11.14**.
+Stamped 28th December 2026 in-tree; not yet tagged (GitHub latest remains **1.11.12**). Remaining items stay on **1.11.13**. Work clone is **STLSoft.b**. Resizeable Buffer follow-ups moved to **1.11.14**.
 
 * [ ] Deeper API documentation on top of the Doxygen build that landed in **1.11.1** (**Doxyfile**, **generate_doxygen.sh**, **doc/mainpage.md**) — see also [**KNOWN_ISSUES.md**](./KNOWN_ISSUES.md);
 * [ ] bring in some essential unit-tests from internal repo;
