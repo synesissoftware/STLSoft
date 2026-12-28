@@ -91,6 +91,16 @@ namespace {
         TEST_INT_EQ((expected_cch), cch); \
     } while (0)
 
+#define TEST_PATH_SQUEEZE_ZERO_BUFFER_(input) \
+    \
+    do \
+    { \
+        char            buffer[32]; \
+        size_t const    cch = winstl::path_squeeze((input), &buffer[0], 0); \
+        \
+        TEST_INT_EQ(0u, cch); \
+    } while (0)
+
 #define TEST_PATH_SQUEEZE_(input, cchBuffer, expected_cch, expected) \
     \
     do \
@@ -99,10 +109,7 @@ namespace {
         size_t const    cch = winstl::path_squeeze((input), &buffer[0], (cchBuffer)); \
         \
         TEST_INT_EQ((expected_cch), cch); \
-        if (0u != (cchBuffer)) \
-        { \
-            TEST_MS_EQ((expected), buffer); \
-        } \
+        TEST_MS_EQ((expected), buffer); \
     } while (0)
 
 static void TEST_AGGREGATE_INCLUDES_PATH_CLASSIFY()
@@ -134,7 +141,7 @@ static void TEST_PATH_SQUEEZE_DRIVE_PATH()
     char const* const input = "H:/xyz/mno/abcdef.ghi";
 
     TEST_PATH_SQUEEZE_NULL_(input, 22u);
-    TEST_PATH_SQUEEZE_(input,  0u,  0u, NULL);
+    TEST_PATH_SQUEEZE_ZERO_BUFFER_(input);
     TEST_PATH_SQUEEZE_(input,  1u,  1u, "");
     TEST_PATH_SQUEEZE_(input,  2u,  2u, "a");
     TEST_PATH_SQUEEZE_(input,  3u,  3u, "ab");
@@ -165,7 +172,7 @@ static void TEST_PATH_SQUEEZE_FILENAME()
     char const* const input = "abcdef.ghi";
 
     TEST_PATH_SQUEEZE_NULL_(input, 11u);
-    TEST_PATH_SQUEEZE_(input,  0u,  0u, NULL);
+    TEST_PATH_SQUEEZE_ZERO_BUFFER_(input);
     TEST_PATH_SQUEEZE_(input,  1u,  1u, "");
     TEST_PATH_SQUEEZE_(input,  2u,  2u, "a");
     TEST_PATH_SQUEEZE_(input,  3u,  3u, "ab");
@@ -185,7 +192,7 @@ static void TEST_PATH_SQUEEZE_SHORT_FILE()
     char const* const input = "H:/xyz/mno/x.y";
 
     TEST_PATH_SQUEEZE_NULL_(input, 15u);
-    TEST_PATH_SQUEEZE_(input, 0u, 0u, NULL);
+    TEST_PATH_SQUEEZE_ZERO_BUFFER_(input);
     TEST_PATH_SQUEEZE_(input, 1u, 1u, "");
     TEST_PATH_SQUEEZE_(input, 2u, 2u, "x");
     TEST_PATH_SQUEEZE_(input, 3u, 3u, "x.");

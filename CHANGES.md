@@ -18,6 +18,7 @@
   * **UNIXSTL** / **PlatformSTL** — memory-mapped-file equality and swap; **test.unit.platformstl.system.str_set** for `system_traits::str_set`;
   * New programs wired into CMake: **test.unit.stlsoft.meta.is_printf_type**, **test.unit.comstl.conversion.method_cast**, **test.component.winstl.clipboard.clipboard_scope**, and **test.unit.platformstl.system.str_set**;
   * Restored programs use the grouped includes layout (component header, **xTests**, **STLSoft**, Standard C++, Standard C);
+  * **test.component.winstl.filesystem.path_functions** — the `path_squeeze` zero-capacity cases no longer pass `NULL` through `TEST_MS_EQ`, which MinGW instantiates even behind a runtime buffer-size guard;
 * documentation:
   * **TODO.md** — **1.11.13** internal-repo unit-test item marked done;
 
