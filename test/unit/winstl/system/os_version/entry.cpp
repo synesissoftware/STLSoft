@@ -98,8 +98,8 @@ int
 
 namespace {
 
-    OSVERSIONINFOEX s_osvi          =   { 0 };
-    SYSTEM_INFO     s_si            =   { 0 };
+    OSVERSIONINFOEX s_osvi;
+    SYSTEM_INFO     s_si;
     bool            s_osSucceeds    =   false;
     bool            s_useMock       =   false;
     int             s_sm            =   0;
