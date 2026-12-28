@@ -3,6 +3,8 @@
 
 ## 1.11.13 - 28th December 2026
 
+* fixes:
+  * **include/stlsoft/string/split_functions.hpp** — annotate the intentional Duff-device fall-through in the vector `split()` overloads with `STLSOFT_FALLTHROUGH()` so GCC `-Wimplicit-fallthrough` is not treated as an error once the restored unit tests instantiate those overloads;
 
 
 ## 1.11.12 - 14th December 2026
