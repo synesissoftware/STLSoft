@@ -52,7 +52,7 @@ require 'libclimate'
 
 PROGRAM_VER_MAJOR = 0
 PROGRAM_VER_MINOR = 1
-PROGRAM_VER_PATCH = 1
+PROGRAM_VER_PATCH = 2
 
 DEFAULT_MAPPINGS_PATH = File.expand_path('../config/doc/group-section-mappings.PSV', __dir__)
 
@@ -70,14 +70,22 @@ MODES = %w{
 
 ACCESS_BARE_RE = /\A(?<indent>[ \t]*)(?<access>public|protected|private):[ \t]*\z/
 ACCESS_ANY_RE = /\A[ \t]*(?:public|protected|private):/
+CODE_CLOSE_RE = /(?:\\|@)endcode\b/
+CODE_OPEN_RE = /(?:\\|@)code\b/
 FGF_CLOSE_RE = /\A[ \t]*\/\/\/ @\}[ \t]*\z/
 FGF_NAME_RE = /\A(?<indent>[ \t]*)\/\/\/ \\name (?<title>\S.*?)[ \t]*\z/
 FGF_OPEN_RE = /\A[ \t]*\/\/\/ @\{[ \t]*\z/
+HTMLONLY_CLOSE_RE = /(?:\\|@)endhtmlonly\b/
+HTMLONLY_OPEN_RE = /(?:\\|@)htmlonly\b/
 PP_IF_RE = /\A[ \t]*#[ \t]*if/
 PP_ENDIF_RE = /\A[ \t]*#[ \t]*endif/
 PP_RE = /\A[ \t]*#/
+PRE_CLOSE_RE = /<\/pre>/i
+PRE_OPEN_RE = /<pre\b/i
 SGF_OPENER_RE = /\A(?<indent>[ \t]*)(?<access>public|protected|private):[ \t]*(?<marker>\/\/\/?)[ \t]*(?<name>\S.*?)[ \t]*\z/
 TYPE_END_RE = /\A(?<indent>[ \t]*)\}/
+VERBATIM_CLOSE_RE = /(?:\\|@)endverbatim\b/
+VERBATIM_OPEN_RE = /(?:\\|@)verbatim\b/
 
 # Matches an SGF opener; a triple-slash opener ('private: /// Title') is
 # recognised only when +allow_triple+ is true.
@@ -181,12 +189,43 @@ def split_text(text)
   [ text.gsub("\r\n", "\n").split("\n", -1), eol ]
 end
 
+# True for each line that lies inside a Doxygen sample or verbatim region
+# (\htmlonly, \verbatim, \code, or <pre>). Catalogue examples use SGF-like
+# sample text that is not real aggregate-type source.
+def sample_skip_mask(lines)
+
+  skip = Array.new(lines.size, false)
+  code = false
+  html = false
+  pre = 0
+  verbatim = false
+
+  lines.each_with_index do |line, i|
+
+    skip[i] = code || html || verbatim || pre > 0
+
+    html = true if HTMLONLY_OPEN_RE =~ line
+    html = false if HTMLONLY_CLOSE_RE =~ line
+    verbatim = true if VERBATIM_OPEN_RE =~ line
+    verbatim = false if VERBATIM_CLOSE_RE =~ line
+    code = true if CODE_OPEN_RE =~ line
+    code = false if CODE_CLOSE_RE =~ line
+
+    pre += line.scan(PRE_OPEN_RE).size
+    pre -= line.scan(PRE_CLOSE_RE).size
+    pre = 0 if pre < 0
+  end
+
+  skip
+end
+
 # Expands every SGF group in +text+ into FGF.
 #
 # Returns [ text, errors ]; each error is [ line_number, message ].
 def to_fgf(text, mappings, mode, allow_triple = false)
 
   lines, eol = split_text(text)
+  skip = sample_skip_mask(lines)
   errors = []
 
   replacements = {}   # opener index => replacement line(s)
@@ -196,6 +235,8 @@ def to_fgf(text, mappings, mode, allow_triple = false)
   blank_replacements = {}                       # index => closer replacing a blank line
 
   lines.each_with_index do |line, i|
+
+    next if skip[i]
 
     m = match_opener(line, allow_triple) or next
 
@@ -211,6 +252,8 @@ def to_fgf(text, mappings, mode, allow_triple = false)
     t = nil
 
     ((i + 1)...lines.size).each do |j|
+
+      next if skip[j]
 
       l = lines[j]
 
@@ -350,10 +393,13 @@ end
 def to_sgf(text, mappings, allow_triple = false)
 
   lines, eol = split_text(text)
+  skip = sample_skip_mask(lines)
   errors = []
   candidates = []
 
   lines.each_with_index do |line, i|
+
+    next if skip[i]
 
     mn = FGF_NAME_RE.match(line) or next
 
@@ -393,6 +439,8 @@ def to_sgf(text, mappings, allow_triple = false)
     closer = nil
 
     ((i + 3)...lines.size).each do |j|
+
+      next if skip[j]
 
       if FGF_OPEN_RE =~ lines[j]
 
@@ -479,9 +527,12 @@ end
 def validate(text, mappings, allow_triple = false)
 
   lines, eol = split_text(text)
+  skip = sample_skip_mask(lines)
   findings = []
 
   lines.each_with_index do |line, i|
+
+    next if skip[i]
 
     if (m = match_opener(line, allow_triple))
 

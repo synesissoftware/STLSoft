@@ -117,6 +117,38 @@ class Test_convert_doxy_groups < Minitest::Test
     };
   EOF
 
+  HTMLONLY_SAMPLE = <<~'EOF'
+    /** A catalogue sample, not real source. */
+    \htmlonly
+    <pre>
+      class acme_output_iterator
+      {
+      public: // types
+        typedef T value_type;
+
+      public: // construction, etc.
+        . . .
+
+      public: // Output Iterator methods
+        class_type &operator ++();
+    <pre class="highlight">    handle_type get();</pre>  };
+    </pre>
+    \endhtmlonly
+  EOF
+
+  MIXED_SAMPLE_AND_SGF = <<~'EOF'
+    \htmlonly
+    <pre>
+      public: // construction, etc.
+    </pre>
+    \endhtmlonly
+    class X
+    {
+    public: // types
+        typedef int a;
+    };
+  EOF
+
   def run_tool(*args, input)
 
     Dir.mktmpdir do |dir|
@@ -555,6 +587,34 @@ class Test_convert_doxy_groups < Minitest::Test
       assert_match(/directories require --output-root/, err)
       refute_equal(0, status.exitstatus)
     end
+  end
+
+  def test_htmlonly_sample_sgf_is_left_unchanged
+
+    out, err, status = run_tool('--to-fgf', '--mode', 'line-preserving', HTMLONLY_SAMPLE)
+
+    assert_equal(HTMLONLY_SAMPLE, out)
+    assert_equal('', err)
+    assert_equal(0, status)
+  end
+
+  def test_htmlonly_sample_does_not_hide_following_sgf
+
+    out, err, status = run_tool('--to-fgf', MIXED_SAMPLE_AND_SGF)
+
+    assert_equal('', err)
+    assert_equal(0, status)
+    assert_match(/public: \/\/ construction, etc\./, out)
+    assert_match(/\/\/\/ \\name Member Types/, out)
+    refute_match(/\/\/\/ \\name construction/, out)
+  end
+
+  def test_validate_ignores_htmlonly_sample_labels
+
+    _, err, status = run_tool('--validate', HTMLONLY_SAMPLE)
+
+    assert_equal('', err)
+    assert_equal(0, status)
   end
 
   def test_output_root_is_rejected_with_check

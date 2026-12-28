@@ -8,6 +8,7 @@
   * Completed the partial `\param` lists on the nine **WinSTL** control functions that Doxygen reported as documentation errors: `winstl_C_combobox_gettext()`, `winstl_C_listbox_gettext()`, `winstl_C_edit_getline_a()`, `winstl_C_edit_getline_w()`, `winstl_C_CreateStaticFrame()`, `winstl_C_CreateEditA()`, `winstl_C_CreateEditW()`, `winstl_C_CreateCheckboxA()`, and `winstl_C_CreateCheckboxW()`;
   * **include/stlsoft/stlsoft.h** now defines `STLSOFT_FASTCALL` and `STLSOFT_STDCALL` on the `STLSOFT_DOCUMENTATION_SKIP_SECTION` path, immediately after their `\def` blocks, so Doxygen no longer reports documentation for an unknown define; the compiler-discrimination `#error` path is unchanged;
   * Canonicalised unmapped SGF labels: **include/winstl/system/system_version.hpp** now uses `operating system type` and `operating system version`, with matching **.dev/config/doc/group-section-mappings.PSV** rows, and the empty `public: // accessors` opener is gone; **include/winstl/system/version_info.hpp** nested `const_iterator` groups now use `operators`;
+  * **.dev/bin/convert-doxy-groups.rb** leaves SGF-like sample text unchanged inside `\htmlonly`, `\verbatim`, `\code`, and `<pre>` regions, so catalogue examples are no longer converted or reported as unmapped groups;
 
 
 ## 1.11.13 - 28th December 2026

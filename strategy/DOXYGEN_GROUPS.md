@@ -52,7 +52,8 @@ public: // types
 * preprocessor conditionals are ignored, whether within a group, around a group, or around the end of a group (`#if 0` included);
 * in FGF, the closer follows the last line of the group, including any `#endif` that closes a conditional opened within the group;
 * a blank line separates a closer from the next opener; the first opener in a type has none inserted before it;
-* a bare access specifier with no group comment is not a group opener, and never becomes one.
+* a bare access specifier with no group comment is not a group opener, and never becomes one;
+* lines inside `\htmlonly`, `\verbatim`, `\code`, or `<pre>` sample regions are not group openers and are left unchanged.
 
 
 ## Section mappings
