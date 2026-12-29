@@ -1,7 +1,7 @@
 /* /////////////////////////////////////////////////////////////////////////
  * File:    test/component/winstl/system/directory_functions/entry.cpp
  *
- * Purpose: Component test for WinSTL atomic_functions.
+ * Purpose: Component-tests for `winstl/system/directory_functions.h`.
  *
  * Created: sometime in 2015
  * Updated: 29th December 2026
@@ -13,19 +13,19 @@
  * includes
  */
 
-/* ///////////////////////////////////////////////
+/* /////////////////////////////////////
  * test component header file include(s)
  */
 
 #include <winstl/system/directory_functions.h>
 
-/* ///////////////////////////////////////////////
+/* /////////////////////////////////////
  * general includes
  */
 
 /* xTests header files */
-#include <xtests/xtests.h>
 #include <xtests/terse-api.h>
+#include <xtests/xtests.h>
 
 /* STLSoft header files */
 #include <platformstl/system/environment_variable_scope.hpp>
@@ -40,10 +40,10 @@
 
 namespace {
 
-    void TEST_get_home_directory_EXCESS_SPACE();
-    void TEST_get_home_directory_SUFFICIENT_SPACE();
-    void TEST_get_home_directory_INSUFFICIENT_SPACE();
-    void TEST_get_home_directory_CASE_INSENSITIVITY();
+    static void TEST_get_home_directory_EXCESS_SPACE();
+    static void TEST_get_home_directory_SUFFICIENT_SPACE();
+    static void TEST_get_home_directory_INSUFFICIENT_SPACE();
+    static void TEST_get_home_directory_CASE_INSENSITIVITY();
 } // anonymous namespace
 
 
@@ -80,7 +80,7 @@ int main(int argc, char* argv[])
 
 namespace {
 
-void TEST_get_home_directory_EXCESS_SPACE()
+static void TEST_get_home_directory_EXCESS_SPACE()
 {
     platformstl::environment_variable_scope scoper_HOMEDRIVE("HOMEDRIVE", "X:");
     platformstl::environment_variable_scope scoper_HOMEPATH("HOMEPATH", "\\Users\\me");
@@ -105,7 +105,7 @@ void TEST_get_home_directory_EXCESS_SPACE()
 #endif /* STLSOFT_CF_STATIC_ARRAY_SIZE_DETERMINATION_SUPPORT */
 }
 
-void TEST_get_home_directory_SUFFICIENT_SPACE()
+static void TEST_get_home_directory_SUFFICIENT_SPACE()
 {
     platformstl::environment_variable_scope scoper_HOMEDRIVE("HOMEDRIVE", "X:");
     platformstl::environment_variable_scope scoper_HOMEPATH("HOMEPATH", "\\Users\\me");
@@ -262,7 +262,7 @@ void TEST_get_home_directory_SUFFICIENT_SPACE()
     }
 }
 
-void TEST_get_home_directory_INSUFFICIENT_SPACE()
+static void TEST_get_home_directory_INSUFFICIENT_SPACE()
 {
     platformstl::environment_variable_scope scoper_HOMEDRIVE("HOMEDRIVE", "X:");
     platformstl::environment_variable_scope scoper_HOMEPATH("HOMEPATH", "\\Users\\me");
@@ -312,7 +312,7 @@ void TEST_get_home_directory_INSUFFICIENT_SPACE()
 /* The names the library uses are absent, so only a lookup that ignores case
  * can find the differently-cased names.
  */
-void TEST_get_home_directory_CASE_INSENSITIVITY()
+static void TEST_get_home_directory_CASE_INSENSITIVITY()
 {
     platformstl::environment_variable_scope scoper_HOMEDRIVE("HOMEDRIVE", NULL);
     platformstl::environment_variable_scope scoper_HOMEPATH("HOMEPATH", NULL);

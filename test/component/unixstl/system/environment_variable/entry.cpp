@@ -10,20 +10,22 @@
 
 
 /* /////////////////////////////////////////////////////////////////////////
- * test component header file include(s)
- */
-
-
-#include <unixstl/system/environment_variable.hpp>
-
-
-/* /////////////////////////////////////////////////////////////////////////
  * includes
  */
 
+/* /////////////////////////////////////
+ * test component header file include(s)
+ */
+
+#include <unixstl/system/environment_variable.hpp>
+
+/* /////////////////////////////////////
+ * general includes
+ */
+
 /* xTests header files */
-#include <xtests/xtests.h>
 #include <xtests/terse-api.h>
+#include <xtests/xtests.h>
 
 /* STLSoft header files */
 #include <platformstl/system/environment_variable_scope.hpp>
@@ -48,7 +50,7 @@ namespace {
  * main()
  */
 
-int main(int argc, char *argv[])
+int main(int argc, char* argv[])
 {
     int retCode = EXIT_SUCCESS;
     int verbosity = 2;

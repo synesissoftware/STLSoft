@@ -24,14 +24,15 @@
  */
 
 /* xTests header files */
-#include <xtests/xtests.h>
 #include <xtests/terse-api.h>
+#include <xtests/xtests.h>
 
 /* STLSoft header files */
 #include <platformstl/system/environment_variable.hpp>
 #include <platformstl/system/environment_variable_scope.hpp>
 
 /* Standard C++ header files */
+#include <string>
 
 /* Standard C header files */
 #include <stdlib.h>
@@ -41,8 +42,7 @@
  * forward declarations
  */
 
-namespace
-{
+namespace {
 
     static void TEST_INSUFFICIENT_SPACE();
     static void TEST_get_environment_variable_CASE_SENSITIVITY();
@@ -58,7 +58,7 @@ namespace
  * main()
  */
 
-int main(int argc, char **argv)
+int main(int argc, char* argv[])
 {
     int retCode = EXIT_SUCCESS;
     int verbosity = 2;
@@ -88,8 +88,7 @@ int main(int argc, char **argv)
  * test function implementations
  */
 
-namespace
-{
+namespace {
 
 static void TEST_INSUFFICIENT_SPACE()
 {

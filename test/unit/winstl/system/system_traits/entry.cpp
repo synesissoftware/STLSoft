@@ -24,14 +24,14 @@
  */
 
 /* xTests header files */
-#include <xtests/xtests.h>
 #include <xtests/terse-api.h>
+#include <xtests/xtests.h>
 
 /* STLSoft header files */
+#include <platformstl/system/environment_variable_scope.hpp>
 #include <stlsoft/limits/integral_limits.hpp>
 #include <stlsoft/memory/auto_buffer.hpp>
 #include <stlsoft/smartptr/scoped_handle.hpp>
-#include <platformstl/system/environment_variable_scope.hpp>
 
 /* Standard C++ header files */
 #include <vector>
@@ -72,7 +72,7 @@ namespace {
  * main()
  */
 
-int main(int argc, char *argv[])
+int main(int argc, char* argv[])
 {
     int retCode = EXIT_SUCCESS;
     int verbosity = 2;

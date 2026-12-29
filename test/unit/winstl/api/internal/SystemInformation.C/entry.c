@@ -1,6 +1,8 @@
 /* /////////////////////////////////////////////////////////////////////////
  * File:    test/unit/winstl/api/internal/SystemInformation.C/entry.c
  *
+ * Purpose: C unit-tests for `winstl/api/internal/SystemInformation.h`.
+ *
  * Created: 25th May 2025
  * Updated: 29th December 2026
  *
@@ -27,13 +29,11 @@
  */
 
 /* xTests header files */
-#include <xtests/xtests.h>
 #include <xtests/terse-api.h>
+#include <xtests/xtests.h>
 
 /* STLSoft header files */
 #include <stlsoft/stlsoft.h>
-
-/* Standard C++ header files */
 
 /* Standard C header files */
 #include <ctype.h>
@@ -54,7 +54,7 @@ static void TEST_GetWindowsDirectory(void);
  * main()
  */
 
-int main(int argc, char *argv[])
+int main(int argc, char* argv[])
 {
     int retCode = EXIT_SUCCESS;
     int verbosity = 2;

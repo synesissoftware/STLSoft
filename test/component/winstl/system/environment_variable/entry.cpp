@@ -9,17 +9,30 @@
  * ////////////////////////////////////////////////////////////////////// */
 
 
-
 /* /////////////////////////////////////////////////////////////////////////
  * includes
  */
 
+/* /////////////////////////////////////
+ * test component header file include(s)
+ */
+
 #include <winstl/system/environment_variable.hpp>
-#include <xtests/xtests.h>
+
+/* /////////////////////////////////////
+ * general includes
+ */
+
+/* xTests header files */
 #include <xtests/terse-api.h>
+#include <xtests/xtests.h>
+
+/* STLSoft header files */
 #include <platformstl/system/environment_variable_scope.hpp>
 #include <stlsoft/shims/access/string.hpp>
 #include <stlsoft/stlsoft.h>
+
+/* Standard C header files */
 #include <stdlib.h>
 
 

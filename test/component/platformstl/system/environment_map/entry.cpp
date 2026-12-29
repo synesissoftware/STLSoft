@@ -1,12 +1,48 @@
+/* /////////////////////////////////////////////////////////////////////////
+ * File:    test/component/platformstl/system/environment_map/entry.cpp
+ *
+ * Purpose: Component-tests for `platformstl::environment_map`.
+ *
+ * Created: 9th August 2026
+ * Updated: 29th December 2026
+ *
+ * ////////////////////////////////////////////////////////////////////// */
+
+
+/* /////////////////////////////////////////////////////////////////////////
+ * includes
+ */
+
+/* /////////////////////////////////////
+ * test component header file include(s)
+ */
+
 #include <platformstl/system/environment_map.hpp>
-#include <xtests/xtests.h>
+
+/* /////////////////////////////////////
+ * general includes
+ */
+
+/* xTests header files */
 #include <xtests/terse-api.h>
+#include <xtests/xtests.h>
+
+/* STLSoft header files */
 #include <platformstl/system/environment_variable_scope.hpp>
 #include <stlsoft/stlsoft.h>
+
+/* Standard C++ header files */
 #include <stdexcept>
 #include <string>
+
+/* Standard C header files */
 #include <stdlib.h>
 #include <string.h>
+
+
+/* /////////////////////////////////////////////////////////////////////////
+ * forward declarations
+ */
 
 namespace {
 
@@ -18,7 +54,12 @@ namespace {
 
     static void TEST_erase_CASE_SENSITIVITY();
 #endif /* PLATFORMSTL_ENVVAR_ERASE_SUPPORTED */
-}
+} // anonymous namespace
+
+
+/* /////////////////////////////////////////////////////////////////////////
+ * main()
+ */
 
 int main(int argc, char* argv[])
 {
@@ -45,6 +86,11 @@ int main(int argc, char* argv[])
 
     return retCode;
 }
+
+
+/* /////////////////////////////////////////////////////////////////////////
+ * test function implementations
+ */
 
 namespace {
 

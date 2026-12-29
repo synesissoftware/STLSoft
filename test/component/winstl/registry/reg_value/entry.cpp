@@ -24,13 +24,13 @@
  */
 
 /* xTests header files */
-#include <xtests/xtests.h>
 #include <xtests/terse-api.h>
+#include <xtests/xtests.h>
 
 /* STLSoft header files */
-#include <stlsoft/conversion/integer_to_string/integer_to_decimal_string.hpp>
 #include <comstl/util/guid.hpp>
 #include <platformstl/system/environment_variable_scope.hpp>
+#include <stlsoft/conversion/integer_to_string/integer_to_decimal_string.hpp>
 #include <winstl/registry/reg_key.hpp>
 
 /* Standard C++ header files */
@@ -107,7 +107,7 @@ static int teardown(void* /* arg */)
  * main()
  */
 
-int main(int argc, char **argv)
+int main(int argc, char* argv[])
 {
     int retCode = EXIT_SUCCESS;
     int verbosity = 2;
@@ -136,6 +136,7 @@ int main(int argc, char **argv)
 
     return retCode;
 }
+
 
 /* /////////////////////////////////////////////////////////////////////////
  * test function implementations
