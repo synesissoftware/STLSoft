@@ -6,7 +6,7 @@
  *          `get_environment_variable`) and wide home / environment APIs.
  *
  * Created: 15th October 2026
- * Updated: 18th December 2026
+ * Updated: 29th December 2026
  *
  * ////////////////////////////////////////////////////////////////////// */
 
@@ -49,10 +49,12 @@
 
 namespace {
 
+    static void TEST_get_environment_variable_CASE_SENSITIVITY();
     static void TEST_get_environment_variable_MISSING();
     static void TEST_get_environment_variable_RESIZEABLE_auto_buffer();
     static void TEST_get_environment_variable_RESIZEABLE_vector();
     static void TEST_get_environment_variable_W();
+    static void TEST_get_home_directory_CASE_SENSITIVITY();
     static void TEST_get_home_directory_RESIZEABLE_auto_buffer();
     static void TEST_get_home_directory_RESIZEABLE_vector();
     static void TEST_get_home_directory_W();
@@ -72,10 +74,12 @@ int main(int argc, char* argv[])
 
     if (XTESTS_START_RUNNER("test.component.unixstl.system.system_traits", verbosity))
     {
+        XTESTS_RUN_CASE(TEST_get_environment_variable_CASE_SENSITIVITY);
         XTESTS_RUN_CASE(TEST_get_environment_variable_MISSING);
         XTESTS_RUN_CASE(TEST_get_environment_variable_RESIZEABLE_auto_buffer);
         XTESTS_RUN_CASE(TEST_get_environment_variable_RESIZEABLE_vector);
         XTESTS_RUN_CASE(TEST_get_environment_variable_W);
+        XTESTS_RUN_CASE(TEST_get_home_directory_CASE_SENSITIVITY);
         XTESTS_RUN_CASE(TEST_get_home_directory_RESIZEABLE_auto_buffer);
         XTESTS_RUN_CASE(TEST_get_home_directory_RESIZEABLE_vector);
         XTESTS_RUN_CASE(TEST_get_home_directory_W);
@@ -123,6 +127,31 @@ namespace {
 
     static wchar_t const s_wide_present_value_w[] = L"wide-env-value";
 
+
+/* UNIX names are case-sensitive; the Windows CRT (UNIXem) folds case.
+ */
+static void TEST_get_environment_variable_CASE_SENSITIVITY()
+{
+    platformstl::environment_variable_scope const scope_lower("stlsoft_test_unixstl_st", NULL);
+    platformstl::environment_variable_scope const scope_upper("STLSOFT_TEST_UNIXSTL_ST", "Value-1");
+
+    char            buff_m[64] = { '\0' };
+    wchar_t         buff_w[64] = { L'\0' };
+    size_t const    cch_m = traits_m_t::get_environment_variable("stlsoft_test_unixstl_st", buff_m, STLSOFT_NUM_ELEMENTS(buff_m));
+    size_t const    cch_w = traits_w_t::get_environment_variable(L"stlsoft_test_unixstl_st", buff_w, STLSOFT_NUM_ELEMENTS(buff_w));
+
+#ifdef _WIN32
+
+    TEST_INT_EQ(7u, cch_m);
+    TEST_MS_EQ("Value-1", buff_m);
+    TEST_INT_EQ(7u, cch_w);
+    TEST_WS_EQ(L"Value-1", buff_w);
+#else
+
+    TEST_INT_EQ(0u, cch_m);
+    TEST_INT_EQ(0u, cch_w);
+#endif
+}
 
 static void TEST_get_environment_variable_MISSING()
 {
@@ -238,6 +267,31 @@ static void TEST_get_environment_variable_W()
         ,   STLSOFT_NUM_ELEMENTS(buff)
         )
     );
+}
+
+/* "HOME" is absent, so only a lookup that ignores case can find "Home".
+ */
+static void TEST_get_home_directory_CASE_SENSITIVITY()
+{
+    platformstl::environment_variable_scope const scope_HOME("HOME", NULL);
+    platformstl::environment_variable_scope const scope_Home("Home", "/stlsoft/test/home");
+
+    char            buff_m[64] = { '\0' };
+    wchar_t         buff_w[64] = { L'\0' };
+    size_t const    cch_m = traits_m_t::get_home_directory(buff_m, STLSOFT_NUM_ELEMENTS(buff_m));
+    size_t const    cch_w = traits_w_t::get_home_directory(buff_w, STLSOFT_NUM_ELEMENTS(buff_w));
+
+#ifdef _WIN32
+
+    TEST_INT_EQ(18u, cch_m);
+    TEST_MS_EQ("/stlsoft/test/home", buff_m);
+    TEST_INT_EQ(18u, cch_w);
+    TEST_WS_EQ(L"/stlsoft/test/home", buff_w);
+#else
+
+    TEST_INT_EQ(0u, cch_m);
+    TEST_INT_EQ(0u, cch_w);
+#endif
 }
 
 static void TEST_get_home_directory_RESIZEABLE_auto_buffer()

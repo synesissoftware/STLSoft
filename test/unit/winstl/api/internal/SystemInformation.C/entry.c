@@ -2,7 +2,7 @@
  * File:    test/unit/winstl/api/internal/SystemInformation.C/entry.c
  *
  * Created: 25th May 2025
- * Updated: 18th December 2026
+ * Updated: 29th December 2026
  *
  * ////////////////////////////////////////////////////////////////////// */
 
@@ -45,6 +45,7 @@
  */
 
 static void TEST_GetEnvironmentVariable(void);
+static void TEST_GetEnvironmentVariable_CASE_INSENSITIVITY(void);
 static void TEST_GetSystemDirectory(void);
 static void TEST_GetWindowsDirectory(void);
 
@@ -63,6 +64,7 @@ int main(int argc, char *argv[])
     if (XTESTS_START_RUNNER("test.unit.winstl.api.internal.SystemInformation.C", verbosity))
     {
         XTESTS_RUN_CASE(TEST_GetEnvironmentVariable);
+        XTESTS_RUN_CASE(TEST_GetEnvironmentVariable_CASE_INSENSITIVITY);
         XTESTS_RUN_CASE(TEST_GetSystemDirectory);
         XTESTS_RUN_CASE(TEST_GetWindowsDirectory);
 
@@ -163,6 +165,27 @@ static void TEST_GetEnvironmentVariable(void)
             TEST_CHAR_EQ(L'\0', szBuff[n]);
             TEST_WS_EQ(L"MyCustomVariable", szBuff);
         }
+    }
+}
+
+static void TEST_GetEnvironmentVariable_CASE_INSENSITIVITY(void)
+{
+    SetEnvironmentVariableA("MY_CUSTOM_VARIABLE", "MyCustomVariable");
+
+    {
+        CHAR        szBuff[101] = { '~' };
+        DWORD const n = WINSTL_API_INTERNAL_SystemInformation_GetEnvironmentVariableA("my_custom_variable", &szBuff[0], STLSOFT_NUM_ELEMENTS(szBuff));
+
+        REQUIRE(TEST_INT_EQ(16, n));
+        TEST_MS_EQ("MyCustomVariable", szBuff);
+    }
+
+    {
+        WCHAR       szBuff[101] = { '~' };
+        DWORD const n = WINSTL_API_INTERNAL_SystemInformation_GetEnvironmentVariableW(L"My_Custom_Variable", &szBuff[0], STLSOFT_NUM_ELEMENTS(szBuff));
+
+        REQUIRE(TEST_INT_EQ(16, n));
+        TEST_WS_EQ(L"MyCustomVariable", szBuff);
     }
 }
 

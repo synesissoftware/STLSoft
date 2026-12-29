@@ -4,7 +4,7 @@
  * Purpose: Component test for WinSTL atomic_functions.
  *
  * Created: sometime in 2015
- * Updated: 18th December 2026
+ * Updated: 29th December 2026
  *
  * ////////////////////////////////////////////////////////////////////// */
 
@@ -43,6 +43,7 @@ namespace {
     void TEST_get_home_directory_EXCESS_SPACE();
     void TEST_get_home_directory_SUFFICIENT_SPACE();
     void TEST_get_home_directory_INSUFFICIENT_SPACE();
+    void TEST_get_home_directory_CASE_INSENSITIVITY();
 } // anonymous namespace
 
 
@@ -62,6 +63,7 @@ int main(int argc, char* argv[])
         XTESTS_RUN_CASE(TEST_get_home_directory_EXCESS_SPACE);
         XTESTS_RUN_CASE(TEST_get_home_directory_SUFFICIENT_SPACE);
         XTESTS_RUN_CASE(TEST_get_home_directory_INSUFFICIENT_SPACE);
+        XTESTS_RUN_CASE(TEST_get_home_directory_CASE_INSENSITIVITY);
 
         XTESTS_PRINT_RESULTS();
 
@@ -304,6 +306,57 @@ void TEST_get_home_directory_INSUFFICIENT_SPACE()
             TEST_CHAR_EQ('\0', buff[0]);
         }
 #endif /* STLSOFT_CF_STATIC_ARRAY_SIZE_DETERMINATION_SUPPORT */
+    }
+}
+
+/* The names the library uses are absent, so only a lookup that ignores case
+ * can find the differently-cased names.
+ */
+void TEST_get_home_directory_CASE_INSENSITIVITY()
+{
+    platformstl::environment_variable_scope scoper_HOMEDRIVE("HOMEDRIVE", NULL);
+    platformstl::environment_variable_scope scoper_HOMEPATH("HOMEPATH", NULL);
+    platformstl::environment_variable_scope scoper_USERPROFILE("USERPROFILE", NULL);
+
+    {
+        platformstl::environment_variable_scope scoper_UserProfile("UserProfile", "Y:\\Users\\me");
+
+        {
+            char            buff[12];
+            size_t const    cch =   winstl::get_home_directory(buff, STLSOFT_NUM_ELEMENTS(buff));
+
+            REQUIRE(TEST_INT_EQ(11, cch));
+            TEST_MS_EQ("Y:\\Users\\me", buff);
+        }
+
+        {
+            wchar_t         buff[12];
+            size_t const    cch =   winstl::get_home_directory(buff, STLSOFT_NUM_ELEMENTS(buff));
+
+            REQUIRE(TEST_INT_EQ(11, cch));
+            TEST_WS_EQ(L"Y:\\Users\\me", buff);
+        }
+    }
+
+    {
+        platformstl::environment_variable_scope scoper_HomeDrive("HomeDrive", "X:");
+        platformstl::environment_variable_scope scoper_HomePath("HomePath", "\\Users\\me");
+
+        {
+            char            buff[12];
+            size_t const    cch =   winstl::get_home_directory(buff, STLSOFT_NUM_ELEMENTS(buff));
+
+            REQUIRE(TEST_INT_EQ(11, cch));
+            TEST_MS_EQ("X:\\Users\\me", buff);
+        }
+
+        {
+            wchar_t         buff[12];
+            size_t const    cch =   winstl::get_home_directory(buff, STLSOFT_NUM_ELEMENTS(buff));
+
+            REQUIRE(TEST_INT_EQ(11, cch));
+            TEST_WS_EQ(L"X:\\Users\\me", buff);
+        }
     }
 }
 } // anonymous namespace

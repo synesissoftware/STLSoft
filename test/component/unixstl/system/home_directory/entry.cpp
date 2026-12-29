@@ -4,7 +4,7 @@
  * Purpose: Component-tests for UnixSTL `unixstl/system/home_directory.hpp`.
  *
  * Created: 9th August 2026
- * Updated: 28th December 2026
+ * Updated: 29th December 2026
  *
  * ////////////////////////////////////////////////////////////////////// */
 
@@ -17,6 +17,7 @@
 #include <unixstl/system/home_directory.hpp>
 #include <xtests/xtests.h>
 #include <xtests/terse-api.h>
+#include <platformstl/system/environment_variable_scope.hpp>
 #include <stlsoft/stlsoft.h>
 #include <stdlib.h>
 
@@ -28,6 +29,10 @@
 namespace {
 
     static void TEST_HOME_DIRECTORY_NON_EMPTY();
+#ifdef _WIN32
+
+    static void TEST_home_directory_w_CASE_INSENSITIVITY();
+#endif /* _WIN32 */
 } // anonymous namespace
 
 
@@ -45,6 +50,10 @@ int main(int argc, char* argv[])
     if (XTESTS_START_RUNNER(__FILE__, verbosity))
     {
         XTESTS_RUN_CASE(TEST_HOME_DIRECTORY_NON_EMPTY);
+#ifdef _WIN32
+
+        XTESTS_RUN_CASE(TEST_home_directory_w_CASE_INSENSITIVITY);
+#endif /* _WIN32 */
 
         XTESTS_PRINT_RESULTS();
 
@@ -68,6 +77,24 @@ static void TEST_HOME_DIRECTORY_NON_EMPTY()
     TEST_INT_GT(0, home.length());
     TEST_CHAR_EQ('/', home.c_str()[0]);
 }
+#ifdef _WIN32
+
+/* The Windows CRT (UNIXem) folds case. "HOME" is absent, so only a lookup
+ * that ignores case can find "Home".
+ *
+ * Each specialisation reads the environment once per process, on first use,
+ * so this case must be the only user of `home_directory_w`.
+ */
+static void TEST_home_directory_w_CASE_INSENSITIVITY()
+{
+    platformstl::environment_variable_scope const   scope_HOME("HOME", NULL);
+    platformstl::environment_variable_scope const   scope_Home("Home", "/stlsoft/test/home");
+
+    unixstl::home_directory_w const                 home;
+
+    TEST_WS_EQ(L"/stlsoft/test/home", home.c_str());
+}
+#endif /* _WIN32 */
 } // anonymous namespace
 
 /* ///////////////////////////// end of file //////////////////////////// */

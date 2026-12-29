@@ -4,7 +4,7 @@
  * Purpose: Unit-tests for `winstl::system_traits`.
  *
  * Created: 22nd May 2025
- * Updated: 28th December 2026
+ * Updated: 29th December 2026
  *
  * ////////////////////////////////////////////////////////////////////// */
 
@@ -50,10 +50,13 @@ namespace {
     static void TEST_expand_environment_strings_NONEXISTING_VARIABLE();
     static void TEST_expand_environment_strings_SHORT_VALUE();
     static void TEST_expand_environment_strings_LONG_VALUE();
+    static void TEST_expand_environment_strings_CASE_INSENSITIVITY();
 
     static void TEST_get_environment_variable();
+    static void TEST_get_environment_variable_CASE_INSENSITIVITY();
 
     static void TEST_get_home_directory();
+    static void TEST_get_home_directory_CASE_INSENSITIVITY();
 
     static void TEST_get_module_directory();
 
@@ -82,10 +85,13 @@ int main(int argc, char *argv[])
         XTESTS_RUN_CASE(TEST_expand_environment_strings_NONEXISTING_VARIABLE);
         XTESTS_RUN_CASE(TEST_expand_environment_strings_SHORT_VALUE);
         XTESTS_RUN_CASE(TEST_expand_environment_strings_LONG_VALUE);
+        XTESTS_RUN_CASE(TEST_expand_environment_strings_CASE_INSENSITIVITY);
 
         XTESTS_RUN_CASE(TEST_get_environment_variable);
+        XTESTS_RUN_CASE(TEST_get_environment_variable_CASE_INSENSITIVITY);
 
         XTESTS_RUN_CASE(TEST_get_home_directory);
+        XTESTS_RUN_CASE(TEST_get_home_directory_CASE_INSENSITIVITY);
 
         XTESTS_RUN_CASE(TEST_get_module_directory);
 
@@ -492,6 +498,47 @@ static void TEST_expand_environment_strings_LONG_VALUE()
     }
 }
 
+static void TEST_expand_environment_strings_CASE_INSENSITIVITY()
+{
+    platformstl::environment_variable_scope const scope("STLSOFT_TEST_WINSTL_ST", "Value-1");
+
+    // passing character array (char)
+    {
+        char            buff[101];
+        ss_size_t const r = system_traits_m_t::expand_environment_strings("<%stlsoft_test_winstl_st%|%StlSoft_Test_WinStl_St%>", &buff[0], STLSOFT_NUM_ELEMENTS(buff));
+
+        TEST_INT_EQ(18, r);
+        TEST_MS_EQ("<Value-1|Value-1>", buff);
+    }
+
+    // passing character array (wchar_t)
+    {
+        wchar_t         buff[101];
+        ss_size_t const r = system_traits_w_t::expand_environment_strings(L"<%stlsoft_test_winstl_st%|%StlSoft_Test_WinStl_St%>", &buff[0], STLSOFT_NUM_ELEMENTS(buff));
+
+        TEST_INT_EQ(18, r);
+        TEST_WS_EQ(L"<Value-1|Value-1>", buff);
+    }
+
+    // passing resizeable buffer (auto_buffer<char>)
+    {
+        ab_m_t          buff(1);
+
+        system_traits_m_t::expand_environment_strings("<%stlsoft_test_winstl_st%>", buff);
+
+        TEST_MS_EQ("<Value-1>", buff.data());
+    }
+
+    // passing resizeable buffer (auto_buffer<wchar_t>)
+    {
+        ab_w_t          buff(1);
+
+        system_traits_w_t::expand_environment_strings(L"<%stlsoft_test_winstl_st%>", buff);
+
+        TEST_WS_EQ(L"<Value-1>", buff.data());
+    }
+}
+
 static void TEST_get_environment_variable()
 {
     platformstl::environment_variable_scope scope_X("XYZ", "xyz");
@@ -697,6 +744,47 @@ static void TEST_get_environment_variable()
     }
 }
 
+static void TEST_get_environment_variable_CASE_INSENSITIVITY()
+{
+    platformstl::environment_variable_scope const scope("STLSOFT_TEST_WINSTL_ST", "Value-1");
+
+    // passing character array (char)
+    {
+        char            buff[101];
+        ss_size_t const r = system_traits_m_t::get_environment_variable("stlsoft_test_winstl_st", &buff[0], STLSOFT_NUM_ELEMENTS(buff));
+
+        REQUIRE(TEST_INT_EQ(7, r));
+        TEST_MS_EQ("Value-1", buff);
+    }
+
+    // passing character array (wchar_t)
+    {
+        wchar_t         buff[101];
+        ss_size_t const r = system_traits_w_t::get_environment_variable(L"stlsoft_test_winstl_st", &buff[0], STLSOFT_NUM_ELEMENTS(buff));
+
+        REQUIRE(TEST_INT_EQ(7, r));
+        TEST_WS_EQ(L"Value-1", buff);
+    }
+
+    // passing resizeable buffer (auto_buffer<char>)
+    {
+        ab_m_t          buff(1);
+        ss_size_t const n = system_traits_m_t::get_environment_variable("StlSoft_Test_WinStl_St", buff);
+
+        REQUIRE(TEST_INT_EQ(7, n));
+        TEST_MS_EQ("Value-1", buff.data());
+    }
+
+    // passing resizeable buffer (auto_buffer<wchar_t>)
+    {
+        ab_w_t          buff(1);
+        ss_size_t const n = system_traits_w_t::get_environment_variable(L"StlSoft_Test_WinStl_St", buff);
+
+        REQUIRE(TEST_INT_EQ(7, n));
+        TEST_WS_EQ(L"Value-1", buff.data());
+    }
+}
+
 static void TEST_get_home_directory()
 {
     // insufficient memory
@@ -808,6 +896,35 @@ static void TEST_get_home_directory()
 
     // sufficient memory
     {
+    }
+}
+
+/* The names the library uses are absent, so only a lookup that ignores case
+ * can find the differently-cased names.
+ */
+static void TEST_get_home_directory_CASE_INSENSITIVITY()
+{
+    platformstl::environment_variable_scope const scope_HOMEDRIVE("HOMEDRIVE", NULL);
+    platformstl::environment_variable_scope const scope_HOMEPATH("HOMEPATH", NULL);
+    platformstl::environment_variable_scope const scope_USERPROFILE("USERPROFILE", NULL);
+    platformstl::environment_variable_scope const scope_UserProfile("UserProfile", "X:\\Users\\me");
+
+    // passing character array (char)
+    {
+        char            buff[101];
+        ss_size_t const n = system_traits_m_t::get_home_directory(&buff[0], STLSOFT_NUM_ELEMENTS(buff));
+
+        REQUIRE(TEST_INT_EQ(11, n));
+        TEST_MS_EQ("X:\\Users\\me", buff);
+    }
+
+    // passing character array (wchar_t)
+    {
+        wchar_t         buff[101];
+        ss_size_t const n = system_traits_w_t::get_home_directory(&buff[0], STLSOFT_NUM_ELEMENTS(buff));
+
+        REQUIRE(TEST_INT_EQ(11, n));
+        TEST_WS_EQ(L"X:\\Users\\me", buff);
     }
 }
 

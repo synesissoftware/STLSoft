@@ -4,7 +4,7 @@
  * Purpose: Component-tests for UnixSTL `unixstl/system/directory_functions.h`.
  *
  * Created: 9th August 2026
- * Updated: 28th December 2026
+ * Updated: 29th December 2026
  *
  * ////////////////////////////////////////////////////////////////////// */
 
@@ -17,6 +17,7 @@
 #include <unixstl/system/directory_functions.h>
 #include <xtests/xtests.h>
 #include <xtests/terse-api.h>
+#include <platformstl/system/environment_variable_scope.hpp>
 #include <stlsoft/stlsoft.h>
 #include <stdlib.h>
 
@@ -32,6 +33,7 @@
 namespace {
 
     static void TEST_get_home_directory();
+    static void TEST_get_home_directory_CASE_SENSITIVITY();
 } // anonymous namespace
 
 
@@ -49,6 +51,7 @@ int main(int argc, char* argv[])
     if (XTESTS_START_RUNNER(__FILE__, verbosity))
     {
         XTESTS_RUN_CASE(TEST_get_home_directory);
+        XTESTS_RUN_CASE(TEST_get_home_directory_CASE_SENSITIVITY);
 
         XTESTS_PRINT_RESULTS();
 
@@ -73,6 +76,28 @@ static void TEST_get_home_directory()
 
     TEST_INT_GT(0u, n);
     TEST_CHAR_EQ('/', buf[0]);
+}
+
+/* UNIX names are case-sensitive; the Windows CRT (UNIXem) folds case.
+ *
+ * "HOME" is absent, so only a lookup that ignores case can find "Home".
+ */
+static void TEST_get_home_directory_CASE_SENSITIVITY()
+{
+    platformstl::environment_variable_scope const scope_HOME("HOME", NULL);
+    platformstl::environment_variable_scope const scope_Home("Home", "/stlsoft/test/home");
+
+    char            buf[PATH_MAX] = { '\0' };
+    size_t const    n = unixstl::get_home_directory(buf, STLSOFT_NUM_ELEMENTS(buf));
+
+#ifdef _WIN32
+
+    TEST_INT_EQ(18u, n);
+    TEST_MS_EQ("/stlsoft/test/home", buf);
+#else
+
+    TEST_INT_EQ(0u, n);
+#endif
 }
 } // anonymous namespace
 
