@@ -449,10 +449,9 @@ static void TEST_ppFile_BASENAME_ON_SUCCESS()
 
     char const* const expectedSep = fs_traits_m_t::find_last_path_name_separator(&buff[0]);
 
-    XTESTS_REQUIRE(TEST_PTR_NOT_NULL(expectedSep));
+    /* absent any separator, the whole path is the basename */
     TEST_PTR_NOT_NULL(pFile);
-    TEST_PTR_EQ(expectedSep + 1, pFile);
-    TEST_PTR_NE(expectedSep, pFile);
+    TEST_PTR_EQ((NULL == expectedSep) ? &buff[0] : expectedSep + 1, pFile);
 
     if (NULL != pFile)
     {
@@ -532,10 +531,9 @@ static void TEST_RESIZEABLE_ppFile_BASENAME()
 
     char const* const expectedSep = fs_traits_m_t::find_last_path_name_separator(&rb[0]);
 
-    XTESTS_REQUIRE(TEST_PTR_NOT_NULL(expectedSep));
+    /* absent any separator, the whole path is the basename */
     TEST_PTR_NOT_NULL(pFile);
-    TEST_PTR_EQ(expectedSep + 1, pFile);
-    TEST_PTR_NE(expectedSep, pFile);
+    TEST_PTR_EQ((NULL == expectedSep) ? &rb[0] : expectedSep + 1, pFile);
 
     if (NULL != pFile)
     {

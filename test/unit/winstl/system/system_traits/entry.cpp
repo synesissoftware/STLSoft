@@ -1666,10 +1666,9 @@ static void TEST_get_current_process_path_ppFile_IS_BASENAME_m()
 
     char const* const   sep =   fs_traits_m_t::find_last_path_name_separator(&buff[0]);
 
-    XTESTS_REQUIRE(TEST_PTR_NOT_NULL(sep));
+    /* absent any separator, the whole path is the basename */
     TEST_PTR_NOT_NULL(pFile);
-    TEST_PTR_EQ(sep + 1, pFile);
-    TEST_PTR_NE(sep, pFile);
+    TEST_PTR_EQ((NULL == sep) ? &buff[0] : sep + 1, pFile);
 
     if (NULL != pFile)
     {
@@ -1703,10 +1702,9 @@ static void TEST_get_current_process_path_ppFile_IS_BASENAME_w()
 
     wchar_t const* const    sep =   fs_traits_w_t::find_last_path_name_separator(&buff[0]);
 
-    XTESTS_REQUIRE(TEST_PTR_NOT_NULL(sep));
+    /* absent any separator, the whole path is the basename */
     TEST_PTR_NOT_NULL(pFile);
-    TEST_PTR_EQ(sep + 1, pFile);
-    TEST_PTR_NE(sep, pFile);
+    TEST_PTR_EQ((NULL == sep) ? &buff[0] : sep + 1, pFile);
 
     if (NULL != pFile)
     {
@@ -1728,10 +1726,9 @@ static void TEST_get_current_process_path_rb_ppFile_IS_BASENAME_m()
 
     char const* const   sep =   fs_traits_m_t::find_last_path_name_separator(&rb[0]);
 
-    XTESTS_REQUIRE(TEST_PTR_NOT_NULL(sep));
+    /* absent any separator, the whole path is the basename */
     TEST_PTR_NOT_NULL(pFile);
-    TEST_PTR_EQ(sep + 1, pFile);
-    TEST_PTR_NE(sep, pFile);
+    TEST_PTR_EQ((NULL == sep) ? &rb[0] : sep + 1, pFile);
 
     if (NULL != pFile)
     {
@@ -1753,10 +1750,9 @@ static void TEST_get_current_process_path_rb_ppFile_IS_BASENAME_w()
 
     wchar_t const* const    sep =   fs_traits_w_t::find_last_path_name_separator(&rb[0]);
 
-    XTESTS_REQUIRE(TEST_PTR_NOT_NULL(sep));
+    /* absent any separator, the whole path is the basename */
     TEST_PTR_NOT_NULL(pFile);
-    TEST_PTR_EQ(sep + 1, pFile);
-    TEST_PTR_NE(sep, pFile);
+    TEST_PTR_EQ((NULL == sep) ? &rb[0] : sep + 1, pFile);
 
     if (NULL != pFile)
     {

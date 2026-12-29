@@ -5,6 +5,7 @@
 
 * testing:
   * **unixstl** / **winstl** / **inetstl** `ppFile` out-parameters — unit tests (and the existing **process_paths** component cases) now require that a non-`nullptr` `*ppFile` addresses the basename of the written path, not the last path-name separator;
+  * **unixstl** / **winstl** / **inetstl** `filesystem_traits::get_full_path_name(..., ppFile)` — unit tests now require that a path with a trailing separator yields a non-`nullptr` `*ppFile` that addresses the terminating `NUL` (the empty basename) or, for a quoted path with **winstl** multibyte, the closing quote; and that `*ppFile` is `nullptr` when the complete path is not written;
 
 
 ## 1.11.13 - 28th December 2026

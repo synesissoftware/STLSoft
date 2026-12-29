@@ -4,7 +4,8 @@
  * Purpose: Unit-tests for `inetstl::filesystem_traits`;
  *          `get_full_path_name(..., ppFile)` — when `*ppFile` is
  *          non-`nullptr` it must address the basename, not the last
- *          path-name separator.
+ *          path-name separator; with a trailing separator it must
+ *          address the terminating NUL.
  *
  * Created: 9th August 2026
  * Updated: 29th December 2026
@@ -44,6 +45,10 @@ namespace {
 
     static void TEST_get_full_path_name_ppFile_IS_BASENAME_m();
     static void TEST_get_full_path_name_ppFile_IS_BASENAME_w();
+    static void TEST_get_full_path_name_ppFile_IS_EMPTY_BASENAME_WHEN_TRAILING_SEPARATOR_m();
+    static void TEST_get_full_path_name_ppFile_IS_EMPTY_BASENAME_WHEN_TRAILING_SEPARATOR_w();
+    static void TEST_get_full_path_name_ppFile_IS_NULL_WHEN_PATH_NOT_WRITTEN_m();
+    static void TEST_get_full_path_name_ppFile_IS_NULL_WHEN_PATH_NOT_WRITTEN_w();
 } // anonymous namespace
 
 
@@ -73,6 +78,10 @@ int main(int argc, char* argv[])
 
         XTESTS_RUN_CASE(TEST_get_full_path_name_ppFile_IS_BASENAME_m);
         XTESTS_RUN_CASE(TEST_get_full_path_name_ppFile_IS_BASENAME_w);
+        XTESTS_RUN_CASE(TEST_get_full_path_name_ppFile_IS_EMPTY_BASENAME_WHEN_TRAILING_SEPARATOR_m);
+        XTESTS_RUN_CASE(TEST_get_full_path_name_ppFile_IS_EMPTY_BASENAME_WHEN_TRAILING_SEPARATOR_w);
+        XTESTS_RUN_CASE(TEST_get_full_path_name_ppFile_IS_NULL_WHEN_PATH_NOT_WRITTEN_m);
+        XTESTS_RUN_CASE(TEST_get_full_path_name_ppFile_IS_NULL_WHEN_PATH_NOT_WRITTEN_w);
 
         XTESTS_PRINT_RESULTS();
 
@@ -321,12 +330,17 @@ static void TEST_STAT_DATA_ATTRIBUTES()
 
 static void TEST_get_full_path_name_ppFile_IS_BASENAME_m()
 {
-    /* Rooted path: no WinInet connection is required. */
+    /* Rooted path: no WinInet connection is required.
+     *
+     * `fileName` has the same extent as `buff` because the function copies
+     * `cchBuffer` characters from it, regardless of its length.
+     */
+    char const      fileName[64]    =   "/dir/name.ext";
     char            buff[64];
     char*           pFile   =   NULL;
     size_t const    n       =   filesystem_traits_m_t::get_full_path_name(
                                     NULL
-                                ,   "/dir/name.ext"
+                                ,   fileName
                                 ,   STLSOFT_NUM_ELEMENTS(buff)
                                 ,   buff
                                 ,   &pFile
@@ -360,11 +374,12 @@ static void TEST_get_full_path_name_ppFile_IS_BASENAME_m()
 
 static void TEST_get_full_path_name_ppFile_IS_BASENAME_w()
 {
+    wchar_t const   fileName[64]    =   L"/dir/name.ext";
     wchar_t         buff[64];
     wchar_t*        pFile   =   NULL;
     size_t const    n       =   filesystem_traits_w_t::get_full_path_name(
                                     NULL
-                                ,   L"/dir/name.ext"
+                                ,   fileName
                                 ,   STLSOFT_NUM_ELEMENTS(buff)
                                 ,   buff
                                 ,   &pFile
@@ -393,6 +408,129 @@ static void TEST_get_full_path_name_ppFile_IS_BASENAME_w()
             TEST_BOOLEAN_FALSE(filesystem_traits_w_t::is_path_name_separator(*pFile));
             TEST_WS_EQ(L"name.ext", pFile);
         }
+    }
+}
+
+/* A path with a trailing separator has an empty basename, so `*ppFile`
+ * must be non-NULL and address the terminating NUL.
+ *
+ * `fileName_` has the same extent as `buff_` because the function copies
+ * `cchBuffer` characters from it, regardless of its length.
+ *
+ * This is a macro so that failures are reported at the invoking line.
+ */
+#define TRAILING_SEPARATOR_EXPECT_EMPTY_BASENAME_(traits_t_, char_t_, path_)        \
+                                                                                    \
+    do                                                                              \
+    {                                                                               \
+        char_t_         fileName_[64]   =   path_;                                  \
+        char_t_         buff_[64];                                                  \
+        char_t_*        pFile_          =   NULL;                                   \
+        size_t const    n_              =   traits_t_::get_full_path_name(          \
+                                                NULL                                \
+                                            ,   fileName_                           \
+                                            ,   STLSOFT_NUM_ELEMENTS(buff_)         \
+                                            ,   buff_                               \
+                                            ,   &pFile_                             \
+                                            );                                      \
+                                                                                    \
+        XTESTS_REQUIRE(TEST_INT_GT(0, n_));                                         \
+        XTESTS_REQUIRE(TEST_INT_LT(STLSOFT_NUM_ELEMENTS(buff_), n_));               \
+        TEST_CHAR_EQ(fileName_[n_ - 1], buff_[n_ - 1]);                             \
+                                                                                    \
+        TEST_PTR_NOT_NULL(pFile_);                                                  \
+        TEST_PTR_EQ(&buff_[0] + n_, pFile_);                                        \
+        if (NULL != pFile_)                                                         \
+        {                                                                           \
+            TEST_CHAR_EQ(static_cast<char_t_>('\0'), *pFile_);                      \
+        }                                                                           \
+    } while (0)
+
+static void TEST_get_full_path_name_ppFile_IS_EMPTY_BASENAME_WHEN_TRAILING_SEPARATOR_m()
+{
+    TRAILING_SEPARATOR_EXPECT_EMPTY_BASENAME_(filesystem_traits_m_t, char, "/");
+    TRAILING_SEPARATOR_EXPECT_EMPTY_BASENAME_(filesystem_traits_m_t, char, "/dir/name/");
+    TRAILING_SEPARATOR_EXPECT_EMPTY_BASENAME_(filesystem_traits_m_t, char, "\\dir\\name\\");
+}
+
+static void TEST_get_full_path_name_ppFile_IS_EMPTY_BASENAME_WHEN_TRAILING_SEPARATOR_w()
+{
+    TRAILING_SEPARATOR_EXPECT_EMPTY_BASENAME_(filesystem_traits_w_t, wchar_t, L"/");
+    TRAILING_SEPARATOR_EXPECT_EMPTY_BASENAME_(filesystem_traits_w_t, wchar_t, L"/dir/name/");
+    TRAILING_SEPARATOR_EXPECT_EMPTY_BASENAME_(filesystem_traits_w_t, wchar_t, L"\\dir\\name\\");
+}
+
+#undef TRAILING_SEPARATOR_EXPECT_EMPTY_BASENAME_
+
+static void TEST_get_full_path_name_ppFile_IS_NULL_WHEN_PATH_NOT_WRITTEN_m()
+{
+    /* size probe */
+    {
+        char            sentinel;
+        char*           pFile   =   &sentinel;
+        size_t const n  =   filesystem_traits_m_t::get_full_path_name(
+                                        NULL
+                                    ,   "/dir/name.ext"
+                                    ,   0
+                                    ,   static_cast<char*>(NULL)
+                                    ,   &pFile
+                                    );
+
+        TEST_INT_GT(0, n);
+        TEST_PTR_NULL(pFile);
+    }
+
+    /* insufficient buffer; zeroed so that it is always NUL-terminated */
+    {
+        char            sentinel;
+        char            buff[64] =  { 0 };
+        char*           pFile   =   &sentinel;
+
+        filesystem_traits_m_t::get_full_path_name(
+                                        NULL
+                                    ,   "/dir/name.ext"
+                                    ,   6
+                                    ,   buff
+                                    ,   &pFile
+                                    );
+
+        TEST_PTR_NULL(pFile);
+    }
+}
+
+static void TEST_get_full_path_name_ppFile_IS_NULL_WHEN_PATH_NOT_WRITTEN_w()
+{
+    /* size probe */
+    {
+        wchar_t         sentinel;
+        wchar_t*        pFile   =   &sentinel;
+        size_t const n  =   filesystem_traits_w_t::get_full_path_name(
+                                        NULL
+                                    ,   L"/dir/name.ext"
+                                    ,   0
+                                    ,   static_cast<wchar_t*>(NULL)
+                                    ,   &pFile
+                                    );
+
+        TEST_INT_GT(0, n);
+        TEST_PTR_NULL(pFile);
+    }
+
+    /* insufficient buffer; zeroed so that it is always NUL-terminated */
+    {
+        wchar_t         sentinel;
+        wchar_t         buff[64] =  { 0 };
+        wchar_t*        pFile   =   &sentinel;
+
+        filesystem_traits_w_t::get_full_path_name(
+                                        NULL
+                                    ,   L"/dir/name.ext"
+                                    ,   6
+                                    ,   buff
+                                    ,   &pFile
+                                    );
+
+        TEST_PTR_NULL(pFile);
     }
 }
 } // anonymous namespace
