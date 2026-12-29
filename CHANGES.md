@@ -3,6 +3,19 @@
 
 ## 1.11.14 - 30th December 2026
 
+* testing:
+  * Unit and component tests that look up environment variables by name now verify that names are case-insensitive on Windows, by setting a variable under one case and using it under another. `winstl::searchpath_sequence` is not yet covered. No library behaviour changed;
+  * **WinSTL** — `environment_variable`, `environment_sequence` (which matches only the exact name when `ignoreCase` is not specified), `get_home_directory()`, `home_directory`, `path_compare_env` / `path_exists_env`, `reg_value::value_expand_sz()`, `system_traits` (`expand_environment_strings()`, `get_environment_variable()`, `get_home_directory()`), and the internal `GetEnvironmentVariableA()` / `GetEnvironmentVariableW()` wrappers;
+  * **PlatformSTL** and **STLSoft** — `environment_variable`, `environment_variable_scope`, `environment_variable_traits`, `environment_map`, `system_traits`, `get_home_directory()`, `home_directory`, `cwd_stack`, and `stlsoft_C_environment_variable_exists_m()`. All but the `cwd_stack` and home-directory cases also verify that names are case-sensitive on UNIX;
+  * **UNIXSTL** — `environment_variable`, `system_traits`, `get_home_directory()`, and `home_directory` are verified as case-insensitive under **UNIXem**, and all but `home_directory` as case-sensitive on UNIX;
+  * **test.component.winstl.system.environment_block** and **test.component.winstl.filesystem.functionals** — placeholder cases replaced with runtime coverage; the former passes the block to a child process, which looks up the variable;
+  * **test.component.platformstl.system.environment_map** — the `PATH` enumeration case compares the name without regard to case on Windows, where it is usually spelled `Path`;
+* layout:
+  * The environment-variable test programs follow the canonical layout: grouped and sorted includes, file headers, section banners, anonymous namespaces, and `char* argv[]`;
+* documentation:
+  * Current-release stamps moved to **1.11.14** (30th December 2026): **INSTALL.md** archive and install paths, **Doxyfile** `PROJECT_NUMBER`;
+* version:
+  * **_STLSOFT_VER** is **1.11.14** (**_STLSOFT_VER_1_11_14** = `0x010B0EFF`); **test.unit.versions** asserts it. No subproject composite version changed;
 
 
 ## 1.11.13 - 28th December 2026
