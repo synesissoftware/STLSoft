@@ -6,7 +6,7 @@
  *          and wide-character), including resizeable-buffer overloads.
  *
  * Created: 15th October 2026
- * Updated: 28th December 2026
+ * Updated: 30th December 2026
  *
  * ////////////////////////////////////////////////////////////////////// */
 
@@ -668,12 +668,14 @@ static void TEST_RESIZEABLE_resize_FAILURE_LEAVES_rb_UNTOUCHED_m()
 
     size_t const    priorSize   =   rb.size();
     DWORD const     priorError  =   ::GetLastError();
+    char*           pFile       =   invalid_file_pointer<char>();
 
     ::SetLastError(ERROR_SUCCESS);
 
-    size_t const    cch = traits_m_t::get_current_process_path(rb);
+    size_t const    cch = traits_m_t::get_current_process_path(rb, &pFile);
 
     TEST_INT_EQ(0, cch);
+    TEST_PTR_NULL(pFile);
     TEST_INT_EQ(ERROR_OUTOFMEMORY, ::GetLastError());
     TEST_INT_EQ(priorSize, rb.size());
     TEST_CHAR_EQ('X', rb.storage[0]);
@@ -690,12 +692,14 @@ static void TEST_RESIZEABLE_resize_FAILURE_LEAVES_rb_UNTOUCHED_w()
 
     size_t const    priorSize   =   rb.size();
     DWORD const     priorError  =   ::GetLastError();
+    wchar_t*        pFile       =   invalid_file_pointer<wchar_t>();
 
     ::SetLastError(ERROR_SUCCESS);
 
-    size_t const    cch = traits_w_t::get_current_process_path(rb);
+    size_t const    cch = traits_w_t::get_current_process_path(rb, &pFile);
 
     TEST_INT_EQ(0, cch);
+    TEST_PTR_NULL(pFile);
     TEST_INT_EQ(ERROR_OUTOFMEMORY, ::GetLastError());
     TEST_INT_EQ(priorSize, rb.size());
     TEST_BOOLEAN_TRUE(L'X' == rb.storage[0]);

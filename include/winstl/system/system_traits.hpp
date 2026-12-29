@@ -5,7 +5,7 @@
  *          Unicode specialisations thereof.
  *
  * Created: 15th November 2002
- * Updated: 12th November 2026
+ * Updated: 30th December 2026
  *
  * Thanks:  Austin Ziegler for spotting the defective pre-condition
  *          enforcement of expand_environment_strings().
@@ -58,8 +58,8 @@
 #ifndef STLSOFT_DOCUMENTATION_SKIP_SECTION
 # define WINSTL_VER_WINSTL_SYSTEM_HPP_SYSTEM_TRAITS_MAJOR       6
 # define WINSTL_VER_WINSTL_SYSTEM_HPP_SYSTEM_TRAITS_MINOR       1
-# define WINSTL_VER_WINSTL_SYSTEM_HPP_SYSTEM_TRAITS_REVISION    5
-# define WINSTL_VER_WINSTL_SYSTEM_HPP_SYSTEM_TRAITS_EDIT        177
+# define WINSTL_VER_WINSTL_SYSTEM_HPP_SYSTEM_TRAITS_REVISION    6
+# define WINSTL_VER_WINSTL_SYSTEM_HPP_SYSTEM_TRAITS_EDIT        178
 #endif /* !STLSOFT_DOCUMENTATION_SKIP_SECTION */
 
 
@@ -862,6 +862,11 @@ public:
     ,   char_type**         ppFile = NULL
     )
     {
+        if (NULL != ppFile)
+        {
+            *ppFile = NULL;
+        }
+
         size_type const cchRequired = get_current_process_path(
                                           0
                                       ,   static_cast<char_type*>(NULL)
@@ -1581,6 +1586,11 @@ public:
     ,   char_type**         ppFile = NULL
     )
     {
+        if (NULL != ppFile)
+        {
+            *ppFile = NULL;
+        }
+
         size_type const cchRequired = get_current_process_path(
                                           0
                                       ,   static_cast<char_type*>(NULL)

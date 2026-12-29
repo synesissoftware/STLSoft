@@ -5,6 +5,9 @@
 
 * fixes:
   * **include/unixstl/process/functions.h** — macOS fallback `unixstl_C_get_current_process_path_m()` now sets `errno` to `ERANGE` when `_NSGetExecutablePath()` still reports a short buffer after resize to the required size; dyld does not set `errno` on that `-1` return;
+  * **unixstl** / **winstl** `system_traits::get_current_process_path(rb, ppFile)` — when `ppFile` is non-null, `*ppFile` is set to `NULL` on entry, including query and resize failure;
+* testing:
+  * **test.component.unixstl.system.process_paths** and **test.component.winstl.system.process_paths** — the resize-failure cases now pass `ppFile` and require `*ppFile` to be `NULL`;
 
 
 ## 1.11.13 - 28th December 2026
