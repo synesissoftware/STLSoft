@@ -127,6 +127,10 @@ it provides at least:
 A model may still provide `empty()`, but generic Resizeable Buffer code
 does not require it.
 
+A model may still provide `data()`, but generic Resizeable Buffer code
+addresses the contiguous base as `&rb[0]` when `0 != size()` and does
+not require `data()`.
+
 **Invariants** assumed by path-oriented APIs:
 
 * when `0 != size()`, `rb[size() - 1] == CharT(0)` (trailing `NUL`);

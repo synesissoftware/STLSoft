@@ -60,8 +60,8 @@
 #ifndef STLSOFT_DOCUMENTATION_SKIP_SECTION
 # define UNIXSTL_VER_UNIXSTL_FILESYSTEM_HPP_FILESYSTEM_TRAITS_MAJOR     5
 # define UNIXSTL_VER_UNIXSTL_FILESYSTEM_HPP_FILESYSTEM_TRAITS_MINOR     0
-# define UNIXSTL_VER_UNIXSTL_FILESYSTEM_HPP_FILESYSTEM_TRAITS_REVISION  9
-# define UNIXSTL_VER_UNIXSTL_FILESYSTEM_HPP_FILESYSTEM_TRAITS_EDIT      206
+# define UNIXSTL_VER_UNIXSTL_FILESYSTEM_HPP_FILESYSTEM_TRAITS_REVISION  10
+# define UNIXSTL_VER_UNIXSTL_FILESYSTEM_HPP_FILESYSTEM_TRAITS_EDIT      207
 #endif /* !STLSOFT_DOCUMENTATION_SKIP_SECTION */
 
 
@@ -1257,7 +1257,7 @@ public: // directory end
 
         size_type lenToDecrease = n - 1;
 
-        remove_dir_end(rb.data(), n - 1, &lenToDecrease);
+        remove_dir_end(&rb[0], n - 1, &lenToDecrease);
 
         size_type const cchRequired = lenToDecrease + 1;
 
@@ -3110,7 +3110,7 @@ public: // directory end
 
         size_type lenToDecrease = n - 1;
 
-        remove_dir_end(rb.data(), n - 1, &lenToDecrease);
+        remove_dir_end(&rb[0], n - 1, &lenToDecrease);
 
         size_type const cchRequired = lenToDecrease + 1;
 

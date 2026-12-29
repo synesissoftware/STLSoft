@@ -55,8 +55,8 @@
 #ifndef STLSOFT_DOCUMENTATION_SKIP_SECTION
 # define WINSTL_VER_WINSTL_FILESYSTEM_HPP_FILESYSTEM_TRAITS_MAJOR       4
 # define WINSTL_VER_WINSTL_FILESYSTEM_HPP_FILESYSTEM_TRAITS_MINOR       22
-# define WINSTL_VER_WINSTL_FILESYSTEM_HPP_FILESYSTEM_TRAITS_REVISION    17
-# define WINSTL_VER_WINSTL_FILESYSTEM_HPP_FILESYSTEM_TRAITS_EDIT        206
+# define WINSTL_VER_WINSTL_FILESYSTEM_HPP_FILESYSTEM_TRAITS_REVISION    18
+# define WINSTL_VER_WINSTL_FILESYSTEM_HPP_FILESYSTEM_TRAITS_EDIT        207
 #endif /* !STLSOFT_DOCUMENTATION_SKIP_SECTION */
 
 
@@ -1276,7 +1276,7 @@ public: // directory end
 
         size_type lenToDecrease = n - 1;
 
-        remove_dir_end(rb.data(), n - 1, &lenToDecrease);
+        remove_dir_end(&rb[0], n - 1, &lenToDecrease);
 
         size_type const cchRequired = lenToDecrease + 1;
 
@@ -2967,7 +2967,7 @@ public: // directory end
 
         size_type lenToDecrease = n - 1;
 
-        remove_dir_end(rb.data(), n - 1, &lenToDecrease);
+        remove_dir_end(&rb[0], n - 1, &lenToDecrease);
 
         size_type const cchRequired = lenToDecrease + 1;
 
