@@ -4,7 +4,7 @@
  * Purpose: Various Windows control functions.
  *
  * Created: 13th November 2002
- * Updated: 11th December 2026
+ * Updated: 29th December 2026
  *
  * Home:    http://stlsoft.org/
  *
@@ -54,7 +54,7 @@
 # define WINSTL_VER_WINSTL_CONTROLS_H_FUNCTIONS_MAJOR       4
 # define WINSTL_VER_WINSTL_CONTROLS_H_FUNCTIONS_MINOR       2
 # define WINSTL_VER_WINSTL_CONTROLS_H_FUNCTIONS_REVISION    12
-# define WINSTL_VER_WINSTL_CONTROLS_H_FUNCTIONS_EDIT        71
+# define WINSTL_VER_WINSTL_CONTROLS_H_FUNCTIONS_EDIT        72
 #endif /* !STLSOFT_DOCUMENTATION_SKIP_SECTION */
 
 
@@ -231,6 +231,8 @@ winstl_C_combobox_gettext_w(
  *
  * \ingroup group__library__Windows_Control
  *
+ * \param hwnd Combo-box window handle;
+ * \param index Zero-based item index;
  * \param s Writable buffer that receives the item text; must not be
  *   \c NULL;
  */
@@ -409,6 +411,8 @@ winstl_C_listbox_gettext_w(
  *
  * \ingroup group__library__Windows_Control
  *
+ * \param hwnd List-box window handle;
+ * \param index Zero-based item index;
  * \param s Writable buffer that receives the item text; must not be
  *   \c NULL;
  */
@@ -489,9 +493,12 @@ winstl_C_edit_linelength(
  * caller must terminate using the returned length when a C string is
  * required.
  *
+ * \param hwnd Edit-control window handle;
+ * \param lineIndex Zero-based line index;
  * \param buffer Destination buffer; must not be \c NULL;
  * \param cchBuffer Capacity of \c buffer in characters; must be large
- *   enough that <code>cchBuffer * sizeof(ws_char_a_t) >= sizeof(int)</code>;
+ *   enough that
+ *   <code>cchBuffer * sizeof(ws_char_a_t) >= sizeof(int)</code>;
  *
  * \pre NULL != buffer
  * \pre cchBuffer * sizeof(ws_char_a_t) >= sizeof(int)
@@ -523,9 +530,12 @@ winstl_C_edit_getline_a(
  * caller must terminate using the returned length when a C string is
  * required.
  *
+ * \param hwnd Edit-control window handle;
+ * \param lineIndex Zero-based line index;
  * \param buffer Destination buffer; must not be \c NULL;
  * \param cchBuffer Capacity of \c buffer in characters; must be large
- *   enough that <code>cchBuffer * sizeof(ws_char_w_t) >= sizeof(int)</code>;
+ *   enough that
+ *   <code>cchBuffer * sizeof(ws_char_w_t) >= sizeof(int)</code>;
  *
  * \pre NULL != buffer
  * \pre cchBuffer * sizeof(ws_char_w_t) >= sizeof(int)
