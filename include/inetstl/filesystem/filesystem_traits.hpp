@@ -5,7 +5,7 @@
  *          Unicode specialisations thereof.
  *
  * Created: 30th April 1999
- * Updated: 28th December 2026
+ * Updated: 30th December 2026
  *
  * Home:    http://stlsoft.org/
  *
@@ -55,8 +55,8 @@
 #ifndef STLSOFT_DOCUMENTATION_SKIP_SECTION
 # define INETSTL_VER_INETSTL_FILESYSTEM_HPP_FILESYSTEM_TRAITS_MAJOR     5
 # define INETSTL_VER_INETSTL_FILESYSTEM_HPP_FILESYSTEM_TRAITS_MINOR     0
-# define INETSTL_VER_INETSTL_FILESYSTEM_HPP_FILESYSTEM_TRAITS_REVISION  3
-# define INETSTL_VER_INETSTL_FILESYSTEM_HPP_FILESYSTEM_TRAITS_EDIT      104
+# define INETSTL_VER_INETSTL_FILESYSTEM_HPP_FILESYSTEM_TRAITS_REVISION  4
+# define INETSTL_VER_INETSTL_FILESYSTEM_HPP_FILESYSTEM_TRAITS_EDIT      105
 #endif /* !STLSOFT_DOCUMENTATION_SKIP_SECTION */
 
 
@@ -195,7 +195,10 @@ public:
     ///
     /// \note It is '*'
     static char_type const* pattern_all();
-    /// Gets the full path name into the given buffer, returning a pointer to the file-part
+    /// Gets the full path name into the given buffer. When \c ppFile is
+    /// non-<code>nullptr</code>, <code>*ppFile</code> is set to
+    /// <code>nullptr</code> unless the complete path was written; then it
+    /// addresses the basename
     static size_type    get_full_path_name(HINTERNET hconn, char_type const* fileName, size_type cchBuffer, char_type* buffer, char_type** ppFile);
     /// Gets the full path name into the given buffer
     static size_type    get_full_path_name(HINTERNET hconn, char_type const* fileName, size_type cchBuffer, char_type* buffer);
@@ -410,8 +413,15 @@ public:
             len         +=  cchFullPath;
         }
 
+        if (NULL != ppFile)
+        {
+            *ppFile = NULL;
+        }
+
         if (NULL != buffer)
         {
+            size_type const lenFull =   len;
+
             if (cchBuffer < len)
             {
                 len = cchBuffer;
@@ -419,7 +429,10 @@ public:
 
             char_copy(buffer, fileName, cchBuffer);
 
-            if (NULL != ppFile)
+            // A complete write needs room for the terminating NUL, so the
+            // returned length is strictly less than cchBuffer.
+            if (NULL != ppFile &&
+                cchBuffer > lenFull)
             {
                 char_type const* pRSlash        =   str_rchr(buffer, '/');
                 char_type const* pRBackSlash    =   str_rchr(buffer, '\\');
@@ -429,14 +442,7 @@ public:
                     pRSlash = pRBackSlash;
                 }
 
-                if (NULL == pRSlash)
-                {
-                    *ppFile = NULL;
-                }
-                else
-                {
-                    *ppFile = const_cast<char_type*>(pRSlash) + 1;
-                }
+                *ppFile = (NULL != pRSlash) ? const_cast<char_type*>(pRSlash) + 1 : buffer;
             }
         }
 
@@ -689,8 +695,15 @@ public:
             len         +=  cchFullPath;
         }
 
+        if (NULL != ppFile)
+        {
+            *ppFile = NULL;
+        }
+
         if (NULL != buffer)
         {
+            size_type const lenFull =   len;
+
             if (cchBuffer < len)
             {
                 len = cchBuffer;
@@ -698,7 +711,10 @@ public:
 
             char_copy(buffer, fileName, cchBuffer);
 
-            if (NULL != ppFile)
+            // A complete write needs room for the terminating NUL, so the
+            // returned length is strictly less than cchBuffer.
+            if (NULL != ppFile &&
+                cchBuffer > lenFull)
             {
                 char_type const* pRSlash        =   str_rchr(buffer, L'/');
                 char_type const* pRBackSlash    =   str_rchr(buffer, L'\\');
@@ -708,14 +724,7 @@ public:
                     pRSlash = pRBackSlash;
                 }
 
-                if (NULL == pRSlash)
-                {
-                    *ppFile = NULL;
-                }
-                else
-                {
-                    *ppFile = const_cast<char_type*>(pRSlash) + 1;
-                }
+                *ppFile = (NULL != pRSlash) ? const_cast<char_type*>(pRSlash) + 1 : buffer;
             }
         }
 

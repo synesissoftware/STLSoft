@@ -5,6 +5,7 @@
 
 * fixes:
   * **include/comstl/util/value_policies.hpp** — `BSTR_policy::clear()` now sets the `BSTR` to `nullptr` after `SysFreeString()`; previously the freed pointer was left in place;
+  * **include/inetstl/filesystem/filesystem_traits.hpp** — `filesystem_traits<char>::get_full_path_name(..., ppFile)` and the `wchar_t` specialisation now leave `*ppFile` as `nullptr` unless the complete path is written, and then set it to the basename; previously a size probe left `*ppFile` unchanged and a short buffer set it from the truncated path;
   * **include/unixstl/filesystem/filesystem_traits.hpp** — `filesystem_traits<char>::get_full_path_name(..., ppFile)` now sets `*ppFile` to the basename when the complete path is written; previously it was always `nullptr`, because the returned length (excluding the `NUL`) was compared with the required size (including the `NUL`);
   * **include/unixstl/system/system_traits.hpp** — `system_traits<char>::get_current_process_path()` (raw and resizeable-buffer overloads) now sets `*ppFile` to the basename, rather than to the last path-name separator;
   * **include/winstl/clipboard/clipboard_scope.hpp** — `clipboard_scope::owner()` now clears the last error before `GetClipboardOwner()`, so a clipboard with no owner is not reported as a failure because of a stale error code;
@@ -23,6 +24,7 @@
   * **test.component.winstl.system.environment_block** and **test.component.winstl.filesystem.functionals** — placeholder cases replaced with runtime coverage; the former passes the block to a child process, which looks up the variable;
   * **test.component.platformstl.system.environment_map** — the `PATH` enumeration case compares the name without regard to case on Windows, where it is usually spelled `Path`;
   * **test.component.platformstl.dl.module** — under **UNIXem** the case loads `kernel32.dll` and looks up `GetCurrentProcessId`; previously it requested `libc.so` and `malloc`, and **UNIXem** `dlopen()` failed with "Module not found";
+  * **test.component.platformstl.filesystem.current_directory_scope** — under **UNIXem** the case resolves both the temporary directory and the current directory with `realpath()` before comparing them; previously it required the two strings to match, and **UNIXem** `getcwd()` returns a drive-rooted path while the temporary directory is named with a leading `/`;
   * **test.component.unixstl.dl.module** — under **UNIXem** the cases load `kernel32.dll` and look up `GetCurrentProcessId`; previously they requested `dlopen(NULL)`, `libc.so`, and `malloc`, and **UNIXem** `dlopen()` failed;
   * **UNIXem** test and example programs — the **PThreads4W** runtime DLL (`pthreadVC3.dll`) is copied beside each executable, so a downloaded build tree can load it; previously the **UNIXem** unit job stopped at `test.unit.platformstl.synch.semaphore` with no runner output, because that job does not put the vcpkg `bin` directory on `PATH`;
   * **test.unit.comstl.util.creation_functions** — COM is now initialised before `co_create_instance()` creates `Scripting.FileSystemObject`; previously the call ran with COM uninitialised;
