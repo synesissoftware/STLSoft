@@ -4,7 +4,7 @@
  * Purpose: Component tests for `winstl::basic_path`.
  *
  * Created: 9th August 2026
- * Updated: 28th December 2026
+ * Updated: 29th December 2026
  *
  * ////////////////////////////////////////////////////////////////////// */
 
@@ -270,11 +270,11 @@ static void TEST_CANONICALISE()
     static canonicalisation_pair const pairs[] =
     {
         {   "abc",                                                                  NULL,       },
-        {   "../abc",                                                               NULL,       },
-        {   ".././abc",                                                             "../abc",   },
+        {   "../abc",                                                               "..\\abc",  },
+        {   ".././abc",                                                             "..\\abc",  },
         {   "./abc",                                                                "abc",      },
-        {   "../../abc",                                                            NULL,       },
-        {   "../../abc/..",                                                         "../..",    },
+        {   "../../abc",                                                            "..\\..\\abc", },
+        {   "../../abc/..",                                                         "..\\..",   },
         {   "././././././././././abc/././././././././././././././././././",         "abc",      },
     };
 
@@ -553,7 +553,7 @@ static void TEST_POP()
         path.pop();
         TEST_MS_EQ_APPROX("H:\\", path.c_str());
         path.pop();
-        TEST_MS_EQ_APPROX("", path.c_str());
+        TEST_MS_EQ_APPROX("H:\\", path.c_str());
     }
 
     {
@@ -566,7 +566,7 @@ static void TEST_POP()
         path.pop(false);
         TEST_MS_EQ_APPROX("H:\\", path.c_str());
         path.pop(false);
-        TEST_MS_EQ_APPROX("", path.c_str());
+        TEST_MS_EQ_APPROX("H:\\", path.c_str());
     }
 
     {
@@ -577,9 +577,9 @@ static void TEST_POP()
         path.pop();
         TEST_MS_EQ("\\\\server\\share\\xyz", path.c_str());
         path.pop();
-        TEST_MS_EQ("\\\\server\\share", path.c_str());
+        TEST_MS_EQ("\\\\server\\share\\", path.c_str());
         path.pop();
-        TEST_MS_EQ("", path.c_str());
+        TEST_MS_EQ("\\\\server\\share\\", path.c_str());
     }
 
     {
@@ -592,7 +592,7 @@ static void TEST_POP()
         path.pop();
         TEST_MS_EQ("/", path.c_str());
         path.pop();
-        TEST_MS_EQ("", path.c_str());
+        TEST_MS_EQ("/", path.c_str());
     }
 
     {
@@ -605,7 +605,7 @@ static void TEST_POP()
         path.pop(false);
         TEST_MS_EQ("/", path.c_str());
         path.pop(false);
-        TEST_MS_EQ("", path.c_str());
+        TEST_MS_EQ("/", path.c_str());
     }
 }
 

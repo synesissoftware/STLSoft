@@ -7,6 +7,7 @@
   * **include/unixstl/filesystem/filesystem_traits.hpp** — `filesystem_traits<char>::get_full_path_name(..., ppFile)` now sets `*ppFile` to the basename when the complete path is written; previously it was always `nullptr`, because the returned length (excluding the `NUL`) was compared with the required size (including the `NUL`);
   * **include/unixstl/system/system_traits.hpp** — `system_traits<char>::get_current_process_path()` (raw and resizeable-buffer overloads) now sets `*ppFile` to the basename, rather than to the last path-name separator;
   * **include/winstl/clipboard/clipboard_scope.hpp** — `clipboard_scope::owner()` now clears the last error before `GetClipboardOwner()`, so a clipboard with no owner is not reported as a failure because of a stale error code;
+  * **include/winstl/filesystem/path.hpp** — `basic_path::pop()` now removes the last part of a path that ends in a separator; previously `"H:\\abc\\"` became `"H:\\abc"` and `"H:\\xyz\\"` was left unchanged;
 * testing:
   * **unixstl** / **winstl** / **inetstl** `ppFile` out-parameters — unit tests (and the existing **process_paths** component cases) now require that a non-`nullptr` `*ppFile` addresses the basename of the written path, not the last path-name separator;
   * **unixstl** / **winstl** / **inetstl** `filesystem_traits::get_full_path_name(..., ppFile)` — unit tests now require that a path with a trailing separator yields a non-`nullptr` `*ppFile` that addresses the terminating `NUL` (the empty basename) or, for a quoted path with **winstl** multibyte, the closing quote; and that `*ppFile` is `nullptr` when the complete path is not written;
@@ -21,6 +22,7 @@
   * **test.component.platformstl.system.environment_map** — the `PATH` enumeration case compares the name without regard to case on Windows, where it is usually spelled `Path`;
   * **test.component.platformstl.dl.module** — under **UNIXem** the case loads `kernel32.dll` and looks up `GetCurrentProcessId`; previously it requested `libc.so` and `malloc`, and **UNIXem** `dlopen()` failed with "Module not found";
   * **test.unit.comstl.util.creation_functions** — COM is now initialised before `co_create_instance()` creates `Scripting.FileSystemObject`; previously the call ran with COM uninitialised;
+  * **test.component.winstl.filesystem.path** — `canonicalise()` is expected to write `\`, and `pop()` is expected to leave the root, including the trailing separator of a drive, UNC share, or slash root;
 * layout:
   * The environment-variable test programs follow the canonical layout: grouped and sorted includes, file headers, section banners, anonymous namespaces, and `char* argv[]`;
 * documentation:

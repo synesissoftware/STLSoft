@@ -4,7 +4,7 @@
  * Purpose: Simple class that represents a path.
  *
  * Created: 1st May 1993
- * Updated: 28th December 2026
+ * Updated: 29th December 2026
  *
  * Thanks:  Pablo Aguilar for reporting defect in push_ext() (which
  *          doesn't work for wide-string builds).
@@ -56,8 +56,8 @@
 #ifndef STLSOFT_DOCUMENTATION_SKIP_SECTION
 # define WINSTL_VER_WINSTL_FILESYSTEM_HPP_PATH_MAJOR    7
 # define WINSTL_VER_WINSTL_FILESYSTEM_HPP_PATH_MINOR    2
-# define WINSTL_VER_WINSTL_FILESYSTEM_HPP_PATH_REVISION 3
-# define WINSTL_VER_WINSTL_FILESYSTEM_HPP_PATH_EDIT     338
+# define WINSTL_VER_WINSTL_FILESYSTEM_HPP_PATH_REVISION 4
+# define WINSTL_VER_WINSTL_FILESYSTEM_HPP_PATH_EDIT     339
 #endif /* !STLSOFT_DOCUMENTATION_SKIP_SECTION */
 
 
@@ -1806,22 +1806,35 @@ basic_path<C, T, A>::pop(
             }
         }
 
-        WINSTL_MESSAGE_ASSERT("must have directory", 0 != results.directory.len);
-        WINSTL_MESSAGE_ASSERT("directory must end with slash", traits_type::is_path_name_separator(results.directory.ptr[results.directory.len - 1]));
+        /* The path ends in a separator and has no entry. Drop that
+         * separator, then drop the last part. The previous calculation
+         * measured the separator offset inside the directory slice and
+         * subtracted that offset from the whole location, so a path such as
+         * "H:\\abc\\" became "H:\\abc", and "H:\\xyz\\" was left unchanged.
+         */
+        m_buffer.pop_last();
 
-        --results.directory.len;
+        char_type const* const  slash   =   last_slash_(data_(), size_());
 
-        char_type* const    slash   =   const_cast<char_type*>(last_slash_(results.directory.ptr, results.directory.len));
-        size_t const        cchLess =    slash - results.directory.ptr;
-
-        class_type newPath(results.location.ptr, results.location.len - cchLess);
-
-        if (bRemoveTrailingPathNameSeparator)
+        if (NULL == slash)
         {
-            newPath.pop_sep();
+            m_buffer.resize(0);
         }
+        else
+        {
+            size_type       keep            =   static_cast<size_type>(slash - data_());
+            bool const      root_separator  =   (keep == results.root.len) ||
+                                                (winstl_C_PathType_SlashRooted == pcls &&
+                                                 0u == keep);
 
-        swap(newPath);
+            if (!bRemoveTrailingPathNameSeparator ||
+                root_separator)
+            {
+                ++keep;
+            }
+
+            m_buffer.resize(keep);
+        }
     }
 
     return *this;
