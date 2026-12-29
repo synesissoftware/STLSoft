@@ -4,7 +4,7 @@
  * Purpose: Helper for accessing version information.
  *
  * Created: 16th February 1998
- * Updated: 28th December 2026
+ * Updated: 29th December 2026
  *
  * Home:    http://stlsoft.org/
  *
@@ -55,7 +55,7 @@
 # define WINSTL_VER_WINSTL_SYSTEM_HPP_VERSION_INFO_MAJOR    5
 # define WINSTL_VER_WINSTL_SYSTEM_HPP_VERSION_INFO_MINOR    5
 # define WINSTL_VER_WINSTL_SYSTEM_HPP_VERSION_INFO_REVISION 1
-# define WINSTL_VER_WINSTL_SYSTEM_HPP_VERSION_INFO_EDIT     166
+# define WINSTL_VER_WINSTL_SYSTEM_HPP_VERSION_INFO_EDIT     167
 #endif /* !STLSOFT_DOCUMENTATION_SKIP_SECTION */
 
 
@@ -454,7 +454,7 @@ public: // construction
         ss_explicit_k
         const_iterator(void const*);
 
-    public: // input iterator operators
+    public: // operators
         /// Pre-increment operator
         class_type& operator ++();
 
@@ -533,7 +533,7 @@ public: // construction
         ss_explicit_k
         const_iterator(void const*);
 
-    public: // input iterator operators
+    public: // operators
         /// Pre-increment operator
         class_type& operator ++();
 
@@ -616,7 +616,7 @@ public: // construction
         ss_explicit_k
         const_iterator(void const*);
 
-    public: // input iterator operators
+    public: // operators
         /// Pre-increment operator
         class_type& operator ++();
 

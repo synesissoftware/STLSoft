@@ -4,6 +4,8 @@
 # File:     generate_doxygen.sh
 #
 # Purpose:  Generates HTML API documentation from public headers via Doxygen
+#           after converting Simplified Group Form to Full Group Form in
+#           one Ruby process.
 #
 #############################################################################
 
@@ -14,6 +16,7 @@ CMakeDir=${SIS_CMAKE_BUILD_DIR:-$Dir/_build}
 ProjectNameFile="$Dir/.sis/project_name.txt"
 ProjectName=$(tr -d '[:space:]' < "$ProjectNameFile")
 
+ConverterPath="$Dir/.dev/bin/convert-doxy-groups.rb"
 DoxygenOptions=()
 DoxyfilePath="$Dir/Doxyfile"
 OutputDir="$CMakeDir/doxygen"
@@ -57,7 +60,11 @@ Environment:
 
     SIS_CMAKE_BUILD_DIR
         CMake build directory (default: <project>/_build); documentation is
-        written to <build-dir>/doxygen/html/
+        written to <build-dir>/doxygen/html/, and the line-preserving FGF
+        copy is written to <build-dir>/doxygen/fgf/
+
+Requires doxygen and ruby on the PATH, and the gems named in the Gemfile
+(HighLine and libCLImate.Ruby).
 
 EOF
 
@@ -85,9 +92,23 @@ if ! command -v doxygen >/dev/null 2>&1; then
   exit 1
 fi
 
+if ! command -v ruby >/dev/null 2>&1; then
+
+  >&2 echo "$ScriptPath: ruby not found on PATH"
+
+  exit 1
+fi
+
 if [ ! -f "$DoxyfilePath" ]; then
 
   >&2 echo "$ScriptPath: Doxygen configuration file '$DoxyfilePath' not found"
+
+  exit 1
+fi
+
+if [ ! -f "$ConverterPath" ]; then
+
+  >&2 echo "$ScriptPath: converter '$ConverterPath' not found"
 
   exit 1
 fi
@@ -104,20 +125,50 @@ ProjectVersion=$(
 )
 
 mkdir -p "$OutputDir" || exit 1
-
-echo "Executing Doxygen for ${ProjectName} ${ProjectVersion} (in ${OutputDir})"
+OutputDir=$(cd "$OutputDir" && pwd) || exit 1
+FgfDir="$OutputDir/fgf"
 
 # NOTE: Doxygen resolves relative INPUT / EXAMPLE_PATH entries against the
-# current directory, so the configuration is fed from, and Doxygen is run
-# in, the project directory - never the build directory.
+# current directory, so the conversion, the configuration feed, and Doxygen
+# itself all run in the project directory - never the build directory.
 cd "$Dir" || exit 1
+
+echo "Converting SGF member groups to FGF (in ${FgfDir})"
+
+rm -rf "$FgfDir" || exit 1
+mkdir -p "$FgfDir" || exit 1
+
+ruby "$ConverterPath" \
+  --to-fgf \
+  --mode line-preserving \
+  --warn-only \
+  --output-root "$FgfDir" \
+  doc \
+  include
+status=$?
+
+if [ $status -ne 0 ]; then
+
+  >&2 echo "$ScriptPath: SGF to FGF conversion failed with exit status $status"
+
+  exit $status
+fi
+
+echo "Executing Doxygen for ${ProjectName} ${ProjectVersion} (in ${OutputDir})"
 
 {
   cat "$DoxyfilePath"
   echo ""
   echo "# the following are overridden by ${Basename}"
+  echo "INPUT = $FgfDir/doc \\"
+  echo "        $FgfDir/include"
+  echo "INPUT_FILTER ="
   echo "OUTPUT_DIRECTORY = $OutputDir"
   [ -n "$ProjectVersion" ] && echo "PROJECT_NUMBER = $ProjectVersion"
+  echo "STRIP_FROM_INC_PATH = $FgfDir/include"
+  echo "STRIP_FROM_PATH = $FgfDir/include \\"
+  echo "                  $FgfDir"
+  echo "USE_MDFILE_AS_MAINPAGE = $FgfDir/doc/mainpage.md"
 } | doxygen "${DoxygenOptions[@]}" -
 status=${PIPESTATUS[1]}
 
