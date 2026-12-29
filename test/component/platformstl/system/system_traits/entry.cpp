@@ -4,7 +4,7 @@
  * Purpose: Unit-tests for `platformstl::system_traits`.
  *
  * Created: 29th January 2013
- * Updated: 18th December 2026
+ * Updated: 29th December 2026
  *
  * ////////////////////////////////////////////////////////////////////// */
 
@@ -24,13 +24,15 @@
  */
 
 /* xTests header files */
-#include <xtests/xtests.h>
 #include <xtests/terse-api.h>
+#include <xtests/xtests.h>
 
 /* STLSoft header files */
 #include <platformstl/system/environment_variable.hpp>
+#include <platformstl/system/environment_variable_scope.hpp>
 
 /* Standard C++ header files */
+#include <string>
 
 /* Standard C header files */
 #include <stdlib.h>
@@ -40,11 +42,15 @@
  * forward declarations
  */
 
-namespace
-{
+namespace {
 
     static void TEST_INSUFFICIENT_SPACE();
+    static void TEST_get_environment_variable_CASE_SENSITIVITY();
     static void TEST_get_home_directory();
+#ifdef PLATFORMSTL_OS_IS_WINDOWS
+
+    static void TEST_get_home_directory_CASE_INSENSITIVITY();
+#endif /* PLATFORMSTL_OS_IS_WINDOWS */
 } // anonymous namespace
 
 
@@ -52,7 +58,7 @@ namespace
  * main()
  */
 
-int main(int argc, char **argv)
+int main(int argc, char* argv[])
 {
     int retCode = EXIT_SUCCESS;
     int verbosity = 2;
@@ -62,7 +68,12 @@ int main(int argc, char **argv)
     if (XTESTS_START_RUNNER("test.component.platformstl.system.system_traits", verbosity))
     {
         XTESTS_RUN_CASE(TEST_INSUFFICIENT_SPACE);
+        XTESTS_RUN_CASE(TEST_get_environment_variable_CASE_SENSITIVITY);
         XTESTS_RUN_CASE(TEST_get_home_directory);
+#ifdef PLATFORMSTL_OS_IS_WINDOWS
+
+        XTESTS_RUN_CASE(TEST_get_home_directory_CASE_INSENSITIVITY);
+#endif /* PLATFORMSTL_OS_IS_WINDOWS */
 
         XTESTS_PRINT_RESULTS();
 
@@ -77,8 +88,7 @@ int main(int argc, char **argv)
  * test function implementations
  */
 
-namespace
-{
+namespace {
 
 static void TEST_INSUFFICIENT_SPACE()
 {
@@ -121,6 +131,26 @@ static void TEST_INSUFFICIENT_SPACE()
     TEST_INT_EQ(required - 1, actual);
 }
 
+/* UNIX names are case-sensitive; Windows names are not.
+ */
+static void TEST_get_environment_variable_CASE_SENSITIVITY()
+{
+    platformstl::environment_variable_scope const scope_lower("stlsoft_test_platformstl_st", NULL);
+    platformstl::environment_variable_scope const scope_upper("STLSOFT_TEST_PLATFORMSTL_ST", "Value-1");
+
+    char            buff[64] = { '\0' };
+    size_t const    cch = platformstl::system_traits<char>::get_environment_variable("stlsoft_test_platformstl_st", buff, STLSOFT_NUM_ELEMENTS(buff));
+
+#ifdef _WIN32
+
+    TEST_INT_EQ(7u, cch);
+    TEST_MS_EQ("Value-1", buff);
+#else
+
+    TEST_INT_EQ(0u, cch);
+#endif
+}
+
 static void TEST_get_home_directory()
 {
 #if 0
@@ -146,6 +176,25 @@ static void TEST_get_home_directory()
     TEST_MS_EQ(std::string(HOMEDRIVE) + std::string(HOMEPATH), buff.data());
 #endif
 }
+#ifdef PLATFORMSTL_OS_IS_WINDOWS
+
+/* The names the library uses are absent, so only a lookup that ignores case
+ * can find "UserProfile".
+ */
+static void TEST_get_home_directory_CASE_INSENSITIVITY()
+{
+    platformstl::environment_variable_scope const scope_HOMEDRIVE("HOMEDRIVE", NULL);
+    platformstl::environment_variable_scope const scope_HOMEPATH("HOMEPATH", NULL);
+    platformstl::environment_variable_scope const scope_USERPROFILE("USERPROFILE", NULL);
+    platformstl::environment_variable_scope const scope_UserProfile("UserProfile", "X:\\Users\\me");
+
+    char            buff[64] = { '\0' };
+    size_t const    cch = platformstl::system_traits<char>::get_home_directory(buff, STLSOFT_NUM_ELEMENTS(buff));
+
+    TEST_INT_EQ(11u, cch);
+    TEST_MS_EQ("X:\\Users\\me", buff);
+}
+#endif /* PLATFORMSTL_OS_IS_WINDOWS */
 } // anonymous namespace
 
 /* ///////////////////////////// end of file //////////////////////////// */

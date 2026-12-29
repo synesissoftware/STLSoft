@@ -3,12 +3,24 @@
 
 ## 1.11.14 - 30th December 2026
 
+* testing:
+  * Unit and component tests that look up environment variables by name now verify that names are case-insensitive on Windows, by setting a variable under one case and using it under another. `winstl::searchpath_sequence` is not yet covered. No library behaviour changed;
+  * **WinSTL** — `environment_variable`, `environment_sequence` (which matches only the exact name when `ignoreCase` is not specified), `get_home_directory()`, `home_directory`, `path_compare_env` / `path_exists_env`, `reg_value::value_expand_sz()`, `system_traits` (`expand_environment_strings()`, `get_environment_variable()`, `get_home_directory()`), and the internal `GetEnvironmentVariableA()` / `GetEnvironmentVariableW()` wrappers;
+  * **PlatformSTL** and **STLSoft** — `environment_variable`, `environment_variable_scope`, `environment_variable_traits`, `environment_map`, `system_traits`, `get_home_directory()`, `home_directory`, `cwd_stack`, and `stlsoft_C_environment_variable_exists_m()`. All but the `cwd_stack` and home-directory cases also verify that names are case-sensitive on UNIX;
+  * **UNIXSTL** — `environment_variable`, `system_traits`, `get_home_directory()`, and `home_directory` are verified as case-insensitive under **UNIXem**, and all but `home_directory` as case-sensitive on UNIX;
+  * **test.component.winstl.system.environment_block** and **test.component.winstl.filesystem.functionals** — placeholder cases replaced with runtime coverage; the former passes the block to a child process, which looks up the variable;
+  * **test.component.platformstl.system.environment_map** — the `PATH` enumeration case compares the name without regard to case on Windows, where it is usually spelled `Path`;
+* layout:
+  * The environment-variable test programs follow the canonical layout: grouped and sorted includes, file headers, section banners, anonymous namespaces, and `char* argv[]`;
 * documentation:
   * **generate_doxygen.sh** converts **doc/** and **include/** once, in a single Ruby process, to a line-preserving Full Group Form tree under `<build-dir>/doxygen/fgf/`, then runs Doxygen on that copy. The **Doxyfile** `INPUT_FILTER` is gone, so generation no longer starts **.dev/bin/convert-doxy-groups.rb** twice per input file. Line numbers stay aligned with the SGF sources; displayed include names stay relative to **include/**; `SOURCE_BROWSER` listings show the FGF copy. **strategy/DOXYGEN_GROUPS.md** describes the new generation path;
   * Completed the partial `\param` lists on the nine **WinSTL** control functions that Doxygen reported as documentation errors: `winstl_C_combobox_gettext()`, `winstl_C_listbox_gettext()`, `winstl_C_edit_getline_a()`, `winstl_C_edit_getline_w()`, `winstl_C_CreateStaticFrame()`, `winstl_C_CreateEditA()`, `winstl_C_CreateEditW()`, `winstl_C_CreateCheckboxA()`, and `winstl_C_CreateCheckboxW()`;
   * **include/stlsoft/stlsoft.h** now defines `STLSOFT_FASTCALL` and `STLSOFT_STDCALL` on the `STLSOFT_DOCUMENTATION_SKIP_SECTION` path, immediately after their `\def` blocks, so Doxygen no longer reports documentation for an unknown define; the compiler-discrimination `#error` path is unchanged;
   * Canonicalised unmapped SGF labels: **include/winstl/system/system_version.hpp** now uses `operating system type` and `operating system version`, with matching **.dev/config/doc/group-section-mappings.PSV** rows, and the empty `public: // accessors` opener is gone; **include/winstl/system/version_info.hpp** nested `const_iterator` groups now use `operators`;
   * **.dev/bin/convert-doxy-groups.rb** leaves SGF-like sample text unchanged inside `\htmlonly`, `\verbatim`, `\code`, and `<pre>` regions, so catalogue examples are no longer converted or reported as unmapped groups;
+  * Current-release stamps moved to **1.11.14** (30th December 2026): **INSTALL.md** archive and install paths, **Doxyfile** `PROJECT_NUMBER`;
+* version:
+  * **_STLSOFT_VER** is **1.11.14** (**_STLSOFT_VER_1_11_14** = `0x010B0EFF`); **test.unit.versions** asserts it. No subproject composite version changed;
 
 
 ## 1.11.13 - 28th December 2026
