@@ -8,7 +8,7 @@
  *          absolute/UNC expects follow `_WIN32` traits rules).
  *
  * Created: 15th October 2026
- * Updated: 28th December 2026
+ * Updated: 29th December 2026
  *
  * ////////////////////////////////////////////////////////////////////// */
 
@@ -132,12 +132,6 @@ namespace {
         size() const
         {
             return storage.size();
-        }
-
-        bool
-        empty() const
-        {
-            return storage.empty();
         }
 
         char&

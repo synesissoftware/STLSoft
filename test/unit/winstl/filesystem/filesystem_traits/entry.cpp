@@ -5,7 +5,7 @@
  *          classify UNC coarseness).
  *
  * Created: 31st December 2008
- * Updated: 28th December 2026
+ * Updated: 29th December 2026
  *
  * ////////////////////////////////////////////////////////////////////// */
 
@@ -167,12 +167,6 @@ namespace {
         size() const
         {
             return storage.size();
-        }
-
-        bool
-        empty() const
-        {
-            return storage.empty();
         }
 
         char&

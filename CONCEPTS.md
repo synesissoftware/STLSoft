@@ -119,15 +119,17 @@ it provides at least:
 | --- | --- |
 | `value_type` | Element type (typically `char` or `wchar_t`); |
 | `size_type` | Unsigned size type; |
-| `size() const` | Number of elements currently managed (**including** the trailing `NUL` when the buffer is used as a C-string); |
-| `empty() const` | Equivalent to `0 == size()`; |
+| `size() const` | Number of elements currently managed (**including** the trailing `NUL` when the buffer is used as a C-string). Emptiness is `0 == size()`; |
 | `operator[](size_type)` | Mutable access; contiguous storage so that `&rb[0]` addresses the first element when `size() > 0`; invalid to call when `0 == size()`; |
 | `operator[](size_type) const` | Const access (needed by read-only helpers such as `has_dir_end`); invalid to call when `0 == size()`; |
 | `resize(size_type)` | Change the number of managed elements. May return `bool` (`true` on success) or `void` (failure via exception or as documented for that type); |
 
+A model may still provide `empty()`, but generic Resizeable Buffer code
+does not require it.
+
 **Invariants** assumed by path-oriented APIs:
 
-* when `!empty()`, `rb[size() - 1] == CharT(0)` (trailing `NUL`);
+* when `0 != size()`, `rb[size() - 1] == CharT(0)` (trailing `NUL`);
 * `resize` **preserves** existing elements up to the new size when
   shrinking or growing (so helpers such as `ensure_dir_end` may append
   in place);
