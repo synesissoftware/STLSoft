@@ -19,6 +19,7 @@
   * **test.component.winstl.system.environment_block** and **test.component.winstl.filesystem.functionals** — placeholder cases replaced with runtime coverage; the former passes the block to a child process, which looks up the variable;
   * **test.component.platformstl.system.environment_map** — the `PATH` enumeration case compares the name without regard to case on Windows, where it is usually spelled `Path`;
   * **test.component.platformstl.dl.module** — under **UNIXem** the case loads `kernel32.dll` and looks up `GetCurrentProcessId`; previously it requested `libc.so` and `malloc`, and **UNIXem** `dlopen()` failed with "Module not found";
+  * **test.unit.comstl.util.creation_functions** — COM is now initialised before `co_create_instance()` creates `Scripting.FileSystemObject`; previously the call ran with COM uninitialised;
 * layout:
   * The environment-variable test programs follow the canonical layout: grouped and sorted includes, file headers, section banners, anonymous namespaces, and `char* argv[]`;
 * documentation:
