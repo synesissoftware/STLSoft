@@ -11,6 +11,7 @@
   * **unixstl** / **winstl** / **inetstl** `filesystem_traits::get_full_path_name(..., ppFile)` — unit tests now require that a path with a trailing separator yields a non-`nullptr` `*ppFile` that addresses the terminating `NUL` (the empty basename) or, for a quoted path with **winstl** multibyte, the closing quote; and that `*ppFile` is `nullptr` when the complete path is not written;
   * **run_all_unit_tests.cmd** / **run_all_component_tests.cmd** / **run_all_performance_tests.cmd** / **run_all_automated_tests.cmd** — a failing program now yields a non-zero exit status; previously `%ERRORLEVEL%` was expanded before the enclosing block was executed, so the runner stopped at the first failure but reported success. These runners and **run_all_examples.cmd** now also detect negative exit statuses (e.g. crashes);
   * **test.unit.comstl.security.security_initialisers** — COM is now initialised before `CoInitSecurity()` is called, and an unexpected `HRESULT` is reported by value;
+  * **test.unit.comstl.shims.access.string.VARIANT** — the `VT_VARIANT | VT_BYREF` case now expects the text of the referenced `VARIANT`, which `VariantChangeTypeEx()` dereferences, rather than the empty string;
 
 
 ## 1.11.13 - 28th December 2026
