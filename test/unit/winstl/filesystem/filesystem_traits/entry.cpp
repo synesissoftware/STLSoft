@@ -2,10 +2,12 @@
  * File:    test/unit/winstl/filesystem/filesystem_traits/entry.cpp
  *
  * Purpose: Unit-tests for `winstl::filesystem_traits` (incl. R9 traits vs
- *          classify UNC coarseness).
+ *          classify UNC coarseness); `get_full_path_name(..., ppFile)` —
+ *          when `*ppFile` is non-`nullptr` it must address the basename,
+ *          not the last path-name separator.
  *
  * Created: 31st December 2008
- * Updated: 28th December 2026
+ * Updated: 29th December 2026
  *
  * ////////////////////////////////////////////////////////////////////// */
 
@@ -78,6 +80,9 @@ namespace {
     static void TEST_pathComparisonIsCaseSensitive();
 
     static void TEST_str_fs_compare();
+
+    static void TEST_get_full_path_name_ppFile_IS_BASENAME_m();
+    static void TEST_get_full_path_name_ppFile_IS_BASENAME_w();
 } // anonymous namespace
 
 
@@ -129,6 +134,9 @@ int main(int argc, char *argv[])
         XTESTS_RUN_CASE(TEST_pathComparisonIsCaseSensitive);
 
         XTESTS_RUN_CASE(TEST_str_fs_compare);
+
+        XTESTS_RUN_CASE(TEST_get_full_path_name_ppFile_IS_BASENAME_m);
+        XTESTS_RUN_CASE(TEST_get_full_path_name_ppFile_IS_BASENAME_w);
 
         XTESTS_PRINT_RESULTS();
 
@@ -1994,6 +2002,84 @@ static void TEST_str_fs_compare()
 
             TEST_INT_EQ(0, filesystem_traits_w_t::str_fs_compare(L"C:\\DIR\\FILE.EXT", L"c:\\dir\\file.ext"));
         }
+    }
+}
+
+static void TEST_get_full_path_name_ppFile_IS_BASENAME_m()
+{
+    char const* const   fileName    =   "C:\\dir\\name.ext";
+    char*               pFileProbe  =   NULL;
+    ss_size_t const     need        =   filesystem_traits_m_t::get_full_path_name(
+                                            fileName
+                                        ,   0
+                                        ,   static_cast<char*>(NULL)
+                                        ,   &pFileProbe
+                                        );
+
+    XTESTS_REQUIRE(TEST_INT_GT(1, need));
+
+    ab_m_t          buff(need);
+    char*           pFile   =   NULL;
+    ss_size_t const n       =   filesystem_traits_m_t::get_full_path_name(
+                                    fileName
+                                ,   buff.size()
+                                ,   &buff[0]
+                                ,   &pFile
+                                );
+
+    XTESTS_REQUIRE(TEST_INT_GT(0, n));
+    XTESTS_REQUIRE(TEST_INT_GE(n + 1, buff.size()));
+
+    char const* const   sep =   filesystem_traits_m_t::find_last_path_name_separator(&buff[0]);
+
+    XTESTS_REQUIRE(TEST_PTR_NOT_NULL(sep));
+    TEST_PTR_NOT_NULL(pFile);
+    TEST_PTR_EQ(sep + 1, pFile);
+    TEST_PTR_NE(sep, pFile);
+
+    if (NULL != pFile)
+    {
+        TEST_BOOLEAN_FALSE(filesystem_traits_m_t::is_path_name_separator(*pFile));
+        TEST_MS_EQ("name.ext", pFile);
+    }
+}
+
+static void TEST_get_full_path_name_ppFile_IS_BASENAME_w()
+{
+    wchar_t const* const    fileName    =   L"C:\\dir\\name.ext";
+    wchar_t*                pFileProbe  =   NULL;
+    ss_size_t const         need        =   filesystem_traits_w_t::get_full_path_name(
+                                                fileName
+                                            ,   0
+                                            ,   static_cast<wchar_t*>(NULL)
+                                            ,   &pFileProbe
+                                            );
+
+    XTESTS_REQUIRE(TEST_INT_GT(1, need));
+
+    ab_w_t          buff(need);
+    wchar_t*        pFile   =   NULL;
+    ss_size_t const n       =   filesystem_traits_w_t::get_full_path_name(
+                                    fileName
+                                ,   buff.size()
+                                ,   &buff[0]
+                                ,   &pFile
+                                );
+
+    XTESTS_REQUIRE(TEST_INT_GT(0, n));
+    XTESTS_REQUIRE(TEST_INT_GE(n + 1, buff.size()));
+
+    wchar_t const* const    sep =   filesystem_traits_w_t::find_last_path_name_separator(&buff[0]);
+
+    XTESTS_REQUIRE(TEST_PTR_NOT_NULL(sep));
+    TEST_PTR_NOT_NULL(pFile);
+    TEST_PTR_EQ(sep + 1, pFile);
+    TEST_PTR_NE(sep, pFile);
+
+    if (NULL != pFile)
+    {
+        TEST_BOOLEAN_FALSE(filesystem_traits_w_t::is_path_name_separator(*pFile));
+        TEST_WS_EQ(L"name.ext", pFile);
     }
 }
 } // anonymous namespace

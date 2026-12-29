@@ -3,6 +3,8 @@
 
 ## 1.11.14 - 30th December 2026
 
+* testing:
+  * **unixstl** / **winstl** / **inetstl** `ppFile` out-parameters — unit tests (and the existing **process_paths** component cases) now require that a non-`nullptr` `*ppFile` addresses the basename of the written path, not the last path-name separator;
 
 
 ## 1.11.13 - 28th December 2026

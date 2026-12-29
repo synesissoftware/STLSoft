@@ -1,10 +1,13 @@
 /* /////////////////////////////////////////////////////////////////////////
  * File:    test/unit/inetstl/filesystem/filesystem_traits/entry.cpp
  *
- * Purpose: Unit-tests for `inetstl::filesystem_traits`.
+ * Purpose: Unit-tests for `inetstl::filesystem_traits`;
+ *          `get_full_path_name(..., ppFile)` — when `*ppFile` is
+ *          non-`nullptr` it must address the basename, not the last
+ *          path-name separator.
  *
  * Created: 9th August 2026
- * Updated: 28th December 2026
+ * Updated: 29th December 2026
  *
  * ////////////////////////////////////////////////////////////////////// */
 
@@ -19,6 +22,7 @@
 #include <xtests/terse-api.h>
 #include <stdlib.h>
 #include <string.h>
+#include <wchar.h>
 
 
 /* /////////////////////////////////////////////////////////////////////////
@@ -37,6 +41,9 @@ namespace {
     static void TEST_PATH_SEPARATORS();
     static void TEST_pattern_all();
     static void TEST_STAT_DATA_ATTRIBUTES();
+
+    static void TEST_get_full_path_name_ppFile_IS_BASENAME_m();
+    static void TEST_get_full_path_name_ppFile_IS_BASENAME_w();
 } // anonymous namespace
 
 
@@ -63,6 +70,9 @@ int main(int argc, char* argv[])
         XTESTS_RUN_CASE(TEST_PATH_SEPARATORS);
         XTESTS_RUN_CASE(TEST_pattern_all);
         XTESTS_RUN_CASE(TEST_STAT_DATA_ATTRIBUTES);
+
+        XTESTS_RUN_CASE(TEST_get_full_path_name_ppFile_IS_BASENAME_m);
+        XTESTS_RUN_CASE(TEST_get_full_path_name_ppFile_IS_BASENAME_w);
 
         XTESTS_PRINT_RESULTS();
 
@@ -306,6 +316,83 @@ static void TEST_STAT_DATA_ATTRIBUTES()
 
         TEST_BOOLEAN_TRUE(filesystem_traits_w_t::is_directory(&fd));
         TEST_BOOLEAN_FALSE(filesystem_traits_w_t::is_file(&fd));
+    }
+}
+
+static void TEST_get_full_path_name_ppFile_IS_BASENAME_m()
+{
+    /* Rooted path: no WinInet connection is required. */
+    char            buff[64];
+    char*           pFile   =   NULL;
+    size_t const    n       =   filesystem_traits_m_t::get_full_path_name(
+                                    NULL
+                                ,   "/dir/name.ext"
+                                ,   STLSOFT_NUM_ELEMENTS(buff)
+                                ,   buff
+                                ,   &pFile
+                                );
+
+    XTESTS_REQUIRE(TEST_INT_GT(0, n));
+    TEST_MS_EQ("/dir/name.ext", buff);
+
+    {
+        char const* sep     =   strrchr(buff, '/');
+        char const* bsep    =   strrchr(buff, '\\');
+
+        if (NULL == sep ||
+            (NULL != bsep && bsep > sep))
+        {
+            sep = bsep;
+        }
+
+        XTESTS_REQUIRE(TEST_PTR_NOT_NULL(sep));
+        TEST_PTR_NOT_NULL(pFile);
+        TEST_PTR_EQ(sep + 1, pFile);
+        TEST_PTR_NE(sep, pFile);
+
+        if (NULL != pFile)
+        {
+            TEST_BOOLEAN_FALSE(filesystem_traits_m_t::is_path_name_separator(*pFile));
+            TEST_MS_EQ("name.ext", pFile);
+        }
+    }
+}
+
+static void TEST_get_full_path_name_ppFile_IS_BASENAME_w()
+{
+    wchar_t         buff[64];
+    wchar_t*        pFile   =   NULL;
+    size_t const    n       =   filesystem_traits_w_t::get_full_path_name(
+                                    NULL
+                                ,   L"/dir/name.ext"
+                                ,   STLSOFT_NUM_ELEMENTS(buff)
+                                ,   buff
+                                ,   &pFile
+                                );
+
+    XTESTS_REQUIRE(TEST_INT_GT(0, n));
+    TEST_WS_EQ(L"/dir/name.ext", buff);
+
+    {
+        wchar_t const*  sep     =   wcsrchr(buff, L'/');
+        wchar_t const*  bsep    =   wcsrchr(buff, L'\\');
+
+        if (NULL == sep ||
+            (NULL != bsep && bsep > sep))
+        {
+            sep = bsep;
+        }
+
+        XTESTS_REQUIRE(TEST_PTR_NOT_NULL(sep));
+        TEST_PTR_NOT_NULL(pFile);
+        TEST_PTR_EQ(sep + 1, pFile);
+        TEST_PTR_NE(sep, pFile);
+
+        if (NULL != pFile)
+        {
+            TEST_BOOLEAN_FALSE(filesystem_traits_w_t::is_path_name_separator(*pFile));
+            TEST_WS_EQ(L"name.ext", pFile);
+        }
     }
 }
 } // anonymous namespace

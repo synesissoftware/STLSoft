@@ -5,10 +5,14 @@
  *          `ensure_dir_end` / `remove_dir_end` (C2 empty-`""` behaviour;
  *          buffer size after remove; G3 strip-all trailing separators);
  *          and wide path classification / separator finders (Win-hosted
- *          absolute/UNC expects follow `_WIN32` traits rules).
+ *          absolute/UNC expects follow `_WIN32` traits rules);
+ *          `get_full_path_name(..., ppFile)` — when `*ppFile` is
+ *          non-`nullptr` it must address the basename, not the last
+ *          path-name separator. The `wchar_t` overload is declared but
+ *          not defined, so it is not instantiated here.
  *
  * Created: 15th October 2026
- * Updated: 28th December 2026
+ * Updated: 29th December 2026
  *
  * ////////////////////////////////////////////////////////////////////// */
 
@@ -66,6 +70,8 @@ namespace {
     static void TEST_FIND_PATH_NAME_SEPARATORS_W();
     static void TEST_PATH_CLASSIFICATION_W();
     static void TEST_PATH_CLASSIFICATION_M_MATCHES_W();
+
+    static void TEST_get_full_path_name_ppFile_IS_BASENAME();
 } // anonymous namespace
 
 
@@ -97,6 +103,8 @@ int main(int argc, char* argv[])
         XTESTS_RUN_CASE(TEST_FIND_PATH_NAME_SEPARATORS_W);
         XTESTS_RUN_CASE(TEST_PATH_CLASSIFICATION_W);
         XTESTS_RUN_CASE(TEST_PATH_CLASSIFICATION_M_MATCHES_W);
+
+        XTESTS_RUN_CASE(TEST_get_full_path_name_ppFile_IS_BASENAME);
 
         XTESTS_PRINT_RESULTS();
 
@@ -496,6 +504,51 @@ static void TEST_PATH_CLASSIFICATION_M_MATCHES_W()
         ,   traits_w_t::is_path_UNC(paths_w[i])
         );
     }}
+}
+
+static void TEST_get_full_path_name_ppFile_IS_BASENAME()
+{
+#ifdef _WIN32
+
+    char const* const   fileName    =   "C:\\dir\\name.ext";
+#else
+
+    char const* const   fileName    =   "/dir/name.ext";
+#endif
+    char*               pFileProbe  =   NULL;
+    size_t const        need        =   traits_m_t::get_full_path_name(
+                                            fileName
+                                        ,   0
+                                        ,   static_cast<char*>(NULL)
+                                        ,   &pFileProbe
+                                        );
+
+    XTESTS_REQUIRE(TEST_INT_GT(1, need));
+
+    stlsoft::auto_buffer<char>  buff(need);
+    char*                       pFile   =   NULL;
+    size_t const                n       =   traits_m_t::get_full_path_name(
+                                                fileName
+                                            ,   buff.size()
+                                            ,   &buff[0]
+                                            ,   &pFile
+                                            );
+
+    XTESTS_REQUIRE(TEST_INT_GT(0, n));
+    XTESTS_REQUIRE(TEST_INT_GE(n + 1, buff.size()));
+
+    char const* const   sep =   traits_m_t::find_last_path_name_separator(&buff[0]);
+
+    XTESTS_REQUIRE(TEST_PTR_NOT_NULL(sep));
+    TEST_PTR_NOT_NULL(pFile);
+    TEST_PTR_EQ(sep + 1, pFile);
+    TEST_PTR_NE(sep, pFile);
+
+    if (NULL != pFile)
+    {
+        TEST_BOOLEAN_FALSE(traits_m_t::is_path_name_separator(*pFile));
+        TEST_MS_EQ("name.ext", pFile);
+    }
 }
 } // anonymous namespace
 
