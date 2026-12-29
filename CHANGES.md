@@ -12,6 +12,12 @@
   * **run_all_unit_tests.cmd** / **run_all_component_tests.cmd** / **run_all_performance_tests.cmd** / **run_all_automated_tests.cmd** — a failing program now yields a non-zero exit status; previously `%ERRORLEVEL%` was expanded before the enclosing block was executed, so the runner stopped at the first failure but reported success. These runners and **run_all_examples.cmd** now also detect negative exit statuses (e.g. crashes);
   * **test.unit.comstl.security.security_initialisers** — COM is now initialised before `CoInitSecurity()` is called, and an unexpected `HRESULT` is reported by value;
   * **test.unit.comstl.shims.access.string.VARIANT** — the `VT_VARIANT | VT_BYREF` case now expects the text of the referenced `VARIANT`, which `VariantChangeTypeEx()` dereferences, rather than the empty string;
+* documentation:
+  * **generate_doxygen.sh** converts **doc/** and **include/** once, in a single Ruby process, to a line-preserving Full Group Form tree under `<build-dir>/doxygen/fgf/`, then runs Doxygen on that copy. The **Doxyfile** `INPUT_FILTER` is gone, so generation no longer starts **.dev/bin/convert-doxy-groups.rb** twice per input file. Line numbers stay aligned with the SGF sources; displayed include names stay relative to **include/**; `SOURCE_BROWSER` listings show the FGF copy. **strategy/DOXYGEN_GROUPS.md** describes the new generation path;
+  * Completed the partial `\param` lists on the nine **WinSTL** control functions that Doxygen reported as documentation errors: `winstl_C_combobox_gettext()`, `winstl_C_listbox_gettext()`, `winstl_C_edit_getline_a()`, `winstl_C_edit_getline_w()`, `winstl_C_CreateStaticFrame()`, `winstl_C_CreateEditA()`, `winstl_C_CreateEditW()`, `winstl_C_CreateCheckboxA()`, and `winstl_C_CreateCheckboxW()`;
+  * **include/stlsoft/stlsoft.h** now defines `STLSOFT_FASTCALL` and `STLSOFT_STDCALL` on the `STLSOFT_DOCUMENTATION_SKIP_SECTION` path, immediately after their `\def` blocks, so Doxygen no longer reports documentation for an unknown define; the compiler-discrimination `#error` path is unchanged;
+  * Canonicalised unmapped SGF labels: **include/winstl/system/system_version.hpp** now uses `operating system type` and `operating system version`, with matching **.dev/config/doc/group-section-mappings.PSV** rows, and the empty `public: // accessors` opener is gone; **include/winstl/system/version_info.hpp** nested `const_iterator` groups now use `operators`;
+  * **.dev/bin/convert-doxy-groups.rb** leaves SGF-like sample text unchanged inside `\htmlonly`, `\verbatim`, `\code`, and `<pre>` regions, so catalogue examples are no longer converted or reported as unmapped groups;
 
 
 ## 1.11.13 - 28th December 2026
@@ -4029,5 +4035,5 @@
 * stlsoft::string_tokeniser::const_iterator declared as forward iterator;
 * winstl/find_file_sequence.hpp - fix for bug when zero-length sub-path matched;
 
-
 <!-- ########################### end of file ########################### -->
+
