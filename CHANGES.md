@@ -24,6 +24,7 @@
   * **test.component.platformstl.system.environment_map** — the `PATH` enumeration case compares the name without regard to case on Windows, where it is usually spelled `Path`;
   * **test.component.platformstl.dl.module** — under **UNIXem** the case loads `kernel32.dll` and looks up `GetCurrentProcessId`; previously it requested `libc.so` and `malloc`, and **UNIXem** `dlopen()` failed with "Module not found";
   * **test.component.unixstl.dl.module** — under **UNIXem** the cases load `kernel32.dll` and look up `GetCurrentProcessId`; previously they requested `dlopen(NULL)`, `libc.so`, and `malloc`, and **UNIXem** `dlopen()` failed;
+  * **UNIXem** test and example programs — the **PThreads4W** runtime DLL (`pthreadVC3.dll`) is copied beside each executable, so a downloaded build tree can load it; previously the **UNIXem** unit job stopped at `test.unit.platformstl.synch.semaphore` with no runner output, because that job does not put the vcpkg `bin` directory on `PATH`;
   * **test.unit.comstl.util.creation_functions** — COM is now initialised before `co_create_instance()` creates `Scripting.FileSystemObject`; previously the call ran with COM uninitialised;
   * **test.component.winstl.filesystem.path** — `canonicalise()` is expected to write `\`, and `pop()` is expected to leave the root, including the trailing separator of a drive, UNC share, or slash root;
 * layout:
