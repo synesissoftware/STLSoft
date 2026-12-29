@@ -4,6 +4,7 @@
 ## 1.11.14 - 30th December 2026
 
 * fixes:
+  * **include/comstl/util/value_policies.hpp** — `BSTR_policy::clear()` now sets the `BSTR` to `nullptr` after `SysFreeString()`; previously the freed pointer was left in place;
   * **include/unixstl/filesystem/filesystem_traits.hpp** — `filesystem_traits<char>::get_full_path_name(..., ppFile)` now sets `*ppFile` to the basename when the complete path is written; previously it was always `nullptr`, because the returned length (excluding the `NUL`) was compared with the required size (including the `NUL`);
   * **include/unixstl/system/system_traits.hpp** — `system_traits<char>::get_current_process_path()` (raw and resizeable-buffer overloads) now sets `*ppFile` to the basename, rather than to the last path-name separator;
   * **include/winstl/clipboard/clipboard_scope.hpp** — `clipboard_scope::owner()` now clears the last error before `GetClipboardOwner()`, so a clipboard with no owner is not reported as a failure because of a stale error code;
