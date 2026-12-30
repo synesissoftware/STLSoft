@@ -1,7 +1,7 @@
 # STLSoft - CHANGES <!-- omit in toc -->
 
 
-## 1.11.14 - 30th December 2026
+## 1.11.14 - 31st December 2026
 
 * fixes:
   * **include/unixstl/process/functions.h** — macOS fallback `unixstl_C_get_current_process_path_m()` now sets `errno` to `ERANGE` when `_NSGetExecutablePath()` still reports a short buffer after resize to the required size; dyld does not set `errno` on that `-1` return;
