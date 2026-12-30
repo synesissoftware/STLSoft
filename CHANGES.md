@@ -10,6 +10,7 @@
   * **include/unixstl/system/system_traits.hpp** — `system_traits<char>::get_current_process_path()` (raw and resizeable-buffer overloads) now sets `*ppFile` to the basename, rather than to the last path-name separator;
   * **include/stlsoft/api/internal/stdio.h** — a zero-count `vsnprintf` / `vsnwprintf` length query on Visual C++ 8.0 and later now uses `_vscprintf()` / `_vscwprintf()`; previously `_vsnprintf_s(..., _TRUNCATE, ...)` treated a `NULL` buffer as an invalid parameter and the default handler terminated the process;
   * **include/winstl/clipboard/clipboard_scope.hpp** — `clipboard_scope::owner()` now clears the last error before `GetClipboardOwner()`, so a clipboard with no owner is not reported as a failure because of a stale error code;
+  * **include/winstl/conversion/resource_id.hpp** — `basic_resource_id(int)` now zeros the pointer-sized union storage before storing the identifier; previously a 64-bit conversion to the name form could keep unrelated high bits, so the pointer was not equal to `MAKEINTRESOURCE`;
   * **include/winstl/filesystem/filesystem_traits.hpp** — `filesystem_traits<char>::get_full_path_name(..., ppFile)` and the `wchar_t` specialisation now leave `*ppFile` as `nullptr` unless the complete path is written, and then set it to the basename; previously `GetFullPathName` could leave `*ppFile` unchanged on a size probe and could return a null file-part for a trailing separator;
   * **include/winstl/filesystem/path.hpp** — `basic_path::pop()` now removes the last part of a path that ends in a separator; previously `"H:\\abc\\"` became `"H:\\abc"` and `"H:\\xyz\\"` was left unchanged;
   * **include/winstl/system/system_traits.hpp** — `system_traits<char>::get_current_process_path()` and `system_traits<wchar_t>::get_current_process_path()` (raw and resizeable-buffer overloads) now set `*ppFile` to the basename, rather than to the last path-name separator;
@@ -38,6 +39,7 @@
   * **test.unit.winstl.controls.creation_functions.C** — the C lock-in uses the same `WS_GROUP` check;
   * **test.component.unixstl.system.directory_functions** and **test.component.unixstl.system.home_directory** — under **UNIXem**, a synthesised home path may be drive-rooted; the cases no longer require a leading `/`;
   * **test.unit.stlsoft.string.c_string.wcscpy** and **test.unit.stlsoft.string.c_string.wcsncpy** — the secure short-buffer cases install an invalid-parameter handler that returns, so `wcscpy_s` / `wcsncpy_s` can report `ERANGE`; previously the default MSVC handler terminated the process with no runner output;
+  * **test.unit.winstl.shims.access.string.time** — the milliseconds shim cases now expect `GetTimeFormat_msA()` output; previously they required the plain `GetTimeFormatA()` time, which is not a contiguous substring once milliseconds are inserted;
 * layout:
   * The environment-variable test programs follow the canonical layout: grouped and sorted includes, file headers, section banners, anonymous namespaces, and `char* argv[]`;
 * documentation:
