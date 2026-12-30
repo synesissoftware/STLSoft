@@ -4,7 +4,7 @@
  * Purpose: Directory functions.
  *
  * Created: 1st October 2016
- * Updated: 15th November 2026
+ * Updated: 31st December 2026
  *
  * Home:    http://stlsoft.org/
  *
@@ -53,8 +53,8 @@
 #ifndef STLSOFT_DOCUMENTATION_SKIP_SECTION
 # define UNIXSTL_VER_UNIXSTL_SYSTEM_H_DIRECTORY_FUNCTIONS_MAJOR     1
 # define UNIXSTL_VER_UNIXSTL_SYSTEM_H_DIRECTORY_FUNCTIONS_MINOR     1
-# define UNIXSTL_VER_UNIXSTL_SYSTEM_H_DIRECTORY_FUNCTIONS_REVISION  3
-# define UNIXSTL_VER_UNIXSTL_SYSTEM_H_DIRECTORY_FUNCTIONS_EDIT      28
+# define UNIXSTL_VER_UNIXSTL_SYSTEM_H_DIRECTORY_FUNCTIONS_REVISION  4
+# define UNIXSTL_VER_UNIXSTL_SYSTEM_H_DIRECTORY_FUNCTIONS_EDIT      33
 #endif /* !STLSOFT_DOCUMENTATION_SKIP_SECTION */
 
 
@@ -220,6 +220,46 @@ unixstl_C_get_home_directory_invoke_getenv_a_(
  * API functions
  */
 
+/** \brief Obtains the current user's home directory (multibyte).
+ *
+ * \ingroup group__library__System
+ *
+ * \param buffer Destination buffer. May be \c NULL only when \c cchBuffer
+ *   is 0;
+ * \param cchBuffer Number of characters available in \c buffer, including
+ *   space for a terminating NUL;
+ *
+ * \return If \c cchBuffer is 0, the number of characters required,
+ *   including the terminating NUL. If \c cchBuffer is non-zero and
+ *   \c buffer is large enough for the path and a terminating NUL, the
+ *   length of the path excluding the NUL. If \c cchBuffer is non-zero but
+ *   insufficient, a truncated result is written as described below. Returns
+ *   0 if \c HOME cannot be obtained.
+ *
+ * \pre 0 == cchBuffer || NULL != buffer
+ *
+ * \note Reads \c HOME via \c getenv(). On Windows / UNIXem, if \c HOME is
+ *   absent, synthesises it from \c HOMEDRIVE and \c HOMEPATH when both are
+ *   present.
+ *
+ * \note When \c cchBuffer is non-zero but less than the required size, the
+ *   copy does not return that required size. If \c cchBuffer is at least 2,
+ *   at most \c cchBuffer - 1 path characters are written, a terminating NUL
+ *   is placed in the last slot, and \c cchBuffer - 1 is returned. If
+ *   \c cchBuffer is 1, nothing is written, \c buffer is left unchanged, and
+ *   0 is returned, so the return value alone does not distinguish that case
+ *   from failure to obtain \c HOME. Hence, the recommended use-cases are
+ *   either:
+ * - call with \c cchBuffer of 0, allocate the returned size, then call
+ *   again with a sufficient buffer; or
+ * - if calling once with a buffer that is likely to be sufficient, treat
+ *   the write as complete only when the returned value is smaller than
+ *   \c cchBuffer - 1. If the returned value is \c cchBuffer - 1, grow the
+ *   allocation and call and check again.
+ *
+ * \sa unixstl_C_get_home_directory_w
+ * \sa get_home_directory
+ */
 STLSOFT_INLINE
 us_size_t
 unixstl_C_get_home_directory_a(
@@ -227,6 +267,8 @@ unixstl_C_get_home_directory_a(
 ,   us_size_t   cchBuffer
 )
 {
+    UNIXSTL_ASSERT(0 == cchBuffer || NULL != buffer);
+
     us_char_a_t const* const home = unixstl_C_get_home_directory_invoke_getenv_a_("HOME");
 
     if (NULL == home)
@@ -246,8 +288,45 @@ unixstl_C_get_home_directory_a(
     }
 }
 
-/* Policy: read HOME via getenv() (multibyte) and convert to wide with
- * stlsoft_C_mbstowcs() using the locale multibyte encoding.
+/** \brief Obtains the current user's home directory (wide).
+ *
+ * \ingroup group__library__System
+ *
+ * \param buffer Destination buffer. May be \c NULL only when \c cchBuffer
+ *   is 0;
+ * \param cchBuffer Number of characters available in \c buffer, including
+ *   space for a terminating NUL;
+ *
+ * \return If \c cchBuffer is 0, the number of characters required,
+ *   including the terminating NUL. If \c cchBuffer is non-zero and
+ *   \c buffer is large enough for the converted path and a terminating NUL,
+ *   the length of the path excluding the NUL. If \c cchBuffer is non-zero
+ *   but insufficient, a truncated result is written as described below.
+ *   Returns 0 if \c HOME cannot be obtained or cannot be converted with the
+ *   locale multibyte encoding.
+ *
+ * \pre 0 == cchBuffer || NULL != buffer
+ *
+ * \note Reads \c HOME via \c getenv() and converts with
+ *   \c stlsoft_C_mbstowcs() using the locale multibyte encoding. On Windows
+ *   / UNIXem, if \c HOME is absent, synthesises it from \c HOMEDRIVE and
+ *   \c HOMEPATH when both are present.
+ *
+ * \note When \c cchBuffer is non-zero but less than or equal to the
+ *   converted path length, as many converted characters as will fit are
+ *   written, a terminating NUL is placed in the last slot, and
+ *   \c cchBuffer - 1 is returned. That required size is not returned. The
+ *   last-slot NUL is written even when \c cchBuffer is 1, in which case the
+ *   return is 0. Hence, the recommended use-cases are either:
+ * - call with \c cchBuffer of 0, allocate the returned size, then call
+ *   again with a sufficient buffer; or
+ * - if calling once with a buffer that is likely to be sufficient, treat
+ *   the write as complete only when the returned value is smaller than
+ *   \c cchBuffer - 1. If the returned value is \c cchBuffer - 1, grow the
+ *   allocation and call and check again.
+ *
+ * \sa unixstl_C_get_home_directory_a
+ * \sa get_home_directory
  */
 STLSOFT_INLINE
 us_size_t
@@ -256,6 +335,8 @@ unixstl_C_get_home_directory_w(
 ,   us_size_t   cchBuffer
 )
 {
+    UNIXSTL_ASSERT(0 == cchBuffer || NULL != buffer);
+
     us_char_a_t const* const home = unixstl_C_get_home_directory_invoke_getenv_a_("HOME");
 
     if (NULL == home)
@@ -306,6 +387,46 @@ unixstl_C_get_home_directory_w(
 
 #if defined(__cplusplus)
 
+/** \brief Obtains the current user's home directory (multibyte).
+ *
+ * \ingroup group__library__System
+ *
+ * \param buffer Destination buffer. May be \c NULL only when \c cchBuffer
+ *   is 0;
+ * \param cchBuffer Number of characters available in \c buffer, including
+ *   space for a terminating NUL;
+ *
+ * \return If \c cchBuffer is 0, the number of characters required,
+ *   including the terminating NUL. If \c cchBuffer is non-zero and
+ *   \c buffer is large enough for the path and a terminating NUL, the
+ *   length of the path excluding the NUL. If \c cchBuffer is non-zero but
+ *   insufficient, a truncated result is written as described below. Returns
+ *   0 if \c HOME cannot be obtained.
+ *
+ * \pre 0 == cchBuffer || NULL != buffer
+ *
+ * \note Reads \c HOME via \c getenv(). On Windows / UNIXem, if \c HOME is
+ *   absent, synthesises it from \c HOMEDRIVE and \c HOMEPATH when both are
+ *   present.
+ *
+ * \note When \c cchBuffer is non-zero but less than the required size, the
+ *   copy does not return that required size. If \c cchBuffer is at least 2,
+ *   at most \c cchBuffer - 1 path characters are written, a terminating NUL
+ *   is placed in the last slot, and \c cchBuffer - 1 is returned. If
+ *   \c cchBuffer is 1, nothing is written, \c buffer is left unchanged, and
+ *   0 is returned, so the return value alone does not distinguish that case
+ *   from failure to obtain \c HOME. Hence, the recommended use-cases are
+ *   either:
+ * - call with \c cchBuffer of 0, allocate the returned size, then call
+ *   again with a sufficient buffer; or
+ * - if calling once with a buffer that is likely to be sufficient, treat
+ *   the write as complete only when the returned value is smaller than
+ *   \c cchBuffer - 1. If the returned value is \c cchBuffer - 1, grow the
+ *   allocation and call and check again.
+ *
+ * \sa unixstl_C_get_home_directory_a
+ * \sa get_home_directory(us_char_w_t[], us_size_t)
+ */
 inline
 us_size_t
 get_home_directory(
@@ -316,6 +437,46 @@ get_home_directory(
     return unixstl_C_get_home_directory_a(buffer, cchBuffer);
 }
 
+/** \brief Obtains the current user's home directory (wide).
+ *
+ * \ingroup group__library__System
+ *
+ * \param buffer Destination buffer. May be \c NULL only when \c cchBuffer
+ *   is 0;
+ * \param cchBuffer Number of characters available in \c buffer, including
+ *   space for a terminating NUL;
+ *
+ * \return If \c cchBuffer is 0, the number of characters required,
+ *   including the terminating NUL. If \c cchBuffer is non-zero and
+ *   \c buffer is large enough for the converted path and a terminating NUL,
+ *   the length of the path excluding the NUL. If \c cchBuffer is non-zero
+ *   but insufficient, a truncated result is written as described below.
+ *   Returns 0 if \c HOME cannot be obtained or cannot be converted with the
+ *   locale multibyte encoding.
+ *
+ * \pre 0 == cchBuffer || NULL != buffer
+ *
+ * \note Reads \c HOME via \c getenv() and converts with
+ *   \c stlsoft_C_mbstowcs() using the locale multibyte encoding. On Windows
+ *   / UNIXem, if \c HOME is absent, synthesises it from \c HOMEDRIVE and
+ *   \c HOMEPATH when both are present.
+ *
+ * \note When \c cchBuffer is non-zero but less than or equal to the
+ *   converted path length, as many converted characters as will fit are
+ *   written, a terminating NUL is placed in the last slot, and
+ *   \c cchBuffer - 1 is returned. That required size is not returned. The
+ *   last-slot NUL is written even when \c cchBuffer is 1, in which case the
+ *   return is 0. Hence, the recommended use-cases are either:
+ * - call with \c cchBuffer of 0, allocate the returned size, then call
+ *   again with a sufficient buffer; or
+ * - if calling once with a buffer that is likely to be sufficient, treat
+ *   the write as complete only when the returned value is smaller than
+ *   \c cchBuffer - 1. If the returned value is \c cchBuffer - 1, grow the
+ *   allocation and call and check again.
+ *
+ * \sa unixstl_C_get_home_directory_w
+ * \sa get_home_directory(us_char_a_t[], us_size_t)
+ */
 inline
 us_size_t
 get_home_directory(
