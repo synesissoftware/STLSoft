@@ -44,7 +44,7 @@
 
 namespace {
 
-    static void TEST_INSUFFICIENT_SPACE();
+    static void TEST_get_home_directory_INSUFFICIENT_SPACE_auto_buffer();
     static void TEST_get_environment_variable_CASE_SENSITIVITY();
     static void TEST_get_home_directory();
 #ifdef PLATFORMSTL_OS_IS_WINDOWS
@@ -67,7 +67,7 @@ int main(int argc, char* argv[])
 
     if (XTESTS_START_RUNNER("test.component.platformstl.system.system_traits", verbosity))
     {
-        XTESTS_RUN_CASE(TEST_INSUFFICIENT_SPACE);
+        XTESTS_RUN_CASE(TEST_get_home_directory_INSUFFICIENT_SPACE_auto_buffer);
         XTESTS_RUN_CASE(TEST_get_environment_variable_CASE_SENSITIVITY);
         XTESTS_RUN_CASE(TEST_get_home_directory);
 #ifdef PLATFORMSTL_OS_IS_WINDOWS
@@ -90,7 +90,7 @@ int main(int argc, char* argv[])
 
 namespace {
 
-static void TEST_INSUFFICIENT_SPACE()
+static void TEST_get_home_directory_INSUFFICIENT_SPACE_auto_buffer()
 {
     size_t const required = platformstl::system_traits<char>::get_home_directory(NULL, 0);
 
