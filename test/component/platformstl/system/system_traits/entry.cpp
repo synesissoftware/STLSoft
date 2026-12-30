@@ -44,6 +44,7 @@
 
 namespace {
 
+    static void TEST_get_home_directory_INSUFFICIENT_SPACE_ARRAY();
     static void TEST_get_home_directory_INSUFFICIENT_SPACE_auto_buffer();
     static void TEST_get_environment_variable_CASE_SENSITIVITY();
     static void TEST_get_home_directory();
@@ -67,6 +68,7 @@ int main(int argc, char* argv[])
 
     if (XTESTS_START_RUNNER("test.component.platformstl.system.system_traits", verbosity))
     {
+        XTESTS_RUN_CASE(TEST_get_home_directory_INSUFFICIENT_SPACE_ARRAY);
         XTESTS_RUN_CASE(TEST_get_home_directory_INSUFFICIENT_SPACE_auto_buffer);
         XTESTS_RUN_CASE(TEST_get_environment_variable_CASE_SENSITIVITY);
         XTESTS_RUN_CASE(TEST_get_home_directory);
@@ -90,6 +92,36 @@ int main(int argc, char* argv[])
 
 namespace {
 
+static void TEST_get_home_directory_INSUFFICIENT_SPACE_ARRAY()
+{
+    size_t const required = platformstl::system_traits<char>::get_home_directory(NULL, 0);
+
+    stlsoft::auto_buffer<char>  buff(required);
+
+    if (0 != required)
+    {
+        { for (size_t i = 1; i != required; ++i)
+        {
+            size_t const cch = platformstl::system_traits<char>::get_home_directory(&buff[0], i);
+
+            // TODO: consider (strongly) making the UNIXSTL and WinSTL implementations consistent, and also consider
+            // whether it's any use at all to get a partial result.
+#if 0
+#elif defined(PLATFORMSTL_OS_IS_UNIX)
+
+            TEST_INT_EQ(i - 1, cch);
+#elif defined(PLATFORMSTL_OS_IS_WINDOWS)
+
+            TEST_INT_EQ(required, cch);
+#endif
+        }}
+    }
+
+    size_t const actual = platformstl::system_traits<char>::get_home_directory(&buff[0], required);
+
+    TEST_INT_EQ(required - 1, actual);
+}
+
 static void TEST_get_home_directory_INSUFFICIENT_SPACE_auto_buffer()
 {
     size_t const required = platformstl::system_traits<char>::get_home_directory(NULL, 0);
@@ -98,7 +130,6 @@ static void TEST_get_home_directory_INSUFFICIENT_SPACE_auto_buffer()
     {
         { for (size_t i = 1; i != required; ++i)
         {
-
             stlsoft::auto_buffer<char>  buff(i);
 
             size_t const cch = platformstl::system_traits<char>::get_home_directory(&buff[0], buff.size());
