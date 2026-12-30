@@ -4,7 +4,7 @@
  * Purpose: Unit-tests for stlsoft_C_wcsncpy().
  *
  * Created: 1st November 2026
- * Updated: 18th December 2026
+ * Updated: 31st December 2026
  *
  * ////////////////////////////////////////////////////////////////////// */
 
@@ -24,6 +24,7 @@
 #include <xtests/xtests.h>
 
 #include <errno.h>
+#include <stdint.h>
 #include <stdlib.h>
 #include <wchar.h>
 
@@ -42,6 +43,16 @@ namespace
 
     static void fill_(wchar_t* p, size_t n, wchar_t ch);
     static wchar_t* call_wcsncpy_(wchar_t* dest, wchar_t const* src, size_t cchSrc);
+#if defined(STLSOFT_USING_SAFE_STR_FUNCTIONS)
+
+    static void continue_after_invalid_parameter_(
+        wchar_t const*  /*expression*/
+    ,   wchar_t const*  /*function*/
+    ,   wchar_t const*  /*file*/
+    ,   unsigned int    /*line*/
+    ,   uintptr_t       /*reserved*/
+    );
+#endif /* STLSOFT_USING_SAFE_STR_FUNCTIONS */
 
     static void TEST_ZERO_CAPACITY_LEAVES_DEST();
     static void TEST_NULL_DEST_ZERO_CAPACITY();
@@ -129,6 +140,23 @@ namespace
 
         return r;
     }
+#if defined(STLSOFT_USING_SAFE_STR_FUNCTIONS)
+
+    /* wcsncpy_s invokes the invalid-parameter handler when dest is too
+     * small. The default handler terminates the process, so a Release
+     * MSVC run exits with no runner output. Returning from this handler
+     * lets the CRT write dest[0] and return ERANGE.
+     */
+    static void continue_after_invalid_parameter_(
+        wchar_t const*  /*expression*/
+    ,   wchar_t const*  /*function*/
+    ,   wchar_t const*  /*file*/
+    ,   unsigned int    /*line*/
+    ,   uintptr_t       /*reserved*/
+    )
+    {
+    }
+#endif /* STLSOFT_USING_SAFE_STR_FUNCTIONS */
 } // anonymous namespace
 
 
@@ -379,6 +407,8 @@ static void TEST_SECURE_SHORT_BUFFER()
     wchar_t             dest[4];
     wchar_t             secure[4];
     int const           sentinel = 7;
+    _invalid_parameter_handler const previous =
+        _set_invalid_parameter_handler(continue_after_invalid_parameter_);
 
     fill_(dest, 4, L'#');
     fill_(secure, 4, L'#');
@@ -401,6 +431,8 @@ static void TEST_SECURE_SHORT_BUFFER()
     TEST_INT_EQ(ERANGE, se);
     TEST_INT_EQ(ERANGE, errno);
     TEST_INT_EQ(0, ::wmemcmp(secure, dest, 4));
+
+    _set_invalid_parameter_handler(previous);
 }
 
 #else /* ? STLSOFT_USING_SAFE_STR_FUNCTIONS */

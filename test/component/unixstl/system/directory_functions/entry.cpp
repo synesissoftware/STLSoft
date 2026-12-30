@@ -4,7 +4,7 @@
  * Purpose: Component-tests for UnixSTL `unixstl/system/directory_functions.h`.
  *
  * Created: 9th August 2026
- * Updated: 29th December 2026
+ * Updated: 31st December 2026
  *
  * ////////////////////////////////////////////////////////////////////// */
 
@@ -88,7 +88,16 @@ static void TEST_get_home_directory()
     size_t const n = unixstl::get_home_directory(buf, STLSOFT_NUM_ELEMENTS(buf));
 
     TEST_INT_GT(0u, n);
+#ifdef _WIN32
+
+    /* UNIXem synthesises HOMEDRIVE+HOMEPATH when HOME is absent, so the
+     * path is drive-rooted (for example C:\Users\...).
+     */
+    TEST_BOOLEAN_TRUE('/' == buf[0] || '\\' == buf[0] || ':' == buf[1]);
+#else
+
     TEST_CHAR_EQ('/', buf[0]);
+#endif /* _WIN32 */
 }
 
 /* UNIX names are case-sensitive; the Windows CRT (UNIXem) folds case.

@@ -1,7 +1,10 @@
 /* /////////////////////////////////////////////////////////////////////////
  * File:    test/unit/winstl/system/system_traits/entry.cpp
  *
- * Purpose: Unit-tests for `winstl::system_traits`.
+ * Purpose: Unit-tests for `winstl::system_traits`;
+ *          `get_current_process_path(..., ppFile)` — when `*ppFile` is
+ *          non-`nullptr` it must address the basename, not the last
+ *          path-name separator.
  *
  * Created: 22nd May 2025
  * Updated: 29th December 2026
@@ -32,6 +35,7 @@
 #include <stlsoft/limits/integral_limits.hpp>
 #include <stlsoft/memory/auto_buffer.hpp>
 #include <stlsoft/smartptr/scoped_handle.hpp>
+#include <winstl/filesystem/filesystem_traits.hpp>
 
 /* Standard C++ header files */
 #include <vector>
@@ -65,6 +69,11 @@ namespace {
     static void TEST_get_system_directory();
 
     static void TEST_get_windows_directory();
+
+    static void TEST_get_current_process_path_ppFile_IS_BASENAME_m();
+    static void TEST_get_current_process_path_ppFile_IS_BASENAME_w();
+    static void TEST_get_current_process_path_rb_ppFile_IS_BASENAME_m();
+    static void TEST_get_current_process_path_rb_ppFile_IS_BASENAME_w();
 } // anonymous namespace
 
 
@@ -100,6 +109,11 @@ int main(int argc, char* argv[])
         XTESTS_RUN_CASE(TEST_get_system_directory);
 
         XTESTS_RUN_CASE(TEST_get_windows_directory);
+
+        XTESTS_RUN_CASE(TEST_get_current_process_path_ppFile_IS_BASENAME_m);
+        XTESTS_RUN_CASE(TEST_get_current_process_path_ppFile_IS_BASENAME_w);
+        XTESTS_RUN_CASE(TEST_get_current_process_path_rb_ppFile_IS_BASENAME_m);
+        XTESTS_RUN_CASE(TEST_get_current_process_path_rb_ppFile_IS_BASENAME_w);
 
         XTESTS_PRINT_RESULTS();
 
@@ -1741,6 +1755,126 @@ static void TEST_get_windows_directory()
             TEST_CHAR_EQ(L'\0', buff[n]);
             TEST_CHAR_NE(L'\0', buff[n - 1]);
         }
+    }
+}
+
+static void TEST_get_current_process_path_ppFile_IS_BASENAME_m()
+{
+    typedef winstl::filesystem_traits<char>                 fs_traits_m_t;
+
+    ss_size_t const need    =   system_traits_m_t::get_current_process_path(
+                                    0
+                                ,   static_cast<char*>(NULL)
+                                ,   static_cast<char**>(NULL)
+                                );
+
+    XTESTS_REQUIRE(TEST_INT_GT(1, need));
+
+    ab_m_t          buff(need);
+    char*           pFile   =   NULL;
+    ss_size_t const n       =   system_traits_m_t::get_current_process_path(
+                                    buff.size()
+                                ,   &buff[0]
+                                ,   &pFile
+                                );
+
+    XTESTS_REQUIRE(TEST_INT_GT(0, n));
+    XTESTS_REQUIRE(TEST_INT_GE(n + 1, buff.size()));
+
+    char const* const   sep =   fs_traits_m_t::find_last_path_name_separator(&buff[0]);
+
+    /* absent any separator, the whole path is the basename */
+    TEST_PTR_NOT_NULL(pFile);
+    TEST_PTR_EQ((NULL == sep) ? &buff[0] : sep + 1, pFile);
+
+    if (NULL != pFile)
+    {
+        TEST_BOOLEAN_FALSE(fs_traits_m_t::is_path_name_separator(*pFile));
+        TEST_CHAR_NE('\0', *pFile);
+    }
+}
+
+static void TEST_get_current_process_path_ppFile_IS_BASENAME_w()
+{
+    typedef winstl::filesystem_traits<wchar_t>              fs_traits_w_t;
+
+    ss_size_t const need    =   system_traits_w_t::get_current_process_path(
+                                    0
+                                ,   static_cast<wchar_t*>(NULL)
+                                ,   static_cast<wchar_t**>(NULL)
+                                );
+
+    XTESTS_REQUIRE(TEST_INT_GT(1, need));
+
+    ab_w_t          buff(need);
+    wchar_t*        pFile   =   NULL;
+    ss_size_t const n       =   system_traits_w_t::get_current_process_path(
+                                    buff.size()
+                                ,   &buff[0]
+                                ,   &pFile
+                                );
+
+    XTESTS_REQUIRE(TEST_INT_GT(0, n));
+    XTESTS_REQUIRE(TEST_INT_GE(n + 1, buff.size()));
+
+    wchar_t const* const    sep =   fs_traits_w_t::find_last_path_name_separator(&buff[0]);
+
+    /* absent any separator, the whole path is the basename */
+    TEST_PTR_NOT_NULL(pFile);
+    TEST_PTR_EQ((NULL == sep) ? &buff[0] : sep + 1, pFile);
+
+    if (NULL != pFile)
+    {
+        TEST_BOOLEAN_FALSE(fs_traits_w_t::is_path_name_separator(*pFile));
+        TEST_CHAR_NE(L'\0', *pFile);
+    }
+}
+
+static void TEST_get_current_process_path_rb_ppFile_IS_BASENAME_m()
+{
+    typedef winstl::filesystem_traits<char>                 fs_traits_m_t;
+
+    ab_m_t          rb(0);
+    char*           pFile   =   NULL;
+    ss_size_t const n       =   system_traits_m_t::get_current_process_path(rb, &pFile);
+
+    XTESTS_REQUIRE(TEST_INT_GT(0, n));
+    XTESTS_REQUIRE(TEST_INT_GE(n + 1, rb.size()));
+
+    char const* const   sep =   fs_traits_m_t::find_last_path_name_separator(&rb[0]);
+
+    /* absent any separator, the whole path is the basename */
+    TEST_PTR_NOT_NULL(pFile);
+    TEST_PTR_EQ((NULL == sep) ? &rb[0] : sep + 1, pFile);
+
+    if (NULL != pFile)
+    {
+        TEST_BOOLEAN_FALSE(fs_traits_m_t::is_path_name_separator(*pFile));
+        TEST_CHAR_NE('\0', *pFile);
+    }
+}
+
+static void TEST_get_current_process_path_rb_ppFile_IS_BASENAME_w()
+{
+    typedef winstl::filesystem_traits<wchar_t>              fs_traits_w_t;
+
+    ab_w_t          rb(0);
+    wchar_t*        pFile   =   NULL;
+    ss_size_t const n       =   system_traits_w_t::get_current_process_path(rb, &pFile);
+
+    XTESTS_REQUIRE(TEST_INT_GT(0, n));
+    XTESTS_REQUIRE(TEST_INT_GE(n + 1, rb.size()));
+
+    wchar_t const* const    sep =   fs_traits_w_t::find_last_path_name_separator(&rb[0]);
+
+    /* absent any separator, the whole path is the basename */
+    TEST_PTR_NOT_NULL(pFile);
+    TEST_PTR_EQ((NULL == sep) ? &rb[0] : sep + 1, pFile);
+
+    if (NULL != pFile)
+    {
+        TEST_BOOLEAN_FALSE(fs_traits_w_t::is_path_name_separator(*pFile));
+        TEST_CHAR_NE(L'\0', *pFile);
     }
 }
 } // anonymous namespace

@@ -5,7 +5,7 @@
  *          Unicode specialisations thereof.
  *
  * Created: 15th November 2002
- * Updated: 28th December 2026
+ * Updated: 29th December 2026
  *
  * Thanks:  To Sergey Nikulov, for spotting a preprocessor typo that broke
  *          GCC -pedantic; to Michal Makowski and Zar Eindl for reporting
@@ -60,8 +60,8 @@
 #ifndef STLSOFT_DOCUMENTATION_SKIP_SECTION
 # define UNIXSTL_VER_UNIXSTL_FILESYSTEM_HPP_FILESYSTEM_TRAITS_MAJOR     5
 # define UNIXSTL_VER_UNIXSTL_FILESYSTEM_HPP_FILESYSTEM_TRAITS_MINOR     0
-# define UNIXSTL_VER_UNIXSTL_FILESYSTEM_HPP_FILESYSTEM_TRAITS_REVISION  8
-# define UNIXSTL_VER_UNIXSTL_FILESYSTEM_HPP_FILESYSTEM_TRAITS_EDIT      205
+# define UNIXSTL_VER_UNIXSTL_FILESYSTEM_HPP_FILESYSTEM_TRAITS_REVISION  9
+# define UNIXSTL_VER_UNIXSTL_FILESYSTEM_HPP_FILESYSTEM_TRAITS_EDIT      206
 #endif /* !STLSOFT_DOCUMENTATION_SKIP_SECTION */
 
 
@@ -660,6 +660,15 @@ public:
     /// \note Because not all systems support fixed maximum path lengths, the value of this function is notionally dynamic
     static size_type    path_max();
     /// Gets the full path name into the given buffer, returning a pointer to the file-part
+    ///
+    /// \param fileName The path to be translated
+    /// \param cchBuffer The number of characters available in \c buffer
+    /// \param buffer The buffer into which the full-path is to be written
+    /// \param ppFile Address of a pointer to receive the file-part. May not
+    ///   be \c NULL. If the complete path is written, \c *ppFile points to
+    ///   the basename, i.e. the character following the last path-name
+    ///   separator; when the path has a trailing separator that is the
+    ///   terminating NUL. Otherwise, \c *ppFile is \c NULL
     static
     size_type
     get_full_path_name(
@@ -2137,22 +2146,15 @@ public:
 
         *ppFile = NULL;
 
+        // A complete write returns the length (excluding the NUL), which is
+        // always less than cchBuffer; a truncated write returns cchBuffer
         if (NULL != buffer &&
             0 != r &&
-            r <= cchBuffer)
+            r < cchBuffer)
         {
-            size_type cchRequired = get_full_path_name(fileName, static_cast<char_type*>(NULL), 0);
+            char_type* const sep = const_cast<char_type*>(find_last_path_name_separator(buffer));
 
-            if (r == cchRequired)
-            {
-                // Now search for the file separator
-                char_type* pFile = const_cast<char_type*>(find_last_path_name_separator(buffer));
-
-                if (NULL != (*ppFile = pFile))
-                {
-                    (*ppFile)++;
-                }
-            }
+            *ppFile = (NULL != sep) ? sep + 1 : buffer;
         }
 
         return r;

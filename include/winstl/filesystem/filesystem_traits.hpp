@@ -5,7 +5,7 @@
  *          Unicode specialisations thereof.
  *
  * Created: 15th November 2002
- * Updated: 28th December 2026
+ * Updated: 31st December 2026
  *
  * Home:    http://stlsoft.org/
  *
@@ -55,8 +55,8 @@
 #ifndef STLSOFT_DOCUMENTATION_SKIP_SECTION
 # define WINSTL_VER_WINSTL_FILESYSTEM_HPP_FILESYSTEM_TRAITS_MAJOR       4
 # define WINSTL_VER_WINSTL_FILESYSTEM_HPP_FILESYSTEM_TRAITS_MINOR       22
-# define WINSTL_VER_WINSTL_FILESYSTEM_HPP_FILESYSTEM_TRAITS_REVISION    16
-# define WINSTL_VER_WINSTL_FILESYSTEM_HPP_FILESYSTEM_TRAITS_EDIT        205
+# define WINSTL_VER_WINSTL_FILESYSTEM_HPP_FILESYSTEM_TRAITS_REVISION    17
+# define WINSTL_VER_WINSTL_FILESYSTEM_HPP_FILESYSTEM_TRAITS_EDIT        206
 #endif /* !STLSOFT_DOCUMENTATION_SKIP_SECTION */
 
 
@@ -665,7 +665,11 @@ public:
     ///
     /// \note Because not all systems support fixed maximum path lengths, the value of this function is notionally dynamic
     static size_type    path_max();
-    /// Gets the full path name into the given buffer, returning a pointer to the file-part
+    /// Gets the full path name into the given buffer. When \c ppFile is
+    /// non-null, \c *ppFile is set to null unless the complete path was
+    /// written; then it addresses the basename (the terminating NUL when
+    /// the path ends in a separator, or the closing quote for a quoted
+    /// multibyte path).
     static
     size_type
     get_full_path_name(
@@ -1767,6 +1771,32 @@ public:
     {
         return WINSTL_CONST_MAX_PATH;
     }
+private:
+    static
+    void
+    set_get_full_path_name_file_part_(
+        size_type   n
+    ,   size_type   cchBuffer
+    ,   char_type   buffer[]
+    ,   char_type** ppFile
+    )
+    {
+        if (NULL != ppFile)
+        {
+            *ppFile = NULL;
+
+            if (NULL != buffer &&
+                0 != n &&
+                n < cchBuffer)
+            {
+                char_type const* const sep = class_type::find_last_path_name_separator(buffer);
+
+                *ppFile = (NULL != sep) ? const_cast<char_type*>(sep) + 1 : buffer;
+            }
+        }
+    }
+
+public:
 #if 0
 #elif defined(STLSOFT_COMPILER_IS_MSVC) &&\
       _MSC_VER < 1200
@@ -1808,13 +1838,21 @@ public:
                     {
                         buffer[res-- - 1] = '\0';
 
+                        class_type::set_get_full_path_name_file_part_(res, cchBuffer, buffer, ppFile);
+
                         return res;
                     }
                 }
             }
         }
 
-        return WINSTL_API_EXTERNAL_FileManagement_GetFullPathNameA(fileName, cchBuffer, buffer, ppFile);
+        {
+            size_type const n = WINSTL_API_EXTERNAL_FileManagement_GetFullPathNameA(fileName, cchBuffer, buffer, ppFile);
+
+            class_type::set_get_full_path_name_file_part_(n, cchBuffer, buffer, ppFile);
+
+            return n;
+        }
     }
 #else /* ? compiler */
 private:
@@ -2051,6 +2089,8 @@ public:
         {
             WINSTL_API_EXTERNAL_ErrorHandling_SetLastError(ERROR_FILENAME_EXCED_RANGE);
         }
+
+        class_type::set_get_full_path_name_file_part_(n, cchBuffer, buffer, ppFile);
 
         return n;
     }
@@ -3481,6 +3521,32 @@ public:
         return winstl_C_internal_IsWindows9x(NULL, NULL, NULL) ? WINSTL_CONST_MAX_PATH : CONST_NT_MAX_PATH;
     }
 
+private:
+    static
+    void
+    set_get_full_path_name_file_part_(
+        size_type   n
+    ,   size_type   cchBuffer
+    ,   char_type   buffer[]
+    ,   char_type** ppFile
+    )
+    {
+        if (NULL != ppFile)
+        {
+            *ppFile = NULL;
+
+            if (NULL != buffer &&
+                0 != n &&
+                n < cchBuffer)
+            {
+                char_type const* const sep = class_type::find_last_path_name_separator(buffer);
+
+                *ppFile = (NULL != sep) ? const_cast<char_type*>(sep) + 1 : buffer;
+            }
+        }
+    }
+
+public:
     static
     size_type
     get_full_path_name(
@@ -3492,7 +3558,11 @@ public:
     {
         WINSTL_MESSAGE_ASSERT("GetFullPathNameW() will crash when the file-name and buffer parameters are the same", fileName != buffer);
 
-        return class_type::GetFullPathNameW(fileName, cchBuffer, buffer, ppFile);
+        size_type const n = class_type::GetFullPathNameW(fileName, cchBuffer, buffer, ppFile);
+
+        class_type::set_get_full_path_name_file_part_(n, cchBuffer, buffer, ppFile);
+
+        return n;
     }
 
     static

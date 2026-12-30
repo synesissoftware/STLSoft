@@ -4,7 +4,7 @@
  * Purpose: Unit-tests for `platformstl::system_traits`.
  *
  * Created: 29th January 2013
- * Updated: 29th December 2026
+ * Updated: 31st December 2026
  *
  * ////////////////////////////////////////////////////////////////////// */
 
@@ -156,13 +156,46 @@ static void TEST_get_home_directory()
 #if 0
 #elif defined(PLATFORMSTL_OS_IS_UNIX)
 
-    platformstl::environment_variable_a HOME("HOME");
+    /* Probe the library. Under UNIXem, HOME is often absent and the library
+     * synthesises HOMEDRIVE+HOMEPATH. Sizing the buffer from getenv("HOME")
+     * then yields a one-character buffer, a truncated copy that returns 0
+     * without writing a NUL, and a string compare against uninitialised
+     * storage.
+     */
+    size_t const                        required = platformstl::system_traits<char>::get_home_directory(NULL, 0);
 
-    stlsoft::auto_buffer<char>          buff(1 + HOME.size());
+    XTESTS_REQUIRE(TEST_INT_GT(0, required));
+
+    stlsoft::auto_buffer<char>          buff(required);
     size_t const                        cch = platformstl::system_traits<char>::get_home_directory(&buff[0], buff.size());
 
-    TEST_INT_EQ(HOME.size(), cch);
-    TEST_MS_EQ(std::string(HOME), buff.data());
+    TEST_INT_EQ(required - 1, cch);
+
+#ifdef _WIN32
+    {
+        platformstl::environment_variable_a HOME("HOME");
+
+        if (HOME.empty())
+        {
+            platformstl::environment_variable_a HOMEDRIVE("HOMEDRIVE");
+            platformstl::environment_variable_a HOMEPATH("HOMEPATH");
+
+            TEST_MS_EQ(std::string(HOMEDRIVE) + std::string(HOMEPATH), buff.data());
+        }
+        else
+        {
+            TEST_MS_EQ(std::string(HOME), buff.data());
+        }
+    }
+#else
+
+    {
+        platformstl::environment_variable_a HOME("HOME");
+
+        TEST_INT_EQ(HOME.size(), cch);
+        TEST_MS_EQ(std::string(HOME), buff.data());
+    }
+#endif /* _WIN32 */
 
 #elif defined(PLATFORMSTL_OS_IS_WINDOWS)
 

@@ -6,7 +6,7 @@
  *          `get_environment_variable`) and wide home / environment APIs.
  *
  * Created: 15th October 2026
- * Updated: 29th December 2026
+ * Updated: 31st December 2026
  *
  * ////////////////////////////////////////////////////////////////////// */
 
@@ -35,6 +35,7 @@
 #include <stlsoft/stlsoft.h>
 
 /* Standard C++ header files */
+#include <string>
 #include <vector>
 
 /* Standard C header files */
@@ -294,11 +295,39 @@ static void TEST_get_home_directory_CASE_SENSITIVITY()
 #endif
 }
 
-static void TEST_get_home_directory_RESIZEABLE_auto_buffer()
+/* Under UNIXem, HOME may be absent; the library then synthesises
+ * HOMEDRIVE+HOMEPATH. getenv("HOME") is not the oracle in that case.
+ */
+static std::string expected_home_directory_()
 {
     char const* const home = ::getenv("HOME");
 
-    if (NULL == home)
+    if (NULL != home)
+    {
+        return home;
+    }
+
+#ifdef _WIN32
+    {
+        char const* const drive = ::getenv("HOMEDRIVE");
+        char const* const path = ::getenv("HOMEPATH");
+
+        if (NULL != drive &&
+            NULL != path)
+        {
+            return std::string(drive) + path;
+        }
+    }
+#endif /* _WIN32 */
+
+    return std::string();
+}
+
+static void TEST_get_home_directory_RESIZEABLE_auto_buffer()
+{
+    std::string const   expected = expected_home_directory_();
+
+    if (expected.empty())
     {
         ab_m_t          rb(0);
         size_t const    n = traits_m_t::get_home_directory(rb);
@@ -309,21 +338,21 @@ static void TEST_get_home_directory_RESIZEABLE_auto_buffer()
         return;
     }
 
-    size_t const        expected_len = ::strlen(home);
+    size_t const        expected_len = expected.size();
     ab_m_t              rb(0);
     size_t const        n = traits_m_t::get_home_directory(rb);
 
     TEST_INT_EQ(expected_len, n);
     TEST_INT_EQ(expected_len + 1, rb.size());
     TEST_CHAR_EQ('\0', rb[n]);
-    TEST_MS_EQ(home, rb.data());
+    TEST_MS_EQ(expected.c_str(), rb.data());
 }
 
 static void TEST_get_home_directory_RESIZEABLE_vector()
 {
-    char const* const home = ::getenv("HOME");
+    std::string const   expected = expected_home_directory_();
 
-    if (NULL == home)
+    if (expected.empty())
     {
         vec_m_t         rb;
         size_t const    n = traits_m_t::get_home_directory(rb);
@@ -334,14 +363,14 @@ static void TEST_get_home_directory_RESIZEABLE_vector()
         return;
     }
 
-    size_t const        expected_len = ::strlen(home);
+    size_t const        expected_len = expected.size();
     vec_m_t             rb;
     size_t const        n = traits_m_t::get_home_directory(rb);
 
     TEST_INT_EQ(expected_len, n);
     TEST_INT_EQ(expected_len + 1, rb.size());
     TEST_CHAR_EQ('\0', rb[n]);
-    TEST_MS_EQ(home, &rb[0]);
+    TEST_MS_EQ(expected.c_str(), &rb[0]);
 }
 
 static void TEST_get_home_directory_W()
