@@ -29,6 +29,10 @@
   * **UNIXem** test and example programs — the **PThreads4W** runtime DLL (`pthreadVC3.dll`) is copied beside each executable, so a downloaded build tree can load it; previously the **UNIXem** unit job stopped at `test.unit.platformstl.synch.semaphore` with no runner output, because that job does not put the vcpkg `bin` directory on `PATH`;
   * **test.unit.comstl.util.creation_functions** — COM is now initialised before `co_create_instance()` creates `Scripting.FileSystemObject`; previously the call ran with COM uninitialised;
   * **test.component.winstl.filesystem.path** — `canonicalise()` is expected to write `\`, and `pop()` is expected to leave the root, including the trailing separator of a drive, UNC share, or slash root;
+  * **test.unit.inetstl.filesystem.filesystem_traits** — `TEST_ensure_dir_end` now gives each growing path one spare slot for the separator; previously `"abc"` had no room for `"abc/"`, and MSVC `/GS` aborted the process with no runner output;
+  * **test.component.platformstl.system.system_traits** — under **UNIXem**, `TEST_get_home_directory` sizes the buffer from the library and compares against `HOME`, or against `HOMEDRIVE`+`HOMEPATH` when `HOME` is absent; previously it sized the buffer from raw `HOME` and compared against that empty name;
+  * **test.component.unixstl.system.system_traits** — the resizeable home-directory cases use the same **UNIXem** `HOME` synthesis oracle;
+  * **test.unit.winstl.controls.creation_functions** — `TEST_CreateEditA_PRESERVES_HIGH_WORD_STYLES` now checks `WS_GROUP`; `GetWindowLong(GWL_STYLE)` always reports `WS_BORDER` clear on an `EDIT` control;
 * layout:
   * The environment-variable test programs follow the canonical layout: grouped and sorted includes, file headers, section banners, anonymous namespaces, and `char* argv[]`;
 * documentation:

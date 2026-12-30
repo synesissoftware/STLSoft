@@ -8,7 +8,7 @@
  *          address the terminating NUL.
  *
  * Created: 9th August 2026
- * Updated: 29th December 2026
+ * Updated: 31st December 2026
  *
  * ////////////////////////////////////////////////////////////////////// */
 
@@ -134,8 +134,12 @@ static void TEST_is_dots()
 
 static void TEST_ensure_dir_end()
 {
+    /* Each array that may grow needs one spare slot for the separator.
+     * `"abc"` is four characters; writing `"abc/"` needs five. MSVC /GS
+     * then aborts the process with no runner output.
+     */
     {
-        char dirname[] = "abc";
+        char dirname[] = "abc\0";
 
         filesystem_traits_m_t::ensure_dir_end(dirname);
 
@@ -151,7 +155,7 @@ static void TEST_ensure_dir_end()
     }
 
     {
-        char dirname[] = "abc\\def";
+        char dirname[] = "abc\\def\0";
 
         filesystem_traits_m_t::ensure_dir_end(dirname);
 
@@ -159,7 +163,7 @@ static void TEST_ensure_dir_end()
     }
 
     {
-        wchar_t dirname[] = L"abc";
+        wchar_t dirname[] = L"abc\0";
 
         filesystem_traits_w_t::ensure_dir_end(dirname);
 
@@ -167,7 +171,7 @@ static void TEST_ensure_dir_end()
     }
 
     {
-        wchar_t dirname[] = L"abc\\def";
+        wchar_t dirname[] = L"abc\\def\0";
 
         filesystem_traits_w_t::ensure_dir_end(dirname);
 
