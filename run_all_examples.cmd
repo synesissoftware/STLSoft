@@ -106,7 +106,7 @@ IF !status! EQU 0 (
             ECHO.
             ECHO executing %%f:
             CALL "%%f"
-            IF ERRORLEVEL 1 (
+            IF !ERRORLEVEL! NEQ 0 (
                 SET status=1
                 GOTO examples_done
             )

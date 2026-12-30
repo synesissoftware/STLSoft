@@ -23,6 +23,59 @@ macro(stlsoft_prepare_mfc_target)
 endmacro(stlsoft_prepare_mfc_target)
 
 
+# PThreads4W is a shared library on the vcpkg **x64-windows** triplet
+# (`pthreadVC3.dll`). CI run jobs download only the build tree, and they
+# do not put the vcpkg `bin` directory on `PATH`. Windows looks beside
+# the executable first, so copy the runtime DLL there after each link.
+function(stlsoft_copy_pthreads4w_runtime program_name)
+
+	if(NOT WIN32 OR NOT PThreads4W_FOUND)
+
+		return()
+	endif()
+
+	if(NOT TARGET PThreads4W::PThreads4W)
+
+		return()
+	endif()
+
+	set(_dll_rel "")
+	set(_dll_dbg "")
+
+	get_target_property(_loc_rel PThreads4W::PThreads4W IMPORTED_LOCATION_RELEASE)
+	get_target_property(_loc_dbg PThreads4W::PThreads4W IMPORTED_LOCATION_DEBUG)
+	get_target_property(_loc_any PThreads4W::PThreads4W IMPORTED_LOCATION)
+
+	if(_loc_rel MATCHES "\\.[Dd][Ll][Ll]$")
+
+		set(_dll_rel "${_loc_rel}")
+	elseif(_loc_any MATCHES "\\.[Dd][Ll][Ll]$")
+
+		set(_dll_rel "${_loc_any}")
+	endif()
+
+	if(_loc_dbg MATCHES "\\.[Dd][Ll][Ll]$")
+
+		set(_dll_dbg "${_loc_dbg}")
+	elseif(_dll_rel)
+
+		set(_dll_dbg "${_dll_rel}")
+	endif()
+
+	if(NOT _dll_rel)
+
+		return()
+	endif()
+
+	add_custom_command(TARGET ${program_name} POST_BUILD
+		COMMAND ${CMAKE_COMMAND} -E copy_if_different
+			"$<IF:$<CONFIG:Debug>,${_dll_dbg},${_dll_rel}>"
+			"$<TARGET_FILE_DIR:${program_name}>"
+		VERBATIM
+	)
+endfunction(stlsoft_copy_pthreads4w_runtime)
+
+
 function(define_automated_test_program program_name entry_point_source_name)
 
 	add_executable(${program_name}
@@ -53,6 +106,8 @@ function(define_automated_test_program program_name entry_point_source_name)
 			wsock32
 		)
 	endif()
+
+	stlsoft_copy_pthreads4w_runtime(${program_name})
 
 	# MinGW PE images that dynamically link libgcc/libstdc++ can fail at
 	# process load (exit 127, no user code) when the runner PATH does not
@@ -135,6 +190,8 @@ function(define_example_program program_name entry_point_source_name)
 			wsock32
 		)
 	endif()
+
+	stlsoft_copy_pthreads4w_runtime(${program_name})
 
 	# See define_automated_test_program: same MinGW PE loader mitigation.
 	if(WIN32 AND CMAKE_CXX_COMPILER_ID STREQUAL "GNU")

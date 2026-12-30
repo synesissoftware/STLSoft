@@ -282,8 +282,9 @@ public:
     /// \param ppFile Optional pointer to receive a mutating pointer. When
     ///   non-<code>nullptr</code>, <code>*ppFile</code> is always set to
     ///   <code>nullptr</code>; then, if and only if the full path was
-    ///   written into \c buff, <code>*ppFile</code> is set to the last
-    ///   path-name separator in \c buff, if any;
+    ///   written into \c buff, <code>*ppFile</code> is set to the basename,
+    ///   i.e. the character following the last path-name separator in
+    ///   \c buff, or \c buff itself if it contains no separator;
     ///
     /// \return If \c buff is sufficient for the full path and a terminating
     ///   NUL character then this returns the length of the path (excluding
@@ -707,7 +708,9 @@ public:
         {
             if (NULL != ppFile)
             {
-                *ppFile = const_cast<char_type*>(unixstl_C_find_last_path_name_separator_len_m(buff, n));
+                char_type* const sep = const_cast<char_type*>(unixstl_C_find_last_path_name_separator_len_m(buff, n));
+
+                *ppFile = (NULL != sep) ? sep + 1 : buff;
             }
         }
 

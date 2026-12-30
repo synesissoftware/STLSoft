@@ -4,7 +4,7 @@
  * Purpose: Control creation functions.
  *
  * Created: 7th May 2000
- * Updated: 11th December 2026
+ * Updated: 29th December 2026
  *
  * Home:    http://stlsoft.org/
  *
@@ -54,7 +54,7 @@
 # define WINSTL_VER_WINSTL_CONTROL_H_CREATION_FUNCTIONS_MAJOR       2
 # define WINSTL_VER_WINSTL_CONTROL_H_CREATION_FUNCTIONS_MINOR       0
 # define WINSTL_VER_WINSTL_CONTROL_H_CREATION_FUNCTIONS_REVISION    14
-# define WINSTL_VER_WINSTL_CONTROL_H_CREATION_FUNCTIONS_EDIT        41
+# define WINSTL_VER_WINSTL_CONTROL_H_CREATION_FUNCTIONS_EDIT        42
 #endif /* !STLSOFT_DOCUMENTATION_SKIP_SECTION */
 
 
@@ -207,8 +207,13 @@ winstl_C_CreateStaticW(
  *
  * \ingroup group__library__Windows_Control
  *
+ * \param hwndParent Parent window that owns the new control;
  * \param frameStyle One of \c SS_BLACKFRAME, \c SS_GRAYFRAME,
  *   \c SS_WHITEFRAME, or \c SS_ETCHEDFRAME;
+ * \param x Left edge of the control, in parent client coordinates;
+ * \param y Top edge of the control, in parent client coordinates;
+ * \param cx Width of the control, in pixels;
+ * \param cy Height of the control, in pixels;
  * \param id Child control identifier; use \c 0 for no id;
  */
 STLSOFT_INLINE
@@ -238,9 +243,16 @@ winstl_C_CreateStaticFrame(
  *
  * \ingroup group__library__Windows_Control
  *
+ * \param hwndParent Parent window that owns the new control;
+ * \param text Initial ANSI text, or \c NULL for an empty control;
  * \param editStyle Edit-control and window styles combined with
  *   \c WS_CHILD, \c WS_VISIBLE, and \c WS_TABSTOP; high-word styles such as
  *   \c WS_BORDER are retained;
+ * \param x Left edge of the control, in parent client coordinates;
+ * \param y Top edge of the control, in parent client coordinates;
+ * \param cx Width of the control, in pixels;
+ * \param cy Height of the control, in pixels;
+ * \param id Child control identifier; use \c 0 for no id;
  */
 STLSOFT_INLINE
 HWND
@@ -262,9 +274,16 @@ winstl_C_CreateEditA(
  *
  * \ingroup group__library__Windows_Control
  *
+ * \param hwndParent Parent window that owns the new control;
+ * \param text Initial Unicode text, or \c NULL for an empty control;
  * \param editStyle Edit-control and window styles combined with
  *   \c WS_CHILD, \c WS_VISIBLE, and \c WS_TABSTOP; high-word styles such as
  *   \c WS_BORDER are retained;
+ * \param x Left edge of the control, in parent client coordinates;
+ * \param y Top edge of the control, in parent client coordinates;
+ * \param cx Width of the control, in pixels;
+ * \param cy Height of the control, in pixels;
+ * \param id Child control identifier; use \c 0 for no id;
  */
 STLSOFT_INLINE
 HWND
@@ -286,9 +305,16 @@ winstl_C_CreateEditW(
  *
  * \ingroup group__library__Windows_Control
  *
+ * \param hwndParent Parent window that owns the new control;
+ * \param name ANSI checkbox caption, or \c NULL for no caption;
  * \param buttonStyle Button-control and window styles combined with
  *   \c WS_CHILD, \c WS_VISIBLE, and \c WS_TABSTOP; high-word styles such as
  *   \c WS_GROUP are retained;
+ * \param x Left edge of the control, in parent client coordinates;
+ * \param y Top edge of the control, in parent client coordinates;
+ * \param cx Width of the control, in pixels;
+ * \param cy Height of the control, in pixels;
+ * \param id Child control identifier; use \c 0 for no id;
  */
 STLSOFT_INLINE
 HWND
@@ -310,9 +336,16 @@ winstl_C_CreateCheckboxA(
  *
  * \ingroup group__library__Windows_Control
  *
+ * \param hwndParent Parent window that owns the new control;
+ * \param name Unicode checkbox caption, or \c NULL for no caption;
  * \param buttonStyle Button-control and window styles combined with
  *   \c WS_CHILD, \c WS_VISIBLE, and \c WS_TABSTOP; high-word styles such as
  *   \c WS_GROUP are retained;
+ * \param x Left edge of the control, in parent client coordinates;
+ * \param y Top edge of the control, in parent client coordinates;
+ * \param cx Width of the control, in pixels;
+ * \param cy Height of the control, in pixels;
+ * \param id Child control identifier; use \c 0 for no id;
  */
 STLSOFT_INLINE
 HWND

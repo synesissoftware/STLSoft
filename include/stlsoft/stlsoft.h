@@ -56,7 +56,7 @@
 # define STLSOFT_VER_STLSOFT_H_STLSOFT_MAJOR    3
 # define STLSOFT_VER_STLSOFT_H_STLSOFT_MINOR    57
 # define STLSOFT_VER_STLSOFT_H_STLSOFT_REVISION 34
-# define STLSOFT_VER_STLSOFT_H_STLSOFT_EDIT     630
+# define STLSOFT_VER_STLSOFT_H_STLSOFT_EDIT     631
 #else /* ? STLSOFT_DOCUMENTATION_SKIP_SECTION */
 /* # include "./internal/doxygen_defs.h" */
 #endif /* !STLSOFT_DOCUMENTATION_SKIP_SECTION */
@@ -1464,25 +1464,29 @@
  * Resolves to the <b>fastcall</b> keyword for the current compiler
  */
 
-#if !defined(STLSOFT_FASTCALL)
+#ifdef STLSOFT_DOCUMENTATION_SKIP_SECTION
+# define STLSOFT_FASTCALL
+#elif !defined(STLSOFT_FASTCALL)
 # if defined(STLSOFT_CF_FASTCALL_SUPPORTED)
 #  error Compiler discrimination must define STLSOFT_FASTCALL if STLSOFT_CF_FASTCALL_SUPPORTED is defined
 # else /* ? STLSOFT_CF_FASTCALL_SUPPORTED */
 #  define                       STLSOFT_FASTCALL
 # endif /* STLSOFT_CF_FASTCALL_SUPPORTED */
-#endif /* !STLSOFT_FASTCALL */
+#endif /* STLSOFT_FASTCALL */
 
 /** \def STLSOFT_STDCALL
  * Resolves to the <b>stdcall</b> keyword for the current compiler
  */
 
-#if !defined(STLSOFT_STDCALL)
+#ifdef STLSOFT_DOCUMENTATION_SKIP_SECTION
+# define STLSOFT_STDCALL
+#elif !defined(STLSOFT_STDCALL)
 # if defined(STLSOFT_CF_STDCALL_SUPPORTED)
 #  error Compiler discrimination must define STLSOFT_STDCALL if STLSOFT_CF_STDCALL_SUPPORTED is defined
 # else /* ? STLSOFT_CF_STDCALL_SUPPORTED */
 #  define                       STLSOFT_STDCALL
 # endif /* STLSOFT_CF_STDCALL_SUPPORTED */
-#endif /* !STLSOFT_STDCALL */
+#endif /* STLSOFT_STDCALL */
 
 
 /* Calling convention facility values */

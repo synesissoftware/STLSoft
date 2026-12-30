@@ -4,6 +4,8 @@
  * Purpose: Component-tests for
  *          `winstl::system_traits::get_current_process_path()` (multibyte
  *          and wide-character), including resizeable-buffer overloads.
+ *          When `*ppFile` is non-`nullptr` it must address the basename,
+ *          not the last path-name separator.
  *
  * Created: 15th October 2026
  * Updated: 30th December 2026
@@ -58,8 +60,8 @@ namespace {
     static void TEST_INSUFFICIENT_SPACE_w();
     static void TEST_ppFile_NULL_ON_SUCCESS_m();
     static void TEST_ppFile_NULL_ON_SUCCESS_w();
-    static void TEST_ppFile_SEPARATOR_ON_SUCCESS_m();
-    static void TEST_ppFile_SEPARATOR_ON_SUCCESS_w();
+    static void TEST_ppFile_BASENAME_ON_SUCCESS_m();
+    static void TEST_ppFile_BASENAME_ON_SUCCESS_w();
     static void TEST_ppFile_NULL_WHEN_INSUFFICIENT_m();
     static void TEST_ppFile_NULL_WHEN_INSUFFICIENT_w();
     static void TEST_RESIZEABLE_auto_buffer_SUCCESS_m();
@@ -68,8 +70,8 @@ namespace {
     static void TEST_RESIZEABLE_vector_SUCCESS_w();
     static void TEST_RESIZEABLE_ppFile_NULL_m();
     static void TEST_RESIZEABLE_ppFile_NULL_w();
-    static void TEST_RESIZEABLE_ppFile_SEPARATOR_m();
-    static void TEST_RESIZEABLE_ppFile_SEPARATOR_w();
+    static void TEST_RESIZEABLE_ppFile_BASENAME_m();
+    static void TEST_RESIZEABLE_ppFile_BASENAME_w();
     static void TEST_RESIZEABLE_resize_FAILURE_LEAVES_rb_UNTOUCHED_m();
     static void TEST_RESIZEABLE_resize_FAILURE_LEAVES_rb_UNTOUCHED_w();
 } // anonymous namespace
@@ -98,8 +100,8 @@ int main(int argc, char* argv[])
         XTESTS_RUN_CASE(TEST_INSUFFICIENT_SPACE_w);
         XTESTS_RUN_CASE(TEST_ppFile_NULL_ON_SUCCESS_m);
         XTESTS_RUN_CASE(TEST_ppFile_NULL_ON_SUCCESS_w);
-        XTESTS_RUN_CASE(TEST_ppFile_SEPARATOR_ON_SUCCESS_m);
-        XTESTS_RUN_CASE(TEST_ppFile_SEPARATOR_ON_SUCCESS_w);
+        XTESTS_RUN_CASE(TEST_ppFile_BASENAME_ON_SUCCESS_m);
+        XTESTS_RUN_CASE(TEST_ppFile_BASENAME_ON_SUCCESS_w);
         XTESTS_RUN_CASE(TEST_ppFile_NULL_WHEN_INSUFFICIENT_m);
         XTESTS_RUN_CASE(TEST_ppFile_NULL_WHEN_INSUFFICIENT_w);
         XTESTS_RUN_CASE(TEST_RESIZEABLE_auto_buffer_SUCCESS_m);
@@ -108,8 +110,8 @@ int main(int argc, char* argv[])
         XTESTS_RUN_CASE(TEST_RESIZEABLE_vector_SUCCESS_w);
         XTESTS_RUN_CASE(TEST_RESIZEABLE_ppFile_NULL_m);
         XTESTS_RUN_CASE(TEST_RESIZEABLE_ppFile_NULL_w);
-        XTESTS_RUN_CASE(TEST_RESIZEABLE_ppFile_SEPARATOR_m);
-        XTESTS_RUN_CASE(TEST_RESIZEABLE_ppFile_SEPARATOR_w);
+        XTESTS_RUN_CASE(TEST_RESIZEABLE_ppFile_BASENAME_m);
+        XTESTS_RUN_CASE(TEST_RESIZEABLE_ppFile_BASENAME_w);
         XTESTS_RUN_CASE(TEST_RESIZEABLE_resize_FAILURE_LEAVES_rb_UNTOUCHED_m);
         XTESTS_RUN_CASE(TEST_RESIZEABLE_resize_FAILURE_LEAVES_rb_UNTOUCHED_w);
 
@@ -448,7 +450,7 @@ static void TEST_ppFile_NULL_ON_SUCCESS_w()
     TEST_WS_EQ(expected.c_str(), &buff[0]);
 }
 
-static void TEST_ppFile_SEPARATOR_ON_SUCCESS_m()
+static void TEST_ppFile_BASENAME_ON_SUCCESS_m()
 {
     std::string const   expected = obtain_raw_current_process_path_m();
 
@@ -467,15 +469,18 @@ static void TEST_ppFile_SEPARATOR_ON_SUCCESS_m()
 
     char const* const expectedSep = fs_traits_m_t::find_last_path_name_separator(&buff[0]);
 
-    TEST_PTR_EQ(expectedSep, pFile);
+    /* absent any separator, the whole path is the basename */
+    TEST_PTR_NOT_NULL(pFile);
+    TEST_PTR_EQ((NULL == expectedSep) ? &buff[0] : expectedSep + 1, pFile);
 
     if (NULL != pFile)
     {
-        TEST_MS_EQ(expectedSep + 1, pFile + 1);
+        TEST_BOOLEAN_FALSE(fs_traits_m_t::is_path_name_separator(*pFile));
+        TEST_CHAR_NE('\0', *pFile);
     }
 }
 
-static void TEST_ppFile_SEPARATOR_ON_SUCCESS_w()
+static void TEST_ppFile_BASENAME_ON_SUCCESS_w()
 {
     std::wstring const  expected = obtain_raw_current_process_path_w();
 
@@ -494,11 +499,14 @@ static void TEST_ppFile_SEPARATOR_ON_SUCCESS_w()
 
     wchar_t const* const expectedSep = fs_traits_w_t::find_last_path_name_separator(&buff[0]);
 
-    TEST_PTR_EQ(expectedSep, pFile);
+    /* absent any separator, the whole path is the basename */
+    TEST_PTR_NOT_NULL(pFile);
+    TEST_PTR_EQ((NULL == expectedSep) ? &buff[0] : expectedSep + 1, pFile);
 
     if (NULL != pFile)
     {
-        TEST_WS_EQ(expectedSep + 1, pFile + 1);
+        TEST_BOOLEAN_FALSE(fs_traits_w_t::is_path_name_separator(*pFile));
+        TEST_CHAR_NE(L'\0', *pFile);
     }
 }
 
@@ -614,7 +622,7 @@ static void TEST_RESIZEABLE_ppFile_NULL_w()
     TEST_WS_EQ(expected.c_str(), &rb[0]);
 }
 
-static void TEST_RESIZEABLE_ppFile_SEPARATOR_m()
+static void TEST_RESIZEABLE_ppFile_BASENAME_m()
 {
     std::string const   expected = obtain_raw_current_process_path_m();
 
@@ -629,15 +637,18 @@ static void TEST_RESIZEABLE_ppFile_SEPARATOR_m()
 
     char const* const expectedSep = fs_traits_m_t::find_last_path_name_separator(&rb[0]);
 
-    TEST_PTR_EQ(expectedSep, pFile);
+    /* absent any separator, the whole path is the basename */
+    TEST_PTR_NOT_NULL(pFile);
+    TEST_PTR_EQ((NULL == expectedSep) ? &rb[0] : expectedSep + 1, pFile);
 
     if (NULL != pFile)
     {
-        TEST_MS_EQ(expectedSep + 1, pFile + 1);
+        TEST_BOOLEAN_FALSE(fs_traits_m_t::is_path_name_separator(*pFile));
+        TEST_CHAR_NE('\0', *pFile);
     }
 }
 
-static void TEST_RESIZEABLE_ppFile_SEPARATOR_w()
+static void TEST_RESIZEABLE_ppFile_BASENAME_w()
 {
     std::wstring const  expected = obtain_raw_current_process_path_w();
 
@@ -652,11 +663,14 @@ static void TEST_RESIZEABLE_ppFile_SEPARATOR_w()
 
     wchar_t const* const expectedSep = fs_traits_w_t::find_last_path_name_separator(&rb[0]);
 
-    TEST_PTR_EQ(expectedSep, pFile);
+    /* absent any separator, the whole path is the basename */
+    TEST_PTR_NOT_NULL(pFile);
+    TEST_PTR_EQ((NULL == expectedSep) ? &rb[0] : expectedSep + 1, pFile);
 
     if (NULL != pFile)
     {
-        TEST_WS_EQ(expectedSep + 1, pFile + 1);
+        TEST_BOOLEAN_FALSE(fs_traits_w_t::is_path_name_separator(*pFile));
+        TEST_CHAR_NE(L'\0', *pFile);
     }
 }
 

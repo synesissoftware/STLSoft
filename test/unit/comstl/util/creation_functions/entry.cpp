@@ -4,7 +4,7 @@
  * Purpose: Unit-tests for COM instance creation helpers.
  *
  * Created: 9th August 2026
- * Updated: 28th December 2026
+ * Updated: 29th December 2026
  *
  * ////////////////////////////////////////////////////////////////////// */
 
@@ -64,6 +64,13 @@ namespace {
 
 static void TEST_co_create_instance_FILESYSTEM_OBJECT()
 {
+    /* CLSIDFromProgID() and CoCreateInstance() require COM on this
+     * thread.
+     */
+    comstl::com_init_nothrow    coinit;
+
+    XTESTS_REQUIRE(TEST_BOOLEAN_TRUE(coinit.is_initialised()));
+
     IDispatch*  pdisp = NULL;
     HRESULT     hr    = comstl::co_create_instance(L"Scripting.FileSystemObject", &pdisp);
 
