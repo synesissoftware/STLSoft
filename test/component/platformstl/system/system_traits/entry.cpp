@@ -94,36 +94,27 @@ static void TEST_get_home_directory_INSUFFICIENT_SPACE_auto_buffer()
 {
     size_t const required = platformstl::system_traits<char>::get_home_directory(NULL, 0);
 
-    // TODO: consider (strongly) making the UNIXSTL and WinSTL implementations consistent, and also consider whether it's any use at all to get a partial result
+    if (0 != required)
+    {
+        { for (size_t i = 1; i != required; ++i)
+        {
 
+            stlsoft::auto_buffer<char>  buff(i);
+
+            size_t const cch = platformstl::system_traits<char>::get_home_directory(&buff[0], buff.size());
+
+            // TODO: consider (strongly) making the UNIXSTL and WinSTL implementations consistent, and also consider
+            // whether it's any use at all to get a partial result.
 #if 0
 #elif defined(PLATFORMSTL_OS_IS_UNIX)
 
-    if (0 != required)
-    {
-        { for (size_t i = 1; i != required; ++i)
-        {
-            stlsoft::auto_buffer<char>  buff(i);
-
-            size_t const cch = platformstl::system_traits<char>::get_home_directory(&buff[0], buff.size());
-
             TEST_INT_EQ(i - 1, cch);
-        }}
-    }
 #elif defined(PLATFORMSTL_OS_IS_WINDOWS)
 
-    if (0 != required)
-    {
-        { for (size_t i = 1; i != required; ++i)
-        {
-            stlsoft::auto_buffer<char>  buff(i);
-
-            size_t const cch = platformstl::system_traits<char>::get_home_directory(&buff[0], buff.size());
-
             TEST_INT_EQ(required, cch);
+#endif
         }}
     }
-#endif
 
     stlsoft::auto_buffer<char>  buff(required);
     size_t const                actual = platformstl::system_traits<char>::get_home_directory(&buff[0], buff.size());
@@ -171,7 +162,7 @@ static void TEST_get_home_directory()
 
     TEST_INT_EQ(required - 1, cch);
 
-#ifdef _WIN32
+# ifdef _WIN32
     {
         platformstl::environment_variable_a HOME("HOME");
 
@@ -187,7 +178,7 @@ static void TEST_get_home_directory()
             TEST_MS_EQ(std::string(HOME), buff.data());
         }
     }
-#else
+# else
 
     {
         platformstl::environment_variable_a HOME("HOME");
@@ -195,7 +186,7 @@ static void TEST_get_home_directory()
         TEST_INT_EQ(HOME.size(), cch);
         TEST_MS_EQ(std::string(HOME), buff.data());
     }
-#endif /* _WIN32 */
+# endif /* _WIN32 */
 
 #elif defined(PLATFORMSTL_OS_IS_WINDOWS)
 
