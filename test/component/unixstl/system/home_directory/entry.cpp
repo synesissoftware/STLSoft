@@ -4,7 +4,7 @@
  * Purpose: Component-tests for UnixSTL `unixstl/system/home_directory.hpp`.
  *
  * Created: 9th August 2026
- * Updated: 29th December 2026
+ * Updated: 31st December 2026
  *
  * ////////////////////////////////////////////////////////////////////// */
 
@@ -88,7 +88,20 @@ static void TEST_HOME_DIRECTORY_NON_EMPTY()
     unixstl::home_directory_a home;
 
     TEST_INT_GT(0, home.length());
+#ifdef _WIN32
+
+    /* UNIXem synthesises HOMEDRIVE+HOMEPATH when HOME is absent, so the
+     * path is drive-rooted (for example C:\Users\...).
+     */
+    TEST_BOOLEAN_TRUE(
+        '/' == home.c_str()[0] ||
+        '\\' == home.c_str()[0] ||
+        ':' == home.c_str()[1]
+    );
+#else
+
     TEST_CHAR_EQ('/', home.c_str()[0]);
+#endif /* _WIN32 */
 }
 #ifdef _WIN32
 

@@ -33,6 +33,9 @@
   * **test.component.platformstl.system.system_traits** — under **UNIXem**, `TEST_get_home_directory` sizes the buffer from the library and compares against `HOME`, or against `HOMEDRIVE`+`HOMEPATH` when `HOME` is absent; previously it sized the buffer from raw `HOME` and compared against that empty name;
   * **test.component.unixstl.system.system_traits** — the resizeable home-directory cases use the same **UNIXem** `HOME` synthesis oracle;
   * **test.unit.winstl.controls.creation_functions** — `TEST_CreateEditA_PRESERVES_HIGH_WORD_STYLES` now checks `WS_GROUP`; `GetWindowLong(GWL_STYLE)` always reports `WS_BORDER` clear on an `EDIT` control;
+  * **test.unit.winstl.controls.creation_functions.C** — the C lock-in uses the same `WS_GROUP` check;
+  * **test.component.unixstl.system.directory_functions** and **test.component.unixstl.system.home_directory** — under **UNIXem**, a synthesised home path may be drive-rooted; the cases no longer require a leading `/`;
+  * **test.unit.stlsoft.string.c_string.wcscpy** and **test.unit.stlsoft.string.c_string.wcsncpy** — the secure short-buffer cases install an invalid-parameter handler that returns, so `wcscpy_s` / `wcsncpy_s` can report `ERANGE`; previously the default MSVC handler terminated the process with no runner output;
 * layout:
   * The environment-variable test programs follow the canonical layout: grouped and sorted includes, file headers, section banners, anonymous namespaces, and `char* argv[]`;
 * documentation:
