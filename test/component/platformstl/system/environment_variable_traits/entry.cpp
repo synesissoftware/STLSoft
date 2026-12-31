@@ -4,7 +4,7 @@
  * Purpose: Unit-tests for `platformstl::environment_variable_traits`.
  *
  * Created: 30th December 2024
- * Updated: 29th October 2026
+ * Updated: 29th December 2026
  *
  * ////////////////////////////////////////////////////////////////////// */
 
@@ -24,13 +24,11 @@
  */
 
 /* xTests header files */
-#include <xtests/xtests.h>
 #include <xtests/terse-api.h>
+#include <xtests/xtests.h>
 
 /* STLSoft header files */
 #include <stlsoft/stlsoft.h>
-
-/* Standard C++ header files */
 
 /* Standard C header files */
 #include <stdlib.h>
@@ -45,6 +43,7 @@ namespace {
 #ifdef PLATFORMSTL_ENVVAR_SET_SUPPORTED
 
     static void TEST_set_variable();
+    static void TEST_CASE_SENSITIVITY();
 #endif /* PLATFORMSTL_ENVVAR_SET_SUPPORTED */
 } // anonymous namespace
 
@@ -53,7 +52,7 @@ namespace {
  * main()
  */
 
-int main(int argc, char *argv[])
+int main(int argc, char* argv[])
 {
     int retCode = EXIT_SUCCESS;
     int verbosity = 2;
@@ -65,6 +64,7 @@ int main(int argc, char *argv[])
 #ifdef PLATFORMSTL_ENVVAR_SET_SUPPORTED
 
         XTESTS_RUN_CASE(TEST_set_variable);
+        XTESTS_RUN_CASE(TEST_CASE_SENSITIVITY);
 #endif /* PLATFORMSTL_ENVVAR_SET_SUPPORTED */
 
         XTESTS_PRINT_RESULTS();
@@ -116,9 +116,44 @@ static void TEST_set_variable()
         TEST_INT_EQ(0, r);
     }
 }
+
+/* UNIX names are case-sensitive; Windows names are not.
+ */
+static void TEST_CASE_SENSITIVITY()
+{
+    char const* const lower = "stlsoft_test_platformstl_evt";
+    char const* const upper = "STLSOFT_TEST_PLATFORMSTL_EVT";
+
+    REQUIRE(TEST_INT_EQ(0, environment_variable_traits::set_variable(upper, "Value-1")));
+
+#ifdef _WIN32
+
+    REQUIRE(TEST_PTR_NOT_NULL(environment_variable_traits::get_variable(lower)));
+    TEST_MS_EQ("Value-1", environment_variable_traits::get_variable(lower));
+
+    /* setting by the other name replaces, rather than adds */
+    TEST_INT_EQ(0, environment_variable_traits::set_variable(lower, "Value-2"));
+    REQUIRE(TEST_PTR_NOT_NULL(environment_variable_traits::get_variable(upper)));
+    TEST_MS_EQ("Value-2", environment_variable_traits::get_variable(upper));
+
+    TEST_INT_EQ(0, environment_variable_traits::erase_variable(lower));
+    TEST_PTR_NULL(environment_variable_traits::get_variable(upper));
+#else
+
+    TEST_PTR_NULL(environment_variable_traits::get_variable(lower));
+
+    TEST_INT_EQ(0, environment_variable_traits::set_variable(lower, "Value-2"));
+    REQUIRE(TEST_PTR_NOT_NULL(environment_variable_traits::get_variable(upper)));
+    TEST_MS_EQ("Value-1", environment_variable_traits::get_variable(upper));
+
+    TEST_INT_EQ(0, environment_variable_traits::erase_variable(lower));
+    TEST_PTR_NOT_NULL(environment_variable_traits::get_variable(upper));
+
+    TEST_INT_EQ(0, environment_variable_traits::erase_variable(upper));
+#endif
+}
 #endif /* PLATFORMSTL_ENVVAR_SET_SUPPORTED */
 } // anonymous namespace
-
 
 /* ///////////////////////////// end of file //////////////////////////// */
 

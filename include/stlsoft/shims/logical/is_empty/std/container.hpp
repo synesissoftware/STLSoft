@@ -5,7 +5,7 @@
  *          collections.
  *
  * Created: 18th December 2006
- * Updated: 9th November 2026
+ * Updated: 28th December 2026
  *
  * Home:    http://stlsoft.org/
  *
@@ -56,7 +56,7 @@
 # define STLSOFT_VER_STLSOFT_SHIMS_LOGICAL_IS_EMPTY_STD_HPP_CONTAINER_MAJOR     2
 # define STLSOFT_VER_STLSOFT_SHIMS_LOGICAL_IS_EMPTY_STD_HPP_CONTAINER_MINOR     1
 # define STLSOFT_VER_STLSOFT_SHIMS_LOGICAL_IS_EMPTY_STD_HPP_CONTAINER_REVISION  2
-# define STLSOFT_VER_STLSOFT_SHIMS_LOGICAL_IS_EMPTY_STD_HPP_CONTAINER_EDIT      32
+# define STLSOFT_VER_STLSOFT_SHIMS_LOGICAL_IS_EMPTY_STD_HPP_CONTAINER_EDIT      33
 #endif /* !STLSOFT_DOCUMENTATION_SKIP_SECTION */
 
 
@@ -96,7 +96,7 @@ STLSOFT_OPEN_WORKER_NS_(is_empty_ns)
 
     // This overload of is_empty_helper_assistant() denotes the
     // assumption that, by default, a type is able to indicate its
-    // emptiness by a non-mutating method empty().
+    // emptiness by a nonmutating method empty().
     yes_type
     is_empty_helper_assistant(...)
     {

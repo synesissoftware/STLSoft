@@ -4,8 +4,7 @@
  * Purpose: Unit-tests for `stlsoft/shims/logical/is_empty`.
  *
  * Created: 9th August 2026
- * Updated: 7th November 2026
- * Note:    Auto-generated on 9th August 2026 (test initiative); regenerate via test/scripts/ rather than hand-editing layout.
+ * Updated: 28th December 2026
  *
  * ////////////////////////////////////////////////////////////////////// */
 
@@ -34,7 +33,7 @@
 
 namespace {
 
-    static void test_is_empty_vector(void);
+    static void TEST_is_empty_VECTOR();
 } // anonymous namespace
 
 
@@ -51,7 +50,7 @@ int main(int argc, char* argv[])
 
     if (XTESTS_START_RUNNER(__FILE__, verbosity))
     {
-        XTESTS_RUN_CASE(test_is_empty_vector);
+        XTESTS_RUN_CASE(TEST_is_empty_VECTOR);
 
         XTESTS_PRINT_RESULTS();
 
@@ -68,7 +67,7 @@ int main(int argc, char* argv[])
 
 namespace {
 
-static void test_is_empty_vector()
+static void TEST_is_empty_VECTOR()
 {
     std::vector<int> empty;
     std::vector<int> nonempty(1);
@@ -77,5 +76,5 @@ static void test_is_empty_vector()
 }
 } // anonymous namespace
 
-
 /* ///////////////////////////// end of file //////////////////////////// */
+

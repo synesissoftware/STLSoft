@@ -4,8 +4,7 @@
  * Purpose: Component-tests for UnixSTL `unixstl/synch/sleep_functions.h`.
  *
  * Created: 9th August 2026
- * Updated: 7th November 2026
- * Note:    Auto-generated on 9th August 2026 (test initiative); regenerate via test/scripts/ rather than hand-editing layout.
+ * Updated: 28th December 2026
  *
  * ////////////////////////////////////////////////////////////////////// */
 
@@ -29,7 +28,7 @@
 
 namespace {
 
-    static void test_micro_sleep_returns(void);
+    static void TEST_micro_sleep_RETURNS();
 } // anonymous namespace
 
 
@@ -46,7 +45,7 @@ int main(int argc, char* argv[])
 
     if (XTESTS_START_RUNNER(__FILE__, verbosity))
     {
-        XTESTS_RUN_CASE(test_micro_sleep_returns);
+        XTESTS_RUN_CASE(TEST_micro_sleep_RETURNS);
 
         XTESTS_PRINT_RESULTS();
 
@@ -63,7 +62,7 @@ int main(int argc, char* argv[])
 
 namespace {
 
-static void test_micro_sleep_returns()
+static void TEST_micro_sleep_RETURNS()
 {
     struct timeval start;
     struct timeval end;
@@ -78,5 +77,5 @@ static void test_micro_sleep_returns()
 }
 } // anonymous namespace
 
-
 /* ///////////////////////////// end of file //////////////////////////// */
+

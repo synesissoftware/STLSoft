@@ -4,7 +4,7 @@
  * Purpose: resource_string class.
  *
  * Created: 1st November 1994
- * Updated: 11th November 2026
+ * Updated: 28th December 2026
  *
  * Home:    http://stlsoft.org/
  *
@@ -52,9 +52,9 @@
 
 #ifndef STLSOFT_DOCUMENTATION_SKIP_SECTION
 # define MFCSTL_VER_MFCSTL_STRING_HPP_RESOURCE_STRING_MAJOR     4
-# define MFCSTL_VER_MFCSTL_STRING_HPP_RESOURCE_STRING_MINOR     0
-# define MFCSTL_VER_MFCSTL_STRING_HPP_RESOURCE_STRING_REVISION  9
-# define MFCSTL_VER_MFCSTL_STRING_HPP_RESOURCE_STRING_EDIT      100
+# define MFCSTL_VER_MFCSTL_STRING_HPP_RESOURCE_STRING_MINOR     1
+# define MFCSTL_VER_MFCSTL_STRING_HPP_RESOURCE_STRING_REVISION  1
+# define MFCSTL_VER_MFCSTL_STRING_HPP_RESOURCE_STRING_EDIT      185
 #endif /* !STLSOFT_DOCUMENTATION_SKIP_SECTION */
 
 
@@ -124,13 +124,13 @@ class resource_string
     , public STLSOFT_NS_QUAL(stl_collection_tag)
 {
 private:
-    typedef CString         parent_class_type;
-    typedef resource_string class_type;
+    typedef CString                                         parent_class_type;
+    typedef resource_string                                 class_type;
 public:
-    /// The type of the const (non-mutating) iterator
-    typedef LPCTSTR         const_iterator;
-    /// The size type
-    typedef UINT            size_type;
+    /// The type of the const (nonmutating) iterator.
+    typedef LPCTSTR                                         const_iterator;
+    /// The size type.
+    typedef UINT                                            size_type;
 
 // Construction
 public:
@@ -171,6 +171,12 @@ public:
     ///
     /// \return An iterator representing the end of the sequence
     const_iterator  end() const;
+
+    /// Nonmutating iterator at the start of the sequence.
+    const_iterator  cbegin() const;
+
+    /// Nonmutating iterator at the end of the sequence.
+    const_iterator  cend() const;
 
 // Attributes
 public:
@@ -340,6 +346,20 @@ resource_string::end() const
 }
 
 inline
+resource_string::const_iterator
+resource_string::cbegin() const
+{
+    return begin();
+}
+
+inline
+resource_string::const_iterator
+resource_string::cend() const
+{
+    return end();
+}
+
+inline
 resource_string::size_type
 resource_string::size() const
 {
@@ -376,7 +396,7 @@ resource_string::data() const
 
 
 /* /////////////////////////////////////////////////////////////////////////
- * namespace
+ * implementation
  */
 
 #ifndef MFCSTL_NO_NAMESPACE

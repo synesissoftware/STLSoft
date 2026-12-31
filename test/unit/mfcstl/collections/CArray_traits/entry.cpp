@@ -4,8 +4,7 @@
  * Purpose: Unit-tests for `mfcstl::CArray_traits`.
  *
  * Created: 9th August 2026
- * Updated: 7th November 2026
- * Note:    Auto-generated on 9th August 2026 (test initiative); regenerate via test/scripts/ rather than hand-editing layout.
+ * Updated: 28th December 2026
  *
  * ////////////////////////////////////////////////////////////////////// */
 
@@ -28,10 +27,10 @@
 
 namespace {
 
-    static void TEST_CUIntArray_traits(void);
-    static void TEST_CStringArray_traits(void);
-    static void TEST_CPtrArray_traits(void);
-    static void TEST_CArray_specific_traits(void);
+    static void TEST_CUIntArray_TRAITS();
+    static void TEST_CStringArray_TRAITS();
+    static void TEST_CPtrArray_TRAITS();
+    static void TEST_CArray_SPECIFIC_TRAITS();
 } // anonymous namespace
 
 
@@ -48,10 +47,10 @@ int main(int argc, char* argv[])
 
     if (XTESTS_START_RUNNER(__FILE__, verbosity))
     {
-        XTESTS_RUN_CASE(TEST_CUIntArray_traits);
-        XTESTS_RUN_CASE(TEST_CStringArray_traits);
-        XTESTS_RUN_CASE(TEST_CPtrArray_traits);
-        XTESTS_RUN_CASE(TEST_CArray_specific_traits);
+        XTESTS_RUN_CASE(TEST_CUIntArray_TRAITS);
+        XTESTS_RUN_CASE(TEST_CStringArray_TRAITS);
+        XTESTS_RUN_CASE(TEST_CPtrArray_TRAITS);
+        XTESTS_RUN_CASE(TEST_CArray_SPECIFIC_TRAITS);
 
         XTESTS_PRINT_RESULTS();
 
@@ -68,7 +67,7 @@ int main(int argc, char* argv[])
 
 namespace {
 
-static void TEST_CUIntArray_traits()
+static void TEST_CUIntArray_TRAITS()
 {
     typedef mfcstl::CArray_traits<CUIntArray> traits_t;
 
@@ -79,7 +78,7 @@ static void TEST_CUIntArray_traits()
     TEST_PASSED();
 }
 
-static void TEST_CStringArray_traits()
+static void TEST_CStringArray_TRAITS()
 {
     typedef mfcstl::CArray_traits<CStringArray> traits_t;
 
@@ -90,7 +89,7 @@ static void TEST_CStringArray_traits()
     TEST_PASSED();
 }
 
-static void TEST_CPtrArray_traits()
+static void TEST_CPtrArray_TRAITS()
 {
     typedef mfcstl::CArray_traits<CPtrArray> traits_t;
 
@@ -101,7 +100,7 @@ static void TEST_CPtrArray_traits()
     TEST_PASSED();
 }
 
-static void TEST_CArray_specific_traits()
+static void TEST_CArray_SPECIFIC_TRAITS()
 {
     typedef mfcstl::CArray_specific_traits<DWORD, DWORD, CDWordArray> traits_t;
 
@@ -113,5 +112,5 @@ static void TEST_CArray_specific_traits()
 }
 } // anonymous namespace
 
-
 /* ///////////////////////////// end of file //////////////////////////// */
+

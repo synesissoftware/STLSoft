@@ -4,11 +4,11 @@
  * Purpose: Path classification functions char-X implementation
  *
  * Created: 21st December 2020
- * Updated: 8th November 2026
+ * Updated: 1st January 2027
  *
  * Home:    http://stlsoft.org/
  *
- * Copyright (c) 2020-2026, Matthew Wilson and Synesis Information Systems
+ * Copyright (c) 2020-2027, Matthew Wilson and Synesis Information Systems
  * All rights reserved.
  *
  * Redistribution and use in source and binary forms, with or without
@@ -605,7 +605,6 @@ unixstl_C_path_classify_root_impl_X_(
 
     return rcRoot;
 }
-
 
 /* ///////////////////////////// end of file //////////////////////////// */
 

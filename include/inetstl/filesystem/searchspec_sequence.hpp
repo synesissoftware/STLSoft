@@ -15,7 +15,7 @@
  *              2003 issue of Windows Developer Network (http://windevnet.com).
  *
  * Created: 1st May 2004
- * Updated: 11th November 2026
+ * Updated: 28th December 2026
  *
  * Home:    http://stlsoft.org/
  *
@@ -56,7 +56,7 @@
  *
  * \brief [C++] Definition of the inetstl::searchspec_sequence
  *   class template
- *   (\ref group__library__FileSystem "File System" Library).
+ *   (\ref group__library__FileSystem "Filesystem" Library).
  */
 
 #ifndef INETSTL_INCL_INETSTL_FILESYSTEM_HPP_SEARCHSPEC_SEQUENCE
@@ -64,9 +64,9 @@
 
 #ifndef STLSOFT_DOCUMENTATION_SKIP_SECTION
 # define STLSOFT_VER_INETSTL_FILESYSTEM_HPP_SEARCHSPEC_SEQUENCE_MAJOR       5
-# define STLSOFT_VER_INETSTL_FILESYSTEM_HPP_SEARCHSPEC_SEQUENCE_MINOR       1
-# define STLSOFT_VER_INETSTL_FILESYSTEM_HPP_SEARCHSPEC_SEQUENCE_REVISION    13
-# define STLSOFT_VER_INETSTL_FILESYSTEM_HPP_SEARCHSPEC_SEQUENCE_EDIT        77
+# define STLSOFT_VER_INETSTL_FILESYSTEM_HPP_SEARCHSPEC_SEQUENCE_MINOR       2
+# define STLSOFT_VER_INETSTL_FILESYSTEM_HPP_SEARCHSPEC_SEQUENCE_REVISION    1
+# define STLSOFT_VER_INETSTL_FILESYSTEM_HPP_SEARCHSPEC_SEQUENCE_EDIT        81
 #endif /* !STLSOFT_DOCUMENTATION_SKIP_SECTION */
 
 
@@ -148,7 +148,8 @@ inline void call_set_null(T *&pt, void (T::*F)())
  * classes
  */
 
-/** Provides multi-pattern functionality over a file-system search sequence class
+/** Provides multi-pattern functionality over a filesystem search sequence
+ * class.
  *
  * \ingroup group__library__FileSystem
  */
@@ -173,7 +174,7 @@ public:
     typedef ss_typename_type_k find_sequence_type::size_type            size_type;
     /// The non-mutable (const) reference type
     typedef ss_typename_type_k find_sequence_type::const_reference      const_reference;
-    /// The non-mutating (const) iterator type
+    /// The nonmutating (const) iterator type.
     class                                                               const_iterator;
 private:
     typedef basic_simple_string<char_type>                              string_type;
@@ -472,6 +473,18 @@ public:
     const_iterator end() const
     {
         return const_iterator();
+    }
+
+    /// Nonmutating iterator at the start of the sequence.
+    const_iterator cbegin() const
+    {
+        return begin();
+    }
+
+    /// Nonmutating iterator at the end of the sequence.
+    const_iterator cend() const
+    {
+        return end();
     }
 
 public:

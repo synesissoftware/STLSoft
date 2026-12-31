@@ -4,8 +4,7 @@
  * Purpose: Unit-tests for UnixSTL `unixstl/exception/access_exception.hpp`.
  *
  * Created: 9th August 2026
- * Updated: 7th November 2026
- * Note:    Auto-generated on 9th August 2026 (test initiative); regenerate via test/scripts/ rather than hand-editing layout.
+ * Updated: 28th December 2026
  *
  * ////////////////////////////////////////////////////////////////////// */
 
@@ -28,7 +27,7 @@
 
 namespace {
 
-    static void test_inherits_unixstl_exception(void);
+    static void TEST_access_exception_STATUS_CODE();
 } // anonymous namespace
 
 
@@ -45,7 +44,7 @@ int main(int argc, char* argv[])
 
     if (XTESTS_START_RUNNER(__FILE__, verbosity))
     {
-        XTESTS_RUN_CASE(test_inherits_unixstl_exception);
+        XTESTS_RUN_CASE(TEST_access_exception_STATUS_CODE);
 
         XTESTS_PRINT_RESULTS();
 
@@ -62,7 +61,7 @@ int main(int argc, char* argv[])
 
 namespace {
 
-static void test_inherits_unixstl_exception()
+static void TEST_access_exception_STATUS_CODE()
 {
 #ifdef STLSOFT_CF_EXCEPTION_SUPPORT
     unixstl::access_exception x("access denied", EACCES);
@@ -73,5 +72,5 @@ static void test_inherits_unixstl_exception()
 }
 } // anonymous namespace
 
-
 /* ///////////////////////////// end of file //////////////////////////// */
+

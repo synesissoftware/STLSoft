@@ -4,7 +4,7 @@
  * Purpose: String utility functions for trimming and removing string contents.
  *
  * Created: 25th April 2005
- * Updated: 13th November 2026
+ * Updated: 7th December 2026
  *
  * Home:    http://stlsoft.org/
  *
@@ -55,7 +55,7 @@
 # define STLSOFT_VER_INCL_STLSOFT_STRING_HPP_TRIM_FUNCTIONS_MAJOR       2
 # define STLSOFT_VER_INCL_STLSOFT_STRING_HPP_TRIM_FUNCTIONS_MINOR       2
 # define STLSOFT_VER_INCL_STLSOFT_STRING_HPP_TRIM_FUNCTIONS_REVISION    6
-# define STLSOFT_VER_INCL_STLSOFT_STRING_HPP_TRIM_FUNCTIONS_EDIT        66
+# define STLSOFT_VER_INCL_STLSOFT_STRING_HPP_TRIM_FUNCTIONS_EDIT        69
 #endif /* !STLSOFT_DOCUMENTATION_SKIP_SECTION */
 
 
@@ -149,6 +149,14 @@ strchr_select(
     return ::wcschr(s, ch);
 }
 
+/** Supplies the default set of characters removed by trim.
+ *
+ * \param pn Receives the number of trim characters. Must not be null;
+ *
+ * \return Pointer to the default trim-character string.
+ *
+ * \pre NULL != pn
+ */
 template <ss_typename_param_k C>
 inline
 C const*

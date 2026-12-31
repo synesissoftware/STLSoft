@@ -1,24 +1,25 @@
 /* /////////////////////////////////////////////////////////////////////////
- * File:    test/unit/stlsoft/properties/method_properties/entry.cpp
+ * File:    test/unit/winstl/controls/commctrl_functions/entry.cpp
  *
- * Purpose: Unit-tests for `stlsoft/properties/method_properties`.
+ * Purpose: Unit-tests for C++ `treeview_get*` wrappers.
  *
- * Created: 9th August 2026
- * Updated: 7th November 2026
- * Note:    Auto-generated on 9th August 2026 (test initiative); regenerate via test/scripts/ rather than hand-editing layout.
+ * Created: 12th December 2026
+ * Updated: 28th December 2026
  *
  * ////////////////////////////////////////////////////////////////////// */
-
 
 
 /* /////////////////////////////////////////////////////////////////////////
  * includes
  */
 
-#include <stlsoft/properties/method_properties.hpp>
+#include <winstl/controls/commctrl_functions.h>
+
 #include <xtests/xtests.h>
 #include <xtests/terse-api.h>
+
 #include <stlsoft/stlsoft.h>
+
 #include <stdlib.h>
 
 
@@ -28,7 +29,7 @@
 
 namespace {
 
-    static void test_properties_compile(void);
+    static void TEST_treeview_CPP_WRAPPERS_NULL_HWND();
 } // anonymous namespace
 
 
@@ -45,7 +46,7 @@ int main(int argc, char* argv[])
 
     if (XTESTS_START_RUNNER(__FILE__, verbosity))
     {
-        XTESTS_RUN_CASE(test_properties_compile);
+        XTESTS_RUN_CASE(TEST_treeview_CPP_WRAPPERS_NULL_HWND);
 
         XTESTS_PRINT_RESULTS();
 
@@ -62,11 +63,14 @@ int main(int argc, char* argv[])
 
 namespace {
 
-static void test_properties_compile()
+static void TEST_treeview_CPP_WRAPPERS_NULL_HWND()
 {
-    TEST_BOOLEAN_TRUE(true);
+    TEST_PTR_EQ(NULL, winstl::treeview_getnextitem(NULL, NULL, TVGN_CHILD));
+    TEST_PTR_EQ(NULL, winstl::treeview_getchilditem(NULL, NULL));
+    TEST_PTR_EQ(NULL, winstl::treeview_getrootitem(NULL));
+    TEST_PTR_EQ(NULL, winstl::treeview_getcaretitem(NULL));
 }
 } // anonymous namespace
 
-
 /* ///////////////////////////// end of file //////////////////////////// */
+

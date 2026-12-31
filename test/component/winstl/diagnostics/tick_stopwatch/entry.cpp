@@ -4,8 +4,7 @@
  * Purpose: Component-tests for `diagnostics/tick_stopwatch`.
  *
  * Created: 9th August 2026
- * Updated: 7th November 2026
- * Note:    Auto-generated on 9th August 2026 (test initiative); regenerate via test/scripts/ rather than hand-editing layout.
+ * Updated: 28th December 2026
  *
  * ////////////////////////////////////////////////////////////////////// */
 
@@ -28,7 +27,7 @@
 
 namespace {
 
-    static void test_start_stop(void);
+    static void TEST_START_STOP();
 } // anonymous namespace
 
 
@@ -45,7 +44,7 @@ int main(int argc, char* argv[])
 
     if (XTESTS_START_RUNNER(__FILE__, verbosity))
     {
-        XTESTS_RUN_CASE(test_start_stop);
+        XTESTS_RUN_CASE(TEST_START_STOP);
 
         XTESTS_PRINT_RESULTS();
 
@@ -62,7 +61,7 @@ int main(int argc, char* argv[])
 
 namespace {
 
-static void test_start_stop(void)
+static void TEST_START_STOP()
 {
     winstl::tick_stopwatch sw;
     sw.start();
@@ -72,5 +71,5 @@ static void test_start_stop(void)
 }
 } // anonymous namespace
 
-
 /* ///////////////////////////// end of file //////////////////////////// */
+

@@ -4,8 +4,7 @@
  * Purpose: Unit-tests for is_empty shims for MFC array classes.
  *
  * Created: 9th August 2026
- * Updated: 7th November 2026
- * Note:    Auto-generated on 9th August 2026 (test initiative); regenerate via test/scripts/ rather than hand-editing layout.
+ * Updated: 28th December 2026
  *
  * ////////////////////////////////////////////////////////////////////// */
 
@@ -27,8 +26,8 @@
 
 namespace {
 
-    static void TEST_empty_arrays(void);
-    static void TEST_non_empty_arrays(void);
+    static void TEST_EMPTY_ARRAYS();
+    static void TEST_NON_EMPTY_ARRAYS();
 } // anonymous namespace
 
 
@@ -45,8 +44,8 @@ int main(int argc, char* argv[])
 
     if (XTESTS_START_RUNNER(__FILE__, verbosity))
     {
-        XTESTS_RUN_CASE(TEST_empty_arrays);
-        XTESTS_RUN_CASE(TEST_non_empty_arrays);
+        XTESTS_RUN_CASE(TEST_EMPTY_ARRAYS);
+        XTESTS_RUN_CASE(TEST_NON_EMPTY_ARRAYS);
 
         XTESTS_PRINT_RESULTS();
 
@@ -63,7 +62,7 @@ int main(int argc, char* argv[])
 
 namespace {
 
-static void TEST_empty_arrays()
+static void TEST_EMPTY_ARRAYS()
 {
     CUIntArray const uar;
     CStringArray const sar;
@@ -72,7 +71,7 @@ static void TEST_empty_arrays()
     TEST_BOOLEAN_TRUE(stlsoft::is_empty(sar));
 }
 
-static void TEST_non_empty_arrays()
+static void TEST_NON_EMPTY_ARRAYS()
 {
     CUIntArray uar;
     CStringArray sar;
@@ -85,5 +84,5 @@ static void TEST_non_empty_arrays()
 }
 } // anonymous namespace
 
-
 /* ///////////////////////////// end of file //////////////////////////// */
+

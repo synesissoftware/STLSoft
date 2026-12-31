@@ -4,7 +4,7 @@
  * Purpose: Unit-tests for stlsoft::char_traits and char_traits_safe.
  *
  * Created: 29th September 2026
- * Updated: 2nd November 2026
+ * Updated: 28th December 2026
  *
  * ////////////////////////////////////////////////////////////////////// */
 
@@ -37,7 +37,7 @@ namespace
     static void TEST_compare_EQUAL();
     static void TEST_compare_LESS();
     static void TEST_compare_GREATER();
-    static void TEST_compare_n_0();
+    static void TEST_compare_WHEN_n_IS_0();
     static void TEST_compare_EXACT_n_SEES_BYTE_AFTER_NUL();
     static void TEST_compare_max_STOPS_AT_NUL();
     static void TEST_compare_null_BOTH_NULL();
@@ -74,7 +74,7 @@ int main(int argc, char* argv[])
         XTESTS_RUN_CASE(TEST_compare_EQUAL);
         XTESTS_RUN_CASE(TEST_compare_LESS);
         XTESTS_RUN_CASE(TEST_compare_GREATER);
-        XTESTS_RUN_CASE(TEST_compare_n_0);
+        XTESTS_RUN_CASE(TEST_compare_WHEN_n_IS_0);
         XTESTS_RUN_CASE(TEST_compare_EXACT_n_SEES_BYTE_AFTER_NUL);
         XTESTS_RUN_CASE(TEST_compare_max_STOPS_AT_NUL);
         XTESTS_RUN_CASE(TEST_compare_null_BOTH_NULL);
@@ -157,7 +157,7 @@ static void TEST_compare_GREATER()
     TEST_INT_GT(0, w_traits_t::compare(L"abc", L"ab", 3));
 }
 
-static void TEST_compare_n_0()
+static void TEST_compare_WHEN_n_IS_0()
 {
     TEST_INT_EQ(0, a_traits_t::compare("abc", "xyz", 0));
     TEST_INT_EQ(0, a_traits_t::compare(NULL, NULL, 0));
@@ -462,7 +462,6 @@ static void TEST_find_MATCH_AND_MISS()
     TEST_PTR_EQ(whi, w_traits_t::find(whi, 2, whi[0]));
 }
 } // anonymous namespace
-
 
 /* ///////////////////////////// end of file //////////////////////////// */
 

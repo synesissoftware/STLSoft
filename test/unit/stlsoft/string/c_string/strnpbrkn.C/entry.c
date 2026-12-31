@@ -4,7 +4,7 @@
  * Purpose: Unit-tests for stlsoft_C_strnpbrkn() and stlsoft_C_wcsnpbrkn().
  *
  * Created: 23rd October 2026
- * Updated: 29th October 2026
+ * Updated: 28th December 2026
  *
  * ////////////////////////////////////////////////////////////////////// */
 
@@ -30,8 +30,8 @@
  * forward declarations
  */
 
-static void TEST_stlsoft_C_strnpbrkn_cchStr_0(void);
-static void TEST_stlsoft_C_strnpbrkn_cchCharSet_0(void);
+static void TEST_stlsoft_C_strnpbrkn_WHEN_cchStr_IS_0(void);
+static void TEST_stlsoft_C_strnpbrkn_WHEN_cchCharSet_IS_0(void);
 static void TEST_stlsoft_C_strnpbrkn_MATCH_AT_START_FIRST_IN_SET(void);
 static void TEST_stlsoft_C_strnpbrkn_MATCH_AT_START_LAST_IN_SET(void);
 static void TEST_stlsoft_C_strnpbrkn_MATCH_IN_MIDDLE(void);
@@ -44,8 +44,8 @@ static void TEST_stlsoft_C_strnpbrkn_EMBEDDED_NUL_IN_STRING(void);
 static void TEST_stlsoft_C_strnpbrkn_NUL_IN_SET(void);
 static void TEST_stlsoft_C_strnpbrkn_SINGLE_BYTE_SET(void);
 static void TEST_stlsoft_C_strnpbrkn_SET_LONGER_THAN_STRING(void);
-static void TEST_stlsoft_C_wcsnpbrkn_cchStr_0(void);
-static void TEST_stlsoft_C_wcsnpbrkn_cchCharSet_0(void);
+static void TEST_stlsoft_C_wcsnpbrkn_WHEN_cchStr_IS_0(void);
+static void TEST_stlsoft_C_wcsnpbrkn_WHEN_cchCharSet_IS_0(void);
 static void TEST_stlsoft_C_wcsnpbrkn_MATCH_AT_START_FIRST_IN_SET(void);
 static void TEST_stlsoft_C_wcsnpbrkn_MATCH_AT_START_LAST_IN_SET(void);
 static void TEST_stlsoft_C_wcsnpbrkn_MATCH_IN_MIDDLE(void);
@@ -73,8 +73,8 @@ int main(int argc, char* argv[])
 
     if (XTESTS_START_RUNNER("test.unit.stlsoft.string.c_string.strnpbrkn.C", verbosity))
     {
-        XTESTS_RUN_CASE(TEST_stlsoft_C_strnpbrkn_cchStr_0);
-        XTESTS_RUN_CASE(TEST_stlsoft_C_strnpbrkn_cchCharSet_0);
+        XTESTS_RUN_CASE(TEST_stlsoft_C_strnpbrkn_WHEN_cchStr_IS_0);
+        XTESTS_RUN_CASE(TEST_stlsoft_C_strnpbrkn_WHEN_cchCharSet_IS_0);
         XTESTS_RUN_CASE(TEST_stlsoft_C_strnpbrkn_MATCH_AT_START_FIRST_IN_SET);
         XTESTS_RUN_CASE(TEST_stlsoft_C_strnpbrkn_MATCH_AT_START_LAST_IN_SET);
         XTESTS_RUN_CASE(TEST_stlsoft_C_strnpbrkn_MATCH_IN_MIDDLE);
@@ -87,8 +87,8 @@ int main(int argc, char* argv[])
         XTESTS_RUN_CASE(TEST_stlsoft_C_strnpbrkn_NUL_IN_SET);
         XTESTS_RUN_CASE(TEST_stlsoft_C_strnpbrkn_SINGLE_BYTE_SET);
         XTESTS_RUN_CASE(TEST_stlsoft_C_strnpbrkn_SET_LONGER_THAN_STRING);
-        XTESTS_RUN_CASE(TEST_stlsoft_C_wcsnpbrkn_cchStr_0);
-        XTESTS_RUN_CASE(TEST_stlsoft_C_wcsnpbrkn_cchCharSet_0);
+        XTESTS_RUN_CASE(TEST_stlsoft_C_wcsnpbrkn_WHEN_cchStr_IS_0);
+        XTESTS_RUN_CASE(TEST_stlsoft_C_wcsnpbrkn_WHEN_cchCharSet_IS_0);
         XTESTS_RUN_CASE(TEST_stlsoft_C_wcsnpbrkn_MATCH_AT_START_FIRST_IN_SET);
         XTESTS_RUN_CASE(TEST_stlsoft_C_wcsnpbrkn_MATCH_AT_START_LAST_IN_SET);
         XTESTS_RUN_CASE(TEST_stlsoft_C_wcsnpbrkn_MATCH_IN_MIDDLE);
@@ -115,13 +115,13 @@ int main(int argc, char* argv[])
  * test function implementations
  */
 
-static void TEST_stlsoft_C_strnpbrkn_cchStr_0(void)
+static void TEST_stlsoft_C_strnpbrkn_WHEN_cchStr_IS_0(void)
 {
     TEST_PTR_NULL(stlsoft_C_strnpbrkn("abc", 0, "a", 1));
     TEST_PTR_NULL(stlsoft_C_strnpbrkn("", 0, "", 0));
 }
 
-static void TEST_stlsoft_C_strnpbrkn_cchCharSet_0(void)
+static void TEST_stlsoft_C_strnpbrkn_WHEN_cchCharSet_IS_0(void)
 {
     TEST_PTR_NULL(stlsoft_C_strnpbrkn("abc", 3, "xyz", 0));
     TEST_PTR_NULL(stlsoft_C_strnpbrkn("abc", 3, "", 0));
@@ -218,13 +218,13 @@ static void TEST_stlsoft_C_strnpbrkn_SET_LONGER_THAN_STRING(void)
     TEST_PTR_NULL(stlsoft_C_strnpbrkn(s, 1, "xyza", 4));
 }
 
-static void TEST_stlsoft_C_wcsnpbrkn_cchStr_0(void)
+static void TEST_stlsoft_C_wcsnpbrkn_WHEN_cchStr_IS_0(void)
 {
     TEST_PTR_NULL(stlsoft_C_wcsnpbrkn(L"abc", 0, L"a", 1));
     TEST_PTR_NULL(stlsoft_C_wcsnpbrkn(L"", 0, L"", 0));
 }
 
-static void TEST_stlsoft_C_wcsnpbrkn_cchCharSet_0(void)
+static void TEST_stlsoft_C_wcsnpbrkn_WHEN_cchCharSet_IS_0(void)
 {
     TEST_PTR_NULL(stlsoft_C_wcsnpbrkn(L"abc", 3, L"xyz", 0));
     TEST_PTR_NULL(stlsoft_C_wcsnpbrkn(L"abc", 3, L"", 0));
@@ -321,5 +321,5 @@ static void TEST_stlsoft_C_wcsnpbrkn_SET_LONGER_THAN_STRING(void)
     TEST_PTR_NULL(stlsoft_C_wcsnpbrkn(s, 1, L"xyza", 4));
 }
 
-
 /* ///////////////////////////// end of file //////////////////////////// */
+

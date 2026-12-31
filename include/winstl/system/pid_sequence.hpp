@@ -4,7 +4,7 @@
  * Purpose: Process Id sequence class.
  *
  * Created: 24th June 2005
- * Updated: 13th November 2026
+ * Updated: 28th December 2026
  *
  * Thanks:  Adi Shavit for spotting a small inefficiency in the
  *          resize()-ing, during the review of Extended STL volume 1
@@ -56,9 +56,9 @@
 
 #ifndef STLSOFT_DOCUMENTATION_SKIP_SECTION
 # define WINSTL_VER_WINSTL_SYSTEM_HPP_PID_SEQUENCE_MAJOR    2
-# define WINSTL_VER_WINSTL_SYSTEM_HPP_PID_SEQUENCE_MINOR    4
+# define WINSTL_VER_WINSTL_SYSTEM_HPP_PID_SEQUENCE_MINOR    5
 # define WINSTL_VER_WINSTL_SYSTEM_HPP_PID_SEQUENCE_REVISION 1
-# define WINSTL_VER_WINSTL_SYSTEM_HPP_PID_SEQUENCE_EDIT     80
+# define WINSTL_VER_WINSTL_SYSTEM_HPP_PID_SEQUENCE_EDIT     83
 #endif /* !STLSOFT_DOCUMENTATION_SKIP_SECTION */
 
 
@@ -150,11 +150,11 @@ public:
     typedef processheap_allocator<value_type>               allocator_type;
     /// The class type
     typedef pid_sequence                                    class_type;
-    /// The non-mutating (const) pointer type
+    /// The nonmutating (const) pointer type.
     typedef value_type const*                               const_pointer;
-    /// The non-mutating (const) reference type
+    /// The nonmutating (const) reference type.
     typedef value_type const&                               const_reference;
-    /// The non-mutating (const) iterator type
+    /// The nonmutating (const) iterator type.
     typedef STLSOFT_NS_QUAL(pointer_iterator)<
         value_type
     ,   const_pointer
@@ -165,7 +165,7 @@ public:
     /// The difference type
     typedef ws_ptrdiff_t                                    difference_type;
 #if defined(STLSOFT_LF_BIDIRECTIONAL_ITERATOR_SUPPORT)
-    /// The non-mutating (const) reverse iterator type
+    /// The nonmutating (const) reverse iterator type.
     typedef STLSOFT_NS_QUAL(const_reverse_bidirectional_iterator_base)<
         const_iterator
     ,   value_type
@@ -232,6 +232,12 @@ public:
     ///
     /// \return An iterator representing the end of the reverse sequence
     const_reverse_iterator  rend() const;
+
+    /// Nonmutating iterator at the start of the reverse sequence.
+    const_reverse_iterator  crbegin() const;
+
+    /// Nonmutating iterator at the end of the reverse sequence.
+    const_reverse_iterator  crend() const;
 #endif /* STLSOFT_LF_BIDIRECTIONAL_ITERATOR_SUPPORT */
 /// @}
 
@@ -459,6 +465,20 @@ pid_sequence::const_reverse_iterator
 pid_sequence::rend() const
 {
     return const_reverse_iterator(begin());
+}
+
+inline
+pid_sequence::const_reverse_iterator
+pid_sequence::crbegin() const
+{
+    return rbegin();
+}
+
+inline
+pid_sequence::const_reverse_iterator
+pid_sequence::crend() const
+{
+    return rend();
 }
 #endif /* STLSOFT_LF_BIDIRECTIONAL_ITERATOR_SUPPORT */
 

@@ -4,8 +4,7 @@
  * Purpose: Component-tests for UnixSTL `unixstl/filesystem/directory_functions.hpp`.
  *
  * Created: 9th August 2026
- * Updated: 3rd December 2026
- * Note:    Auto-generated on 9th August 2026 (test initiative); regenerate via test/scripts/ rather than hand-editing layout.
+ * Updated: 28th December 2026
  *
  * ////////////////////////////////////////////////////////////////////// */
 
@@ -31,8 +30,8 @@
 
 namespace {
 
-    static void test_create_directory_recurse(void);
-    static void test_remove_directory_recurse(void);
+    static void TEST_create_directory_recurse();
+    static void TEST_remove_directory_recurse();
 } // anonymous namespace
 
 
@@ -49,8 +48,8 @@ int main(int argc, char* argv[])
 
     if (XTESTS_START_RUNNER(__FILE__, verbosity))
     {
-        XTESTS_RUN_CASE(test_create_directory_recurse);
-        XTESTS_RUN_CASE(test_remove_directory_recurse);
+        XTESTS_RUN_CASE(TEST_create_directory_recurse);
+        XTESTS_RUN_CASE(TEST_remove_directory_recurse);
 
         XTESTS_PRINT_RESULTS();
 
@@ -78,7 +77,7 @@ using xtests::cpp::util::temp_directory;
 
 namespace {
 
-static void test_create_directory_recurse()
+static void TEST_create_directory_recurse()
 {
     temp_directory td(temp_directory::EmptyOnOpen | temp_directory::RemoveOnClose);
 
@@ -94,7 +93,7 @@ static void test_create_directory_recurse()
     TEST_BOOLEAN_TRUE(S_IFDIR == (st.st_mode & S_IFMT));
 }
 
-static void test_remove_directory_recurse()
+static void TEST_remove_directory_recurse()
 {
     temp_directory td(temp_directory::EmptyOnOpen | temp_directory::RemoveOnClose);
 
@@ -107,5 +106,5 @@ static void test_remove_directory_recurse()
 }
 } // anonymous namespace
 
-
 /* ///////////////////////////// end of file //////////////////////////// */
+

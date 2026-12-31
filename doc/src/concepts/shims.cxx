@@ -1,7 +1,7 @@
 
 /*
  * Created: 23rd May 2006
- * Updated: 14th November 2026
+ * Updated: 28th December 2026
  */
 
 
@@ -89,7 +89,7 @@
  *
  * - <b>Degenerate Case(s)</b>: &lt;<i>not applicable</i>&gt;
  * - <b>General Adapted Case(s)</b>: assumes <code>empty()</code> method
- *       callable on reference-to-non-mutating (<code>const</code>) instance,
+ *       callable on reference-to-nonmutating (<code>const</code>) instance,
  *       returning <code>bool</code>.
  */
 

@@ -4,8 +4,7 @@
  * Purpose: Unit-tests for UnixSTL `unixstl/exception/throw_policies.hpp`.
  *
  * Created: 9th August 2026
- * Updated: 3rd December 2026
- * Note:    Auto-generated on 9th August 2026 (test initiative); regenerate via test/scripts/ rather than hand-editing layout.
+ * Updated: 28th December 2026
  *
  * ////////////////////////////////////////////////////////////////////// */
 
@@ -28,7 +27,7 @@
 
 namespace {
 
-    static void test_unix_exception_policy_throws(void);
+    static void TEST_unix_exception_policy_THROWS();
 } // anonymous namespace
 
 
@@ -45,7 +44,7 @@ int main(int argc, char* argv[])
 
     if (XTESTS_START_RUNNER(__FILE__, verbosity))
     {
-        XTESTS_RUN_CASE(test_unix_exception_policy_throws);
+        XTESTS_RUN_CASE(TEST_unix_exception_policy_THROWS);
 
         XTESTS_PRINT_RESULTS();
 
@@ -62,7 +61,7 @@ int main(int argc, char* argv[])
 
 namespace {
 
-static void test_unix_exception_policy_throws()
+static void TEST_unix_exception_policy_THROWS()
 {
 #ifdef STLSOFT_CF_EXCEPTION_SUPPORT
     /* Do not place statements after the throwing call inside the try:
@@ -106,5 +105,5 @@ static void test_unix_exception_policy_throws()
 }
 } // anonymous namespace
 
-
 /* ///////////////////////////// end of file //////////////////////////// */
+

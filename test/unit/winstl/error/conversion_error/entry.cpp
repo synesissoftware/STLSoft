@@ -4,8 +4,7 @@
  * Purpose: Unit-tests for `error/conversion_error`.
  *
  * Created: 9th August 2026
- * Updated: 7th November 2026
- * Note:    Auto-generated on 9th August 2026 (test initiative); regenerate via test/scripts/ rather than hand-editing layout.
+ * Updated: 28th December 2026
  *
  * ////////////////////////////////////////////////////////////////////// */
 
@@ -27,7 +26,7 @@
 
 namespace {
 
-    static void test_throw(void);
+    static void TEST_THROW();
 } // anonymous namespace
 
 
@@ -44,7 +43,7 @@ int main(int argc, char* argv[])
 
     if (XTESTS_START_RUNNER(__FILE__, verbosity))
     {
-        XTESTS_RUN_CASE_THAT_THROWS(test_throw, winstl::conversion_error);
+        XTESTS_RUN_CASE_THAT_THROWS(TEST_THROW, winstl::conversion_error);
 
         XTESTS_PRINT_RESULTS();
 
@@ -61,11 +60,11 @@ int main(int argc, char* argv[])
 
 namespace {
 
-static void test_throw(void)
+static void TEST_THROW()
 {
     throw winstl::conversion_error("test", ERROR_INVALID_PARAMETER);
 }
 } // anonymous namespace
 
-
 /* ///////////////////////////// end of file //////////////////////////// */
+

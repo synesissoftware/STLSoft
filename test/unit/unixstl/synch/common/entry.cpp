@@ -4,7 +4,7 @@
  * Purpose: Unit-tests for UnixSTL `unixstl/synch/common.hpp`.
  *
  * Created: 9th August 2026
- * Updated: 7th November 2026
+ * Updated: 28th December 2026
  * Note:    Auto-generated on 9th August 2026 (test initiative); regenerate via test/scripts/ rather than hand-editing layout.
  *
  * ////////////////////////////////////////////////////////////////////// */
@@ -28,7 +28,7 @@
 
 namespace {
 
-    static void test_common_header_compiles(void);
+    static void TEST_COMMON_HEADER_COMPILES();
 } // anonymous namespace
 
 
@@ -45,7 +45,7 @@ int main(int argc, char* argv[])
 
     if (XTESTS_START_RUNNER(__FILE__, verbosity))
     {
-        XTESTS_RUN_CASE(test_common_header_compiles);
+        XTESTS_RUN_CASE(TEST_COMMON_HEADER_COMPILES);
 
         XTESTS_PRINT_RESULTS();
 
@@ -62,7 +62,7 @@ int main(int argc, char* argv[])
 
 namespace {
 
-static void test_common_header_compiles()
+static void TEST_COMMON_HEADER_COMPILES()
 {
 #ifdef UNIXSTL_USING_PTHREADS
     TEST_BOOLEAN_TRUE(true);
@@ -72,5 +72,5 @@ static void test_common_header_compiles()
 }
 } // anonymous namespace
 
-
 /* ///////////////////////////// end of file //////////////////////////// */
+

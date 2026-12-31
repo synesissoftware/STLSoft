@@ -4,8 +4,7 @@
  * Purpose: Unit-tests for `stlsoft/shims/attribute/get_top`.
  *
  * Created: 9th August 2026
- * Updated: 7th November 2026
- * Note:    Auto-generated on 9th August 2026 (test initiative); regenerate via test/scripts/ rather than hand-editing layout.
+ * Updated: 28th December 2026
  *
  * ////////////////////////////////////////////////////////////////////// */
 
@@ -34,7 +33,7 @@
 
 namespace {
 
-    static void test_get_top_vector(void);
+    static void TEST_get_top_VECTOR();
 } // anonymous namespace
 
 
@@ -51,7 +50,7 @@ int main(int argc, char* argv[])
 
     if (XTESTS_START_RUNNER(__FILE__, verbosity))
     {
-        XTESTS_RUN_CASE(test_get_top_vector);
+        XTESTS_RUN_CASE(TEST_get_top_VECTOR);
 
         XTESTS_PRINT_RESULTS();
 
@@ -68,7 +67,7 @@ int main(int argc, char* argv[])
 
 namespace {
 
-static void test_get_top_vector()
+static void TEST_get_top_VECTOR()
 {
     std::vector<int> v;
     v.push_back(1);
@@ -77,5 +76,5 @@ static void test_get_top_vector()
 }
 } // anonymous namespace
 
-
 /* ///////////////////////////// end of file //////////////////////////// */
+

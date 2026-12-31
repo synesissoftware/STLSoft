@@ -4,20 +4,33 @@
  * Purpose: Component-tests for `filesystem operation`.
  *
  * Created: 9th August 2026
- * Updated: 7th November 2026
+ * Updated: 6th December 2026
  * Note:    Auto-generated on 9th August 2026 (test initiative); regenerate via test/scripts/ rather than hand-editing layout.
  *
  * ////////////////////////////////////////////////////////////////////// */
-
 
 
 /* /////////////////////////////////////////////////////////////////////////
  * includes
  */
 
+/* /////////////////////////////////////
+ * test component header file include(s)
+ */
+
 #include <winstl/filesystem/file_path_buffer.hpp>
+
+/* /////////////////////////////////////
+ * general includes
+ */
+
+/* xTests header files */
 #include <xtests/terse-api.h>
+
+/* STLSoft header files */
 #include <stlsoft/stlsoft.h>
+
+/* Standard C header files */
 #include <stdlib.h>
 
 
@@ -27,7 +40,7 @@
 
 namespace {
 
-    static void test_smoke(void);
+    static void TEST_SMOKE();
 } // anonymous namespace
 
 
@@ -44,7 +57,7 @@ int main(int argc, char* argv[])
 
     if (XTESTS_START_RUNNER(__FILE__, verbosity))
     {
-        XTESTS_RUN_CASE(test_smoke);
+        XTESTS_RUN_CASE(TEST_SMOKE);
 
         XTESTS_PRINT_RESULTS();
 
@@ -61,12 +74,12 @@ int main(int argc, char* argv[])
 
 namespace {
 
-static void test_smoke(void)
+static void TEST_SMOKE()
 {
     /* Exercises filesystem operation. */
     TEST_PASSED();
 }
 } // anonymous namespace
 
-
 /* ///////////////////////////// end of file //////////////////////////// */
+

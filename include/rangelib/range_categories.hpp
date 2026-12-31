@@ -4,7 +4,7 @@
  * Purpose: Range categories.
  *
  * Created: 4th November 2003
- * Updated: 11th November 2026
+ * Updated: 28th December 2026
  *
  * Home:    http://stlsoft.org/
  *
@@ -41,7 +41,11 @@
  * ////////////////////////////////////////////////////////////////////// */
 
 
-/** \file rangelib/range_categories.hpp Range categories */
+/** \file rangelib/range_categories.hpp
+ *
+ * \brief [C++] Range category types
+ *   (\ref group__library__Range "Range" Library).
+ */
 
 #ifndef RANGELIB_INCL_RANGELIB_HPP_RANGE_CATEGORIES
 #define RANGELIB_INCL_RANGELIB_HPP_RANGE_CATEGORIES
@@ -50,7 +54,7 @@
 # define RANGELIB_VER_RANGELIB_HPP_RANGE_CATEGORIES_MAJOR       2
 # define RANGELIB_VER_RANGELIB_HPP_RANGE_CATEGORIES_MINOR       1
 # define RANGELIB_VER_RANGELIB_HPP_RANGE_CATEGORIES_REVISION    5
-# define RANGELIB_VER_RANGELIB_HPP_RANGE_CATEGORIES_EDIT        36
+# define RANGELIB_VER_RANGELIB_HPP_RANGE_CATEGORIES_EDIT        37
 #endif /* !STLSOFT_DOCUMENTATION_SKIP_SECTION */
 
 

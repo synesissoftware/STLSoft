@@ -4,8 +4,7 @@
  * Purpose: Unit-tests for `mfcstl::CList_swap`.
  *
  * Created: 9th August 2026
- * Updated: 7th November 2026
- * Note:    Auto-generated on 9th August 2026 (test initiative); regenerate via test/scripts/ rather than hand-editing layout.
+ * Updated: 28th December 2026
  *
  * ////////////////////////////////////////////////////////////////////// */
 
@@ -28,7 +27,7 @@
 
 namespace {
 
-    static void TEST_swap_exchanges_contents(void);
+    static void TEST_SWAP_EXCHANGES_CONTENTS();
 } // anonymous namespace
 
 
@@ -45,7 +44,7 @@ int main(int argc, char* argv[])
 
     if (XTESTS_START_RUNNER(__FILE__, verbosity))
     {
-        XTESTS_RUN_CASE(TEST_swap_exchanges_contents);
+        XTESTS_RUN_CASE(TEST_SWAP_EXCHANGES_CONTENTS);
 
         XTESTS_PRINT_RESULTS();
 
@@ -62,7 +61,7 @@ int main(int argc, char* argv[])
 
 namespace {
 
-static void TEST_swap_exchanges_contents()
+static void TEST_SWAP_EXCHANGES_CONTENTS()
 {
 #ifdef MFCSTL_CLIST_SWAP_MEMBERS_SUPPORT
     CPtrList lhs;
@@ -84,5 +83,5 @@ static void TEST_swap_exchanges_contents()
 }
 } // anonymous namespace
 
-
 /* ///////////////////////////// end of file //////////////////////////// */
+

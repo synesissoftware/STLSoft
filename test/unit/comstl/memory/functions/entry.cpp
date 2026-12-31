@@ -4,11 +4,9 @@
  * Purpose: Unit-tests for COM task memory helper functions.
  *
  * Created: 9th August 2026
- * Updated: 7th November 2026
- * Note:    Auto-generated on 9th August 2026 (test initiative); regenerate via test/scripts/ rather than hand-editing layout.
+ * Updated: 18th December 2026
  *
  * ////////////////////////////////////////////////////////////////////// */
-
 
 
 /* /////////////////////////////////////////////////////////////////////////
@@ -16,9 +14,12 @@
  */
 
 #include <comstl/memory/functions.h>
+
 #include <xtests/xtests.h>
 #include <xtests/terse-api.h>
+
 #include <stlsoft/stlsoft.h>
+
 #include <stdlib.h>
 
 
@@ -28,9 +29,11 @@
 
 namespace {
 
-    static void test_CoTaskMemGetSize(void);
-    static void test_CoTaskMemDidAlloc(void);
-    static void test_CoTaskMemHeapMinimise(void);
+    static void TEST_CoTaskMemGetSize();
+    static void TEST_CoTaskMemGetSize_ZERO_LENGTH();
+    static void TEST_CoTaskMemDidAlloc();
+    static void TEST_CoTaskMemDidAlloc_NULL();
+    static void TEST_CoTaskMemHeapMinimise();
 } // anonymous namespace
 
 
@@ -49,14 +52,18 @@ int main(int argc, char* argv[])
 
     if (XTESTS_START_RUNNER(__FILE__, verbosity))
     {
-        XTESTS_RUN_CASE(test_CoTaskMemGetSize);
-        XTESTS_RUN_CASE(test_CoTaskMemDidAlloc);
-        XTESTS_RUN_CASE(test_CoTaskMemHeapMinimise);
+        XTESTS_RUN_CASE(TEST_CoTaskMemGetSize);
+        XTESTS_RUN_CASE(TEST_CoTaskMemGetSize_ZERO_LENGTH);
+        XTESTS_RUN_CASE(TEST_CoTaskMemDidAlloc);
+        XTESTS_RUN_CASE(TEST_CoTaskMemDidAlloc_NULL);
+        XTESTS_RUN_CASE(TEST_CoTaskMemHeapMinimise);
 
         XTESTS_PRINT_RESULTS();
 
         XTESTS_END_RUNNER_UPDATE_EXITCODE(&retCode);
     }
+
+    OleUninitialize();
 
     return retCode;
 }
@@ -68,7 +75,7 @@ int main(int argc, char* argv[])
 
 namespace {
 
-static void test_CoTaskMemGetSize(void)
+static void TEST_CoTaskMemGetSize()
 {
     void* pv = ::CoTaskMemAlloc(16);
 
@@ -77,7 +84,19 @@ static void test_CoTaskMemGetSize(void)
     ::CoTaskMemFree(pv);
 }
 
-static void test_CoTaskMemDidAlloc(void)
+static void TEST_CoTaskMemGetSize_ZERO_LENGTH()
+{
+    /* A zero-length task block reports size 0; CoGetMalloc failure returns
+     * (cs_size_t)-1 with last-error set.
+     */
+    void* pv = ::CoTaskMemAlloc(0);
+
+    TEST_PTR_NE(NULL, pv);
+    TEST_INT_EQ(0u, comstl::CoTaskMemGetSize(pv));
+    ::CoTaskMemFree(pv);
+}
+
+static void TEST_CoTaskMemDidAlloc()
 {
     void* pv = ::CoTaskMemAlloc(8);
     int   stack;
@@ -88,12 +107,22 @@ static void test_CoTaskMemDidAlloc(void)
     ::CoTaskMemFree(pv);
 }
 
-static void test_CoTaskMemHeapMinimise(void)
+static void TEST_CoTaskMemDidAlloc_NULL()
+{
+    /* IMalloc::DidAlloc(NULL) is "cannot determine" (−1). CoGetMalloc
+     * failure also yields −1 (with last-error set). Destroy/free paths
+     * require DidAlloc == 1.
+     */
+    TEST_INT_EQ(-1, comstl::CoTaskMemDidAlloc(NULL));
+}
+
+static void TEST_CoTaskMemHeapMinimise()
 {
     comstl::CoTaskMemHeapMinimise();
     comstl::CoTaskMemHeapMinimize();
 }
+
 } // anonymous namespace
 
-
 /* ///////////////////////////// end of file //////////////////////////// */
+

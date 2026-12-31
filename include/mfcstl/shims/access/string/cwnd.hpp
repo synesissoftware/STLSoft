@@ -4,7 +4,7 @@
  * Purpose: String access shims for CWnd
  *
  * Created: 24th May 2002
- * Updated: 9th November 2026
+ * Updated: 6th December 2026
  *
  * Home:    http://stlsoft.org/
  *
@@ -54,7 +54,7 @@
 # define MFCSTL_VER_MFCSTL_SHIMS_ACCESS_STRING_HPP_CWND_MAJOR       4
 # define MFCSTL_VER_MFCSTL_SHIMS_ACCESS_STRING_HPP_CWND_MINOR       0
 # define MFCSTL_VER_MFCSTL_SHIMS_ACCESS_STRING_HPP_CWND_REVISION    17
-# define MFCSTL_VER_MFCSTL_SHIMS_ACCESS_STRING_HPP_CWND_EDIT        115
+# define MFCSTL_VER_MFCSTL_SHIMS_ACCESS_STRING_HPP_CWND_EDIT        116
 #endif /* !STLSOFT_DOCUMENTATION_SKIP_SECTION */
 
 
@@ -437,19 +437,29 @@ inline ms_bool_t operator !=(c_str_ptr_null_CWnd_proxy const& lhs, LPCTSTR rhs)
  */
 
 template <ss_typename_param_k S>
-inline S& operator <<(S& s, c_str_ptr_null_CWnd_proxy const& shim)
+inline
+S&
+operator <<(
+    S&                                  stm
+,   c_str_ptr_null_CWnd_proxy const&    shim
+)
 {
-    s << static_cast<LPCTSTR>(shim);
+    stm << static_cast<LPCTSTR>(shim);
 
-    return s;
+    return stm;
 }
 
 template <ss_typename_param_k S>
-inline S& operator <<(S& s, c_str_ptr_CWnd_proxy const& shim)
+inline
+S&
+operator <<(
+    S&                              stm
+,   c_str_ptr_CWnd_proxy const&     shim
+)
 {
-    s << static_cast<LPCTSTR>(shim);
+    stm << static_cast<LPCTSTR>(shim);
 
-    return s;
+    return stm;
 }
 
 /* /////////////////////////////////////////////////////////////////////////

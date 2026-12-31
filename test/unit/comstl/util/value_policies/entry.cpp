@@ -4,8 +4,7 @@
  * Purpose: Unit-tests for COM value policies.
  *
  * Created: 9th August 2026
- * Updated: 7th November 2026
- * Note:    Auto-generated on 9th August 2026 (test initiative); regenerate via test/scripts/ rather than hand-editing layout.
+ * Updated: 29th December 2026
  *
  * ////////////////////////////////////////////////////////////////////// */
 
@@ -29,9 +28,9 @@
 
 namespace {
 
-    static void test_guid_policy(void);
-    static void test_bstr_policy(void);
-    static void test_variant_policy(void);
+    static void TEST_GUID_policy();
+    static void TEST_BSTR_policy();
+    static void TEST_VARIANT_policy();
 } // anonymous namespace
 
 
@@ -50,9 +49,9 @@ int main(int argc, char* argv[])
 
     if (XTESTS_START_RUNNER(__FILE__, verbosity))
     {
-        XTESTS_RUN_CASE(test_guid_policy);
-        XTESTS_RUN_CASE(test_bstr_policy);
-        XTESTS_RUN_CASE(test_variant_policy);
+        XTESTS_RUN_CASE(TEST_GUID_policy);
+        XTESTS_RUN_CASE(TEST_BSTR_policy);
+        XTESTS_RUN_CASE(TEST_VARIANT_policy);
 
         XTESTS_PRINT_RESULTS();
 
@@ -69,7 +68,7 @@ int main(int argc, char* argv[])
 
 namespace {
 
-static void test_guid_policy(void)
+static void TEST_GUID_policy()
 {
     GUID lhs;
     GUID rhs = IID_IUnknown;
@@ -80,7 +79,7 @@ static void test_guid_policy(void)
     comstl::GUID_policy::clear(&lhs);
 }
 
-static void test_bstr_policy(void)
+static void TEST_BSTR_policy()
 {
     BSTR value = NULL;
     BSTR src   = ::SysAllocString(L"x");
@@ -98,7 +97,7 @@ static void test_bstr_policy(void)
     ::SysFreeString(src);
 }
 
-static void test_variant_policy(void)
+static void TEST_VARIANT_policy()
 {
     VARIANT v;
 
@@ -118,5 +117,5 @@ static void test_variant_policy(void)
 }
 } // anonymous namespace
 
-
 /* ///////////////////////////// end of file //////////////////////////// */
+

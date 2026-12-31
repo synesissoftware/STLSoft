@@ -4,8 +4,7 @@
  * Purpose: Unit-tests for `inetstl::inetstl_exception`.
  *
  * Created: 9th August 2026
- * Updated: 7th November 2026
- * Note:    Auto-generated on 9th August 2026 (test initiative); regenerate via test/scripts/ rather than hand-editing layout.
+ * Updated: 28th December 2026
  *
  * ////////////////////////////////////////////////////////////////////// */
 
@@ -30,9 +29,9 @@
 
 namespace {
 
-    static void TEST_status_code_only(void);
-    static void TEST_reason_and_status_code(void);
-    static void TEST_project_identifier(void);
+    static void TEST_status_code_ONLY();
+    static void TEST_REASON_AND_status_code();
+    static void TEST_project_identifier();
 } // anonymous namespace
 
 
@@ -49,8 +48,8 @@ int main(int argc, char* argv[])
 
     if (XTESTS_START_RUNNER(__FILE__, verbosity))
     {
-        XTESTS_RUN_CASE(TEST_status_code_only);
-        XTESTS_RUN_CASE(TEST_reason_and_status_code);
+        XTESTS_RUN_CASE(TEST_status_code_ONLY);
+        XTESTS_RUN_CASE(TEST_REASON_AND_status_code);
         XTESTS_RUN_CASE(TEST_project_identifier);
 
         XTESTS_PRINT_RESULTS();
@@ -68,7 +67,7 @@ int main(int argc, char* argv[])
 
 namespace {
 
-static void TEST_status_code_only()
+static void TEST_status_code_ONLY()
 {
 #if defined(INETSTL_OS_IS_UNIX)
 
@@ -90,7 +89,7 @@ static void TEST_status_code_only()
 #endif /* platform */
 }
 
-static void TEST_reason_and_status_code()
+static void TEST_REASON_AND_status_code()
 {
 #if defined(INETSTL_OS_IS_UNIX)
 
@@ -129,5 +128,5 @@ static void TEST_project_identifier()
 }
 } // anonymous namespace
 
-
 /* ///////////////////////////// end of file //////////////////////////// */
+

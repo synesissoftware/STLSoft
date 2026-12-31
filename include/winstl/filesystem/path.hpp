@@ -4,14 +4,14 @@
  * Purpose: Simple class that represents a path.
  *
  * Created: 1st May 1993
- * Updated: 13th November 2026
+ * Updated: 1st January 2027
  *
  * Thanks:  Pablo Aguilar for reporting defect in push_ext() (which
  *          doesn't work for wide-string builds).
  *
  * Home:    http://stlsoft.org/
  *
- * Copyright (c) 2019-2026, Matthew Wilson and Synesis Information Systems
+ * Copyright (c) 2019-2027, Matthew Wilson and Synesis Information Systems
  * Copyright (c) 1993-2019, Matthew Wilson and Synesis Software
  * All rights reserved.
  *
@@ -47,7 +47,7 @@
 /** \file winstl/filesystem/path.hpp
  *
  * \brief [C++] Definition of the winstl::basic_path class template
- *   (\ref group__library__FileSystem "File System" Library).
+ *   (\ref group__library__FileSystem "Filesystem" Library).
  */
 
 #ifndef WINSTL_INCL_WINSTL_FILESYSTEM_HPP_PATH
@@ -56,8 +56,8 @@
 #ifndef STLSOFT_DOCUMENTATION_SKIP_SECTION
 # define WINSTL_VER_WINSTL_FILESYSTEM_HPP_PATH_MAJOR    7
 # define WINSTL_VER_WINSTL_FILESYSTEM_HPP_PATH_MINOR    2
-# define WINSTL_VER_WINSTL_FILESYSTEM_HPP_PATH_REVISION 3
-# define WINSTL_VER_WINSTL_FILESYSTEM_HPP_PATH_EDIT     336
+# define WINSTL_VER_WINSTL_FILESYSTEM_HPP_PATH_REVISION 4
+# define WINSTL_VER_WINSTL_FILESYSTEM_HPP_PATH_EDIT     340
 #endif /* !STLSOFT_DOCUMENTATION_SKIP_SECTION */
 
 
@@ -151,7 +151,7 @@ namespace winstl_project
  * This class represents a path, and effectively acts as a C-string of its value.
  */
 
-/** Class used for composing and decomposing file-system paths.
+/** Class used for composing and decomposing filesystem paths.
  *
  * \ingroup group__library__FileSystem
  *
@@ -480,7 +480,7 @@ public:
     /// \note The behaviour is undefined if <code>index >= size()</code>.
     char_type const&    operator [](size_type index) const STLSOFT_NOEXCEPT;
 
-    /// Indicates whether the path represents an existing file system entry
+    /// Indicates whether the path represents an existing filesystem entry.
     bool_type           exists() const STLSOFT_NOEXCEPT;
     /// Indicates whether the path is rooted
     bool_type           is_rooted() const STLSOFT_NOEXCEPT;
@@ -504,8 +504,8 @@ public:
 /// \name Comparison
 /// @{
 public:
-    /// Determines whether the instance holds a string that refers to
-    ///  the same file-system entity as the given string.
+    /// Determines whether the instance holds a string that refers to the
+    /// same filesystem entity as the given string.
     ///
     /// \htmlonly
     /// <pre>
@@ -518,8 +518,8 @@ public:
     /// \endhtmlonly
     bool_type equivalent(char_type const* rhs) const STLSOFT_NOEXCEPT;
 
-    /// Evaluates whether the two instances hold strings that refer
-    ///  to the same file-system entity.
+    /// Evaluates whether the two instances hold strings that refer to the
+    /// same filesystem entity.
     ///
     /// \note See the preceding overload for an example.
     ///
@@ -1806,22 +1806,35 @@ basic_path<C, T, A>::pop(
             }
         }
 
-        WINSTL_MESSAGE_ASSERT("must have directory", 0 != results.directory.len);
-        WINSTL_MESSAGE_ASSERT("directory must end with slash", traits_type::is_path_name_separator(results.directory.ptr[results.directory.len - 1]));
+        /* The path ends in a separator and has no entry. Drop that
+         * separator, then drop the last part. The previous calculation
+         * measured the separator offset inside the directory slice and
+         * subtracted that offset from the whole location, so a path such as
+         * "H:\\abc\\" became "H:\\abc", and "H:\\xyz\\" was left unchanged.
+         */
+        m_buffer.pop_last();
 
-        --results.directory.len;
+        char_type const* const  slash   =   last_slash_(data_(), size_());
 
-        char_type* const    slash   =   const_cast<char_type*>(last_slash_(results.directory.ptr, results.directory.len));
-        size_t const        cchLess =    slash - results.directory.ptr;
-
-        class_type newPath(results.location.ptr, results.location.len - cchLess);
-
-        if (bRemoveTrailingPathNameSeparator)
+        if (NULL == slash)
         {
-            newPath.pop_sep();
+            m_buffer.resize(0);
         }
+        else
+        {
+            size_type       keep            =   static_cast<size_type>(slash - data_());
+            bool const      root_separator  =   (keep == results.root.len) ||
+                                                (winstl_C_PathType_SlashRooted == pcls &&
+                                                 0u == keep);
 
-        swap(newPath);
+            if (!bRemoveTrailingPathNameSeparator ||
+                root_separator)
+            {
+                ++keep;
+            }
+
+            m_buffer.resize(keep);
+        }
     }
 
     return *this;

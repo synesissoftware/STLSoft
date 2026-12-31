@@ -4,7 +4,7 @@
 #include <stlsoft/stlsoft.h>
 #include <stdlib.h>
 
-static void test_query(void);
+static void TEST_QUERY();
 
 int main(int argc, char* argv[])
 {
@@ -13,14 +13,14 @@ int main(int argc, char* argv[])
     XTESTS_COMMANDLINE_PARSEVERBOSITY(argc, argv, &verbosity);
     if (XTESTS_START_RUNNER(__FILE__, verbosity))
     {
-        XTESTS_RUN_CASE(test_query);
+        XTESTS_RUN_CASE(TEST_QUERY);
         XTESTS_PRINT_RESULTS();
         XTESTS_END_RUNNER_UPDATE_EXITCODE(&retCode);
     }
     return retCode;
 }
 
-static void test_query(void)
+static void TEST_QUERY()
 {
     platformstl::performance_counter pc;
 
@@ -30,3 +30,6 @@ static void test_query(void)
     TEST_INT_GE(0, pc.get_seconds());
     TEST_INT_GE(0, pc.get_microseconds());
 }
+
+/* ///////////////////////////// end of file //////////////////////////// */
+

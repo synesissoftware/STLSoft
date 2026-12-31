@@ -4,11 +4,11 @@
  * Purpose: Path classification functions
  *
  * Created: 28th November 2020
- * Updated: 3rd December 2026
+ * Updated: 1st January 2027
  *
  * Home:    http://stlsoft.org/
  *
- * Copyright (c) 2020-2026, Matthew Wilson and Synesis Information Systems
+ * Copyright (c) 2020-2027, Matthew Wilson and Synesis Information Systems
  * All rights reserved.
  *
  * Redistribution and use in source and binary forms, with or without
@@ -43,7 +43,7 @@
 /** \file winstl/filesystem/path_classify_functions.h
  *
  * \brief [C, C++] Path classification functions
- *   (\ref group__library__FileSystem "File System" Library).
+ *   (\ref group__library__FileSystem "Filesystem" Library).
  *
  * Fine Windows path classification (drive / UNC / long-path / device
  * forms). For portable intersecting behaviour see
@@ -71,7 +71,7 @@
 # define WINSTL_VER_WINSTL_FILESYSTEM_H_PATH_CLASSIFY_FUNCTIONS_MAJOR       1
 # define WINSTL_VER_WINSTL_FILESYSTEM_H_PATH_CLASSIFY_FUNCTIONS_MINOR       3
 # define WINSTL_VER_WINSTL_FILESYSTEM_H_PATH_CLASSIFY_FUNCTIONS_REVISION    16
-# define WINSTL_VER_WINSTL_FILESYSTEM_H_PATH_CLASSIFY_FUNCTIONS_EDIT        26
+# define WINSTL_VER_WINSTL_FILESYSTEM_H_PATH_CLASSIFY_FUNCTIONS_EDIT        27
 #endif /* !STLSOFT_DOCUMENTATION_SKIP_SECTION */
 
 

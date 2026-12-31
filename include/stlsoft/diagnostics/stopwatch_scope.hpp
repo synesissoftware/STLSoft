@@ -4,7 +4,7 @@
  * Purpose: Stopwatch scope class.
  *
  * Created: 20th July 2002
- * Updated: 12th November 2026
+ * Updated: 28th December 2026
  *
  * Home:    http://stlsoft.org/
  *
@@ -55,7 +55,7 @@
 # define STLSOFT_VER_STLSOFT_DIAGNOSTICS_HPP_STOPWATCH_SCOPE_MAJOR      5
 # define STLSOFT_VER_STLSOFT_DIAGNOSTICS_HPP_STOPWATCH_SCOPE_MINOR      0
 # define STLSOFT_VER_STLSOFT_DIAGNOSTICS_HPP_STOPWATCH_SCOPE_REVISION   5
-# define STLSOFT_VER_STLSOFT_DIAGNOSTICS_HPP_STOPWATCH_SCOPE_EDIT       60
+# define STLSOFT_VER_STLSOFT_DIAGNOSTICS_HPP_STOPWATCH_SCOPE_EDIT       61
 #endif /* !STLSOFT_DOCUMENTATION_SKIP_SECTION */
 
 
@@ -131,7 +131,7 @@ public: // operations
         m_stopwatch.stop();
     }
 
-    // This method is non-mutating, to ensure that only the stop operation
+    // This method is nonmutating, to ensure that only the stop operation
     // (via stopwatch_scope::stop()) is accessible on the managed stopwatch.
     /// Returns a non-mutable (const) reference to the managed stopwatch
     stopwatch_type const&

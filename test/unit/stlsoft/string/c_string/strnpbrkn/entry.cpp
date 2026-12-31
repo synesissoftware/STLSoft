@@ -4,7 +4,7 @@
  * Purpose: Unit-tests for stlsoft::c_string::strnpbrkn() and wcsnpbrkn().
  *
  * Created: 23rd October 2026
- * Updated: 29th October 2026
+ * Updated: 28th December 2026
  *
  * ////////////////////////////////////////////////////////////////////// */
 
@@ -33,8 +33,8 @@
 namespace
 {
 
-    static void TEST_c_string_strnpbrkn_cchStr_0();
-    static void TEST_c_string_strnpbrkn_cchCharSet_0();
+    static void TEST_c_string_strnpbrkn_WHEN_cchStr_IS_0();
+    static void TEST_c_string_strnpbrkn_WHEN_cchCharSet_IS_0();
     static void TEST_c_string_strnpbrkn_MATCH_AT_START_FIRST_IN_SET();
     static void TEST_c_string_strnpbrkn_MATCH_AT_START_LAST_IN_SET();
     static void TEST_c_string_strnpbrkn_MATCH_IN_MIDDLE();
@@ -47,8 +47,8 @@ namespace
     static void TEST_c_string_strnpbrkn_NUL_IN_SET();
     static void TEST_c_string_strnpbrkn_SINGLE_BYTE_SET();
     static void TEST_c_string_strnpbrkn_SET_LONGER_THAN_STRING();
-    static void TEST_c_string_wcsnpbrkn_cchStr_0();
-    static void TEST_c_string_wcsnpbrkn_cchCharSet_0();
+    static void TEST_c_string_wcsnpbrkn_WHEN_cchStr_IS_0();
+    static void TEST_c_string_wcsnpbrkn_WHEN_cchCharSet_IS_0();
     static void TEST_c_string_wcsnpbrkn_MATCH_AT_START_FIRST_IN_SET();
     static void TEST_c_string_wcsnpbrkn_MATCH_AT_START_LAST_IN_SET();
     static void TEST_c_string_wcsnpbrkn_MATCH_IN_MIDDLE();
@@ -79,8 +79,8 @@ int main(int argc, char* argv[])
 
     if (XTESTS_START_RUNNER("test.unit.stlsoft.string.c_string.strnpbrkn", verbosity))
     {
-        XTESTS_RUN_CASE(TEST_c_string_strnpbrkn_cchStr_0);
-        XTESTS_RUN_CASE(TEST_c_string_strnpbrkn_cchCharSet_0);
+        XTESTS_RUN_CASE(TEST_c_string_strnpbrkn_WHEN_cchStr_IS_0);
+        XTESTS_RUN_CASE(TEST_c_string_strnpbrkn_WHEN_cchCharSet_IS_0);
         XTESTS_RUN_CASE(TEST_c_string_strnpbrkn_MATCH_AT_START_FIRST_IN_SET);
         XTESTS_RUN_CASE(TEST_c_string_strnpbrkn_MATCH_AT_START_LAST_IN_SET);
         XTESTS_RUN_CASE(TEST_c_string_strnpbrkn_MATCH_IN_MIDDLE);
@@ -93,8 +93,8 @@ int main(int argc, char* argv[])
         XTESTS_RUN_CASE(TEST_c_string_strnpbrkn_NUL_IN_SET);
         XTESTS_RUN_CASE(TEST_c_string_strnpbrkn_SINGLE_BYTE_SET);
         XTESTS_RUN_CASE(TEST_c_string_strnpbrkn_SET_LONGER_THAN_STRING);
-        XTESTS_RUN_CASE(TEST_c_string_wcsnpbrkn_cchStr_0);
-        XTESTS_RUN_CASE(TEST_c_string_wcsnpbrkn_cchCharSet_0);
+        XTESTS_RUN_CASE(TEST_c_string_wcsnpbrkn_WHEN_cchStr_IS_0);
+        XTESTS_RUN_CASE(TEST_c_string_wcsnpbrkn_WHEN_cchCharSet_IS_0);
         XTESTS_RUN_CASE(TEST_c_string_wcsnpbrkn_MATCH_AT_START_FIRST_IN_SET);
         XTESTS_RUN_CASE(TEST_c_string_wcsnpbrkn_MATCH_AT_START_LAST_IN_SET);
         XTESTS_RUN_CASE(TEST_c_string_wcsnpbrkn_MATCH_IN_MIDDLE);
@@ -134,13 +134,13 @@ static wchar_t const* wcsnpbrkn_both_(wchar_t const* str, size_t cchStr, wchar_t
     return via_wcs;
 }
 
-static void TEST_c_string_strnpbrkn_cchStr_0()
+static void TEST_c_string_strnpbrkn_WHEN_cchStr_IS_0()
 {
     TEST_PTR_NULL(stlsoft::c_string::strnpbrkn("abc", 0, "a", 1));
     TEST_PTR_NULL(stlsoft::c_string::strnpbrkn("", 0, "", 0));
 }
 
-static void TEST_c_string_strnpbrkn_cchCharSet_0()
+static void TEST_c_string_strnpbrkn_WHEN_cchCharSet_IS_0()
 {
     TEST_PTR_NULL(stlsoft::c_string::strnpbrkn("abc", 3, "xyz", 0));
     TEST_PTR_NULL(stlsoft::c_string::strnpbrkn("abc", 3, "", 0));
@@ -237,13 +237,13 @@ static void TEST_c_string_strnpbrkn_SET_LONGER_THAN_STRING()
     TEST_PTR_NULL(stlsoft::c_string::strnpbrkn(s, 1, "xyza", 4));
 }
 
-static void TEST_c_string_wcsnpbrkn_cchStr_0()
+static void TEST_c_string_wcsnpbrkn_WHEN_cchStr_IS_0()
 {
     TEST_PTR_NULL(wcsnpbrkn_both_(L"abc", 0, L"a", 1));
     TEST_PTR_NULL(wcsnpbrkn_both_(L"", 0, L"", 0));
 }
 
-static void TEST_c_string_wcsnpbrkn_cchCharSet_0()
+static void TEST_c_string_wcsnpbrkn_WHEN_cchCharSet_IS_0()
 {
     TEST_PTR_NULL(wcsnpbrkn_both_(L"abc", 3, L"xyz", 0));
     TEST_PTR_NULL(wcsnpbrkn_both_(L"abc", 3, L"", 0));
@@ -341,5 +341,5 @@ static void TEST_c_string_wcsnpbrkn_SET_LONGER_THAN_STRING()
 }
 } // anonymous namespace
 
-
 /* ///////////////////////////// end of file //////////////////////////// */
+

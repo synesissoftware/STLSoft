@@ -4,8 +4,7 @@
  * Purpose: Unit-tests for CException string-access shims.
  *
  * Created: 9th August 2026
- * Updated: 7th November 2026
- * Note:    Auto-generated on 9th August 2026 (test initiative); regenerate via test/scripts/ rather than hand-editing layout.
+ * Updated: 28th December 2026
  *
  * ////////////////////////////////////////////////////////////////////// */
 
@@ -28,7 +27,7 @@
 
 namespace {
 
-    static void TEST_memory_exception_message(void);
+    static void TEST_MEMORY_EXCEPTION_MESSAGE();
 } // anonymous namespace
 
 
@@ -45,7 +44,7 @@ int main(int argc, char* argv[])
 
     if (XTESTS_START_RUNNER(__FILE__, verbosity))
     {
-        XTESTS_RUN_CASE(TEST_memory_exception_message);
+        XTESTS_RUN_CASE(TEST_MEMORY_EXCEPTION_MESSAGE);
 
         XTESTS_PRINT_RESULTS();
 
@@ -62,7 +61,7 @@ int main(int argc, char* argv[])
 
 namespace {
 
-static void TEST_memory_exception_message()
+static void TEST_MEMORY_EXCEPTION_MESSAGE()
 {
     try
     {
@@ -81,5 +80,5 @@ static void TEST_memory_exception_message()
 }
 } // anonymous namespace
 
-
 /* ///////////////////////////// end of file //////////////////////////// */
+

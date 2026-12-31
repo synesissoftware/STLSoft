@@ -4,8 +4,7 @@
  * Purpose: Component-tests for UnixSTL `unixstl/filesystem/pipe.hpp`.
  *
  * Created: 9th August 2026
- * Updated: 3rd December 2026
- * Note:    Auto-generated on 9th August 2026 (test initiative); regenerate via test/scripts/ rather than hand-editing layout.
+ * Updated: 28th December 2026
  *
  * ////////////////////////////////////////////////////////////////////// */
 
@@ -29,7 +28,7 @@
 
 namespace {
 
-    static void test_anonymous_pipe_read_write(void);
+    static void TEST_ANONYMOUS_PIPE_READ_WRITE();
 } // anonymous namespace
 
 
@@ -46,7 +45,7 @@ int main(int argc, char* argv[])
 
     if (XTESTS_START_RUNNER(__FILE__, verbosity))
     {
-        XTESTS_RUN_CASE(test_anonymous_pipe_read_write);
+        XTESTS_RUN_CASE(TEST_ANONYMOUS_PIPE_READ_WRITE);
 
         XTESTS_PRINT_RESULTS();
 
@@ -63,7 +62,7 @@ int main(int argc, char* argv[])
 
 namespace {
 
-static void test_anonymous_pipe_read_write()
+static void TEST_ANONYMOUS_PIPE_READ_WRITE()
 {
     unixstl::pipe pipe;
 
@@ -80,5 +79,5 @@ static void test_anonymous_pipe_read_write()
 }
 } // anonymous namespace
 
-
 /* ///////////////////////////// end of file //////////////////////////// */
+

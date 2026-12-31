@@ -4,7 +4,7 @@
  * Purpose: C validation for `time/comparison_functions` (compiles header in a C translation unit).
  *
  * Created: 9th August 2026
- * Updated: 7th November 2026
+ * Updated: 18th December 2026
  * Note:    Auto-generated on 9th August 2026 (test initiative); regenerate via test/scripts/ rather than hand-editing layout.
  *
  * ////////////////////////////////////////////////////////////////////// */
@@ -26,7 +26,7 @@
  * forward declarations
  */
 
-static void TEST_compile_and_link(void);
+static void TEST_COMPILE_AND_LINK(void);
 
 
 /* /////////////////////////////////////////////////////////////////////////
@@ -42,7 +42,7 @@ int main(int argc, char* argv[])
 
     if (XTESTS_START_RUNNER(__FILE__, verbosity))
     {
-        XTESTS_RUN_CASE(TEST_compile_and_link);
+        XTESTS_RUN_CASE(TEST_COMPILE_AND_LINK);
 
         XTESTS_PRINT_RESULTS();
 
@@ -57,10 +57,10 @@ int main(int argc, char* argv[])
  * test function implementations
  */
 
-static void TEST_compile_and_link(void)
+static void TEST_COMPILE_AND_LINK(void)
 {
     TEST_PASSED();
 }
 
-
 /* ///////////////////////////// end of file //////////////////////////// */
+

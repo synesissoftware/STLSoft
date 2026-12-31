@@ -4,7 +4,7 @@
  * Purpose: Adapts associative containers into a sequence of their values.
  *
  * Created: 28th January 2005
- * Updated: 12th November 2026
+ * Updated: 28th December 2026
  *
  * Home:    http://stlsoft.org/
  *
@@ -53,9 +53,9 @@
 
 #ifndef STLSOFT_DOCUMENTATION_SKIP_SECTION
 # define STLSOFT_VER_STLSOFT_COLLECTIONS_HPP_ASSOCIATIVE_VALUE_SEQUENCE_MAJOR       2
-# define STLSOFT_VER_STLSOFT_COLLECTIONS_HPP_ASSOCIATIVE_VALUE_SEQUENCE_MINOR       1
-# define STLSOFT_VER_STLSOFT_COLLECTIONS_HPP_ASSOCIATIVE_VALUE_SEQUENCE_REVISION    6
-# define STLSOFT_VER_STLSOFT_COLLECTIONS_HPP_ASSOCIATIVE_VALUE_SEQUENCE_EDIT        44
+# define STLSOFT_VER_STLSOFT_COLLECTIONS_HPP_ASSOCIATIVE_VALUE_SEQUENCE_MINOR       2
+# define STLSOFT_VER_STLSOFT_COLLECTIONS_HPP_ASSOCIATIVE_VALUE_SEQUENCE_REVISION    1
+# define STLSOFT_VER_STLSOFT_COLLECTIONS_HPP_ASSOCIATIVE_VALUE_SEQUENCE_EDIT        48
 #endif /* !STLSOFT_DOCUMENTATION_SKIP_SECTION */
 
 
@@ -151,7 +151,7 @@ public:
     typedef associative_select_iterator <   ss_typename_type_k A::iterator
                                         ,   ::stlsoft::select_second<ss_typename_type_k A::value_type>
                                         >           iterator;
-    /// The non-mutating (const) iterator type
+    /// The nonmutating (const) iterator type.
     typedef associative_select_iterator <   ss_typename_type_k A::const_iterator
                                         ,   ::stlsoft::select_second_const<ss_typename_type_k A::value_type>
                                         >           const_iterator;
@@ -165,7 +165,7 @@ public:
                                         ,   difference_type
                                         >           reverse_iterator;
 
-    /// The non-mutating (const) reverse iterator type
+    /// The nonmutating (const) reverse iterator type.
     typedef const_reverse_iterator_base <   const_iterator
                                         ,   value_type const
                                         ,   const_reference
@@ -204,6 +204,12 @@ public:
     /// \return A non-mutable (const) iterator representing the end of the sequence
     const_iterator          end() const;
 
+    /// Nonmutating iterator at the start of the sequence.
+    const_iterator          cbegin() const;
+
+    /// Nonmutating iterator at the end of the sequence.
+    const_iterator          cend() const;
+
 #if defined(STLSOFT_LF_BIDIRECTIONAL_ITERATOR_SUPPORT)
     /// Begins the reverse iteration
     ///
@@ -213,6 +219,12 @@ public:
     ///
     /// \return A non-mutable (const) iterator representing the end of the reverse sequence
     const_reverse_iterator  rend() const;
+
+    /// Nonmutating iterator at the start of the reverse sequence.
+    const_reverse_iterator  crbegin() const;
+
+    /// Nonmutating iterator at the end of the reverse sequence.
+    const_reverse_iterator  crend() const;
 #endif /* STLSOFT_LF_BIDIRECTIONAL_ITERATOR_SUPPORT */
 /// @}
 
@@ -271,6 +283,22 @@ inline ss_typename_type_ret_k associative_value_sequence<A>::const_iterator asso
     return const_iterator(m_container.end());
 }
 
+template <ss_typename_param_k A>
+inline
+ss_typename_type_ret_k associative_value_sequence<A>::const_iterator
+associative_value_sequence<A>::cbegin() const
+{
+    return begin();
+}
+
+template <ss_typename_param_k A>
+inline
+ss_typename_type_ret_k associative_value_sequence<A>::const_iterator
+associative_value_sequence<A>::cend() const
+{
+    return end();
+}
+
 # if defined(STLSOFT_LF_BIDIRECTIONAL_ITERATOR_SUPPORT)
 template <ss_typename_param_k A>
 inline ss_typename_type_ret_k associative_value_sequence<A>::const_reverse_iterator associative_value_sequence<A>::rbegin() const
@@ -282,6 +310,22 @@ template <ss_typename_param_k A>
 inline ss_typename_type_ret_k associative_value_sequence<A>::const_reverse_iterator associative_value_sequence<A>::rend() const
 {
     return const_reverse_iterator(m_container.rend());
+}
+
+template <ss_typename_param_k A>
+inline
+ss_typename_type_ret_k associative_value_sequence<A>::const_reverse_iterator
+associative_value_sequence<A>::crbegin() const
+{
+    return rbegin();
+}
+
+template <ss_typename_param_k A>
+inline
+ss_typename_type_ret_k associative_value_sequence<A>::const_reverse_iterator
+associative_value_sequence<A>::crend() const
+{
+    return rend();
 }
 # endif /* STLSOFT_LF_BIDIRECTIONAL_ITERATOR_SUPPORT */
 

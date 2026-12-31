@@ -4,7 +4,7 @@
  * Purpose: String copy functions.
  *
  * Created: 29th September 2016
- * Updated: 9th November 2026
+ * Updated: 7th December 2026
  *
  * Home:    http://stlsoft.org/
  *
@@ -55,7 +55,7 @@
 # define STLSOFT_VER_STLSOFT_STRING_H_COPY_FUNCTIONS_MAJOR      2
 # define STLSOFT_VER_STLSOFT_STRING_H_COPY_FUNCTIONS_MINOR      0
 # define STLSOFT_VER_STLSOFT_STRING_H_COPY_FUNCTIONS_REVISION   8
-# define STLSOFT_VER_STLSOFT_STRING_H_COPY_FUNCTIONS_EDIT       19
+# define STLSOFT_VER_STLSOFT_STRING_H_COPY_FUNCTIONS_EDIT       23
 #endif /* !STLSOFT_DOCUMENTATION_SKIP_SECTION */
 
 
@@ -142,6 +142,23 @@ stlsoft_C_string_copy_a(
     return n;
 }
 
+/** Copies the maximum possible number of non-nul wide characters
+ *   from the source into the destination, and a terminating nul when
+ *   the destination is large enough.
+ *
+ * \param dest Pointer to the destination memory. May be null only when
+ *   \c cchDest is 0;
+ * \param cchDest Number of characters available to write in \c dest;
+ * \param src Pointer to the source memory. May be null only when
+ *   \c cchSrc is 0;
+ * \param cchSrc Number of characters available to copy in \c src;
+ *
+ * \return The number of non-nul characters from \c src written to
+ *   \c dest.
+ *
+ * \pre 0 == cchDest || NULL != dest
+ * \pre 0 == cchSrc || NULL != src
+ */
 STLSOFT_INLINE
 ss_size_t
 stlsoft_C_string_copy_w(
@@ -228,6 +245,21 @@ stlsoft_C_string_copy_with_nul_a(
     return n;
 }
 
+/** Copies a wide string and always writes a terminating nul.
+ *
+ * \param dest Pointer to the destination memory. May be null only when
+ *   \c cchDest is 0;
+ * \param cchDest Number of characters available to write in \c dest;
+ * \param src Pointer to the source memory. May be null only when
+ *   \c cchSrc is 0;
+ * \param cchSrc Number of characters available to copy in \c src;
+ *
+ * \return The number of non-nul characters from \c src written to
+ *   \c dest.
+ *
+ * \pre 0 == cchDest || NULL != dest
+ * \pre 0 == cchSrc || NULL != src
+ */
 STLSOFT_INLINE
 ss_size_t
 stlsoft_C_string_copy_with_nul_w(

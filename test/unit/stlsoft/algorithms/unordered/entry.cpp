@@ -4,8 +4,7 @@
  * Purpose: Unit-tests for `stlsoft/algorithms/unordered`.
  *
  * Created: 9th August 2026
- * Updated: 7th November 2026
- * Note:    Auto-generated on 9th August 2026 (test initiative); regenerate via test/scripts/ rather than hand-editing layout.
+ * Updated: 28th December 2026
  *
  * ////////////////////////////////////////////////////////////////////// */
 
@@ -29,7 +28,7 @@
 
 namespace {
 
-    static void test_find_first_duplicate(void);
+    static void TEST_find_first_duplicate();
 } // anonymous namespace
 
 
@@ -46,7 +45,7 @@ int main(int argc, char* argv[])
 
     if (XTESTS_START_RUNNER(__FILE__, verbosity))
     {
-        XTESTS_RUN_CASE(test_find_first_duplicate);
+        XTESTS_RUN_CASE(TEST_find_first_duplicate);
 
         XTESTS_PRINT_RESULTS();
 
@@ -63,7 +62,7 @@ int main(int argc, char* argv[])
 
 namespace {
 
-static void test_find_first_duplicate()
+static void TEST_find_first_duplicate()
 {
     int arr[] = { 1, 2, 3, 2, 4 };
     std::pair<int*, int*> r = stlsoft::find_first_duplicate(&arr[0], &arr[5]);
@@ -72,5 +71,5 @@ static void test_find_first_duplicate()
 }
 } // anonymous namespace
 
-
 /* ///////////////////////////// end of file //////////////////////////// */
+

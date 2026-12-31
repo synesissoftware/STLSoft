@@ -5,7 +5,7 @@
  *          and Unicode specialisations thereof.
  *
  * Created: 30th April 1999
- * Updated: 13th November 2026
+ * Updated: 28th December 2026
  *
  * Home:    http://stlsoft.org/
  *
@@ -46,7 +46,7 @@
  *
  * \brief [C++] Definition of the inetstl::findfile_sequence
  *   class template
- *   (\ref group__library__FileSystem "File System" Library).
+ *   (\ref group__library__FileSystem "Filesystem" Library).
  */
 
 #ifndef INETSTL_INCL_INETSTL_FILESYSTEM_HPP_FINDFILE_SEQUENCE
@@ -54,9 +54,9 @@
 
 #ifndef STLSOFT_DOCUMENTATION_SKIP_SECTION
 # define INETSTL_VER_INETSTL_FILESYSTEM_HPP_FINDFILE_SEQUENCE_MAJOR     3
-# define INETSTL_VER_INETSTL_FILESYSTEM_HPP_FINDFILE_SEQUENCE_MINOR     1
+# define INETSTL_VER_INETSTL_FILESYSTEM_HPP_FINDFILE_SEQUENCE_MINOR     2
 # define INETSTL_VER_INETSTL_FILESYSTEM_HPP_FINDFILE_SEQUENCE_REVISION  1
-# define INETSTL_VER_INETSTL_FILESYSTEM_HPP_FINDFILE_SEQUENCE_EDIT      176
+# define INETSTL_VER_INETSTL_FILESYSTEM_HPP_FINDFILE_SEQUENCE_EDIT      181
 #endif /* !STLSOFT_DOCUMENTATION_SKIP_SECTION */
 
 
@@ -154,7 +154,8 @@ class basic_findfile_sequence_const_input_iterator;
  */
 
 // class basic_findfile_sequence
-/** Presents an STL-like sequence interface over the items on the file-system
+/** Presents an STL-like sequence interface over the items on the
+ * filesystem.
  *
  * \ingroup group__library__FileSystem
  *
@@ -197,9 +198,10 @@ public:
     typedef basic_findfile_sequence<C, T, X>                                    class_type;
     /// The value type
     typedef basic_findfile_sequence_value_type<C, T, X>                         value_type;
-    /// The non-mutating (const) iterator type supporting the Input Iterator concept
+    /// The nonmutating (const) iterator type supporting the Input Iterator
+    ///   concept.
     typedef basic_findfile_sequence_const_input_iterator<C, T, X, value_type>   const_input_iterator;
-    /// The non-mutating (const) iterator type
+    /// The nonmutating (const) iterator type.
     typedef const_input_iterator                                                const_iterator;
     /// The reference type
     typedef value_type&                                                         reference;
@@ -268,6 +270,12 @@ public:
     ///
     /// \return An iterator representing the end of the sequence
     const_iterator      end() const;
+
+    /// Nonmutating iterator at the start of the sequence.
+    const_iterator      cbegin() const;
+
+    /// Nonmutating iterator at the end of the sequence.
+    const_iterator      cend() const;
 /// @}
 
 /// \name Attributes
@@ -444,10 +452,10 @@ private:
  */
 // @{
 public:
-    /// Returns a non-mutating reference to find-data
+    /// Returns a nonmutating reference to find-data.
     find_data_type const&   get_find_data() const;
 #ifdef STLSOFT_OBSOLETE
-    /// Returns a non-mutating reference to find-data
+    /// Returns a nonmutating reference to find-data.
     ///
     /// \deprecated This method may be removed in a future release. get_find_data() should be used instead
     find_data_type const&   GetFindData() const;   // Deprecated
@@ -1022,6 +1030,30 @@ inline ss_typename_type_ret_k basic_findfile_sequence<C, T, X>::const_iterator b
     INETSTL_ASSERT(is_valid());
 
     return const_input_iterator(*this);
+}
+
+template<
+    ss_typename_param_k C
+,   ss_typename_param_k T
+,   ss_typename_param_k X
+>
+inline
+ss_typename_type_ret_k basic_findfile_sequence<C, T, X>::const_iterator
+basic_findfile_sequence<C, T, X>::cbegin() const
+{
+    return begin();
+}
+
+template<
+    ss_typename_param_k C
+,   ss_typename_param_k T
+,   ss_typename_param_k X
+>
+inline
+ss_typename_type_ret_k basic_findfile_sequence<C, T, X>::const_iterator
+basic_findfile_sequence<C, T, X>::cend() const
+{
+    return end();
 }
 
 // Attributes

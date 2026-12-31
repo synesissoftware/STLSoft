@@ -4,7 +4,7 @@
  * Purpose: Memory mapped file class.
  *
  * Created: 15th December 1996
- * Updated: 13th November 2026
+ * Updated: 28th December 2026
  *
  * Thanks:  To Pablo Aguilar for requesting multibyte / wide string
  *          ambivalence. To Joe Mariadassou for requesting swap().
@@ -47,7 +47,7 @@
 /** \file winstl/filesystem/memory_mapped_file.hpp
  *
  * \brief [C++] Definition of the winstl::memory_mapped_file class
- *   (\ref group__library__FileSystem "File System" Library).
+ *   (\ref group__library__FileSystem "Filesystem" Library).
  */
 
 #ifndef WINSTL_INCL_WINSTL_FILESYSTEM_HPP_MEMORY_MAPPED_FILE
@@ -57,7 +57,7 @@
 # define WINSTL_VER_WINSTL_FILESYSTEM_HPP_MEMORY_MAPPED_FILE_MAJOR      4
 # define WINSTL_VER_WINSTL_FILESYSTEM_HPP_MEMORY_MAPPED_FILE_MINOR      3
 # define WINSTL_VER_WINSTL_FILESYSTEM_HPP_MEMORY_MAPPED_FILE_REVISION   1
-# define WINSTL_VER_WINSTL_FILESYSTEM_HPP_MEMORY_MAPPED_FILE_EDIT       136
+# define WINSTL_VER_WINSTL_FILESYSTEM_HPP_MEMORY_MAPPED_FILE_EDIT       137
 #endif /* !STLSOFT_DOCUMENTATION_SKIP_SECTION */
 
 
@@ -597,7 +597,7 @@ private:
 /// \name Accessors
 /// @{
 public:
-    /// Non-mutating (const) pointer to the start of the mapped region
+    /// Nonmutating (const) pointer to the start of the mapped region.
     void const* memory() const
     {
         return m_memory;
