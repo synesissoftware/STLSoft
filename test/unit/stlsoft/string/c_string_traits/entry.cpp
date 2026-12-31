@@ -223,6 +223,5 @@ static void TEST_char_copy_n_0_NO_WRITE()
 }
 } // anonymous namespace
 
-
 /* ///////////////////////////// end of file //////////////////////////// */
 

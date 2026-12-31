@@ -350,5 +350,5 @@ static void TEST_stlsoft_C_wcsnistrn_HIGH_BIT(void)
     TEST_PTR_NULL(stlsoft_C_wcsnistrn(hay, 2, other, 2));
 }
 
-
 /* ///////////////////////////// end of file //////////////////////////// */
+

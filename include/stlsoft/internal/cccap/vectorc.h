@@ -4,7 +4,7 @@
  * Purpose: Compiler feature discrimination for CodePlay Vector C.
  *
  * Created: 3rd October 2003
- * Updated: 2nd November 2026
+ * Updated: 18th December 2026
  *
  * Home:    http://stlsoft.org/
  *
@@ -63,7 +63,7 @@
 # define STLSOFT_VER_H_STLSOFT_CCCAP_VECTORC_MAJOR      3
 # define STLSOFT_VER_H_STLSOFT_CCCAP_VECTORC_MINOR      20
 # define STLSOFT_VER_H_STLSOFT_CCCAP_VECTORC_REVISION   2
-# define STLSOFT_VER_H_STLSOFT_CCCAP_VECTORC_EDIT       73
+# define STLSOFT_VER_H_STLSOFT_CCCAP_VECTORC_EDIT       74
 #endif /* !STLSOFT_DOCUMENTATION_SKIP_SECTION */
 
 
@@ -384,7 +384,6 @@
 /* /////////////////////////////////////////////////////////////////////////
  * compiler warning suppression
  */
-
 
 /* ///////////////////////////// end of file //////////////////////////// */
 

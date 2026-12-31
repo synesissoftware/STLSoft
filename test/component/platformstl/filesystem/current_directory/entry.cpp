@@ -26,3 +26,6 @@ static void TEST_NON_EMPTY()
     platformstl::current_directory_a cwd;
     TEST(0u != stlsoft::c_str_len(cwd));
 }
+
+/* ///////////////////////////// end of file //////////////////////////// */
+

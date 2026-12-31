@@ -332,6 +332,5 @@ static void TEST_get_short_path_name_RESIZEABLE_vector()
 }
 } // anonymous namespace
 
-
 /* ///////////////////////////// end of file //////////////////////////// */
 

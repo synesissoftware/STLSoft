@@ -4,7 +4,7 @@
  * Purpose: Contains string_traits for ATL.
  *
  * Created: 28th April 2005
- * Updated: 11th November 2026
+ * Updated: 18th December 2026
  *
  * Home:    http://stlsoft.org/
  *
@@ -55,7 +55,7 @@
 # define ATLSTL_VER_ATLSTL_STRING_HPP_STRING_TRAITS_MAJOR       3
 # define ATLSTL_VER_ATLSTL_STRING_HPP_STRING_TRAITS_MINOR       0
 # define ATLSTL_VER_ATLSTL_STRING_HPP_STRING_TRAITS_REVISION    7
-# define ATLSTL_VER_ATLSTL_STRING_HPP_STRING_TRAITS_EDIT        36
+# define ATLSTL_VER_ATLSTL_STRING_HPP_STRING_TRAITS_EDIT        37
 #endif /* !STLSOFT_DOCUMENTATION_SKIP_SECTION */
 
 
@@ -155,7 +155,6 @@ struct string_traits<CComBSTR>
 #endif /* STLSOFT_PPF_pragma_message_SUPPORT */
 
 #endif /* !ATLSTL_INCL_ATLSTL_STRING_HPP_STRING_TRAITS */
-
 
 /* ///////////////////////////// end of file //////////////////////////// */
 

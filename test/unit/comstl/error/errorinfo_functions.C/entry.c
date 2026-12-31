@@ -5,7 +5,7 @@
  *          description+source, full help-bearing set).
  *
  * Created: 9th August 2026
- * Updated: 10th December 2026
+ * Updated: 18th December 2026
  *
  * ////////////////////////////////////////////////////////////////////// */
 
@@ -252,5 +252,5 @@ static void TEST_set_error_info_w_WITH_HELP(void)
     clear_error_info_();
 }
 
-
 /* ///////////////////////////// end of file //////////////////////////// */
+

@@ -403,6 +403,5 @@ static void TEST_TO_SINT16()
 }
 } // anonymous namespace
 
-
 /* ///////////////////////////// end of file //////////////////////////// */
 

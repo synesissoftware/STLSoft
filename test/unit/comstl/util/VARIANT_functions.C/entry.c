@@ -623,6 +623,5 @@ static void TEST__VARIANT__CHANGE_TYPE_VT__BSTR(void)
     }
 }
 
-
 /* ///////////////////////////// end of file //////////////////////////// */
 

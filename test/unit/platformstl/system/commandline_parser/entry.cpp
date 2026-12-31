@@ -243,6 +243,5 @@ static void TEST_ONE_OPTION_WITH_MANY_STRING_SECTIONS()
 }
 } // anonymous namespace
 
-
 /* ///////////////////////////// end of file //////////////////////////// */
 

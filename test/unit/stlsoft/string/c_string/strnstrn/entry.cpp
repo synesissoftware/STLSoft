@@ -353,5 +353,5 @@ static void TEST_c_string_wcsnstrn_FULL_SPAN()
 }
 } // anonymous namespace
 
-
 /* ///////////////////////////// end of file //////////////////////////// */
+

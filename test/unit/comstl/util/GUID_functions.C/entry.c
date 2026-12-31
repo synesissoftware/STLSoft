@@ -149,5 +149,5 @@ static void TEST_GUID_from_string(void)
     TEST_BOOLEAN_TRUE(comstl_C_GUID_equal(&guid1, &guid2));
 }
 
-
 /* ///////////////////////////// end of file //////////////////////////// */
+

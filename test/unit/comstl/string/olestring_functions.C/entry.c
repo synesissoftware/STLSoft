@@ -201,5 +201,5 @@ static void TEST_comstl_C_olestring_destroy_NULL(void)
     comstl_C_olestring_destroy(NULL);
 }
 
-
 /* ///////////////////////////// end of file //////////////////////////// */
+

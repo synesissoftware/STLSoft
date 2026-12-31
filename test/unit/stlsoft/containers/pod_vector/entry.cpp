@@ -654,6 +654,5 @@ static void TEST_SWAP()
 }
 } // anonymous namespace
 
-
 /* ///////////////////////////// end of file //////////////////////////// */
 

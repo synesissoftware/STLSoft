@@ -88,5 +88,5 @@ static void TEST_get_window_font_AND_set_window_font(void)
     DestroyWindow(hwnd);
 }
 
-
 /* ///////////////////////////// end of file //////////////////////////// */
+

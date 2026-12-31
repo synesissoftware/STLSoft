@@ -4,7 +4,7 @@
  * Purpose: Unit-tests for `winstl/shims/access/string/time.hpp`.
  *
  * Created: 9th August 2026
- * Updated: 28th December 2026
+ * Updated: 31st December 2026
  *
  * ////////////////////////////////////////////////////////////////////// */
 
@@ -194,6 +194,14 @@ namespace {
     }
 
     std_string_t
+    get_time_ms(
+        SYSTEMTIME const& st
+    )
+    {
+        return get_(st, winstl::GetTimeFormat_msA);
+    }
+
+    std_string_t
     get_ms(
         SYSTEMTIME const& st
     )
@@ -219,6 +227,14 @@ namespace {
     )
     {
         return get_time(winstl::to_SYSTEMTIME(ft));
+    }
+
+    std_string_t
+    get_time_ms(
+        FILETIME const& ft
+    )
+    {
+        return get_time_ms(winstl::to_SYSTEMTIME(ft));
     }
 
     std_string_t
@@ -253,6 +269,7 @@ namespace {
         SYSTEMTIME const        st_             =   (st);                   \
         std_string_t const      expectedDate    =   get_date(st_);          \
         std_string_t const      expectedTime    =   get_time(st_);          \
+        std_string_t const      expectedTimeMs  =   get_time_ms(st_);       \
         std_string_t const      expectedMs      =   get_ms(st_);            \
         std_string_t const      actual          =   get_time_string_via_shim(st_, false); \
         std_string_t const      actualMs        =   get_time_string_via_shim(st_, true);  \
@@ -262,7 +279,7 @@ namespace {
         TEST_MS_CONTAIN(expectedDate.c_str(), static_cast<char const*>(stlsoft::c_str_ptr_a(st_))); \
         TEST_MS_CONTAIN(expectedTime.c_str(), static_cast<char const*>(stlsoft::c_str_ptr_a(st_))); \
         TEST_MS_CONTAIN(expectedDate.c_str(), actualMs.c_str());        \
-        TEST_MS_CONTAIN(expectedTime.c_str(), actualMs.c_str());        \
+        TEST_MS_CONTAIN(expectedTimeMs.c_str(), actualMs.c_str());      \
         TEST_MS_CONTAIN(expectedMs.c_str(), actualMs.c_str());          \
     } while (0)
 
@@ -273,6 +290,7 @@ namespace {
         FILETIME const          ft_             =   (ft);                   \
         std_string_t const      expectedDate    =   get_date(ft_);          \
         std_string_t const      expectedTime    =   get_time(ft_);          \
+        std_string_t const      expectedTimeMs  =   get_time_ms(ft_);       \
         std_string_t const      expectedMs      =   get_ms(ft_);            \
         std_string_t const      actual          =   get_time_string_via_shim(ft_, false); \
         std_string_t const      actualMs        =   get_time_string_via_shim(ft_, true);  \
@@ -282,7 +300,7 @@ namespace {
         TEST_MS_CONTAIN(expectedDate.c_str(), static_cast<char const*>(stlsoft::c_str_ptr_a(ft_))); \
         TEST_MS_CONTAIN(expectedTime.c_str(), static_cast<char const*>(stlsoft::c_str_ptr_a(ft_))); \
         TEST_MS_CONTAIN(expectedDate.c_str(), actualMs.c_str());        \
-        TEST_MS_CONTAIN(expectedTime.c_str(), actualMs.c_str());        \
+        TEST_MS_CONTAIN(expectedTimeMs.c_str(), actualMs.c_str());      \
         TEST_MS_CONTAIN(expectedMs.c_str(), actualMs.c_str());          \
     } while (0)
 

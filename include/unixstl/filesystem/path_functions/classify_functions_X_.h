@@ -4,7 +4,7 @@
  * Purpose: Path classification functions char-X implementation
  *
  * Created: 21st December 2020
- * Updated: 8th November 2026
+ * Updated: 18th December 2026
  *
  * Home:    http://stlsoft.org/
  *
@@ -531,7 +531,6 @@ unixstl_C_path_classify_impl_X_(
 
     return rcRoot;
 }
-
 
 /* ///////////////////////////// end of file //////////////////////////// */
 

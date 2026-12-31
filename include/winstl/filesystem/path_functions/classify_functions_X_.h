@@ -5,7 +5,7 @@
  *          (R11 long-path "\\?\" / "\\?\UNC\"; R12 device "\\.\").
  *
  * Created: 28th November 2020
- * Updated: 8th November 2026
+ * Updated: 18th December 2026
  *
  * Home:    http://stlsoft.org/
  *
@@ -943,7 +943,6 @@ winstl_C_path_classify_root_impl_X_(
 
     return rcRoot;
 }
-
 
 /* ///////////////////////////// end of file //////////////////////////// */
 

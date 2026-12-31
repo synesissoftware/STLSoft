@@ -201,5 +201,5 @@ static void TEST_set_error_info_a_HELPER_NULL_INPUT()
 
 } // anonymous namespace
 
-
 /* ///////////////////////////// end of file //////////////////////////// */
+

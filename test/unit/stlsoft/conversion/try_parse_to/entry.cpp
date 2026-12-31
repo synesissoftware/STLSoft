@@ -1293,6 +1293,5 @@ SCENARIO("testing stlsoft/conversion/string_to_integer.hpp - try_parse_to()", "[
 }
 #endif
 
-
 /* ///////////////////////////// end of file //////////////////////////// */
 

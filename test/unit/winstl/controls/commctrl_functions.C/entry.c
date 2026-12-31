@@ -67,5 +67,5 @@ static void TEST_treeview_HELPERS_NULL_HWND(void)
     TEST_PTR_EQ(NULL, winstl_C_treeview_getcaretitem(NULL));
 }
 
-
 /* ///////////////////////////// end of file //////////////////////////// */
+

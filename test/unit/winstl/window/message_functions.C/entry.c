@@ -67,5 +67,5 @@ static void TEST_winstl_C_SendMessage_TRIO(void)
     TEST_INT_EQ(0, winstl_C_SendMessage(hwnd, WM_NULL, 0, 0));
 }
 
-
 /* ///////////////////////////// end of file //////////////////////////// */
+

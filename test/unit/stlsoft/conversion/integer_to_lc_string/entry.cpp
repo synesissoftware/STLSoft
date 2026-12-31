@@ -331,6 +331,5 @@ static void TEST_integer_to_lc_string_NEPAL_GROUPING()
 }
 } // anonymous namespace
 
-
 /* ///////////////////////////// end of file //////////////////////////// */
 

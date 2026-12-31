@@ -89,5 +89,5 @@ static void TEST_get_textmetrics_FAILURE_RETURNS_ZERO(void)
     TEST_INT_EQ(0, tmw.tmAscent);
 }
 
-
 /* ///////////////////////////// end of file //////////////////////////// */
+

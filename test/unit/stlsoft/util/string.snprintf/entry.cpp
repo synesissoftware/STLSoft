@@ -483,5 +483,5 @@ static void TEST_SNWPRINTF_ARRAY()
 #endif /* STLSOFT_vsnwprintf_SUPPORT */
 } // anonymous namespace
 
-
 /* ///////////////////////////// end of file //////////////////////////// */
+

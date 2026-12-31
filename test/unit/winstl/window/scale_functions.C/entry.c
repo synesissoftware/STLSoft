@@ -86,5 +86,5 @@ static void TEST_calc_RECT_INVERTED_NEGATIVE(void)
     TEST_INT_EQ(-20, winstl_C_calc_RECT_height(&rc));
 }
 
-
 /* ///////////////////////////// end of file //////////////////////////// */
+

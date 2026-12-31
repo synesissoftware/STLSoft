@@ -84,5 +84,5 @@ static void TEST_get_object_helper_FAILURE_VALUE_INITIALISES()
 }
 } // anonymous namespace
 
-
 /* ///////////////////////////// end of file //////////////////////////// */
+

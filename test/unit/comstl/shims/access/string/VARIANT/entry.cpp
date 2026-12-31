@@ -4,7 +4,7 @@
  * Purpose: Unit tests for VARIANT string access shims.
  *
  * Created: 9th August 2026
- * Updated: 28th December 2026
+ * Updated: 29th December 2026
  *
  * ////////////////////////////////////////////////////////////////////// */
 
@@ -822,7 +822,8 @@ static void TEST_VT_VARIANT()
     var.vt = VT_VARIANT | VT_BYREF;
     var.pvarVal = &inner;
 
-    TEST_VARIANT_EMPTY_SHIMS_(var);
+    /* VariantChangeTypeEx() dereferences, yielding the text of `inner`. */
+    TEST_VARIANT_TEXT_SHIMS_(var, "1234", L"1234");
 }
 } // anonymous namespace
 

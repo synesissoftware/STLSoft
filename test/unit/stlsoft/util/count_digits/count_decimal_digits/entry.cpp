@@ -166,4 +166,3 @@ static void TEST_count_decimal_digits_WITH_uint64()
 
 /* ///////////////////////////// end of file //////////////////////////// */
 
-

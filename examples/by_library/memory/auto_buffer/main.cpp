@@ -5,7 +5,7 @@
  *          component auto_buffer.
  *
  * Created: 15th September 2006
- * Updated: 29th October 2026
+ * Updated: 18th December 2026
  *
  * ////////////////////////////////////////////////////////////////////// */
 
@@ -142,7 +142,6 @@ int main()
         return EXIT_FAILURE;
     }
 }
-
 
 /* ///////////////////////////// end of file //////////////////////////// */
 

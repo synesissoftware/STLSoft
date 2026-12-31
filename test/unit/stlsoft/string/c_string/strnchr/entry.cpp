@@ -274,5 +274,5 @@ static void TEST_c_string_wcsnchr_HIGH_BIT()
 }
 } // anonymous namespace
 
-
 /* ///////////////////////////// end of file //////////////////////////// */
+
