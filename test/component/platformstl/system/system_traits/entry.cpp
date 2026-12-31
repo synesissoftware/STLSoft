@@ -4,7 +4,7 @@
  * Purpose: Unit-tests for `platformstl::system_traits`.
  *
  * Created: 29th January 2013
- * Updated: 31st December 2026
+ * Updated: 1st January 2027
  *
  * ////////////////////////////////////////////////////////////////////// */
 

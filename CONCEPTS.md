@@ -48,6 +48,11 @@ UnixSTL / WinSTL pairing inconsistencies, and drill-down graphs live in
   [`examples/by_concept/resizeable_buffer/`](./examples/by_concept/resizeable_buffer/main.cpp);
 * Helper:
   [`stlsoft/util/resizeable_buffer_helpers.hpp`](./include/stlsoft/util/resizeable_buffer_helpers.hpp);
+* Pseudo-struct documentation in
+  `unixstl::filesystem_traits` / `winstl::filesystem_traits`
+  (`struct resizeable_buffer` under `\name concepts`);
+* Unit tests:
+  [`test/unit/stlsoft/util/resizeable_buffer_helpers/`](./test/unit/stlsoft/util/resizeable_buffer_helpers/);
 * [FAQ.md](./FAQ.md) Q6, [INSTALL.md](./INSTALL.md), [EXAMPLES.md](./EXAMPLES.md);
 
 <!-- ########################### end of file ########################### -->

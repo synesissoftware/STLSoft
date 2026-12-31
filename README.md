@@ -585,7 +585,7 @@ Examples are provided in the `examples` directory, along with a markdown descrip
 * [FAQ.md](./FAQ.md);
 * [HOW_YOU_CAN_HELP.md](./HOW_YOU_CAN_HELP.md);
 * [KNOWN_ISSUES.md](./KNOWN_ISSUES.md);
-* [CHANGES.md](./CHANGES.md) and [NEWS.md](./NEWS.md) — current release is **1.11.13** (28th December 2026);
+* [CHANGES.md](./CHANGES.md) and [NEWS.md](./NEWS.md) — current release is **1.11.14** (31st December 2026);
 * [http://www.stlsoft.org/](http://www.stlsoft.org/);
 
 
@@ -634,4 +634,3 @@ Projects that depend on **STLSoft** — though for some it is only for tests —
 **STLSoft** is released under the 3-clause BSD license. See [LICENSE](./LICENSE) for details.
 
 <!-- ########################### end of file ########################### -->
-

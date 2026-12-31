@@ -1,15 +1,28 @@
 # STLSoft - CHANGES <!-- omit in toc -->
 
 
+## Unreleased
+
+* fixes:
+  * **include/unixstl/process/functions.h** — macOS fallback `unixstl_C_get_current_process_path_m()` now sets `errno` to `ERANGE` when `_NSGetExecutablePath()` still reports a short buffer after resize to the required size; dyld does not set `errno` on that `-1` return;
+  * **unixstl** / **winstl** `system_traits::get_current_process_path(rb, ppFile)` — when `ppFile` is non-null, `*ppFile` is set to `NULL` on entry, including query and resize failure;
+* testing:
+  * **test.component.unixstl.system.process_paths** and **test.component.winstl.system.process_paths** — the resize-failure cases now pass `ppFile` and require `*ppFile` to be `NULL`;
+  * **test.component.platformstl.system.system_traits** — `TEST_get_home_directory_INSUFFICIENT_SPACE_ARRAY` fills a fixed array with capacities `1 .. required-1` and applies the same UNIX truncation / Windows required-size checks as the `auto_buffer` case;
+* documentation:
+  * **strategy/concepts/resizable_buffer.md** holds the full **Resizeable Buffer** note (requirements, gold contract, instance inventory, underlying-function insufficient-buffer behaviour, UnixSTL / WinSTL pairing inconsistencies, and drill-down graphs); **CONCEPTS.md** keeps a short summary and points at that file;
+  * **strategy/concepts/resizable_buffer.md** names Model A for classic buffer-and-length APIs: caller-supplied, complete-on-sufficient, probe-when-insufficient, write-result-value-length, probe-result-includes-terminator, zero-on-empty-write-or-failure; remaining leaf behaviours stay as provisional labels;
+  * **Resizeable Buffer** no longer requires `empty()` or `data()`; generic code tests `0 == size()` and addresses the contiguous base as `&rb[0]` when `0 != size()`;
+  * **include/unixstl/system/directory_functions.h** — documented `unixstl_C_get_home_directory_a()` / `_w()` and the C++ `get_home_directory()` overloads, including the non-zero insufficient-buffer contract (truncated write, last-slot `NUL` when the multibyte capacity is at least 2, multibyte capacity 1 leaves the buffer unchanged and returns 0; wide always writes the last-slot `NUL`) and the two recommended use-cases (probe with `cchBuffer` of 0, or fill once and treat the write as complete only when the return is smaller than `cchBuffer - 1`); `\pre 0 == cchBuffer || NULL != buffer` is asserted on the C entry points;
+
+
 ## 1.11.14 - 31st December 2026
 
 * fixes:
   * **include/comstl/util/value_policies.hpp** — `BSTR_policy::clear()` now sets the `BSTR` to `nullptr` after `SysFreeString()`; previously the freed pointer was left in place;
   * **include/inetstl/filesystem/filesystem_traits.hpp** — `filesystem_traits<char>::get_full_path_name(..., ppFile)` and the `wchar_t` specialisation now leave `*ppFile` as `nullptr` unless the complete path is written, and then set it to the basename; previously a size probe left `*ppFile` unchanged and a short buffer set it from the truncated path;
   * **include/unixstl/filesystem/filesystem_traits.hpp** — `filesystem_traits<char>::get_full_path_name(..., ppFile)` now sets `*ppFile` to the basename when the complete path is written; previously it was always `nullptr`, because the returned length (excluding the `NUL`) was compared with the required size (including the `NUL`);
-  * **include/unixstl/process/functions.h** — macOS fallback `unixstl_C_get_current_process_path_m()` now sets `errno` to `ERANGE` when `_NSGetExecutablePath()` still reports a short buffer after resize to the required size; dyld does not set `errno` on that `-1` return;
   * **include/unixstl/system/system_traits.hpp** — `system_traits<char>::get_current_process_path()` (raw and resizeable-buffer overloads) now sets `*ppFile` to the basename, rather than to the last path-name separator;
-  * **unixstl** / **winstl** `system_traits::get_current_process_path(rb, ppFile)` — when `ppFile` is non-null, `*ppFile` is set to `NULL` on entry, including query and resize failure;
   * **include/stlsoft/api/internal/stdio.h** — a zero-count `vsnprintf` / `vsnwprintf` length query on Visual C++ 8.0 and later now uses `_vscprintf()` / `_vscwprintf()`; previously `_vsnprintf_s(..., _TRUNCATE, ...)` treated a `NULL` buffer as an invalid parameter and the default handler terminated the process;
   * **include/winstl/clipboard/clipboard_scope.hpp** — `clipboard_scope::owner()` now clears the last error before `GetClipboardOwner()`, so a clipboard with no owner is not reported as a failure because of a stale error code;
   * **include/winstl/conversion/resource_id.hpp** — `basic_resource_id(int)` now zeros the pointer-sized union storage before storing the identifier; previously a 64-bit conversion to the name form could keep unrelated high bits, so the pointer was not equal to `MAKEINTRESOURCE`;
@@ -18,7 +31,6 @@
   * **include/winstl/system/system_traits.hpp** — `system_traits<char>::get_current_process_path()` and `system_traits<wchar_t>::get_current_process_path()` (raw and resizeable-buffer overloads) now set `*ppFile` to the basename, rather than to the last path-name separator;
 * testing:
   * **unixstl** / **winstl** / **inetstl** `ppFile` out-parameters — unit tests (and the existing **process_paths** component cases) now require that a non-`nullptr` `*ppFile` addresses the basename of the written path, not the last path-name separator;
-  * **test.component.unixstl.system.process_paths** and **test.component.winstl.system.process_paths** — the resize-failure cases now pass `ppFile` and require `*ppFile` to be `NULL`;
   * **unixstl** / **winstl** / **inetstl** `filesystem_traits::get_full_path_name(..., ppFile)` — unit tests now require that a path with a trailing separator yields a non-`nullptr` `*ppFile` that addresses the terminating `NUL` (the empty basename) or, for a quoted path with **winstl** multibyte, the closing quote; and that `*ppFile` is `nullptr` when the complete path is not written;
   * **run_all_unit_tests.cmd** / **run_all_component_tests.cmd** / **run_all_performance_tests.cmd** / **run_all_automated_tests.cmd** — a failing program now yields a non-zero exit status; previously `%ERRORLEVEL%` was expanded before the enclosing block was executed, so the runner stopped at the first failure but reported success. These runners and **run_all_examples.cmd** now also detect negative exit statuses (e.g. crashes);
   * **test.unit.comstl.security.security_initialisers** — COM is now initialised before `CoInitSecurity()` is called, and an unexpected `HRESULT` is reported by value;
@@ -37,7 +49,6 @@
   * **test.component.winstl.filesystem.path** — `canonicalise()` is expected to write `\`, and `pop()` is expected to leave the root, including the trailing separator of a drive, UNC share, or slash root;
   * **test.unit.inetstl.filesystem.filesystem_traits** — `TEST_ensure_dir_end` now gives each growing path one spare slot for the separator; previously `"abc"` had no room for `"abc/"`, and MSVC `/GS` aborted the process with no runner output;
   * **test.component.platformstl.system.system_traits** — under **UNIXem**, `TEST_get_home_directory` sizes the buffer from the library and compares against `HOME`, or against `HOMEDRIVE`+`HOMEPATH` when `HOME` is absent; previously it sized the buffer from raw `HOME` and compared against that empty name;
-  * **test.component.platformstl.system.system_traits** — `TEST_get_home_directory_INSUFFICIENT_SPACE_ARRAY` fills a fixed array with capacities `1 .. required-1` and applies the same UNIX truncation / Windows required-size checks as the `auto_buffer` case;
   * **test.component.unixstl.system.system_traits** — the resizeable home-directory cases use the same **UNIXem** `HOME` synthesis oracle;
   * **test.unit.winstl.controls.creation_functions** — `TEST_CreateEditA_PRESERVES_HIGH_WORD_STYLES` now checks `WS_GROUP`; `GetWindowLong(GWL_STYLE)` always reports `WS_BORDER` clear on an `EDIT` control;
   * **test.unit.winstl.controls.creation_functions.C** — the C lock-in uses the same `WS_GROUP` check;
@@ -47,14 +58,13 @@
 * layout:
   * The environment-variable test programs follow the canonical layout: grouped and sorted includes, file headers, section banners, anonymous namespaces, and `char* argv[]`;
 * documentation:
-  * **strategy/concepts/resizable_buffer.md** holds the full **Resizeable Buffer** note (requirements, gold contract, instance inventory, underlying-function insufficient-buffer behaviour, UnixSTL / WinSTL pairing inconsistencies, and drill-down graphs); **CONCEPTS.md** keeps a short summary and points at that file;
   * **generate_doxygen.sh** converts **doc/** and **include/** once, in a single Ruby process, to a line-preserving Full Group Form tree under `<build-dir>/doxygen/fgf/`, then runs Doxygen on that copy. The **Doxyfile** `INPUT_FILTER` is gone, so generation no longer starts **.dev/bin/convert-doxy-groups.rb** twice per input file. Line numbers stay aligned with the SGF sources; displayed include names stay relative to **include/**; `SOURCE_BROWSER` listings show the FGF copy. **strategy/DOXYGEN_GROUPS.md** describes the new generation path;
   * Completed the partial `\param` lists on the nine **WinSTL** control functions that Doxygen reported as documentation errors: `winstl_C_combobox_gettext()`, `winstl_C_listbox_gettext()`, `winstl_C_edit_getline_a()`, `winstl_C_edit_getline_w()`, `winstl_C_CreateStaticFrame()`, `winstl_C_CreateEditA()`, `winstl_C_CreateEditW()`, `winstl_C_CreateCheckboxA()`, and `winstl_C_CreateCheckboxW()`;
   * **include/stlsoft/stlsoft.h** now defines `STLSOFT_FASTCALL` and `STLSOFT_STDCALL` on the `STLSOFT_DOCUMENTATION_SKIP_SECTION` path, immediately after their `\def` blocks, so Doxygen no longer reports documentation for an unknown define; the compiler-discrimination `#error` path is unchanged;
-  * **include/unixstl/system/directory_functions.h** — documented `unixstl_C_get_home_directory_a()` / `_w()` and the C++ `get_home_directory()` overloads, including the non-zero insufficient-buffer contract (truncated write, last-slot `NUL` when the multibyte capacity is at least 2, multibyte capacity 1 leaves the buffer unchanged and returns 0; wide always writes the last-slot `NUL`) and the two recommended use-cases (probe with `cchBuffer` of 0, or fill once and treat the write as complete only when the return is smaller than `cchBuffer - 1`); `\pre 0 == cchBuffer || NULL != buffer` is asserted on the C entry points;
   * Canonicalised unmapped SGF labels: **include/winstl/system/system_version.hpp** now uses `operating system type` and `operating system version`, with matching **.dev/config/doc/group-section-mappings.PSV** rows, and the empty `public: // accessors` opener is gone; **include/winstl/system/version_info.hpp** nested `const_iterator` groups now use `operators`;
   * **.dev/bin/convert-doxy-groups.rb** leaves SGF-like sample text unchanged inside `\htmlonly`, `\verbatim`, `\code`, and `<pre>` regions, so catalogue examples are no longer converted or reported as unmapped groups;
-  * Current-release stamps moved to **1.11.14** (31st December 2026): **INSTALL.md** archive and install paths, **Doxyfile** `PROJECT_NUMBER`;
+  * Current-release stamps moved to **1.11.14** (31st December 2026): **INSTALL.md** archive and install paths, **README.md** “current release”, **Doxyfile** `PROJECT_NUMBER`, **strategy/COMPONENTS-INVENTORY.md** **Version** cell;
+  * **TODO.md** — **1.11.14** Doxygen-generation speed-up marked done; open Resizeable Buffer follow-ups (**G1**, **G4**, **C6**, **C7**, **P1**–**P3**) deferred to **1.12**, with the **KNOWN_ISSUES.md** **G1** pointer retargeted;
 * version:
   * **_STLSOFT_VER** is **1.11.14** (**_STLSOFT_VER_1_11_14** = `0x010B0EFF`); **test.unit.versions** asserts it. No subproject composite version changed;
 

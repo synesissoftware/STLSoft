@@ -1,6 +1,6 @@
 # STLSoft - Resizeable Buffer <!-- omit in toc -->
 
-Detailed note for the **Resizeable Buffer** concept. **[CONCEPTS.md](../../CONCEPTS.md)** keeps a short summary. The filename uses **resizable**; the concept, template parameter, helper, and identifiers still use the historical spelling **resizeable**. Rename work is tracked on **[TODO.md](../../TODO.md)** (**1.11.14**).
+Detailed note for the **Resizeable Buffer** concept. **[CONCEPTS.md](../../CONCEPTS.md)** keeps a short summary. The filename uses **resizable**; the concept, template parameter, helper, and identifiers still use the historical spelling **resizeable**. Rename work is tracked on **[TODO.md](../../TODO.md)** (**1.12**).
 
 
 ## Table of Contents <!-- omit in toc -->
