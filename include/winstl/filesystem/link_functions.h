@@ -4,7 +4,7 @@
  * Purpose: Link functions.
  *
  * Created: 14th February 2011
- * Updated: 9th November 2026
+ * Updated: 28th December 2026
  *
  * Home:    http://stlsoft.org/
  *
@@ -44,7 +44,7 @@
 /** \file winstl/filesystem/link_functions.h
  *
  * \brief [C, C++] Link functions
- *   (\ref group__library__FileSystem "File System" Library).
+ *   (\ref group__library__FileSystem "Filesystem" Library).
  */
 
 #ifndef WINSTL_INCL_WINSTL_H_LINK_FUNCTIONS
@@ -54,7 +54,7 @@
 # define WINSTL_VER_WINSTL_H_LINK_FUNCTIONS_MAJOR       1
 # define WINSTL_VER_WINSTL_H_LINK_FUNCTIONS_MINOR       2
 # define WINSTL_VER_WINSTL_H_LINK_FUNCTIONS_REVISION    3
-# define WINSTL_VER_WINSTL_H_LINK_FUNCTIONS_EDIT        29
+# define WINSTL_VER_WINSTL_H_LINK_FUNCTIONS_EDIT        30
 #endif /* !STLSOFT_DOCUMENTATION_SKIP_SECTION */
 
 

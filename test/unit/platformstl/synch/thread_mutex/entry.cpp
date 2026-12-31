@@ -7,7 +7,7 @@
 namespace {
 
     static void TEST_LOCK_UNLOCK();
-    static void TEST_LOCK_SCOPE();
+    static void TEST_lock_scope();
 }
 
 int main(int argc, char* argv[])
@@ -20,7 +20,7 @@ int main(int argc, char* argv[])
     if (XTESTS_START_RUNNER(__FILE__, verbosity))
     {
         XTESTS_RUN_CASE(TEST_LOCK_UNLOCK);
-        XTESTS_RUN_CASE(TEST_LOCK_SCOPE);
+        XTESTS_RUN_CASE(TEST_lock_scope);
 
         XTESTS_PRINT_RESULTS();
 
@@ -40,11 +40,13 @@ static void TEST_LOCK_UNLOCK()
     TEST_PASSED();
 }
 
-static void TEST_LOCK_SCOPE()
+static void TEST_lock_scope()
 {
     platformstl::thread_mutex mx;
     stlsoft::lock_scope<platformstl::thread_mutex> scope(mx);
     TEST_PASSED();
 }
 } // anonymous namespace
+
+/* ///////////////////////////// end of file //////////////////////////// */
 

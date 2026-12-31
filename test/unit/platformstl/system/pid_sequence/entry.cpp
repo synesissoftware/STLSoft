@@ -5,7 +5,7 @@
  * Purpose: Unit-tests for `platformstl::pid_sequence`.
  *
  * Created: 22nd August 2025
- * Updated: 29th October 2026
+ * Updated: 18th December 2026
  *
  * ////////////////////////////////////////////////////////////////////// */
 
@@ -167,7 +167,6 @@ static void TEST_CONTAINS_THIS_PROCESS_PID()
 #endif
 }
 } // anonymous namespace
-
 
 /* ///////////////////////////// end of file //////////////////////////// */
 

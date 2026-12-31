@@ -4,8 +4,7 @@
  * Purpose: Unit-tests for COM security initialiser helpers.
  *
  * Created: 9th August 2026
- * Updated: 14th November 2026
- * Note:    Auto-generated on 9th August 2026 (test initiative); regenerate via test/scripts/ rather than hand-editing layout.
+ * Updated: 29th December 2026
  *
  * ////////////////////////////////////////////////////////////////////// */
 
@@ -18,6 +17,7 @@
 #include <comstl/security/security_initialisers.hpp>
 #include <xtests/xtests.h>
 #include <xtests/terse-api.h>
+#include <comstl/util/initialisers.hpp>
 #include <stlsoft/stlsoft.h>
 #include <stdlib.h>
 
@@ -64,15 +64,25 @@ namespace {
 
 static void TEST_CoInitSecurity_APPID()
 {
+    /* COM must be initialised on the calling thread before
+     * CoInitializeSecurity() is called.
+     */
+    comstl::com_init_nothrow    coinit;
+
+    XTESTS_REQUIRE(TEST_BOOLEAN_TRUE(coinit.is_initialised()));
+
     GUID const  appid = GUID_NULL;
     HRESULT     hr    = comstl::CoInitSecurity(appid, -1, NULL, RPC_C_AUTHN_LEVEL_NONE, RPC_C_IMP_LEVEL_IDENTIFY, NULL, EOAC_NONE);
 
-    /* CoInitializeSecurity may only succeed before the first CoInitialize/OleInitialize
-     * in a process, or may return RPC_E_TOO_LATE thereafter. Either outcome is acceptable
-     * for this smoke test; we only require a definite HRESULT. */
-    TEST_BOOLEAN_TRUE(SUCCEEDED(hr) || RPC_E_TOO_LATE == hr);
+    /* RPC_E_TOO_LATE means that security has already been initialised for
+     * the process, which is acceptable for this smoke test.
+     */
+    if (RPC_E_TOO_LATE != hr)
+    {
+        TEST_INT_EQ(S_OK, hr);
+    }
 }
 } // anonymous namespace
 
-
 /* ///////////////////////////// end of file //////////////////////////// */
+

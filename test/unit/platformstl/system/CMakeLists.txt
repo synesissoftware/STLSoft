@@ -11,3 +11,4 @@ endif()
 
 add_subdirectory(console_functions)
 add_subdirectory(console_functions.C)
+add_subdirectory(str_set)

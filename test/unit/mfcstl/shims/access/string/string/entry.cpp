@@ -4,8 +4,7 @@
  * Purpose: Unit-tests for the MFCSTL string-access shim umbrella header.
  *
  * Created: 9th August 2026
- * Updated: 14th November 2026
- * Note:    Auto-generated on 9th August 2026 (test initiative); regenerate via test/scripts/ rather than hand-editing layout.
+ * Updated: 28th December 2026
  *
  * ////////////////////////////////////////////////////////////////////// */
 
@@ -29,7 +28,7 @@
 namespace {
 
     static void TEST_UMBRELLA_INCLUDES_COMPILE();
-    static void TEST_CSTRING_SHIMS_VIA_UMBRELLA();
+    static void TEST_CString_SHIMS_VIA_UMBRELLA();
     static void TEST_CWND_SHIMS_VIA_UMBRELLA();
 } // anonymous namespace
 
@@ -48,7 +47,7 @@ int main(int argc, char* argv[])
     if (XTESTS_START_RUNNER(__FILE__, verbosity))
     {
         XTESTS_RUN_CASE(TEST_UMBRELLA_INCLUDES_COMPILE);
-        XTESTS_RUN_CASE(TEST_CSTRING_SHIMS_VIA_UMBRELLA);
+        XTESTS_RUN_CASE(TEST_CString_SHIMS_VIA_UMBRELLA);
         XTESTS_RUN_CASE(TEST_CWND_SHIMS_VIA_UMBRELLA);
 
         XTESTS_PRINT_RESULTS();
@@ -77,7 +76,7 @@ static void TEST_UMBRELLA_INCLUDES_COMPILE()
     TEST_PASSED();
 }
 
-static void TEST_CSTRING_SHIMS_VIA_UMBRELLA()
+static void TEST_CString_SHIMS_VIA_UMBRELLA()
 {
     CString const s(_T("mfcstl"));
 
@@ -95,5 +94,5 @@ static void TEST_CWND_SHIMS_VIA_UMBRELLA()
 }
 } // anonymous namespace
 
-
 /* ///////////////////////////// end of file //////////////////////////// */
+

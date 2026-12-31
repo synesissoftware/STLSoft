@@ -4,7 +4,7 @@
  * Purpose: Unit-tests for `stlsoft::doomgram`.
  *
  * Created: 13th May 2013
- * Updated: 29th October 2026
+ * Updated: 28th December 2026
  *
  * ////////////////////////////////////////////////////////////////////// */
 
@@ -52,17 +52,17 @@ namespace {
     static void TEST_doomgram_DEFAULT_CONSTRUCT();
     static void TEST_doomgram_SINGLE_TIMING_EVENT();
     static void TEST_doomgram_ZERO_TIME_EVENTS();
-    static void TEST_doomgram_UNIFORM_SPREAD_TIMINGS_1();
-    static void TEST_doomgram_UNIFORM_SPREAD_TIMINGS_2();
-    static void TEST_doomgram_UNIFORM_SPREAD_TIMINGS_3();
-    static void TEST_doomgram_UNIFORM_SPREAD_TIMINGS_4();
+    static void TEST_doomgram_UNIFORM_SPREAD_MIXED_UNITS();
+    static void TEST_doomgram_UNIFORM_SPREAD_NS_AND_MS();
+    static void TEST_doomgram_UNIFORM_SPREAD_NS_ONLY();
+    static void TEST_doomgram_UNIFORM_SPREAD_US_ONLY();
     static void TEST_doomgram_SEVERAL_DISTINCT_TIMINGS();
     static void TEST_doomgram_SEVERAL_INTERSECTING_TIMINGS();
     static void TEST_doomgram_MANY_CUMULATIVE_TIMINGS();
     static void TEST_doomgram_OVERFLOW_BY_SECONDS();
     static void TEST_doomgram_OVERFLOW_BY_MICROSECONDS();
 
-    static void TEST_calc_doom_1();
+    static void TEST_calc_doom_DIGIT_COUNTS();
 
     static void TEST_UNSIGNED_OVERFLOW();
 } // anonymous namespace
@@ -84,17 +84,17 @@ int main(int argc, char **argv)
         XTESTS_RUN_CASE(TEST_doomgram_DEFAULT_CONSTRUCT);
         XTESTS_RUN_CASE(TEST_doomgram_SINGLE_TIMING_EVENT);
         XTESTS_RUN_CASE(TEST_doomgram_ZERO_TIME_EVENTS);
-        XTESTS_RUN_CASE(TEST_doomgram_UNIFORM_SPREAD_TIMINGS_1);
-        XTESTS_RUN_CASE(TEST_doomgram_UNIFORM_SPREAD_TIMINGS_2);
-        XTESTS_RUN_CASE(TEST_doomgram_UNIFORM_SPREAD_TIMINGS_3);
-        XTESTS_RUN_CASE(TEST_doomgram_UNIFORM_SPREAD_TIMINGS_4);
+        XTESTS_RUN_CASE(TEST_doomgram_UNIFORM_SPREAD_MIXED_UNITS);
+        XTESTS_RUN_CASE(TEST_doomgram_UNIFORM_SPREAD_NS_AND_MS);
+        XTESTS_RUN_CASE(TEST_doomgram_UNIFORM_SPREAD_NS_ONLY);
+        XTESTS_RUN_CASE(TEST_doomgram_UNIFORM_SPREAD_US_ONLY);
         XTESTS_RUN_CASE(TEST_doomgram_SEVERAL_DISTINCT_TIMINGS);
         XTESTS_RUN_CASE(TEST_doomgram_SEVERAL_INTERSECTING_TIMINGS);
         XTESTS_RUN_CASE(TEST_doomgram_MANY_CUMULATIVE_TIMINGS);
         XTESTS_RUN_CASE(TEST_doomgram_OVERFLOW_BY_SECONDS);
         XTESTS_RUN_CASE(TEST_doomgram_OVERFLOW_BY_MICROSECONDS);
 
-        XTESTS_RUN_CASE(TEST_calc_doom_1);
+        XTESTS_RUN_CASE(TEST_calc_doom_DIGIT_COUNTS);
 
         XTESTS_RUN_CASE(TEST_UNSIGNED_OVERFLOW);
 
@@ -239,7 +239,7 @@ static void TEST_doomgram_ZERO_TIME_EVENTS()
     }
 }
 
-static void TEST_doomgram_UNIFORM_SPREAD_TIMINGS_1()
+static void TEST_doomgram_UNIFORM_SPREAD_MIXED_UNITS()
 {
     stlsoft::doomgram       dg;
     stlsoft::ss_uint64_t    total_event_time_ns;
@@ -292,7 +292,7 @@ static void TEST_doomgram_UNIFORM_SPREAD_TIMINGS_1()
     }
 }
 
-static void TEST_doomgram_UNIFORM_SPREAD_TIMINGS_2()
+static void TEST_doomgram_UNIFORM_SPREAD_NS_AND_MS()
 {
     stlsoft::doomgram       dg;
     stlsoft::ss_uint64_t    total_event_time_ns;
@@ -345,7 +345,7 @@ static void TEST_doomgram_UNIFORM_SPREAD_TIMINGS_2()
     }
 }
 
-static void TEST_doomgram_UNIFORM_SPREAD_TIMINGS_3()
+static void TEST_doomgram_UNIFORM_SPREAD_NS_ONLY()
 {
     stlsoft::doomgram       dg;
     stlsoft::ss_uint64_t    total_event_time_ns;
@@ -398,7 +398,7 @@ static void TEST_doomgram_UNIFORM_SPREAD_TIMINGS_3()
     }
 }
 
-static void TEST_doomgram_UNIFORM_SPREAD_TIMINGS_4()
+static void TEST_doomgram_UNIFORM_SPREAD_US_ONLY()
 {
     stlsoft::doomgram       dg;
     stlsoft::ss_uint64_t    total_event_time_ns;
@@ -685,7 +685,7 @@ static void TEST_doomgram_OVERFLOW_BY_MICROSECONDS()
     }
 }
 
-static void TEST_calc_doom_1()
+static void TEST_calc_doom_DIGIT_COUNTS()
 {
     {
         TEST_INT_EQ(0u, stlsoft::calc_doom(0));
@@ -782,7 +782,6 @@ static void TEST_UNSIGNED_OVERFLOW()
     }
 }
 } // anonymous namespace
-
 
 /* ///////////////////////////// end of file //////////////////////////// */
 

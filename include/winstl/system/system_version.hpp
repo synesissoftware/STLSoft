@@ -5,7 +5,7 @@
  *          information about the host system version.
  *
  * Created: 10th February 2002
- * Updated: 12th November 2026
+ * Updated: 29th December 2026
  *
  * Home:    http://stlsoft.org/
  *
@@ -56,7 +56,7 @@
 # define WINSTL_VER_WINSTL_SYSTEM_HPP_SYSTEM_VERSION_MAJOR      4
 # define WINSTL_VER_WINSTL_SYSTEM_HPP_SYSTEM_VERSION_MINOR      0
 # define WINSTL_VER_WINSTL_SYSTEM_HPP_SYSTEM_VERSION_REVISION   13
-# define WINSTL_VER_WINSTL_SYSTEM_HPP_SYSTEM_VERSION_EDIT       79
+# define WINSTL_VER_WINSTL_SYSTEM_HPP_SYSTEM_VERSION_EDIT       80
 #endif /* !STLSOFT_DOCUMENTATION_SKIP_SECTION */
 
 
@@ -115,9 +115,7 @@ public: // types
     /// This type
     typedef system_version class_type;
 
-public: // accessors
-
-public: // Accessors:Operating System Type
+public: // operating system type
 
     /// Returns \c true if the operating system is one of the NT family (NT, 2000, XP, .NET)
     static ws_bool_t winnt();
@@ -128,7 +126,7 @@ public: // Accessors:Operating System Type
     /// Returns \c true if the operating system is Win32s
     static ws_bool_t win32s();
 
-public: // Accessors:Operating System Version
+public: // operating system version
     /// Returns the operating system major version
     static ws_uint_t major();
 

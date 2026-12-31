@@ -5,7 +5,7 @@
  *          CString_iadaptor class templates.
  *
  * Created: 1st October 2002
- * Updated: 15th November 2026
+ * Updated: 28th December 2026
  *
  * Home:    http://stlsoft.org/
  *
@@ -54,9 +54,9 @@
 
 #ifndef STLSOFT_DOCUMENTATION_SKIP_SECTION
 # define MFCSTL_VER_MFCSTL_COLLECTIONS_HPP_CSTRING_ADAPTORS_MAJOR       4
-# define MFCSTL_VER_MFCSTL_COLLECTIONS_HPP_CSTRING_ADAPTORS_MINOR       1
-# define MFCSTL_VER_MFCSTL_COLLECTIONS_HPP_CSTRING_ADAPTORS_REVISION    11
-# define MFCSTL_VER_MFCSTL_COLLECTIONS_HPP_CSTRING_ADAPTORS_EDIT        112
+# define MFCSTL_VER_MFCSTL_COLLECTIONS_HPP_CSTRING_ADAPTORS_MINOR       2
+# define MFCSTL_VER_MFCSTL_COLLECTIONS_HPP_CSTRING_ADAPTORS_REVISION    1
+# define MFCSTL_VER_MFCSTL_COLLECTIONS_HPP_CSTRING_ADAPTORS_EDIT        116
 #endif /* !STLSOFT_DOCUMENTATION_SKIP_SECTION */
 
 
@@ -157,7 +157,7 @@ public:
 #if !defined(STLSOFT_LF_BIDIRECTIONAL_ITERATOR_SUPPORT)
     /// The mutating iterator type
     typedef LPTSTR                                          iterator;
-    /// The non-mutating (const) iterator type
+    /// The nonmutating (const) iterator type.
     typedef LPCTSTR                                         const_iterator;
 #else /* ? !STLSOFT_LF_BIDIRECTIONAL_ITERATOR_SUPPORT */
     /// The iterator type
@@ -169,7 +169,7 @@ public:
                                         ,   pointer
                                         ,   reference
                                         >::type             iterator;
-    /// The non-mutating (const) iterator type
+    /// The nonmutating (const) iterator type.
     typedef
 # if !defined(STLSOFT_COMPILER_IS_BORLAND)
          ss_typename_type_k
@@ -187,7 +187,7 @@ public:
                                         ,   difference_type
                                         >                   reverse_iterator;
 
-    /// The non-mutating (const) reverse iterator type
+    /// The nonmutating (const) reverse iterator type.
     typedef const_reverse_iterator_base <   const_iterator
                                         ,   value_type const
                                         ,   const_reference
@@ -213,7 +213,7 @@ public:
     {
         return static_cast<interface_type*>(this)->get_actual_string();
     }
-    /// Returns a non-mutating (const) reference to the underlying CString
+    /// Returns a nonmutating (const) reference to the underlying CString.
     CString const&  get_CString() const
     {
         return static_cast<interface_type const*>(this)->get_actual_string();
@@ -264,12 +264,20 @@ public:
     iterator                end();
     /// Begins the iteration
     ///
-    /// \return A non-mutating (const) iterator representing the start of the sequence
+    /// \return A nonmutating (const) iterator representing the start of the
+    ///   sequence.
     const_iterator          begin() const;
     /// Ends the iteration
     ///
-    /// \return A non-mutating (const) iterator representing the end of the sequence
+    /// \return A nonmutating (const) iterator representing the end of the
+    ///   sequence.
     const_iterator          end() const;
+
+    /// Nonmutating iterator at the start of the sequence.
+    const_iterator          cbegin() const;
+
+    /// Nonmutating iterator at the end of the sequence.
+    const_iterator          cend() const;
 #ifdef STLSOFT_LF_BIDIRECTIONAL_ITERATOR_SUPPORT
     /// Begins the iteration
     ///
@@ -281,12 +289,20 @@ public:
     reverse_iterator        rend();
     /// Begins the iteration
     ///
-    /// \return A non-mutating (const) reverse iterator representing the start of the sequence
+    /// \return A nonmutating (const) reverse iterator representing the
+    ///   start of the sequence.
     const_reverse_iterator  rbegin() const;
     /// Ends the iteration
     ///
-    /// \return A non-mutating (const) reverse iterator representing the end of the sequence
+    /// \return A nonmutating (const) reverse iterator representing the end
+    ///   of the sequence.
     const_reverse_iterator  rend() const;
+
+    /// Nonmutating iterator at the start of the reverse sequence.
+    const_reverse_iterator  crbegin() const;
+
+    /// Nonmutating iterator at the end of the reverse sequence.
+    const_reverse_iterator  crend() const;
 #endif /* STLSOFT_LF_BIDIRECTIONAL_ITERATOR_SUPPORT */
 /// @}
 
@@ -1386,6 +1402,22 @@ inline ss_typename_type_ret_k CString_adaptor_base<I>::const_iterator CString_ad
     return this->begin() + this->size();
 }
 
+template <ss_typename_param_k I>
+inline
+ss_typename_type_ret_k CString_adaptor_base<I>::const_iterator
+CString_adaptor_base<I>::cbegin() const
+{
+    return begin();
+}
+
+template <ss_typename_param_k I>
+inline
+ss_typename_type_ret_k CString_adaptor_base<I>::const_iterator
+CString_adaptor_base<I>::cend() const
+{
+    return end();
+}
+
 #ifdef STLSOFT_LF_BIDIRECTIONAL_ITERATOR_SUPPORT
 template <ss_typename_param_k I>
 inline ss_typename_type_ret_k CString_adaptor_base<I>::reverse_iterator CString_adaptor_base<I>::rbegin()
@@ -1406,6 +1438,22 @@ template <ss_typename_param_k I>
 inline ss_typename_type_ret_k CString_adaptor_base<I>::const_reverse_iterator CString_adaptor_base<I>::rend() const
 {
     return const_reverse_iterator(begin());
+}
+
+template <ss_typename_param_k I>
+inline
+ss_typename_type_ret_k CString_adaptor_base<I>::const_reverse_iterator
+CString_adaptor_base<I>::crbegin() const
+{
+    return rbegin();
+}
+
+template <ss_typename_param_k I>
+inline
+ss_typename_type_ret_k CString_adaptor_base<I>::const_reverse_iterator
+CString_adaptor_base<I>::crend() const
+{
+    return rend();
 }
 #endif /* STLSOFT_LF_BIDIRECTIONAL_ITERATOR_SUPPORT */
 

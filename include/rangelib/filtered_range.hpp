@@ -4,7 +4,7 @@
  * Purpose: Range filter adaptor.
  *
  * Created: 9th July 2004
- * Updated: 12th November 2026
+ * Updated: 28th December 2026
  *
  * Home:    http://stlsoft.org/
  *
@@ -41,16 +41,20 @@
  * ////////////////////////////////////////////////////////////////////// */
 
 
-/** \file rangelib/filtered_range.hpp Range filter adaptor */
+/** \file rangelib/filtered_range.hpp
+ *
+ * \brief [C++] Range filter adaptor
+ *   (\ref group__library__Range "Range" Library).
+ */
 
 #ifndef RANGELIB_INCL_RANGELIB_HPP_FILTERED_RANGE
 #define RANGELIB_INCL_RANGELIB_HPP_FILTERED_RANGE
 
 #ifndef STLSOFT_DOCUMENTATION_SKIP_SECTION
 # define RANGELIB_VER_RANGELIB_HPP_FILTERED_RANGE_MAJOR     2
-# define RANGELIB_VER_RANGELIB_HPP_FILTERED_RANGE_MINOR     5
-# define RANGELIB_VER_RANGELIB_HPP_FILTERED_RANGE_REVISION  7
-# define RANGELIB_VER_RANGELIB_HPP_FILTERED_RANGE_EDIT      49
+# define RANGELIB_VER_RANGELIB_HPP_FILTERED_RANGE_MINOR     6
+# define RANGELIB_VER_RANGELIB_HPP_FILTERED_RANGE_REVISION  1
+# define RANGELIB_VER_RANGELIB_HPP_FILTERED_RANGE_EDIT      53
 #endif /* !STLSOFT_DOCUMENTATION_SKIP_SECTION */
 
 
@@ -177,7 +181,7 @@ private:
 # endif /* compiler */
 #endif /* STLSOFT_CF_HAS_MEMBER_TYPE_SUPPORTED */
 private:
-    /// The non-mutating (const) iterator type
+    /// The nonmutating (const) iterator type.
     typedef ss_typename_type_k select_first_type_if<   ss_typename_type_k ::stlsoft::typefixer::fixer_const_iterator<filtered_range_type, HAS_MEMBER_CONST_ITERATOR>::const_iterator
                                                 ,   void
                                                 ,   HAS_MEMBER_CONST_ITERATOR
@@ -191,14 +195,14 @@ private:
 public:
     /// The mutating (non-const) iterator type
     typedef filter_iterator<iterator_base_type, filter_predicate_type>          iterator;
-    /// The non-mutating (const) iterator type
+    /// The nonmutating (const) iterator type.
     typedef filter_iterator<const_iterator_base_type, filter_predicate_type>    const_iterator;
     /// The mutating (non-const) reference type
     typedef ss_typename_type_k select_first_type_if<   ss_typename_type_k ::stlsoft::typefixer::fixer_reference<filtered_range_type, HAS_MEMBER_REFERENCE>::reference
                                                 ,   ss_typename_type_k filtered_range_type::const_reference
                                                 ,   HAS_MEMBER_REFERENCE
                                                 >::type                         reference;
-    /// The non-mutating (const) reference type
+    /// The nonmutating (const) reference type.
     typedef ss_typename_type_k filtered_range_type::const_reference             const_reference;
     /// The value type
     typedef ss_typename_type_k filtered_range_type::value_type                  value_type;
@@ -287,6 +291,18 @@ public:
     const_iterator end() const
     {
         return const_iterator(m_range.end(), m_range.end(), m_predicate);
+    }
+
+    /// Nonmutating iterator at the start of the sequence.
+    const_iterator cbegin() const
+    {
+        return begin();
+    }
+
+    /// Nonmutating iterator at the end of the sequence.
+    const_iterator cend() const
+    {
+        return end();
     }
 /// @}
 

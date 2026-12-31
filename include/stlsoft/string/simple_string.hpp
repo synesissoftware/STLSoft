@@ -4,7 +4,7 @@
  * Purpose: basic_simple_string class template.
  *
  * Created: 19th March 1993
- * Updated: 7th December 2026
+ * Updated: 28th December 2026
  *
  * Home:    http://stlsoft.org/
  *
@@ -53,9 +53,9 @@
 
 #ifndef STLSOFT_DOCUMENTATION_SKIP_SECTION
 # define STLSOFT_VER_STLSOFT_STRING_HPP_SIMPLE_STRING_MAJOR     5
-# define STLSOFT_VER_STLSOFT_STRING_HPP_SIMPLE_STRING_MINOR     1
+# define STLSOFT_VER_STLSOFT_STRING_HPP_SIMPLE_STRING_MINOR     2
 # define STLSOFT_VER_STLSOFT_STRING_HPP_SIMPLE_STRING_REVISION  1
-# define STLSOFT_VER_STLSOFT_STRING_HPP_SIMPLE_STRING_EDIT      296
+# define STLSOFT_VER_STLSOFT_STRING_HPP_SIMPLE_STRING_EDIT      300
 #endif /* !STLSOFT_DOCUMENTATION_SKIP_SECTION */
 
 
@@ -210,7 +210,7 @@ public:
     ,   pointer
     ,   reference
     >::type                                                 iterator;
-    /// The non-mutating (const) iterator type
+    /// The nonmutating (const) iterator type.
     typedef
 #if !defined(STLSOFT_COMPILER_IS_BORLAND)
          ss_typename_type_k
@@ -230,7 +230,7 @@ public:
     ,   pointer
     ,   difference_type
     >::type                                                 reverse_iterator;
-    /// The non-mutating (const) reverse iterator type
+    /// The nonmutating (const) reverse iterator type.
     typedef ss_typename_type_k const_reverse_iterator_generator<
         const_iterator
     ,   value_type
@@ -551,8 +551,26 @@ public:
     {
         return const_cast<class_type*>(this)->end_();
     }
+
+    /// Nonmutating iterator at the start of the sequence.
+    const_iterator          cbegin() const STLSOFT_NOEXCEPT
+    {
+        return begin();
+    }
+
+    /// Nonmutating iterator at the end of the sequence.
+    const_iterator          cend() const STLSOFT_NOEXCEPT
+    {
+        return end();
+    }
 #else /* ? STLSOFT_SIMPLE_STRING_ITERATOR_METHODS_INLINE */
     const_iterator          end() const STLSOFT_NOEXCEPT;
+
+    /// Nonmutating iterator at the start of the sequence.
+    const_iterator          cbegin() const STLSOFT_NOEXCEPT;
+
+    /// Nonmutating iterator at the end of the sequence.
+    const_iterator          cend() const STLSOFT_NOEXCEPT;
 #endif /* STLSOFT_SIMPLE_STRING_ITERATOR_METHODS_INLINE */
     /// Begins the iteration
     ///
@@ -572,6 +590,12 @@ public:
     ///
     /// \return A non-mutable (const) iterator representing the end of the reverse sequence
     const_reverse_iterator  rend() const STLSOFT_NOEXCEPT;
+
+    /// Nonmutating iterator at the start of the reverse sequence.
+    const_reverse_iterator  crbegin() const STLSOFT_NOEXCEPT;
+
+    /// Nonmutating iterator at the end of the reverse sequence.
+    const_reverse_iterator  crend() const STLSOFT_NOEXCEPT;
     /// Begins the reverse iteration
     ///
     /// \return An iterator representing the start of the reverse sequence
@@ -3326,6 +3350,30 @@ basic_simple_string<C, T, A>::end() const STLSOFT_NOEXCEPT
 {
     return const_cast<class_type*>(this)->end_();
 }
+
+template <
+    ss_typename_param_k C
+,   ss_typename_param_k T
+,   ss_typename_param_k A
+>
+inline
+ss_typename_type_ret_k basic_simple_string<C, T, A>::const_iterator
+basic_simple_string<C, T, A>::cbegin() const STLSOFT_NOEXCEPT
+{
+    return begin();
+}
+
+template <
+    ss_typename_param_k C
+,   ss_typename_param_k T
+,   ss_typename_param_k A
+>
+inline
+ss_typename_type_ret_k basic_simple_string<C, T, A>::const_iterator
+basic_simple_string<C, T, A>::cend() const STLSOFT_NOEXCEPT
+{
+    return end();
+}
 #endif /* !STLSOFT_SIMPLE_STRING_ITERATOR_METHODS_INLINE */
 
 template <
@@ -3375,6 +3423,30 @@ ss_typename_type_ret_k basic_simple_string<C, T, A>::const_reverse_iterator
 basic_simple_string<C, T, A>::rend() const STLSOFT_NOEXCEPT
 {
     return const_reverse_iterator(begin());
+}
+
+template <
+    ss_typename_param_k C
+,   ss_typename_param_k T
+,   ss_typename_param_k A
+>
+inline
+ss_typename_type_ret_k basic_simple_string<C, T, A>::const_reverse_iterator
+basic_simple_string<C, T, A>::crbegin() const STLSOFT_NOEXCEPT
+{
+    return rbegin();
+}
+
+template <
+    ss_typename_param_k C
+,   ss_typename_param_k T
+,   ss_typename_param_k A
+>
+inline
+ss_typename_type_ret_k basic_simple_string<C, T, A>::const_reverse_iterator
+basic_simple_string<C, T, A>::crend() const STLSOFT_NOEXCEPT
+{
+    return rend();
 }
 
 template <

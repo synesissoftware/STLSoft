@@ -4,7 +4,7 @@
  * Purpose: Unit-tests for `stlsoft::auto_buffer`.
  *
  * Created: 25th February 2009
- * Updated: 14th November 2026
+ * Updated: 28th December 2026
  *
  * ////////////////////////////////////////////////////////////////////// */
 
@@ -167,52 +167,52 @@ private:
 namespace {
 
     // auto_buffer(size_t)
-    static void TEST_CTOR_N_1();
-    static void TEST_CTOR_N_2();
-    static void TEST_CTOR_N_3();
+    static void TEST_auto_buffer_CTOR_N_DEFAULT_INTERNAL_SIZE_0();
+    static void TEST_auto_buffer_CTOR_N_INTERNAL_10_SIZE_0();
+    static void TEST_auto_buffer_CTOR_N_INTERNAL_10_SIZE_10();
     // auto_buffer(size_t)
-    static void TEST_CTOR_N_V_1();
-    static void TEST_CTOR_N_V_2();
-    static void TEST_CTOR_N_V_3();
-    static void TEST_CTOR_N_V_4();
+    static void TEST_auto_buffer_CTOR_N_V_DEFAULT_INTERNAL_SIZE_0();
+    static void TEST_auto_buffer_CTOR_N_V_INTERNAL_10_SIZE_0();
+    static void TEST_auto_buffer_CTOR_N_V_INTERNAL_10_SIZE_10_CHAR();
+    static void TEST_auto_buffer_CTOR_N_V_INTERNAL_10_SIZE_10_INT();
 #if __cplusplus >= 201103L
 
-    static void TEST_CTOR_INITLIST_1();
-    static void TEST_CTOR_INITLIST_2();
-    static void TEST_CTOR_INITLIST_3();
+    static void TEST_auto_buffer_CTOR_INITLIST_EMPTY();
+    static void TEST_auto_buffer_CTOR_INITLIST_FITS_INTERNAL();
+    static void TEST_auto_buffer_CTOR_INITLIST_EXCEEDS_INTERNAL();
 #endif
 #ifdef STLSOFT_CF_RVALUE_REFERENCES_SUPPORT
 
-    static void TEST_CTOR_MOVE_1();
-    static void TEST_CTOR_MOVE_2();
-    static void TEST_CTOR_MOVE_3();
-    static void TEST_CTOR_MOVE_4();
+    static void TEST_auto_buffer_CTOR_MOVE_DEFAULT_INTERNAL_EMPTY();
+    static void TEST_auto_buffer_CTOR_MOVE_INTERNAL_10_EMPTY();
+    static void TEST_auto_buffer_CTOR_MOVE_INTERNAL_10_FILLED();
+    static void TEST_auto_buffer_CTOR_MOVE_LEAVES_SOURCE_EMPTY();
 #endif /* STLSOFT_CF_RVALUE_REFERENCES_SUPPORT */
-    static void TEST_CTOR_RANGE_POINTERS_1();
-    static void TEST_CTOR_RANGE_POINTERS_2();
-    static void TEST_CTOR_RANGE_POINTERS_3();
+    static void TEST_auto_buffer_CTOR_RANGE_POINTERS_EMPTY();
+    static void TEST_auto_buffer_CTOR_RANGE_POINTERS_EXCEEDS_INTERNAL();
+    static void TEST_auto_buffer_CTOR_RANGE_POINTERS_FITS_INTERNAL();
 #if __cplusplus >= 201703L
 
-    static void TEST_CTOR_RANGE_VEC_ITERS_1();
-    static void TEST_CTOR_RANGE_VEC_ITERS_2();
-    static void TEST_CTOR_RANGE_VEC_ITERS_3();
-    static void TEST_CTOR_RANGE_LIST_ITERS_1();
-    static void TEST_CTOR_RANGE_LIST_ITERS_2();
-    static void TEST_CTOR_RANGE_LIST_ITERS_3();
-    static void TEST_CTOR_RANGE_INPUT_ITERS_1();
-    static void TEST_CTOR_RANGE_INPUT_ITERS_2();
-    static void TEST_CTOR_RANGE_INPUT_ITERS_3();
-    static void TEST_CTOR_RANGE_FWD_ITERS_1();
-    static void TEST_CTOR_RANGE_FWD_ITERS_2();
-    static void TEST_CTOR_RANGE_FWD_ITERS_3();
+    static void TEST_auto_buffer_CTOR_RANGE_VEC_ITERS_EMPTY();
+    static void TEST_auto_buffer_CTOR_RANGE_VEC_ITERS_EXCEEDS_INTERNAL();
+    static void TEST_auto_buffer_CTOR_RANGE_VEC_ITERS_FITS_INTERNAL();
+    static void TEST_auto_buffer_CTOR_RANGE_LIST_ITERS_EMPTY();
+    static void TEST_auto_buffer_CTOR_RANGE_LIST_ITERS_EXCEEDS_INTERNAL();
+    static void TEST_auto_buffer_CTOR_RANGE_LIST_ITERS_FITS_INTERNAL();
+    static void TEST_auto_buffer_CTOR_RANGE_INPUT_ITERS_EMPTY();
+    static void TEST_auto_buffer_CTOR_RANGE_INPUT_ITERS_EXCEEDS_INTERNAL();
+    static void TEST_auto_buffer_CTOR_RANGE_INPUT_ITERS_FITS_INTERNAL();
+    static void TEST_auto_buffer_CTOR_RANGE_FWD_ITERS_EMPTY();
+    static void TEST_auto_buffer_CTOR_RANGE_FWD_ITERS_EXCEEDS_INTERNAL();
+    static void TEST_auto_buffer_CTOR_RANGE_FWD_ITERS_FITS_INTERNAL();
 #endif
 
     // resize(size_t)
     static void TEST_RESIZE();
     // resize(size_t, value)
-    static void TEST_RESIZE_N_V_1();
-    static void TEST_RESIZE_N_V_2();
-    static void TEST_RESIZE_N_V_3();
+    static void TEST_auto_buffer_RESIZE_WITHIN_INTERNAL();
+    static void TEST_auto_buffer_RESIZE_GROW_PAST_INTERNAL_THEN_SHRINK();
+    static void TEST_auto_buffer_RESIZE_FROM_EXTERNAL_TO_EMPTY();
 
     static void TEST_ALLOCATOR_NULL();
 #ifdef ATTEMPT_ALLOCATOR_EXHAUSTION
@@ -224,9 +224,9 @@ namespace {
     static void TEST_copy_from();
 
     // swap(class_type&&)
-    static void TEST_SWAP_1();
-    static void TEST_SWAP_2();
-    static void TEST_SWAP_3();
+    static void TEST_auto_buffer_SWAP_BOTH_INTERNAL();
+    static void TEST_auto_buffer_SWAP_EXTERNAL_INTERNAL_THEN_BOTH_INTERNAL();
+    static void TEST_auto_buffer_SWAP_EXTERNAL_INTERNAL_THEN_INTERNAL_EXTERNAL();
 
     // operator [](size_t) {const}
     static void TEST_SUBSCRIPT();
@@ -260,49 +260,49 @@ int main(int argc, char *argv[])
 
     if (XTESTS_START_RUNNER("test.unit.stlsoft.memory.auto_buffer", verbosity))
     {
-        XTESTS_RUN_CASE(TEST_CTOR_N_1);
-        XTESTS_RUN_CASE(TEST_CTOR_N_2);
-        XTESTS_RUN_CASE(TEST_CTOR_N_3);
-        XTESTS_RUN_CASE(TEST_CTOR_N_V_1);
-        XTESTS_RUN_CASE(TEST_CTOR_N_V_2);
-        XTESTS_RUN_CASE(TEST_CTOR_N_V_3);
-        XTESTS_RUN_CASE(TEST_CTOR_N_V_4);
+        XTESTS_RUN_CASE(TEST_auto_buffer_CTOR_N_DEFAULT_INTERNAL_SIZE_0);
+        XTESTS_RUN_CASE(TEST_auto_buffer_CTOR_N_INTERNAL_10_SIZE_0);
+        XTESTS_RUN_CASE(TEST_auto_buffer_CTOR_N_INTERNAL_10_SIZE_10);
+        XTESTS_RUN_CASE(TEST_auto_buffer_CTOR_N_V_DEFAULT_INTERNAL_SIZE_0);
+        XTESTS_RUN_CASE(TEST_auto_buffer_CTOR_N_V_INTERNAL_10_SIZE_0);
+        XTESTS_RUN_CASE(TEST_auto_buffer_CTOR_N_V_INTERNAL_10_SIZE_10_CHAR);
+        XTESTS_RUN_CASE(TEST_auto_buffer_CTOR_N_V_INTERNAL_10_SIZE_10_INT);
 #if __cplusplus >= 201103L
 
-        XTESTS_RUN_CASE(TEST_CTOR_INITLIST_1);
-        XTESTS_RUN_CASE(TEST_CTOR_INITLIST_2);
-        XTESTS_RUN_CASE(TEST_CTOR_INITLIST_3);
+        XTESTS_RUN_CASE(TEST_auto_buffer_CTOR_INITLIST_EMPTY);
+        XTESTS_RUN_CASE(TEST_auto_buffer_CTOR_INITLIST_FITS_INTERNAL);
+        XTESTS_RUN_CASE(TEST_auto_buffer_CTOR_INITLIST_EXCEEDS_INTERNAL);
 #endif
 #ifdef STLSOFT_CF_RVALUE_REFERENCES_SUPPORT
 
-        XTESTS_RUN_CASE(TEST_CTOR_MOVE_1);
-        XTESTS_RUN_CASE(TEST_CTOR_MOVE_2);
-        XTESTS_RUN_CASE(TEST_CTOR_MOVE_3);
-        XTESTS_RUN_CASE(TEST_CTOR_MOVE_4);
+        XTESTS_RUN_CASE(TEST_auto_buffer_CTOR_MOVE_DEFAULT_INTERNAL_EMPTY);
+        XTESTS_RUN_CASE(TEST_auto_buffer_CTOR_MOVE_INTERNAL_10_EMPTY);
+        XTESTS_RUN_CASE(TEST_auto_buffer_CTOR_MOVE_INTERNAL_10_FILLED);
+        XTESTS_RUN_CASE(TEST_auto_buffer_CTOR_MOVE_LEAVES_SOURCE_EMPTY);
 #endif /* STLSOFT_CF_RVALUE_REFERENCES_SUPPORT */
-        XTESTS_RUN_CASE(TEST_CTOR_RANGE_POINTERS_1);
-        XTESTS_RUN_CASE(TEST_CTOR_RANGE_POINTERS_2);
-        XTESTS_RUN_CASE(TEST_CTOR_RANGE_POINTERS_3);
+        XTESTS_RUN_CASE(TEST_auto_buffer_CTOR_RANGE_POINTERS_EMPTY);
+        XTESTS_RUN_CASE(TEST_auto_buffer_CTOR_RANGE_POINTERS_EXCEEDS_INTERNAL);
+        XTESTS_RUN_CASE(TEST_auto_buffer_CTOR_RANGE_POINTERS_FITS_INTERNAL);
 #if __cplusplus >= 201703L
 
-        XTESTS_RUN_CASE(TEST_CTOR_RANGE_VEC_ITERS_1);
-        XTESTS_RUN_CASE(TEST_CTOR_RANGE_VEC_ITERS_2);
-        XTESTS_RUN_CASE(TEST_CTOR_RANGE_VEC_ITERS_3);
-        XTESTS_RUN_CASE(TEST_CTOR_RANGE_LIST_ITERS_1);
-        XTESTS_RUN_CASE(TEST_CTOR_RANGE_LIST_ITERS_2);
-        XTESTS_RUN_CASE(TEST_CTOR_RANGE_LIST_ITERS_3);
-        XTESTS_RUN_CASE(TEST_CTOR_RANGE_INPUT_ITERS_1);
-        XTESTS_RUN_CASE(TEST_CTOR_RANGE_INPUT_ITERS_2);
-        XTESTS_RUN_CASE(TEST_CTOR_RANGE_INPUT_ITERS_3);
-        XTESTS_RUN_CASE(TEST_CTOR_RANGE_FWD_ITERS_1);
-        XTESTS_RUN_CASE(TEST_CTOR_RANGE_FWD_ITERS_2);
-        XTESTS_RUN_CASE(TEST_CTOR_RANGE_FWD_ITERS_3);
+        XTESTS_RUN_CASE(TEST_auto_buffer_CTOR_RANGE_VEC_ITERS_EMPTY);
+        XTESTS_RUN_CASE(TEST_auto_buffer_CTOR_RANGE_VEC_ITERS_EXCEEDS_INTERNAL);
+        XTESTS_RUN_CASE(TEST_auto_buffer_CTOR_RANGE_VEC_ITERS_FITS_INTERNAL);
+        XTESTS_RUN_CASE(TEST_auto_buffer_CTOR_RANGE_LIST_ITERS_EMPTY);
+        XTESTS_RUN_CASE(TEST_auto_buffer_CTOR_RANGE_LIST_ITERS_EXCEEDS_INTERNAL);
+        XTESTS_RUN_CASE(TEST_auto_buffer_CTOR_RANGE_LIST_ITERS_FITS_INTERNAL);
+        XTESTS_RUN_CASE(TEST_auto_buffer_CTOR_RANGE_INPUT_ITERS_EMPTY);
+        XTESTS_RUN_CASE(TEST_auto_buffer_CTOR_RANGE_INPUT_ITERS_EXCEEDS_INTERNAL);
+        XTESTS_RUN_CASE(TEST_auto_buffer_CTOR_RANGE_INPUT_ITERS_FITS_INTERNAL);
+        XTESTS_RUN_CASE(TEST_auto_buffer_CTOR_RANGE_FWD_ITERS_EMPTY);
+        XTESTS_RUN_CASE(TEST_auto_buffer_CTOR_RANGE_FWD_ITERS_EXCEEDS_INTERNAL);
+        XTESTS_RUN_CASE(TEST_auto_buffer_CTOR_RANGE_FWD_ITERS_FITS_INTERNAL);
 #endif
 
         XTESTS_RUN_CASE(TEST_RESIZE);
-        XTESTS_RUN_CASE(TEST_RESIZE_N_V_1);
-        XTESTS_RUN_CASE(TEST_RESIZE_N_V_2);
-        XTESTS_RUN_CASE(TEST_RESIZE_N_V_3);
+        XTESTS_RUN_CASE(TEST_auto_buffer_RESIZE_WITHIN_INTERNAL);
+        XTESTS_RUN_CASE(TEST_auto_buffer_RESIZE_GROW_PAST_INTERNAL_THEN_SHRINK);
+        XTESTS_RUN_CASE(TEST_auto_buffer_RESIZE_FROM_EXTERNAL_TO_EMPTY);
 
         XTESTS_RUN_CASE(TEST_ALLOCATOR_NULL);
 #ifdef ATTEMPT_ALLOCATOR_EXHAUSTION
@@ -312,9 +312,9 @@ int main(int argc, char *argv[])
 
         XTESTS_RUN_CASE(TEST_copy_from);
 
-        XTESTS_RUN_CASE(TEST_SWAP_1);
-        XTESTS_RUN_CASE(TEST_SWAP_2);
-        XTESTS_RUN_CASE(TEST_SWAP_3);
+        XTESTS_RUN_CASE(TEST_auto_buffer_SWAP_BOTH_INTERNAL);
+        XTESTS_RUN_CASE(TEST_auto_buffer_SWAP_EXTERNAL_INTERNAL_THEN_BOTH_INTERNAL);
+        XTESTS_RUN_CASE(TEST_auto_buffer_SWAP_EXTERNAL_INTERNAL_THEN_INTERNAL_EXTERNAL);
 
         XTESTS_RUN_CASE(TEST_SUBSCRIPT);
 
@@ -354,7 +354,7 @@ namespace {
     };
 
 
-static void TEST_CTOR_N_1()
+static void TEST_auto_buffer_CTOR_N_DEFAULT_INTERNAL_SIZE_0()
 {
 #if __cplusplus >= 202002L
     static
@@ -367,7 +367,7 @@ static void TEST_CTOR_N_1()
     TEST_INT_NE(0u, buff.internal_size());
 }
 
-static void TEST_CTOR_N_2()
+static void TEST_auto_buffer_CTOR_N_INTERNAL_10_SIZE_0()
 {
 #if __cplusplus >= 202002L
     static
@@ -380,7 +380,7 @@ static void TEST_CTOR_N_2()
     TEST_INT_EQ(10u, buff.internal_size());
 }
 
-static void TEST_CTOR_N_3()
+static void TEST_auto_buffer_CTOR_N_INTERNAL_10_SIZE_10()
 {
 #if __cplusplus >= 202002L
     static
@@ -393,7 +393,7 @@ static void TEST_CTOR_N_3()
     TEST_INT_EQ(10u, buff.internal_size());
 }
 
-static void TEST_CTOR_N_V_1()
+static void TEST_auto_buffer_CTOR_N_V_DEFAULT_INTERNAL_SIZE_0()
 {
 #if __cplusplus >= 202002L
     static
@@ -406,7 +406,7 @@ static void TEST_CTOR_N_V_1()
     TEST_INT_NE(0u, buff.internal_size());
 }
 
-static void TEST_CTOR_N_V_2()
+static void TEST_auto_buffer_CTOR_N_V_INTERNAL_10_SIZE_0()
 {
 #if __cplusplus >= 202002L
     static
@@ -419,7 +419,7 @@ static void TEST_CTOR_N_V_2()
     TEST_INT_EQ(10u, buff.internal_size());
 }
 
-static void TEST_CTOR_N_V_3()
+static void TEST_auto_buffer_CTOR_N_V_INTERNAL_10_SIZE_10_CHAR()
 {
 #if __cplusplus >= 202002L
     static
@@ -435,7 +435,7 @@ static void TEST_CTOR_N_V_3()
     TEST_CHAR_EQ('a', buff[9]);
 }
 
-static void TEST_CTOR_N_V_4()
+static void TEST_auto_buffer_CTOR_N_V_INTERNAL_10_SIZE_10_INT()
 {
 #if __cplusplus >= 202002L
     static
@@ -452,7 +452,7 @@ static void TEST_CTOR_N_V_4()
 
 #if __cplusplus >= 201103L
 
-static void TEST_CTOR_INITLIST_1()
+static void TEST_auto_buffer_CTOR_INITLIST_EMPTY()
 {
     stlsoft::auto_buffer<int, 10> buff = {};
 
@@ -461,7 +461,7 @@ static void TEST_CTOR_INITLIST_1()
 }
 
 
-static void TEST_CTOR_INITLIST_2()
+static void TEST_auto_buffer_CTOR_INITLIST_FITS_INTERNAL()
 {
     stlsoft::auto_buffer<int, 10> buff = { 0, 1, 2, 3, 4, 5, 6, 7, 8, 9 };
 
@@ -473,7 +473,7 @@ static void TEST_CTOR_INITLIST_2()
     TEST_INT_EQ(9, buff[9]);
 }
 
-static void TEST_CTOR_INITLIST_3()
+static void TEST_auto_buffer_CTOR_INITLIST_EXCEEDS_INTERNAL()
 {
     stlsoft::auto_buffer<int, 10> buff = { 0, 1, 2, 3, 4, 5, 6, 7, 8, 9, 10 };
 
@@ -487,7 +487,7 @@ static void TEST_CTOR_INITLIST_3()
 #endif
 #ifdef STLSOFT_CF_RVALUE_REFERENCES_SUPPORT
 
-static void TEST_CTOR_MOVE_1()
+static void TEST_auto_buffer_CTOR_MOVE_DEFAULT_INTERNAL_EMPTY()
 {
     stlsoft::auto_buffer<char> rhs(0, 'a');
     stlsoft::auto_buffer<char> buff(std::move(rhs));
@@ -497,7 +497,7 @@ static void TEST_CTOR_MOVE_1()
     TEST_INT_NE(0u, buff.internal_size());
 }
 
-static void TEST_CTOR_MOVE_2()
+static void TEST_auto_buffer_CTOR_MOVE_INTERNAL_10_EMPTY()
 {
     stlsoft::auto_buffer<char, 10> rhs(0, 'a');
     stlsoft::auto_buffer<char, 10> buff(std::move(rhs));
@@ -507,7 +507,7 @@ static void TEST_CTOR_MOVE_2()
     TEST_INT_EQ(10u, buff.internal_size());
 }
 
-static void TEST_CTOR_MOVE_3()
+static void TEST_auto_buffer_CTOR_MOVE_INTERNAL_10_FILLED()
 {
     stlsoft::auto_buffer<char, 10> rhs(10, 'a');
     stlsoft::auto_buffer<char, 10> buff(std::move(rhs));
@@ -520,7 +520,7 @@ static void TEST_CTOR_MOVE_3()
     TEST_CHAR_EQ('a', buff[9]);
 }
 
-static void TEST_CTOR_MOVE_4()
+static void TEST_auto_buffer_CTOR_MOVE_LEAVES_SOURCE_EMPTY()
 {
     stlsoft::auto_buffer<int, 10> buff(10u, 123);
 
@@ -543,7 +543,7 @@ static void TEST_CTOR_MOVE_4()
 }
 #endif /* STLSOFT_CF_RVALUE_REFERENCES_SUPPORT */
 
-static void TEST_CTOR_RANGE_POINTERS_1()
+static void TEST_auto_buffer_CTOR_RANGE_POINTERS_EMPTY()
 {
     stlsoft::auto_buffer<int> buff(&INTEGERS[0], &INTEGERS[0] + 0);
 
@@ -552,7 +552,7 @@ static void TEST_CTOR_RANGE_POINTERS_1()
     TEST_INT_EQ(0, std::accumulate(buff.begin(), buff.end(), 0));
 }
 
-static void TEST_CTOR_RANGE_POINTERS_2()
+static void TEST_auto_buffer_CTOR_RANGE_POINTERS_EXCEEDS_INTERNAL()
 {
     stlsoft::auto_buffer<int, 10> buff(&INTEGERS[0] + 0, &INTEGERS[0] + STLSOFT_NUM_ELEMENTS(INTEGERS));
 
@@ -561,7 +561,7 @@ static void TEST_CTOR_RANGE_POINTERS_2()
     TEST_INT_EQ(4950, std::accumulate(buff.begin(), buff.end(), 0));
 }
 
-static void TEST_CTOR_RANGE_POINTERS_3()
+static void TEST_auto_buffer_CTOR_RANGE_POINTERS_FITS_INTERNAL()
 {
     stlsoft::auto_buffer<int, 100> buff(&INTEGERS[0], &INTEGERS[0] + STLSOFT_NUM_ELEMENTS(INTEGERS));
 
@@ -572,7 +572,7 @@ static void TEST_CTOR_RANGE_POINTERS_3()
 
 #if __cplusplus >= 201703L
 
-static void TEST_CTOR_RANGE_VEC_ITERS_1()
+static void TEST_auto_buffer_CTOR_RANGE_VEC_ITERS_EMPTY()
 {
     std::vector<int>                src(&INTEGERS[0], &INTEGERS[0] + 0);
     stlsoft::auto_buffer<int, 10>   buff(src.begin(), src.end());
@@ -582,7 +582,7 @@ static void TEST_CTOR_RANGE_VEC_ITERS_1()
     TEST_INT_EQ(0, std::accumulate(buff.begin(), buff.end(), 0));
 }
 
-static void TEST_CTOR_RANGE_VEC_ITERS_2()
+static void TEST_auto_buffer_CTOR_RANGE_VEC_ITERS_EXCEEDS_INTERNAL()
 {
     std::vector<int>                src(&INTEGERS[0], &INTEGERS[0] + STLSOFT_NUM_ELEMENTS(INTEGERS));
     stlsoft::auto_buffer<int, 10>   buff(src.begin(), src.end());
@@ -592,7 +592,7 @@ static void TEST_CTOR_RANGE_VEC_ITERS_2()
     TEST_INT_EQ(4950, std::accumulate(buff.begin(), buff.end(), 0));
 }
 
-static void TEST_CTOR_RANGE_VEC_ITERS_3()
+static void TEST_auto_buffer_CTOR_RANGE_VEC_ITERS_FITS_INTERNAL()
 {
     std::vector<int>                src(&INTEGERS[0], &INTEGERS[0] + STLSOFT_NUM_ELEMENTS(INTEGERS));
     stlsoft::auto_buffer<int, 100>  buff(src.begin(), src.end());
@@ -602,7 +602,7 @@ static void TEST_CTOR_RANGE_VEC_ITERS_3()
     TEST_INT_EQ(4950, std::accumulate(buff.begin(), buff.end(), 0));
 }
 
-static void TEST_CTOR_RANGE_LIST_ITERS_1()
+static void TEST_auto_buffer_CTOR_RANGE_LIST_ITERS_EMPTY()
 {
     std::list<int>                  src(&INTEGERS[0], &INTEGERS[0] + 0);
     stlsoft::auto_buffer<int, 10>   buff(src.begin(), src.end());
@@ -612,7 +612,7 @@ static void TEST_CTOR_RANGE_LIST_ITERS_1()
     TEST_INT_EQ(0, std::accumulate(buff.begin(), buff.end(), 0));
 }
 
-static void TEST_CTOR_RANGE_LIST_ITERS_2()
+static void TEST_auto_buffer_CTOR_RANGE_LIST_ITERS_EXCEEDS_INTERNAL()
 {
     std::list<int>                  src(&INTEGERS[0], &INTEGERS[0] + STLSOFT_NUM_ELEMENTS(INTEGERS));
     stlsoft::auto_buffer<int, 10>   buff(src.begin(), src.end());
@@ -622,7 +622,7 @@ static void TEST_CTOR_RANGE_LIST_ITERS_2()
     TEST_INT_EQ(4950, std::accumulate(buff.begin(), buff.end(), 0));
 }
 
-static void TEST_CTOR_RANGE_LIST_ITERS_3()
+static void TEST_auto_buffer_CTOR_RANGE_LIST_ITERS_FITS_INTERNAL()
 {
     std::list<int>                  src(&INTEGERS[0], &INTEGERS[0] + STLSOFT_NUM_ELEMENTS(INTEGERS));
     stlsoft::auto_buffer<int, 100>  buff(src.begin(), src.end());
@@ -632,7 +632,7 @@ static void TEST_CTOR_RANGE_LIST_ITERS_3()
     TEST_INT_EQ(4950, std::accumulate(buff.begin(), buff.end(), 0));
 }
 
-static void TEST_CTOR_RANGE_INPUT_ITERS_1()
+static void TEST_auto_buffer_CTOR_RANGE_INPUT_ITERS_EMPTY()
 {
 # if defined(STLSOFT_COMPILER_IS_MSVC) &&\
      __cplusplus >= 202002L
@@ -651,7 +651,7 @@ static void TEST_CTOR_RANGE_INPUT_ITERS_1()
     TEST_INT_EQ(0, std::accumulate(buff.begin(), buff.end(), 0));
 }
 
-static void TEST_CTOR_RANGE_INPUT_ITERS_2()
+static void TEST_auto_buffer_CTOR_RANGE_INPUT_ITERS_EXCEEDS_INTERNAL()
 {
 # if defined(STLSOFT_COMPILER_IS_MSVC) &&\
      __cplusplus >= 202002L
@@ -670,7 +670,7 @@ static void TEST_CTOR_RANGE_INPUT_ITERS_2()
     TEST_INT_EQ(4950, std::accumulate(buff.begin(), buff.end(), 0));
 }
 
-static void TEST_CTOR_RANGE_INPUT_ITERS_3()
+static void TEST_auto_buffer_CTOR_RANGE_INPUT_ITERS_FITS_INTERNAL()
 {
 # if defined(STLSOFT_COMPILER_IS_MSVC) &&\
      __cplusplus >= 202002L
@@ -688,7 +688,7 @@ static void TEST_CTOR_RANGE_INPUT_ITERS_3()
     TEST_INT_EQ(4950, std::accumulate(buff.begin(), buff.end(), 0));
 }
 
-static void TEST_CTOR_RANGE_FWD_ITERS_1()
+static void TEST_auto_buffer_CTOR_RANGE_FWD_ITERS_EMPTY()
 {
 # if defined(STLSOFT_COMPILER_IS_MSVC) &&\
      __cplusplus >= 202002L
@@ -707,7 +707,7 @@ static void TEST_CTOR_RANGE_FWD_ITERS_1()
     TEST_INT_EQ(0, std::accumulate(buff.begin(), buff.end(), 0));
 }
 
-static void TEST_CTOR_RANGE_FWD_ITERS_2()
+static void TEST_auto_buffer_CTOR_RANGE_FWD_ITERS_EXCEEDS_INTERNAL()
 {
 # if defined(STLSOFT_COMPILER_IS_MSVC) &&\
      __cplusplus >= 202002L
@@ -726,7 +726,7 @@ static void TEST_CTOR_RANGE_FWD_ITERS_2()
     TEST_INT_EQ(4950, std::accumulate(buff.begin(), buff.end(), 0));
 }
 
-static void TEST_CTOR_RANGE_FWD_ITERS_3()
+static void TEST_auto_buffer_CTOR_RANGE_FWD_ITERS_FITS_INTERNAL()
 {
 # if defined(STLSOFT_COMPILER_IS_MSVC) &&\
      __cplusplus >= 202002L
@@ -769,7 +769,7 @@ static void TEST_RESIZE()
     }}
 }
 
-static void TEST_RESIZE_N_V_1()
+static void TEST_auto_buffer_RESIZE_WITHIN_INTERNAL()
 {
     typedef stlsoft::auto_buffer<int, 10> ab_int_10_t;
 
@@ -796,7 +796,7 @@ static void TEST_RESIZE_N_V_1()
     TEST_INT_EQ(44, std::accumulate(buff.begin(), buff.end(), 0));
 }
 
-static void TEST_RESIZE_N_V_2()
+static void TEST_auto_buffer_RESIZE_GROW_PAST_INTERNAL_THEN_SHRINK()
 {
     typedef stlsoft::auto_buffer<int, 10> ab_int_10_t;
 
@@ -830,7 +830,7 @@ static void TEST_RESIZE_N_V_2()
     TEST_INT_EQ(555, std::accumulate(buff.begin(), buff.end(), 0));
 }
 
-static void TEST_RESIZE_N_V_3()
+static void TEST_auto_buffer_RESIZE_FROM_EXTERNAL_TO_EMPTY()
 {
     typedef stlsoft::auto_buffer<int, 10> ab_int_10_t;
 
@@ -1001,7 +1001,7 @@ static void TEST_copy_from()
     TEST_INT_EQ(-5, std::accumulate(buff2.rbegin(), buff2.rend(), 0));
 }
 
-static void TEST_SWAP_1()
+static void TEST_auto_buffer_SWAP_BOTH_INTERNAL()
 {
     // ab1.swap(ab2)
     {
@@ -1094,7 +1094,7 @@ static void TEST_SWAP_1()
     }
 }
 
-static void TEST_SWAP_2()
+static void TEST_auto_buffer_SWAP_EXTERNAL_INTERNAL_THEN_BOTH_INTERNAL()
 {
     // ab1.swap(ab2)
     {
@@ -1187,7 +1187,7 @@ static void TEST_SWAP_2()
     }
 }
 
-static void TEST_SWAP_3()
+static void TEST_auto_buffer_SWAP_EXTERNAL_INTERNAL_THEN_INTERNAL_EXTERNAL()
 {
     // ab1.swap(ab2)
     {
@@ -1409,7 +1409,6 @@ static void TEST_RBEGIN_AND_REND()
     TEST_INT_EQ(-9, std::accumulate(cbuff.crbegin() + 1, cbuff.crend() - 0, 0));
 }
 } // anonymous namespace
-
 
 /* ///////////////////////////// end of file //////////////////////////// */
 

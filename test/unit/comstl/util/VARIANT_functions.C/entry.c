@@ -4,7 +4,7 @@
  * Purpose: Scratch test for VARIANT functions.
  *
  * Created: 26th October 2008
- * Updated: 14th November 2026
+ * Updated: 28th December 2026
  *
  * ////////////////////////////////////////////////////////////////////// */
 
@@ -239,7 +239,7 @@ void release_VARIANTS(VARIANT* pvarEMPTY, VARIANT* pvarNULL, VARIANT* pvarI4, VA
     VariantClear(pvarUNKNOWN);
 }
 
-static void TEST__VARIANT__EQUAL_VT__EMPTY()
+static void TEST__VARIANT__EQUAL_VT__EMPTY(void)
 {
     VARIANT varEMPTY;
     VARIANT varNULL;
@@ -276,7 +276,7 @@ static void TEST__VARIANT__EQUAL_VT__EMPTY()
     }
 }
 
-static void TEST__VARIANT__EQUAL_VT_NULL()
+static void TEST__VARIANT__EQUAL_VT_NULL(void)
 {
     VARIANT varEMPTY;
     VARIANT varNULL;
@@ -313,7 +313,7 @@ static void TEST__VARIANT__EQUAL_VT_NULL()
     }
 }
 
-static void TEST__VARIANT__EQUAL_VT_I4()
+static void TEST__VARIANT__EQUAL_VT_I4(void)
 {
     VARIANT varEMPTY;
     VARIANT varNULL;
@@ -350,7 +350,7 @@ static void TEST__VARIANT__EQUAL_VT_I4()
     }
 }
 
-static void TEST__VARIANT__EQUAL_VT__BSTR()
+static void TEST__VARIANT__EQUAL_VT__BSTR(void)
 {
     VARIANT varEMPTY;
     VARIANT varNULL;
@@ -387,7 +387,7 @@ static void TEST__VARIANT__EQUAL_VT__BSTR()
     }
 }
 
-static void TEST__VARIANT__EQUAL_VT_R8()
+static void TEST__VARIANT__EQUAL_VT_R8(void)
 {
     VARIANT varEMPTY;
     VARIANT varNULL;
@@ -424,7 +424,7 @@ static void TEST__VARIANT__EQUAL_VT_R8()
     }
 }
 
-static void TEST__VARIANT__EQUAL_VT__DECIMAL()
+static void TEST__VARIANT__EQUAL_VT__DECIMAL(void)
 {
     VARIANT varEMPTY;
     VARIANT varNULL;
@@ -622,7 +622,6 @@ static void TEST__VARIANT__CHANGE_TYPE_VT__BSTR(void)
         release_VARIANTS(&varEMPTY, &varNULL, &varI4, &varBSTR, &varR8, &varDECIMAL, &varDISPATCH, &varUNKNOWN);
     }
 }
-
 
 /* ///////////////////////////// end of file //////////////////////////// */
 

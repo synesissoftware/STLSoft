@@ -2,10 +2,14 @@
  * File:    test/unit/winstl/filesystem/filesystem_traits/entry.cpp
  *
  * Purpose: Unit-tests for `winstl::filesystem_traits` (incl. R9 traits vs
- *          classify UNC coarseness).
+ *          classify UNC coarseness); `get_full_path_name(..., ppFile)` —
+ *          when `*ppFile` is non-`nullptr` it must address the basename,
+ *          not the last path-name separator; with a trailing separator
+ *          it must address the terminating NUL (or, for a quoted path,
+ *          the closing quote).
  *
  * Created: 31st December 2008
- * Updated: 14th November 2026
+ * Updated: 29th December 2026
  *
  * ////////////////////////////////////////////////////////////////////// */
 
@@ -47,25 +51,25 @@ namespace {
     static void TEST_basename_is_dots(); // => `basename_is_dots()` => `basename_is_dots()`
     static void TEST_starts_with_dots();
 
-    static void TEST_ensure_dir_end_1(); // TODO: rename to `dirname_ensure_pns()`
-    static void TEST_ensure_dir_end_RESIZE_FAILURE_sets_ERROR_OUTOFMEMORY();
+    static void TEST_ensure_dir_end(); // TODO: rename to `dirname_ensure_pns()`
+    static void TEST_ensure_dir_end_RESIZE_FAILURE_SETS_ERROR_OUTOFMEMORY();
 
-    static void TEST_has_dir_end_1();
+    static void TEST_has_dir_end();
 
-    static void TEST_remove_dir_end_1();
+    static void TEST_remove_dir_end();
     static void TEST_REMOVE_THEN_ENSURE_ROUND_TRIP();
 
     static void TEST_find_last_path_name_separator();
     static void TEST_find_next_path_name_separator();
 
-    static void TEST_path_is_rooted_1();
-    static void TEST_path_is_rooted_2();
+    static void TEST_path_is_rooted_C_STRING();
+    static void TEST_path_is_rooted_COUNTED();
     //static void TEST_path_is_rooted_3();
-    static void TEST_path_is_absolute_1();
-    static void TEST_path_is_absolute_2();
-    static void TEST_path_is_UNC_1();
-    static void TEST_path_is_UNC_2();
-    static void TEST_traits_vs_classify_UNC_coarseness();
+    static void TEST_path_is_absolute_C_STRING();
+    static void TEST_path_is_absolute_COUNTED();
+    static void TEST_is_path_UNC_C_STRING();
+    static void TEST_is_path_UNC_COUNTED();
+    static void TEST_TRAITS_VS_CLASSIFY_UNC_COARSENESS();
 
     static void TEST_is_path_name_separator();
     static void TEST_is_root_designator();
@@ -78,6 +82,14 @@ namespace {
     static void TEST_pathComparisonIsCaseSensitive();
 
     static void TEST_str_fs_compare();
+
+    static void TEST_get_full_path_name_ppFile_IS_BASENAME_m();
+    static void TEST_get_full_path_name_ppFile_IS_BASENAME_w();
+    static void TEST_get_full_path_name_ppFile_IS_EMPTY_BASENAME_WHEN_TRAILING_SEPARATOR_m();
+    static void TEST_get_full_path_name_ppFile_IS_EMPTY_BASENAME_WHEN_TRAILING_SEPARATOR_w();
+    static void TEST_get_full_path_name_ppFile_IS_NULL_WHEN_PATH_NOT_WRITTEN_m();
+    static void TEST_get_full_path_name_ppFile_IS_NULL_WHEN_PATH_NOT_WRITTEN_w();
+    static void TEST_get_full_path_name_ppFile_WHEN_QUOTED_m();
 } // anonymous namespace
 
 
@@ -97,26 +109,26 @@ int main(int argc, char *argv[])
         XTESTS_RUN_CASE(TEST_basename_is_dots);
         XTESTS_RUN_CASE(TEST_starts_with_dots);
 
-        XTESTS_RUN_CASE(TEST_ensure_dir_end_1);
-        XTESTS_RUN_CASE(TEST_ensure_dir_end_RESIZE_FAILURE_sets_ERROR_OUTOFMEMORY);
+        XTESTS_RUN_CASE(TEST_ensure_dir_end);
+        XTESTS_RUN_CASE(TEST_ensure_dir_end_RESIZE_FAILURE_SETS_ERROR_OUTOFMEMORY);
 
-        XTESTS_RUN_CASE(TEST_has_dir_end_1);
+        XTESTS_RUN_CASE(TEST_has_dir_end);
 
-        XTESTS_RUN_CASE(TEST_remove_dir_end_1);
+        XTESTS_RUN_CASE(TEST_remove_dir_end);
         XTESTS_RUN_CASE(TEST_REMOVE_THEN_ENSURE_ROUND_TRIP);
 
-        XTESTS_RUN_CASE(TEST_path_is_absolute_1);
-        XTESTS_RUN_CASE(TEST_path_is_absolute_2);
+        XTESTS_RUN_CASE(TEST_path_is_absolute_C_STRING);
+        XTESTS_RUN_CASE(TEST_path_is_absolute_COUNTED);
 
         XTESTS_RUN_CASE(TEST_find_last_path_name_separator);
         XTESTS_RUN_CASE(TEST_find_next_path_name_separator);
 
-        XTESTS_RUN_CASE(TEST_path_is_rooted_1);
-        XTESTS_RUN_CASE(TEST_path_is_rooted_2);
+        XTESTS_RUN_CASE(TEST_path_is_rooted_C_STRING);
+        XTESTS_RUN_CASE(TEST_path_is_rooted_COUNTED);
 
-        XTESTS_RUN_CASE(TEST_path_is_UNC_1);
-        XTESTS_RUN_CASE(TEST_path_is_UNC_2);
-        XTESTS_RUN_CASE(TEST_traits_vs_classify_UNC_coarseness);
+        XTESTS_RUN_CASE(TEST_is_path_UNC_C_STRING);
+        XTESTS_RUN_CASE(TEST_is_path_UNC_COUNTED);
+        XTESTS_RUN_CASE(TEST_TRAITS_VS_CLASSIFY_UNC_COARSENESS);
 
         XTESTS_RUN_CASE(TEST_is_path_name_separator);
         XTESTS_RUN_CASE(TEST_is_root_designator);
@@ -129,6 +141,14 @@ int main(int argc, char *argv[])
         XTESTS_RUN_CASE(TEST_pathComparisonIsCaseSensitive);
 
         XTESTS_RUN_CASE(TEST_str_fs_compare);
+
+        XTESTS_RUN_CASE(TEST_get_full_path_name_ppFile_IS_BASENAME_m);
+        XTESTS_RUN_CASE(TEST_get_full_path_name_ppFile_IS_BASENAME_w);
+        XTESTS_RUN_CASE(TEST_get_full_path_name_ppFile_IS_EMPTY_BASENAME_WHEN_TRAILING_SEPARATOR_m);
+        XTESTS_RUN_CASE(TEST_get_full_path_name_ppFile_IS_EMPTY_BASENAME_WHEN_TRAILING_SEPARATOR_w);
+        XTESTS_RUN_CASE(TEST_get_full_path_name_ppFile_IS_NULL_WHEN_PATH_NOT_WRITTEN_m);
+        XTESTS_RUN_CASE(TEST_get_full_path_name_ppFile_IS_NULL_WHEN_PATH_NOT_WRITTEN_w);
+        XTESTS_RUN_CASE(TEST_get_full_path_name_ppFile_WHEN_QUOTED_m);
 
         XTESTS_PRINT_RESULTS();
 
@@ -269,7 +289,7 @@ static void TEST_starts_with_dots()
     }
 }
 
-static void TEST_ensure_dir_end_1()
+static void TEST_ensure_dir_end()
 {
     // empty string
     {
@@ -553,7 +573,7 @@ static void TEST_ensure_dir_end_1()
     }
 }
 
-static void TEST_ensure_dir_end_RESIZE_FAILURE_sets_ERROR_OUTOFMEMORY()
+static void TEST_ensure_dir_end_RESIZE_FAILURE_SETS_ERROR_OUTOFMEMORY()
 {
     fail_resize_buffer  rb;
 
@@ -571,7 +591,7 @@ static void TEST_ensure_dir_end_RESIZE_FAILURE_sets_ERROR_OUTOFMEMORY()
     TEST_INT_EQ(ERROR_OUTOFMEMORY, filesystem_traits_m_t::get_last_error());
 }
 
-static void TEST_has_dir_end_1()
+static void TEST_has_dir_end()
 {
     // empty string
     {
@@ -782,7 +802,7 @@ static void TEST_has_dir_end_1()
     }
 }
 
-static void TEST_remove_dir_end_1()
+static void TEST_remove_dir_end()
 {
     // empty string
     {
@@ -1075,7 +1095,7 @@ static void TEST_REMOVE_THEN_ENSURE_ROUND_TRIP()
     TEST_MS_EQ("abc\\", buff.data());
 }
 
-static void TEST_path_is_absolute_1()
+static void TEST_path_is_absolute_C_STRING()
 {
     {
         TEST_BOOLEAN_FALSE(filesystem_traits_m_t::path_is_absolute(""));
@@ -1140,7 +1160,7 @@ static void TEST_path_is_absolute_1()
     }
 }
 
-static void TEST_path_is_absolute_2()
+static void TEST_path_is_absolute_COUNTED()
 {
     {
         TEST_BOOLEAN_FALSE(filesystem_traits_m_t::path_is_absolute("a", 0));
@@ -1537,7 +1557,7 @@ static void TEST_find_next_path_name_separator()
     }
 }
 
-static void TEST_path_is_rooted_1()
+static void TEST_path_is_rooted_C_STRING()
 {
     TEST_BOOLEAN_FALSE(filesystem_traits_m_t::path_is_rooted(""));
     TEST_BOOLEAN_FALSE(filesystem_traits_m_t::path_is_rooted("a"));
@@ -1565,7 +1585,7 @@ static void TEST_path_is_rooted_1()
     TEST_BOOLEAN_TRUE(filesystem_traits_m_t::path_is_rooted("\\\\svr\\share\\./a"));
 }
 
-static void TEST_path_is_rooted_2()
+static void TEST_path_is_rooted_COUNTED()
 {
     TEST_BOOLEAN_FALSE(filesystem_traits_m_t::path_is_rooted("a", 0));
     TEST_BOOLEAN_FALSE(filesystem_traits_m_t::path_is_rooted("a", 1));
@@ -1628,7 +1648,7 @@ static void TEST_path_is_rooted_2()
     TEST_BOOLEAN_TRUE(filesystem_traits_m_t::path_is_rooted("\\\\svr\\share\\./a", 3));
 }
 
-static void TEST_path_is_UNC_1()
+static void TEST_is_path_UNC_C_STRING()
 {
     {
         TEST_BOOLEAN_FALSE(filesystem_traits_m_t::is_path_UNC(""));
@@ -1658,7 +1678,7 @@ static void TEST_path_is_UNC_1()
     }
 }
 
-static void TEST_path_is_UNC_2()
+static void TEST_is_path_UNC_COUNTED()
 {
     {
         TEST_BOOLEAN_FALSE(filesystem_traits_m_t::is_path_UNC("a", 0));
@@ -1726,7 +1746,7 @@ static void TEST_path_is_UNC_2()
 /* R9: string predicates stay coarse; classify lattice is authoritative for
  * incompleteness. Complete UNC roots agree on both surfaces.
  */
-static void TEST_traits_vs_classify_UNC_coarseness()
+static void TEST_TRAITS_VS_CLASSIFY_UNC_COARSENESS()
 {
     filesystem_traits_m_t::path_classification_results_type results;
 
@@ -1996,8 +2016,257 @@ static void TEST_str_fs_compare()
         }
     }
 }
-} // anonymous namespace
 
+static void TEST_get_full_path_name_ppFile_IS_BASENAME_m()
+{
+    char const* const   fileName    =   "C:\\dir\\name.ext";
+    char*               pFileProbe  =   NULL;
+    ss_size_t const     need        =   filesystem_traits_m_t::get_full_path_name(
+                                            fileName
+                                        ,   0
+                                        ,   static_cast<char*>(NULL)
+                                        ,   &pFileProbe
+                                        );
+
+    XTESTS_REQUIRE(TEST_INT_GT(1, need));
+
+    ab_m_t          buff(need);
+    char*           pFile   =   NULL;
+    ss_size_t const n       =   filesystem_traits_m_t::get_full_path_name(
+                                    fileName
+                                ,   buff.size()
+                                ,   &buff[0]
+                                ,   &pFile
+                                );
+
+    XTESTS_REQUIRE(TEST_INT_GT(0, n));
+    XTESTS_REQUIRE(TEST_INT_GE(n + 1, buff.size()));
+
+    char const* const   sep =   filesystem_traits_m_t::find_last_path_name_separator(&buff[0]);
+
+    XTESTS_REQUIRE(TEST_PTR_NOT_NULL(sep));
+    TEST_PTR_NOT_NULL(pFile);
+    TEST_PTR_EQ(sep + 1, pFile);
+    TEST_PTR_NE(sep, pFile);
+
+    if (NULL != pFile)
+    {
+        TEST_BOOLEAN_FALSE(filesystem_traits_m_t::is_path_name_separator(*pFile));
+        TEST_MS_EQ("name.ext", pFile);
+    }
+}
+
+static void TEST_get_full_path_name_ppFile_IS_BASENAME_w()
+{
+    wchar_t const* const    fileName    =   L"C:\\dir\\name.ext";
+    wchar_t*                pFileProbe  =   NULL;
+    ss_size_t const         need        =   filesystem_traits_w_t::get_full_path_name(
+                                                fileName
+                                            ,   0
+                                            ,   static_cast<wchar_t*>(NULL)
+                                            ,   &pFileProbe
+                                            );
+
+    XTESTS_REQUIRE(TEST_INT_GT(1, need));
+
+    ab_w_t          buff(need);
+    wchar_t*        pFile   =   NULL;
+    ss_size_t const n       =   filesystem_traits_w_t::get_full_path_name(
+                                    fileName
+                                ,   buff.size()
+                                ,   &buff[0]
+                                ,   &pFile
+                                );
+
+    XTESTS_REQUIRE(TEST_INT_GT(0, n));
+    XTESTS_REQUIRE(TEST_INT_GE(n + 1, buff.size()));
+
+    wchar_t const* const    sep =   filesystem_traits_w_t::find_last_path_name_separator(&buff[0]);
+
+    XTESTS_REQUIRE(TEST_PTR_NOT_NULL(sep));
+    TEST_PTR_NOT_NULL(pFile);
+    TEST_PTR_EQ(sep + 1, pFile);
+    TEST_PTR_NE(sep, pFile);
+
+    if (NULL != pFile)
+    {
+        TEST_BOOLEAN_FALSE(filesystem_traits_w_t::is_path_name_separator(*pFile));
+        TEST_WS_EQ(L"name.ext", pFile);
+    }
+}
+
+/* A path with a trailing separator has an empty basename, so `*ppFile`
+ * must be non-NULL and address the terminating NUL.
+ *
+ * This is a macro so that failures are reported at the invoking line.
+ */
+#define TRAILING_SEPARATOR_EXPECT_EMPTY_BASENAME_(traits_t_, char_t_, path_)        \
+                                                                                    \
+    do                                                                              \
+    {                                                                               \
+        char_t_*        pFileProbe_ =   NULL;                                       \
+        ss_size_t const need_       =   traits_t_::get_full_path_name(              \
+                                            (path_)                                 \
+                                        ,   0                                       \
+                                        ,   static_cast<char_t_*>(NULL)             \
+                                        ,   &pFileProbe_                            \
+                                        );                                          \
+                                                                                    \
+        XTESTS_REQUIRE(TEST_INT_GT(1, need_));                                      \
+                                                                                    \
+        stlsoft::auto_buffer<char_t_>   buff_(need_);                               \
+        char_t_*        pFile_      =   NULL;                                       \
+        ss_size_t const n_          =   traits_t_::get_full_path_name(              \
+                                            (path_)                                 \
+                                        ,   buff_.size()                            \
+                                        ,   &buff_[0]                               \
+                                        ,   &pFile_                                 \
+                                        );                                          \
+                                                                                    \
+        XTESTS_REQUIRE(TEST_INT_GT(0, n_));                                         \
+        XTESTS_REQUIRE(TEST_INT_GE(n_ + 1, buff_.size()));                          \
+        TEST_BOOLEAN_TRUE(traits_t_::is_path_name_separator(buff_[n_ - 1]));        \
+                                                                                    \
+        TEST_PTR_NOT_NULL(pFile_);                                                  \
+        TEST_PTR_EQ(&buff_[0] + n_, pFile_);                                        \
+        if (NULL != pFile_)                                                         \
+        {                                                                           \
+            TEST_CHAR_EQ(static_cast<char_t_>('\0'), *pFile_);                      \
+        }                                                                           \
+    } while (0)
+
+static void TEST_get_full_path_name_ppFile_IS_EMPTY_BASENAME_WHEN_TRAILING_SEPARATOR_m()
+{
+    TRAILING_SEPARATOR_EXPECT_EMPTY_BASENAME_(filesystem_traits_m_t, char, "C:\\");
+    TRAILING_SEPARATOR_EXPECT_EMPTY_BASENAME_(filesystem_traits_m_t, char, "C:\\dir\\name\\");
+    TRAILING_SEPARATOR_EXPECT_EMPTY_BASENAME_(filesystem_traits_m_t, char, "C:/dir/name/");
+    TRAILING_SEPARATOR_EXPECT_EMPTY_BASENAME_(filesystem_traits_m_t, char, "name\\");
+}
+
+static void TEST_get_full_path_name_ppFile_IS_EMPTY_BASENAME_WHEN_TRAILING_SEPARATOR_w()
+{
+    TRAILING_SEPARATOR_EXPECT_EMPTY_BASENAME_(filesystem_traits_w_t, wchar_t, L"C:\\");
+    TRAILING_SEPARATOR_EXPECT_EMPTY_BASENAME_(filesystem_traits_w_t, wchar_t, L"C:\\dir\\name\\");
+    TRAILING_SEPARATOR_EXPECT_EMPTY_BASENAME_(filesystem_traits_w_t, wchar_t, L"C:/dir/name/");
+    TRAILING_SEPARATOR_EXPECT_EMPTY_BASENAME_(filesystem_traits_w_t, wchar_t, L"name\\");
+}
+
+#undef TRAILING_SEPARATOR_EXPECT_EMPTY_BASENAME_
+
+/* The multibyte form retains surrounding quotes, so the closing quote
+ * follows the basename: it is the one case in which an empty basename is
+ * not addressed as a NUL.
+ */
+static void TEST_get_full_path_name_ppFile_WHEN_QUOTED_m()
+{
+    {
+        char            buff[64];
+        char*           pFile   =   NULL;
+        ss_size_t const n       =   filesystem_traits_m_t::get_full_path_name(
+                                        "\"C:\\dir\\name.ext\""
+                                    ,   STLSOFT_NUM_ELEMENTS(buff)
+                                    ,   buff
+                                    ,   &pFile
+                                    );
+
+        XTESTS_REQUIRE(TEST_INT_GT(0, n));
+        TEST_MS_EQ("\"C:\\dir\\name.ext\"", buff);
+        TEST_PTR_NOT_NULL(pFile);
+        if (NULL != pFile)
+        {
+            TEST_MS_EQ("name.ext\"", pFile);
+        }
+    }
+
+    {
+        char            buff[64];
+        char*           pFile   =   NULL;
+        ss_size_t const n       =   filesystem_traits_m_t::get_full_path_name(
+                                        "\"C:\\dir\\name\\\""
+                                    ,   STLSOFT_NUM_ELEMENTS(buff)
+                                    ,   buff
+                                    ,   &pFile
+                                    );
+
+        XTESTS_REQUIRE(TEST_INT_GT(0, n));
+        TEST_MS_EQ("\"C:\\dir\\name\\\"", buff);
+        TEST_PTR_NOT_NULL(pFile);
+        TEST_PTR_EQ(&buff[0] + (n - 1), pFile);
+        if (NULL != pFile)
+        {
+            TEST_MS_EQ("\"", pFile);
+        }
+    }
+}
+
+static void TEST_get_full_path_name_ppFile_IS_NULL_WHEN_PATH_NOT_WRITTEN_m()
+{
+    /* size probe */
+    {
+        char            sentinel;
+        char*           pFile   =   &sentinel;
+        ss_size_t const n =   filesystem_traits_m_t::get_full_path_name(
+                                        "C:\\dir\\name.ext"
+                                    ,   0
+                                    ,   static_cast<char*>(NULL)
+                                    ,   &pFile
+                                    );
+
+        TEST_INT_GT(0, n);
+        TEST_PTR_NULL(pFile);
+    }
+
+    /* insufficient buffer; zeroed so that it is always NUL-terminated */
+    {
+        char            sentinel;
+        char            buff[64] =  { 0 };
+        char*           pFile   =   &sentinel;
+
+        filesystem_traits_m_t::get_full_path_name(
+                                        "C:\\dir\\name.ext"
+                                    ,   6
+                                    ,   buff
+                                    ,   &pFile
+                                    );
+
+        TEST_PTR_NULL(pFile);
+    }
+}
+
+static void TEST_get_full_path_name_ppFile_IS_NULL_WHEN_PATH_NOT_WRITTEN_w()
+{
+    /* size probe */
+    {
+        wchar_t         sentinel;
+        wchar_t*        pFile   =   &sentinel;
+        ss_size_t const n =   filesystem_traits_w_t::get_full_path_name(
+                                        L"C:\\dir\\name.ext"
+                                    ,   0
+                                    ,   static_cast<wchar_t*>(NULL)
+                                    ,   &pFile
+                                    );
+
+        TEST_INT_GT(0, n);
+        TEST_PTR_NULL(pFile);
+    }
+
+    /* insufficient buffer; zeroed so that it is always NUL-terminated */
+    {
+        wchar_t         sentinel;
+        wchar_t         buff[64] =  { 0 };
+        wchar_t*        pFile   =   &sentinel;
+
+        filesystem_traits_w_t::get_full_path_name(
+                                        L"C:\\dir\\name.ext"
+                                    ,   6
+                                    ,   buff
+                                    ,   &pFile
+                                    );
+
+        TEST_PTR_NULL(pFile);
+    }
+}
+} // anonymous namespace
 
 /* ///////////////////////////// end of file //////////////////////////// */
 

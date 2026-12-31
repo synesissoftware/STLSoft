@@ -89,8 +89,8 @@ FOR /F "usebackq" %%f IN (`DIR /A:-D /B /S "%CMAKE_DIR%" ^| FINDSTR /I test.*per
 
 	ECHO .
 	ECHO executing %%f
-	%%f
-	IF ERRORLEVEL 1 EXIT /B %ERRORLEVEL%
+	REM %ERRORLEVEL% would be expanded before the loop runs, so is not used
+	%%f || EXIT /B 1
 )
 
 ENDLOCAL

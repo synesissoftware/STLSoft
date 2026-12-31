@@ -5,7 +5,7 @@
  *          class templates.
  *
  * Created: 1st December 2002
- * Updated: 12th November 2026
+ * Updated: 28th December 2026
  *
  * Home:    http://stlsoft.org/
  *
@@ -54,9 +54,9 @@
 
 #ifndef STLSOFT_DOCUMENTATION_SKIP_SECTION
 # define MFCSTL_VER_MFCSTL_COLLECTIONS_HPP_CLIST_ADAPTORS_MAJOR     3
-# define MFCSTL_VER_MFCSTL_COLLECTIONS_HPP_CLIST_ADAPTORS_MINOR     0
-# define MFCSTL_VER_MFCSTL_COLLECTIONS_HPP_CLIST_ADAPTORS_REVISION  19
-# define MFCSTL_VER_MFCSTL_COLLECTIONS_HPP_CLIST_ADAPTORS_EDIT      89
+# define MFCSTL_VER_MFCSTL_COLLECTIONS_HPP_CLIST_ADAPTORS_MINOR     1
+# define MFCSTL_VER_MFCSTL_COLLECTIONS_HPP_CLIST_ADAPTORS_REVISION  1
+# define MFCSTL_VER_MFCSTL_COLLECTIONS_HPP_CLIST_ADAPTORS_EDIT      92
 #endif /* !STLSOFT_DOCUMENTATION_SKIP_SECTION */
 
 
@@ -214,24 +214,24 @@ public:
     /// The reference type
     typedef ss_typename_type_k allocator_traits_type::value_type&
                                                             reference;
-    /// The non-mutating (const) reference type
+    /// The nonmutating (const) reference type.
     typedef ss_typename_type_k allocator_traits_type::value_type const&
                                                             const_reference;
     /// The pointer type
     typedef ss_typename_type_k allocator_traits_type::pointer
                                                             pointer;
-    /// The non-mutating (const) pointer type
+    /// The nonmutating (const) pointer type.
     typedef ss_typename_type_k allocator_traits_type::const_pointer
                                                             const_pointer;
 #else /* ? STLSOFT_LF_ALLOCATOR_TRAITS_SUPPORT */
     /// The mutating (non-const) reference type
     typedef ss_typename_type_k allocator_type::reference    reference;
-    /// The non-mutating (const) reference type
+    /// The nonmutating (const) reference type.
     typedef ss_typename_type_k allocator_type::const_reference
                                                             const_reference;
     /// The mutating (non-const) pointer type
     typedef ss_typename_type_k allocator_type::pointer      pointer;
-    /// The non-mutating (const) pointer type
+    /// The nonmutating (const) pointer type.
     typedef ss_typename_type_k allocator_type::const_pointer
                                                             const_pointer;
 #endif /* STLSOFT_LF_ALLOCATOR_TRAITS_SUPPORT */
@@ -242,7 +242,7 @@ public:
     /// The instantiation of the current type
     typedef CList_adaptor_base<L, I, T>                     class_type;
 public:
-    /// Non-mutating (const) iterator for the CList_adaptor_base class
+    /// Nonmutating (const) iterator for the CList_adaptor_base class.
     ///
     /// \note This currently supports the Input Iterator concept only
     class const_iterator
@@ -404,7 +404,7 @@ public:
     {
         return static_cast<interface_class_type*>(this)->get_actual_list();
     }
-    /// Returns a non-mutating (const) reference to the underlying list
+    /// Returns a nonmutating (const) reference to the underlying list.
     list_type const&    get_CList() const
     {
         return static_cast<interface_class_type const*>(this)->get_actual_list();
@@ -486,6 +486,18 @@ public:
     {
         return const_iterator();
     }
+
+    /// Nonmutating iterator at the start of the sequence.
+    const_iterator  cbegin() const
+    {
+        return begin();
+    }
+
+    /// Nonmutating iterator at the end of the sequence.
+    const_iterator  cend() const
+    {
+        return end();
+    }
 /// @}
 };
 
@@ -537,14 +549,14 @@ public:
     typedef ss_typename_type_k parent_class_type::allocator_type    allocator_type;
     /// The mutating (non-const) reference type
     typedef ss_typename_type_k parent_class_type::reference         reference;
-    /// The non-mutating (const) reference type
+    /// The nonmutating (const) reference type.
     typedef ss_typename_type_k parent_class_type::const_reference   const_reference;
     /// The mutating (non-const) pointer type
     typedef ss_typename_type_k parent_class_type::pointer           pointer;
-    /// The non-mutating (const) pointer type
+    /// The nonmutating (const) pointer type.
     typedef ss_typename_type_k parent_class_type::const_pointer     const_pointer;
 #if 0
-    /// The non-mutating (const) iterator type
+    /// The nonmutating (const) iterator type.
     typedef ss_typename_type_k parent_class_type::const_iterator    const_iterator;
 #endif /* 0 */
     /// The size type

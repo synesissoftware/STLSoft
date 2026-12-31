@@ -33,3 +33,5 @@ static void TEST_CREATE_AND_REMOVE()
     TEST_BOOLEAN_TRUE(platformstl::remove_directory_recurse(sub.c_str()));
 }
 
+/* ///////////////////////////// end of file //////////////////////////// */
+

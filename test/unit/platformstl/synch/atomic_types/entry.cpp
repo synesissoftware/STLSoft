@@ -26,3 +26,5 @@ static void TEST_COMPILE()
     TEST_PASSED();
 }
 
+/* ///////////////////////////// end of file //////////////////////////// */
+

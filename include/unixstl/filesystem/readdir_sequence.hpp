@@ -4,7 +4,7 @@
  * Purpose: readdir_sequence class.
  *
  * Created: 15th January 2002
- * Updated: 12th November 2026
+ * Updated: 28th December 2026
  *
  * Home:    http://stlsoft.org/
  *
@@ -44,7 +44,7 @@
 /** \file unixstl/filesystem/readdir_sequence.hpp
  *
  * \brief [C++] Definition of the unixstl::readdir_sequence class
- *   (\ref group__library__FileSystem "File System" Library).
+ *   (\ref group__library__FileSystem "Filesystem" Library).
  */
 
 #ifndef UNIXSTL_INCL_UNIXSTL_FILESYSTEM_HPP_READDIR_SEQUENCE
@@ -52,9 +52,9 @@
 
 #ifndef STLSOFT_DOCUMENTATION_SKIP_SECTION
 # define UNIXSTL_VER_UNIXSTL_FILESYSTEM_HPP_READDIR_SEQUENCE_MAJOR      5
-# define UNIXSTL_VER_UNIXSTL_FILESYSTEM_HPP_READDIR_SEQUENCE_MINOR      6
-# define UNIXSTL_VER_UNIXSTL_FILESYSTEM_HPP_READDIR_SEQUENCE_REVISION   3
-# define UNIXSTL_VER_UNIXSTL_FILESYSTEM_HPP_READDIR_SEQUENCE_EDIT       181
+# define UNIXSTL_VER_UNIXSTL_FILESYSTEM_HPP_READDIR_SEQUENCE_MINOR      7
+# define UNIXSTL_VER_UNIXSTL_FILESYSTEM_HPP_READDIR_SEQUENCE_REVISION   1
+# define UNIXSTL_VER_UNIXSTL_FILESYSTEM_HPP_READDIR_SEQUENCE_EDIT       184
 #endif /* !STLSOFT_DOCUMENTATION_SKIP_SECTION */
 
 
@@ -233,7 +233,7 @@ private:
 public:
     /// The size type
     typedef us_size_t                                       size_type;
-    /// The non-mutating (const) iterator type
+    /// The nonmutating (const) iterator type.
     class                                                   const_iterator;
     /// The value type
 #if defined(UNIXSTL_READDIR_SEQUENCE_OLD_VALUE_TYPE)
@@ -314,6 +314,12 @@ public:
     ///
     /// \return An iterator representing the end of the sequence
     const_iterator  end() const;
+
+    /// Nonmutating iterator at the start of the sequence.
+    const_iterator  cbegin() const;
+
+    /// Nonmutating iterator at the end of the sequence.
+    const_iterator  cend() const;
 /// @}
 
 /// \name Attributes
@@ -370,7 +376,8 @@ private:
  *
  * \ingroup group__library__FileSystem
  *
- * This class performs as a non-mutating iterator (aka const iterator) for the
+ * This class performs as a nonmutating iterator (aka const iterator) for
+ * the
  * readdir_sequence class.
  */
 class readdir_sequence::const_iterator
@@ -735,6 +742,20 @@ readdir_sequence::const_iterator
 readdir_sequence::end() const
 {
     return const_iterator();
+}
+
+inline
+readdir_sequence::const_iterator
+readdir_sequence::cbegin() const
+{
+    return begin();
+}
+
+inline
+readdir_sequence::const_iterator
+readdir_sequence::cend() const
+{
+    return end();
 }
 
 inline

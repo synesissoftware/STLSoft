@@ -5,7 +5,7 @@
  *          `platformstl::stopwatch` from the Performance library.
  *
  * Created: 22nd May 2006
- * Updated: 29th October 2026
+ * Updated: 18th December 2026
  *
  * ////////////////////////////////////////////////////////////////////// */
 
@@ -141,7 +141,6 @@ int main()
 
     return EXIT_SUCCESS;
 }
-
 
 /* ///////////////////////////// end of file //////////////////////////// */
 

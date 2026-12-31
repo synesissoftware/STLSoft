@@ -4,7 +4,7 @@
  * Purpose: Clipboard scoping and facade class.
  *
  * Created: 26th May 2005
- * Updated: 13th November 2026
+ * Updated: 29th December 2026
  *
  * Thanks:  To Martin Moene for reporting the problem with the data type in
  *          set_data_or_deallocate_and_throw_(), and for calling for
@@ -57,8 +57,8 @@
 #ifndef STLSOFT_DOCUMENTATION_SKIP_SECTION
 # define WINSTL_VER_WINSTL_CLIPBOARD_HPP_CLIPBOARD_SCOPE_MAJOR      2
 # define WINSTL_VER_WINSTL_CLIPBOARD_HPP_CLIPBOARD_SCOPE_MINOR      2
-# define WINSTL_VER_WINSTL_CLIPBOARD_HPP_CLIPBOARD_SCOPE_REVISION   1
-# define WINSTL_VER_WINSTL_CLIPBOARD_HPP_CLIPBOARD_SCOPE_EDIT       63
+# define WINSTL_VER_WINSTL_CLIPBOARD_HPP_CLIPBOARD_SCOPE_REVISION   2
+# define WINSTL_VER_WINSTL_CLIPBOARD_HPP_CLIPBOARD_SCOPE_EDIT       64
 #endif /* !STLSOFT_DOCUMENTATION_SKIP_SECTION */
 
 
@@ -426,6 +426,12 @@ inline void clipboard_scope::clear() stlsoft_throw_1(clipboard_scope_exception)
 
 inline HWND clipboard_scope::owner() const
 {
+    /* GetClipboardOwner() returns NULL both when the clipboard has no
+     * owner and when the call fails. Clear the last error first so a stale
+     * code is not treated as failure.
+     */
+    WINSTL_API_EXTERNAL_ErrorHandling_SetLastError(ERROR_SUCCESS);
+
     HWND hwnd = ::GetClipboardOwner();
 
     if (NULL == hwnd &&

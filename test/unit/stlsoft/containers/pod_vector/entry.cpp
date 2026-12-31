@@ -4,7 +4,7 @@
  * Purpose: Unit-tests for `stlsoft::pod_vector`
  *
  * Created: 1st December 2008
- * Updated: 14th November 2026
+ * Updated: 28th December 2026
  *
  * ////////////////////////////////////////////////////////////////////// */
 
@@ -52,8 +52,8 @@ namespace {
     static void TEST_COPY_ASSIGN();
 
     static void TEST_ASSIGN();
-    static void TEST_AT_1();
-    static void TEST_AT_2();
+    static void TEST_at_IN_RANGE();
+    static void TEST_at_OUT_OF_RANGE();
     static void TEST_CLEAR();
     static void TEST_ERASE();
     static void TEST_FRONT_AND_BACK();
@@ -64,6 +64,7 @@ namespace {
     static void TEST_RESIZE();
     static void TEST_SUBSCRIPT_OPERATOR();
     static void TEST_SWAP();
+    static void TEST_CONST_ITERATORS();
 } // anonymous namespace
 
 
@@ -88,8 +89,8 @@ int main(int argc, char *argv[])
         XTESTS_RUN_CASE(TEST_COPY_ASSIGN);
 
         XTESTS_RUN_CASE(TEST_ASSIGN);
-        XTESTS_RUN_CASE(TEST_AT_1);
-        XTESTS_RUN_CASE_THAT_THROWS(TEST_AT_2, std::out_of_range);
+        XTESTS_RUN_CASE(TEST_at_IN_RANGE);
+        XTESTS_RUN_CASE_THAT_THROWS(TEST_at_OUT_OF_RANGE, std::out_of_range);
         XTESTS_RUN_CASE(TEST_CLEAR);
         XTESTS_RUN_CASE(TEST_ERASE);
         XTESTS_RUN_CASE(TEST_FRONT_AND_BACK);
@@ -100,6 +101,7 @@ int main(int argc, char *argv[])
         XTESTS_RUN_CASE(TEST_RESIZE);
         XTESTS_RUN_CASE(TEST_SUBSCRIPT_OPERATOR);
         XTESTS_RUN_CASE(TEST_SWAP);
+        XTESTS_RUN_CASE(TEST_CONST_ITERATORS);
 
         XTESTS_PRINT_RESULTS();
 
@@ -132,6 +134,39 @@ static void TEST_DEFAULT_CTOR()
     TEST_INT_EQ(0, std::accumulate(cv.rbegin(), cv.rend(), 0));
 #endif /* STLSOFT_LF_BIDIRECTIONAL_ITERATOR_SUPPORT */
     TEST_INT_GE(v.size(), v.capacity());
+}
+
+static void TEST_CONST_ITERATORS()
+{
+    int_vector_t        empty;
+    int_vector_t const& cempty = empty;
+
+    TEST_BOOLEAN_TRUE(cempty.cbegin() == cempty.begin());
+    TEST_BOOLEAN_TRUE(cempty.cend() == cempty.end());
+    TEST_BOOLEAN_TRUE(cempty.cbegin() == cempty.cend());
+    TEST_INT_EQ(0, std::accumulate(cempty.cbegin(), cempty.cend(), 0));
+#ifdef STLSOFT_LF_BIDIRECTIONAL_ITERATOR_SUPPORT
+    TEST_BOOLEAN_TRUE(cempty.crbegin() == cempty.rbegin());
+    TEST_BOOLEAN_TRUE(cempty.crend() == cempty.rend());
+    TEST_BOOLEAN_TRUE(cempty.crbegin() == cempty.crend());
+    TEST_INT_EQ(0, std::accumulate(cempty.crbegin(), cempty.crend(), 0));
+#endif /* STLSOFT_LF_BIDIRECTIONAL_ITERATOR_SUPPORT */
+
+    int const           ints[] = { 1, 2, 3 };
+    int_vector_t        v(ints, ints + STLSOFT_NUM_ELEMENTS(ints));
+    int_vector_t const& cv = v;
+
+    TEST_BOOLEAN_TRUE(cv.cbegin() == cv.begin());
+    TEST_BOOLEAN_TRUE(cv.cend() == cv.end());
+    TEST_INT_EQ(1, *cv.cbegin());
+    TEST_INT_EQ(3, *(cv.cend() - 1));
+    TEST_INT_EQ(6, std::accumulate(cv.cbegin(), cv.cend(), 0));
+#ifdef STLSOFT_LF_BIDIRECTIONAL_ITERATOR_SUPPORT
+    TEST_BOOLEAN_TRUE(cv.crbegin() == cv.rbegin());
+    TEST_BOOLEAN_TRUE(cv.crend() == cv.rend());
+    TEST_INT_EQ(3, *cv.crbegin());
+    TEST_INT_EQ(6, std::accumulate(cv.crbegin(), cv.crend(), 0));
+#endif /* STLSOFT_LF_BIDIRECTIONAL_ITERATOR_SUPPORT */
 }
 
 static void TEST_CTOR_SIZE()
@@ -232,7 +267,7 @@ static void TEST_ASSIGN()
     TEST_INT_EQ(5, std::accumulate(v.begin(), v.end(), 0));
 }
 
-static void TEST_AT_1()
+static void TEST_at_IN_RANGE()
 {
     int const           ints[] = { -4, -3, -2, -1, 0, 1, 2, 3, 4 };
     int_vector_t        v(ints, ints + STLSOFT_NUM_ELEMENTS(ints));
@@ -253,7 +288,7 @@ static void TEST_AT_1()
     TEST_INT_EQ(+4, cv.at(8));
 }
 
-static void TEST_AT_2()
+static void TEST_at_OUT_OF_RANGE()
 {
     int const           ints[] = { -4, -3, -2, -1, 0, 1, 2, 3, 4 };
     int_vector_t const  v(ints, ints + STLSOFT_NUM_ELEMENTS(ints));
@@ -618,7 +653,6 @@ static void TEST_SWAP()
     TEST_INT_EQ(-10, std::accumulate(v2.begin(), v2.end(), 0));
 }
 } // anonymous namespace
-
 
 /* ///////////////////////////// end of file //////////////////////////// */
 
