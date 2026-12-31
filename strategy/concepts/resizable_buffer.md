@@ -8,6 +8,14 @@ Detailed note for the **Resizeable Buffer** concept. **[CONCEPTS.md](../../CONCE
 - [Introduction](#introduction)
 - [Classic buffer-and-length OS APIs](#classic-buffer-and-length-os-apis)
   - [What goes wrong](#what-goes-wrong)
+  - [Model taxonomy](#model-taxonomy)
+    - [Model A: "_caller-supplied, complete-on-sufficient, probe-when-insufficient, write-result-value-length, probe-result-includes-terminator, zero-on-empty-write-or-failure_"](#model-a-caller-supplied-complete-on-sufficient-probe-when-insufficient-write-result-value-length-probe-result-includes-terminator-zero-on-empty-write-or-failure)
+    - [Length that would have been written, excluding the terminating `NUL`](#length-that-would-have-been-written-excluding-the-terminating-nul)
+    - [Truncated copy that returns the number of characters written](#truncated-copy-that-returns-the-number-of-characters-written)
+    - [Truncated copy that writes a last-slot `NUL` and returns capacity minus one](#truncated-copy-that-writes-a-last-slot-nul-and-returns-capacity-minus-one)
+    - [Truncated copy that returns the capacity](#truncated-copy-that-returns-the-capacity)
+    - [Truncated copy that still returns a usable required size](#truncated-copy-that-still-returns-a-usable-required-size)
+    - [Failure with `ERANGE` and no truncated result](#failure-with-erange-and-no-truncated-result)
   - [Gold standard: probe, then fill](#gold-standard-probe-then-fill)
 - [The Resizeable Buffer concept](#the-resizeable-buffer-concept)
   - [Motivation](#motivation)
@@ -27,8 +35,17 @@ Detailed note for the **Resizeable Buffer** concept. **[CONCEPTS.md](../../CONCE
 - [Drill-down graphs](#drill-down-graphs)
   - [Helper](#helper)
   - [WinSTL `system_traits`](#winstl-system_traits)
+    - [`get_current_process_path(rb)`](#get_current_process_pathrb)
+    - [`get_module_filename(rb)`](#get_module_filenamerb)
+    - [`get_module_directory(rb)`](#get_module_directoryrb)
+    - [`get_system_directory(rb)` / `get_windows_directory(rb)`](#get_system_directoryrb--get_windows_directoryrb)
+    - [`get_home_directory(rb)`](#get_home_directoryrb)
+    - [`get_environment_variable(rb)` / `expand_environment_strings(rb)`](#get_environment_variablerb--expand_environment_stringsrb)
   - [WinSTL `filesystem_traits`](#winstl-filesystem_traits)
   - [UnixSTL `system_traits`](#unixstl-system_traits)
+    - [`get_current_process_path(rb)` (`char` only)](#get_current_process_pathrb-char-only)
+    - [`get_home_directory(rb)`](#get_home_directoryrb-1)
+    - [`get_environment_variable(rb)`](#get_environment_variablerb)
   - [UnixSTL `filesystem_traits`](#unixstl-filesystem_traits)
   - [Internal scratch uses](#internal-scratch-uses)
 - [See also](#see-also)
@@ -74,12 +91,443 @@ Historical APIs do not share one contract. Common failure modes include:
   capacity, without reporting the size that would have been sufficient
   (callers then grow-and-retry, or wrap the API);
 * **Ambiguous “empty destination”** — passing a **non-null** buffer with
-  **capacity 0** is *not* a reliable size probe on many APIs: it often
-  means “write nothing into this empty buffer” and returns `0` or fails,
-  rather than returning the required length;
+  **capacity 0** is a size probe on the first named model below, where
+  capacity `0` is the probe key whether the pointer is null or not. On
+  other APIs in this tree the same argument pair may mean “write nothing
+  into this empty buffer” and return `0` or fail;
 * **Inconsistent NUL character accounting** — some returns count the
   terminating `NUL`, some do not, and some change meaning between the
   “too small” and “success” cases;
+
+
+### Model taxonomy
+
+There is no widely published taxonomy that names these contracts as a
+closed set. The descriptions below follow the wording of the APIs
+themselves:
+* **Windows API** (`GetEnvironmentVariable`, `GetCurrentDirectory`,
+`GetFullPathName`, `ExpandEnvironmentStrings`, `GetModuleFileName`);
+* **POSIX** / **Open Group** and the **Linux man pages** for `getcwd`;
+* **ISO C** / **POSIX** for `snprintf`;
+* **CERT C** [STR32-C](https://cmu-sei.github.io/secure-coding-standards/sei-cert-c-coding-standard/rules/characters-and-strings-str/str32-c/)
+for `strncpy`;
+
+The first model below has an agreed name. The remaining subsection
+titles are still provisional working labels.
+
+Each behaviour is stated as what a caller can do with one call, and
+what a second call must assume. Fill success, unless a paragraph says
+otherwise, returns the string length **excluding** the terminating
+`NUL`.
+
+
+#### Model A: "_caller-supplied, complete-on-sufficient, probe-when-insufficient, write-result-value-length, probe-result-includes-terminator, zero-on-empty-write-or-failure_"
+
+This is the first named model. The caller supplies the destination and its
+capacity. A sufficient buffer receives a complete `NUL`-terminated C string.
+Every insufficient call is a probe, whether a dedicated capacity-`0` query
+or a one-shot fill whose capacity is non-zero but too small. A successful
+write returns the value length. A probe returns that length plus one for the
+terminator. Return `0` means either an empty successful write or failure.
+
+Though not mandatory, functions that adhere to this model are likely to
+obtain values whose truncated forms would not be useful/safe for use in
+application logic.
+
+Raw overloads keep the precondition:
+
+```text
+0 == cch  ||  nullptr != buff
+```
+
+Capacity `0` is the dedicated probe. The pointer may be `nullptr` or
+not. The published **Windows API** query form is `NULL` and `0`;
+capacity `0` with a non-null pointer is the same probe. The buffer is
+not written on a capacity-`0` probe. `buff == nullptr` with a
+non-zero capacity remains a precondition violation.
+
+**Windows API** states the insufficiency return for
+[`GetEnvironmentVariable`](https://learn.microsoft.com/en-us/windows/win32/api/processenv/nf-processenv-getenvironmentvariablea):
+if `lpBuffer` is not large enough, “the return value is the buffer
+size, in characters, required to hold the string and its terminating
+null character and the contents of `lpBuffer` are undefined.”
+[`GetCurrentDirectory`](https://learn.microsoft.com/en-us/windows/win32/api/winbase/nf-winbase-getcurrentdirectory)
+documents the size query as `lpBuffer` `NULL` and `nBufferLength`
+`0`, and returns the required size including the terminator when the
+buffer is too small.
+[`GetFullPathName`](https://learn.microsoft.com/en-us/windows/win32/api/fileapi/nf-fileapi-getfullpathnamea)
+uses the same success / too-small split.
+
+A one-shot fill of a buffer the caller already owns. `GetCurrentDirectory`
+is subject to `MAX_PATH`, so a fixed `MAX_PATH` destination is a
+reasonable first call:
+
+```c
+char  buf[MAX_PATH];
+DWORD n = GetCurrentDirectoryA(MAX_PATH, buf);
+
+if (0 == n)
+{
+    /* failure; inspect GetLastError() */
+}
+else if (n >= MAX_PATH)
+{
+    /* probe: n includes the terminator; buf is undefined at the OS */
+}
+else
+{
+    /* success: n is the value length; buf is a C string */
+}
+```
+
+A size query, then allocate, then fill. `GetEnvironmentVariable` is not
+subject to `MAX_PATH`, so the probe supplies the allocation size:
+
+```c
+DWORD need = GetEnvironmentVariableA("PATH", NULL, 0); /* includes terminator */
+
+if (0 == need)
+{
+    /* missing name, or other failure; clear last-error before the call,
+     * then inspect GetLastError()
+     */
+}
+else
+{
+    char* buf = (char*)malloc(need);
+    DWORD n   = GetEnvironmentVariableA("PATH", buf, need);
+    /* success: n is the value length; empty value yields n == 0 and need == 1 */
+}
+```
+
+The same probe return can drive a grow-and-retry loop without a
+separate capacity-`0` call: if the one-shot return is greater than or
+equal to the capacity, allocate that return value and call again.
+
+On a successful write of length `n` into a buffer of capacity `cch`,
+`buff[n]` is the terminator. Slots `[n + 1, cch)` are unspecified.
+An empty value written into a sufficient buffer returns `0`. A
+capacity-`0` probe of that same empty value returns `1`.
+[`GetEnvironmentVariable`](https://learn.microsoft.com/en-us/windows/win32/api/processenv/nf-processenv-getenvironmentvariablea)
+does not set last-error on a successful empty write, so the caller
+clears last-error first when a `0` return must distinguish empty
+success from failure.
+
+On an insufficient non-zero capacity, **Windows API** leaves the
+buffer contents unspecified. **STLSoft** facade behaviour, when
+`cch > 0`, is to write `'\0'` into `buff[0]` and, on several
+**WinSTL** wrappers, to set `ERROR_INSUFFICIENT_BUFFER`. That facade
+write is never the insufficiency test; the return value remains the
+probe.
+
+This model never treats a truncated write as a valid result. Raw
+[`GetModuleFileName`](https://learn.microsoft.com/en-us/windows/win32/api/libloaderapi/nf-libloaderapi-getmodulefilenamew)
+and any leaf that leaves a usable prefix in the caller’s buffer
+belong to a related later model.
+[`ExpandEnvironmentStrings`](https://learn.microsoft.com/en-us/windows/win32/api/processenv/nf-processenv-expandenvironmentstringsa)
+returns the required size including the terminator on a short buffer,
+and on **success** returns the number of characters stored
+**including** the terminator. That success accounting is a related
+model.
+
+**STLSoft** functions that present this model include
+`winstl::system_traits::get_environment_variable`,
+`winstl::filesystem_traits::get_current_directory`,
+`winstl::filesystem_traits::get_full_path_name`,
+`winstl_C_get_home_directory_a` / `_w`, and
+`winstl::system_traits::get_system_directory` /
+`get_windows_directory`.
+`unixstl::system_traits::get_environment_variable` is defective
+relative to this model: the probe is keyed on a null buffer, the
+probe return excludes the terminator, and a non-null buffer with
+capacity `0` is treated as an empty fill that returns `0`. Public
+**UnixSTL** / **WinSTL** facades are to present the named contract;
+`api/external` and `api/internal` adapters absorb native exceptions.
+
+
+#### Length that would have been written, excluding the terminating `NUL`
+
+ISO C / POSIX
+[`snprintf`](https://pubs.opengroup.org/onlinepubs/9799919799.2024edition/functions/snprintf.html)
+returns the number of bytes that **would have been written** had the
+buffer been large enough, **excluding** the terminating null byte. If
+that return is greater than or equal to the capacity, the output was
+truncated. C99 and later allow a null destination when the capacity is
+`0`, so `snprintf(NULL, 0, …)` is a documented size query. The
+returned demand is therefore one less than a Win32 required-size
+return for the same string.
+
+```c
+int need_ex_nul = snprintf(NULL, 0, "%s", src); /* excluding NUL */
+char* buf = (char*)malloc((size_t)need_ex_nul + 1);
+snprintf(buf, (size_t)need_ex_nul + 1, "%s", src);
+```
+
+A one-shot fill must add one before treating the return as an
+allocation size:
+
+```c
+char buf[64];
+int  n = snprintf(buf, sizeof buf, "%s", src);
+
+if (n < 0)
+{
+    /* encoding or output error */
+}
+else if ((size_t)n >= sizeof buf)
+{
+    /* truncated; allocate n + 1 and call again */
+}
+else
+{
+    /* success: buf is a C string of length n */
+}
+```
+
+**STLSoft** `unixstl::system_traits<char>::get_environment_variable`
+uses this accounting on the null-buffer probe: it returns
+`strlen(value)` and does **not** count the `NUL`. The matching `rb`
+overload therefore adds `+1` after the probe. The wide twin converts
+with `mbstowcs` and likewise returns the converted length excluding
+the `NUL`. On a short non-null buffer these overloads do **not**
+return the would-have-been length; they return the written count (see
+the next behaviour). The probe and the short fill therefore do not
+share one return meaning.
+
+
+#### Truncated copy that returns the number of characters written
+
+On a short buffer the function copies as many characters as the
+capacity allows, returns that written count, and reports nothing about
+the length that would have been required. A `NUL` is written only when
+at least one slot remains after the copied characters. When the
+capacity equals the string length, the destination can be left
+without a terminating `NUL`.
+
+This is the shape of a bounded copy that reports progress rather than
+demand. It is close to a `memcpy` of `min(len, cch)` characters, with
+a conditional `NUL`.
+
+**STLSoft** `unixstl::system_traits::get_environment_variable` (narrow
+and wide) and
+`unixstl::filesystem_traits<char>::get_current_directory` present this
+behaviour on a non-null short buffer. The cwd overload first obtains
+the path with `getcwd` / `_getcwd` into an internal `PATH_MAX` /
+`_MAX_PATH` scratch, then copies into the caller’s buffer. POSIX
+`getcwd` itself does **not** truncate; the truncation is introduced by
+the **UnixSTL** facade.
+
+A one-shot fill can keep a result only when the return is strictly
+less than the capacity:
+
+```c
+char   buf[64];
+size_t n = unixstl::system_traits<char>::get_environment_variable(
+               "HOME", buf, 64);
+
+if (0 == n)
+{
+    /* missing name, or empty value: both return 0 */
+}
+else if (n < 64)
+{
+    /* buf[n] is NUL; n is the length excluding the NUL */
+}
+else
+{
+    /* n == 64: 64 characters were copied and buf may lack a NUL.
+     * n is not the required size. Probe, or grow and retry.
+     */
+}
+```
+
+A size query for the environment overload must pass a **null**
+buffer. Capacity `0` with a non-null buffer is a fill of an empty
+destination and returns `0`. After a successful null-buffer probe the
+caller allocates `returned + 1` and fills.
+
+
+#### Truncated copy that writes a last-slot `NUL` and returns capacity minus one
+
+On a short buffer the function writes as many leading characters as
+fit, always leaves a `NUL` in the last slot (when the capacity is
+large enough to hold one), and returns the truncated length —
+typically `capacity - 1`. The required size is not returned. CERT
+[STR03-C](https://cmu-sei.github.io/secure-coding-standards/sei-cert-c-coding-standard/recommendations/characters-and-strings-str/str03-c/)
+describes the same caller duty for bounded copies: detect truncation
+rather than treating the destination as a complete string.
+
+**STLSoft** `stlsoft_C_string_copy_with_nul_a` is the copy helper
+behind this shape: if the source is shorter than the destination it
+copies the source and writes a `NUL`; otherwise it writes
+`cchDest - 1` characters plus a `NUL` and returns `cchDest - 1`.
+Capacity `0` writes nothing and returns `0`. Capacity `1` writes
+nothing and returns `0` (the implementation writes a `NUL` only when
+at least one non-`NUL` character was copied).
+`unixstl_C_get_home_directory_a` uses that helper on a non-zero
+capacity. The wide home function converts with `mbstowcs`, then forces
+a last-slot `NUL` and returns `cchBuffer - 1`; unlike the narrow form,
+capacity `1` still writes that last-slot `NUL`.
+
+A capacity-`0` call is the size query and returns `strlen(HOME) + 1`
+(or the converted length plus one):
+
+```c
+size_t need = unixstl_C_get_home_directory_a(NULL, 0); /* including NUL */
+char*  buf  = (char*)malloc(need);
+size_t n    = unixstl_C_get_home_directory_a(buf, need);
+/* success: n == need - 1; buf is a C string */
+```
+
+A one-shot fill of a buffer that is likely large enough must treat
+`return == capacity - 1` as “maybe truncated”, including the exact-fit
+case where the path length is exactly `capacity - 1`:
+
+```c
+char   buf[64];
+size_t n = unixstl_C_get_home_directory_a(buf, 64);
+
+if (0 == n)
+{
+    /* HOME missing, or capacity 1 with a non-empty path */
+}
+else if (n < 63)
+{
+    /* complete write */
+}
+else
+{
+    /* n == 63: either an exact fit or a truncation; retry with a
+     * larger buffer, or discard and probe with capacity 0
+     */
+}
+```
+
+`platformstl_C_get_home_directory_a` / `_w` forward to this **UnixSTL**
+contract on UNIX and to the required-size **WinSTL** contract on
+Windows. A portable one-shot caller cannot size the next allocation
+from the short-buffer return.
+
+
+#### Truncated copy that returns the capacity
+
+On a short buffer the function copies `capacity` characters and
+returns the capacity. The destination is not made a C string. The
+required size is not returned. ISO C
+[`strncpy`](https://en.cppreference.com/c/string/byte/strncpy) is the
+standard-library example: if `count` is reached before the source
+`NUL`, the destination is not null-terminated (CERT STR32-C).
+
+**STLSoft** `unixstl::filesystem_traits<char>::get_full_path_name`
+presents this behaviour on a short non-null buffer: it `char_copy`s
+`cchBuffer` characters and returns `cchBuffer`. A null-buffer probe
+returns the required size **including** the `NUL`. A non-null buffer
+with capacity `0` returns `0` and does not probe.
+`get_short_path_name` forwards to the same implementation.
+
+```c
+size_t need = unixstl::filesystem_traits<char>::get_full_path_name(
+                  path, static_cast<char*>(NULL), 0);
+char*  buf  = (char*)malloc(need);
+size_t n    = unixstl::filesystem_traits<char>::get_full_path_name(
+                  path, buf, need);
+/* success: n == need - 1 */
+```
+
+A one-shot fill that sees `return == cchBuffer` has a truncated,
+possibly unterminated destination. The caller must not pass that
+buffer to a function that expects a C string, and must not treat the
+return as a required size.
+
+Raw
+[`GetModuleFileName`](https://learn.microsoft.com/en-us/windows/win32/api/libloaderapi/nf-libloaderapi-getmodulefilenamew)
+also returns the capacity on truncation. On current Windows it
+truncates to `nSize` characters **including** the terminating `NUL`
+and sets `ERROR_INSUFFICIENT_BUFFER`; Windows XP left the truncated
+string unterminated. In either case the return is the capacity, not
+the required size. **WinSTL** does not expose that raw contract to
+callers (see the next behaviour).
+
+
+#### Truncated copy that still returns a usable required size
+
+On a short buffer the function writes a truncated, `NUL`-terminated
+prefix, and still returns a size the caller can allocate. The returned
+demand is **at least** the full length plus one for the `NUL`; it may
+be larger. A second call with a buffer of that demand can then fill
+completely.
+
+**STLSoft** `unixstl_C_get_current_process_path_m` writes at most
+`cch - 1` characters plus a last-slot `NUL` and returns `len + 1` when
+the buffer is too small. Capacity `0` is the size query and returns
+the same `len + 1`. The Doxygen on that function states that the
+returned demand may exceed the minimum.
+
+The **WinSTL** wrapper
+`WINSTL_API_INTERNAL_DynamicLinkLibrary_GetModuleFileNameA` / `W`
+retries the raw `GetModuleFileName` on a larger internal buffer and,
+when the caller’s buffer was too small, returns **`2 + length`**. A
+null buffer with capacity `0` is accepted as a size query and returns
+the same `2 + length`. `winstl::system_traits::get_module_filename`,
+`get_module_directory`, and `get_current_process_path` sit on that
+wrapper.
+
+```c
+size_t need = unixstl_C_get_current_process_path_m(NULL, 0); /* at least len + 1 */
+char*  buf  = (char*)malloc(need);
+size_t n    = unixstl_C_get_current_process_path_m(buf, need);
+/* success: n is the length excluding the NUL; n < need */
+```
+
+A one-shot fill that receives a return greater than or equal to the
+capacity may allocate that return and call again. The truncated prefix
+is a C string, so it can be inspected, but it is not the full path.
+
+
+#### Failure with `ERANGE` and no truncated result
+
+POSIX
+[`getcwd`](https://pubs.opengroup.org/onlinepubs/9799919799.2024edition/functions/getcwd.html)
+returns the buffer pointer on success. If `size` is greater than `0`
+but smaller than the pathname length plus one, it returns a null
+pointer and sets `errno` to `ERANGE`. The contents of the buffer are
+then undefined. Capacity `0` fails with `EINVAL`. A null `buf` is
+unspecified. There is no size-query call and no truncated string. The
+POSIX informative example grows the allocation (commonly by doubling)
+and retries until `getcwd` succeeds or fails for a reason other than
+`ERANGE`.
+
+```c
+size_t size = 256;
+char*  buf  = (char*)malloc(size);
+
+for (;;)
+{
+    if (NULL != getcwd(buf, size))
+    {
+        break; /* buf is a C string */
+    }
+    if (ERANGE != errno)
+    {
+        /* hard failure */
+        break;
+    }
+    size *= 2;
+    buf = (char*)realloc(buf, size);
+}
+```
+
+**STLSoft** `unixstl::filesystem_traits<char>::get_current_directory`
+does not present this POSIX contract. It calls `getcwd` into an
+internal scratch of `PATH_MAX` / `_MAX_PATH`, then copies into the
+caller’s buffer and returns the number of characters written. A path
+longer than that scratch cannot be returned.
+
+
+The gold `rb` probe-then-fill sequence can sit on top of any of the
+behaviours that accept a `NULL` / `0` size query. A one-shot fill, or
+a caller that inspects the short-buffer return, still has to know
+which behaviour the leaf actually implements.
 
 
 ### Gold standard: probe, then fill
@@ -87,8 +535,9 @@ Historical APIs do not share one contract. Common failure modes include:
 The normative, unambiguous pattern preferred in **STLSoft** facades is a
 **two-phase** protocol:
 
-1. **Probe** — call with a **null** buffer and a **zero** capacity
-   (`buff == nullptr` and `cch == 0`). The function returns a **demand**:
+1. **Probe** — call with a **zero** capacity. The buffer pointer may be
+   null or not. `rb` overloads currently pass a null pointer and `0`,
+   which remains a valid probe. The function returns a **demand**:
    a character count of *at least* the full result length **plus one** for
    the terminating `NUL` (it may return more than that minimum);
 2. **Allocate** — obtain storage of at least that demand (stack, heap,
@@ -103,20 +552,21 @@ Preconditions on the raw overloads take the form:
 0 == cch  ||  nullptr != buff
 ```
 
-so that a zero capacity is allowed **only** when the buffer pointer is
-null (the probe), and a non-null buffer always has a positive capacity
-for a fill.
+so that a zero capacity is a legal probe with either pointer, and a
+non-zero capacity requires a non-null buffer for a fill.
 
-**Do not** probe by passing a non-null buffer with length zero. That
-conflates “empty destination” with “size query” and is not portable
-across OS APIs. Prefer **null buffer + zero length** for the probe;
-wrappers that must paper over defective native APIs (such as
-`GetModuleFileName`) should still *present* this gold contract to their
-callers.
+On the first named model, capacity `0` is the probe whether the
+pointer is null or not. Across other APIs in this tree, a non-null
+buffer with length zero is not yet a portable probe: facades that
+cover those APIs still present capacity `0` as the query to their
+callers, and adapt the native leaf underneath. Wrappers that must
+paper over defective native APIs (such as `GetModuleFileName`) still
+*present* a capacity-`0` size query to their callers.
 
 This probe-vs-fill convention is the gold standard summarised in the
 discussion of required-length probing
 ([Ask Brave — probe with 0 length vs null buffer](https://search.brave.com/ask?q=What+about+when+wanting+to+probe+the+actual+required+length.+Should+the+caller+pass+0+length%2C+or+NUL...&source=quick-answer-followup&conversation=09aef0cd1c6f4bfdcbbb5fc05969c1dbd832)).
+
 
 
 ## The Resizeable Buffer concept
