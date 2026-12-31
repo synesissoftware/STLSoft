@@ -48,7 +48,8 @@
   * **include/stlsoft/stlsoft.h** now defines `STLSOFT_FASTCALL` and `STLSOFT_STDCALL` on the `STLSOFT_DOCUMENTATION_SKIP_SECTION` path, immediately after their `\def` blocks, so Doxygen no longer reports documentation for an unknown define; the compiler-discrimination `#error` path is unchanged;
   * Canonicalised unmapped SGF labels: **include/winstl/system/system_version.hpp** now uses `operating system type` and `operating system version`, with matching **.dev/config/doc/group-section-mappings.PSV** rows, and the empty `public: // accessors` opener is gone; **include/winstl/system/version_info.hpp** nested `const_iterator` groups now use `operators`;
   * **.dev/bin/convert-doxy-groups.rb** leaves SGF-like sample text unchanged inside `\htmlonly`, `\verbatim`, `\code`, and `<pre>` regions, so catalogue examples are no longer converted or reported as unmapped groups;
-  * Current-release stamps moved to **1.11.14** (31st December 2026): **INSTALL.md** archive and install paths, **Doxyfile** `PROJECT_NUMBER`;
+  * Current-release stamps moved to **1.11.14** (31st December 2026): **INSTALL.md** archive and install paths, **README.md** “current release”, **Doxyfile** `PROJECT_NUMBER`, **strategy/COMPONENTS-INVENTORY.md** **Version** cell;
+  * **TODO.md** — **1.11.14** Doxygen-generation speed-up marked done; open Resizeable Buffer follow-ups (**G1**, **G4**, **C6**, **C7**, **P1**–**P3**) deferred to **1.12**, with the **KNOWN_ISSUES.md** **G1** pointer retargeted;
 * version:
   * **_STLSOFT_VER** is **1.11.14** (**_STLSOFT_VER_1_11_14** = `0x010B0EFF`); **test.unit.versions** asserts it. No subproject composite version changed;
 
