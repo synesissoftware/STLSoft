@@ -6,7 +6,7 @@
 # Purpose:  Unit tests for .dev/bin/convert-doxy-groups.rb
 #
 # Created:  12th November 2026
-# Updated:  12th November 2026
+# Updated:  29th December 2026
 #
 # Author:   Matthew Wilson
 #
@@ -16,6 +16,7 @@
 # ######################################################################## #
 
 
+require 'fileutils'
 require 'minitest/autorun'
 require 'open3'
 require 'tmpdir'
@@ -113,6 +114,38 @@ class Test_convert_doxy_groups < Minitest::Test
 
     private: // fields
         int m_x;
+    };
+  EOF
+
+  HTMLONLY_SAMPLE = <<~'EOF'
+    /** A catalogue sample, not real source. */
+    \htmlonly
+    <pre>
+      class acme_output_iterator
+      {
+      public: // types
+        typedef T value_type;
+
+      public: // construction, etc.
+        . . .
+
+      public: // Output Iterator methods
+        class_type &operator ++();
+    <pre class="highlight">    handle_type get();</pre>  };
+    </pre>
+    \endhtmlonly
+  EOF
+
+  MIXED_SAMPLE_AND_SGF = <<~'EOF'
+    \htmlonly
+    <pre>
+      public: // construction, etc.
+    </pre>
+    \endhtmlonly
+    class X
+    {
+    public: // types
+        typedef int a;
     };
   EOF
 
@@ -505,7 +538,106 @@ class Test_convert_doxy_groups < Minitest::Test
     assert_equal(0, status)
   end
 
-end
+  def test_output_root_writes_line_preserving_tree
 
+    Dir.mktmpdir do |dir|
+
+      src_root = File.join(dir, 'src')
+      include_dir = File.join(src_root, 'include', 'lib')
+      out_root = File.join(dir, 'fgf')
+
+      FileUtils.mkdir_p(include_dir)
+      File.binwrite(File.join(include_dir, 'a.hpp'), SGF)
+      File.binwrite(File.join(include_dir, 'skip.txt'), "not an input\n")
+
+      out, err, status = Dir.chdir(src_root) do
+
+        Open3.capture3(
+          'ruby', SCRIPT,
+          '--mappings', MAPPINGS,
+          '--to-fgf',
+          '--mode', 'line-preserving',
+          '--warn-only',
+          '--output-root', out_root,
+          'include',
+        )
+      end
+
+      dest = File.join(out_root, 'include', 'lib', 'a.hpp')
+
+      assert_equal('', out)
+      assert_equal('', err)
+      assert_equal(0, status.exitstatus)
+      assert_equal(LINE_PRESERVING, File.binread(dest))
+      refute(File.exist?(File.join(out_root, 'include', 'lib', 'skip.txt')))
+    end
+  end
+
+  def test_directory_requires_output_root
+
+    Dir.mktmpdir do |dir|
+
+      _, err, status = Open3.capture3(
+        'ruby', SCRIPT,
+        '--mappings', MAPPINGS,
+        '--to-fgf',
+        dir,
+      )
+
+      assert_match(/directories require --output-root/, err)
+      refute_equal(0, status.exitstatus)
+    end
+  end
+
+  def test_htmlonly_sample_sgf_is_left_unchanged
+
+    out, err, status = run_tool('--to-fgf', '--mode', 'line-preserving', HTMLONLY_SAMPLE)
+
+    assert_equal(HTMLONLY_SAMPLE, out)
+    assert_equal('', err)
+    assert_equal(0, status)
+  end
+
+  def test_htmlonly_sample_does_not_hide_following_sgf
+
+    out, err, status = run_tool('--to-fgf', MIXED_SAMPLE_AND_SGF)
+
+    assert_equal('', err)
+    assert_equal(0, status)
+    assert_match(/public: \/\/ construction, etc\./, out)
+    assert_match(/\/\/\/ \\name Member Types/, out)
+    refute_match(/\/\/\/ \\name construction/, out)
+  end
+
+  def test_validate_ignores_htmlonly_sample_labels
+
+    _, err, status = run_tool('--validate', HTMLONLY_SAMPLE)
+
+    assert_equal('', err)
+    assert_equal(0, status)
+  end
+
+  def test_output_root_is_rejected_with_check
+
+    Dir.mktmpdir do |dir|
+
+      src = File.join(dir, 'input.hpp')
+
+      File.binwrite(src, SGF)
+
+      _, err, status = Open3.capture3(
+        'ruby', SCRIPT,
+        '--mappings', MAPPINGS,
+        '--to-fgf',
+        '--check',
+        '--output-root', File.join(dir, 'fgf'),
+        src,
+      )
+
+      assert_match(/--output-root is mutually exclusive with --in-place and --check/, err)
+      refute_equal(0, status.exitstatus)
+    end
+  end
+end
 
 # ############################## end of file ############################# #

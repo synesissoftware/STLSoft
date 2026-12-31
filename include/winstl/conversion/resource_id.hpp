@@ -5,7 +5,7 @@
  *          identifiers.
  *
  * Created: 11th April 2005
- * Updated: 12th November 2026
+ * Updated: 31st December 2026
  *
  * Home:    http://stlsoft.org/
  *
@@ -54,8 +54,8 @@
 #ifndef STLSOFT_DOCUMENTATION_SKIP_SECTION
 # define WINSTL_VER_WINSTL_CONVERSION_HPP_RESOURCE_ID_MAJOR     2
 # define WINSTL_VER_WINSTL_CONVERSION_HPP_RESOURCE_ID_MINOR     0
-# define WINSTL_VER_WINSTL_CONVERSION_HPP_RESOURCE_ID_REVISION  5
-# define WINSTL_VER_WINSTL_CONVERSION_HPP_RESOURCE_ID_EDIT      31
+# define WINSTL_VER_WINSTL_CONVERSION_HPP_RESOURCE_ID_REVISION  6
+# define WINSTL_VER_WINSTL_CONVERSION_HPP_RESOURCE_ID_EDIT      32
 #endif /* !STLSOFT_DOCUMENTATION_SKIP_SECTION */
 
 
@@ -115,8 +115,12 @@ public:
 public:
     /// Construct from a resource Id
     ss_explicit_k basic_resource_id(int id)
-        : m_id(id)
-    {}
+        : m_name(static_cast<char_type const*>(NULL))
+    {
+        // Zero the pointer-sized union storage first so a 64-bit
+        // conversion to the name form matches MAKEINTRESOURCE.
+        m_id = id;
+    }
     /// Constructs from a resource name
     ss_explicit_k basic_resource_id(C const* name)
         : m_name(name)

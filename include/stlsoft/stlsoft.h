@@ -5,7 +5,7 @@
  *          and platform discriminations, and definitions of types.
  *
  * Created: 15th January 2002
- * Updated: 28th December 2026
+ * Updated: 31st December 2026
  *
  * Home:    http://stlsoft.org/
  *
@@ -56,7 +56,7 @@
 # define STLSOFT_VER_STLSOFT_H_STLSOFT_MAJOR    3
 # define STLSOFT_VER_STLSOFT_H_STLSOFT_MINOR    57
 # define STLSOFT_VER_STLSOFT_H_STLSOFT_REVISION 34
-# define STLSOFT_VER_STLSOFT_H_STLSOFT_EDIT     630
+# define STLSOFT_VER_STLSOFT_H_STLSOFT_EDIT     631
 #else /* ? STLSOFT_DOCUMENTATION_SKIP_SECTION */
 /* # include "./internal/doxygen_defs.h" */
 #endif /* !STLSOFT_DOCUMENTATION_SKIP_SECTION */
@@ -438,11 +438,12 @@
 # define _STLSOFT_VER_1_11_11       0x010B0BFF  /*!< Version 1.11.11 (10th December 2026) */
 # define _STLSOFT_VER_1_11_12       0x010B0CFF  /*!< Version 1.11.12 (14th December 2026) */
 # define _STLSOFT_VER_1_11_13       0x010B0DFF  /*!< Version 1.11.13 (28th December 2026) */
+# define _STLSOFT_VER_1_11_14       0x010B0EFF  /*!< Version 1.11.14 (31st December 2026) */
 #endif /* !STLSOFT_DOCUMENTATION_SKIP_SECTION */
 
 #define _STLSOFT_VER_MAJOR          1
 #define _STLSOFT_VER_MINOR          11
-#define _STLSOFT_VER_PATCH          13
+#define _STLSOFT_VER_PATCH          14
 #define _STLSOFT_VER_RELSTATUS      0xFF
 
 #define _STLSOFT_VER \
@@ -1463,25 +1464,29 @@
  * Resolves to the <b>fastcall</b> keyword for the current compiler
  */
 
-#if !defined(STLSOFT_FASTCALL)
+#ifdef STLSOFT_DOCUMENTATION_SKIP_SECTION
+# define STLSOFT_FASTCALL
+#elif !defined(STLSOFT_FASTCALL)
 # if defined(STLSOFT_CF_FASTCALL_SUPPORTED)
 #  error Compiler discrimination must define STLSOFT_FASTCALL if STLSOFT_CF_FASTCALL_SUPPORTED is defined
 # else /* ? STLSOFT_CF_FASTCALL_SUPPORTED */
 #  define                       STLSOFT_FASTCALL
 # endif /* STLSOFT_CF_FASTCALL_SUPPORTED */
-#endif /* !STLSOFT_FASTCALL */
+#endif /* STLSOFT_FASTCALL */
 
 /** \def STLSOFT_STDCALL
  * Resolves to the <b>stdcall</b> keyword for the current compiler
  */
 
-#if !defined(STLSOFT_STDCALL)
+#ifdef STLSOFT_DOCUMENTATION_SKIP_SECTION
+# define STLSOFT_STDCALL
+#elif !defined(STLSOFT_STDCALL)
 # if defined(STLSOFT_CF_STDCALL_SUPPORTED)
 #  error Compiler discrimination must define STLSOFT_STDCALL if STLSOFT_CF_STDCALL_SUPPORTED is defined
 # else /* ? STLSOFT_CF_STDCALL_SUPPORTED */
 #  define                       STLSOFT_STDCALL
 # endif /* STLSOFT_CF_STDCALL_SUPPORTED */
-#endif /* !STLSOFT_STDCALL */
+#endif /* STLSOFT_STDCALL */
 
 
 /* Calling convention facility values */

@@ -5,7 +5,7 @@
  *          (`winstl/controls/creation_functions.h`).
  *
  * Created: 11th December 2026
- * Updated: 28th December 2026
+ * Updated: 31st December 2026
  *
  * ////////////////////////////////////////////////////////////////////// */
 
@@ -148,7 +148,7 @@ static void TEST_CreateEditA_PRESERVES_HIGH_WORD_STYLES()
     HWND const edit = winstl::winstl_C_CreateEditA(
         parent
     ,   ""
-    ,   WS_BORDER | ES_LEFT
+    ,   WS_GROUP | ES_LEFT
     ,   0
     ,   0
     ,   80
@@ -161,8 +161,11 @@ static void TEST_CreateEditA_PRESERVES_HIGH_WORD_STYLES()
 
     style = stlsoft_static_cast(DWORD, ::GetWindowLongPtrW(edit, GWL_STYLE));
 
-    /* Desired: caller high-word styles such as WS_BORDER are retained. */
-    TEST_INT_NE(0, (int)(style & WS_BORDER));
+    /* Desired: caller high-word styles such as WS_GROUP are retained.
+     * GetWindowLong(GWL_STYLE) always reports WS_BORDER clear on an EDIT
+     * control (Microsoft KB Q83366), so WS_BORDER cannot lock this in.
+     */
+    TEST_INT_NE(0, (int)(style & WS_GROUP));
 
     destroy_pair_(edit, parent);
 }

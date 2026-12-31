@@ -4,7 +4,7 @@
  * Purpose: Internal adaptations for stdio.h constructs.
  *
  * Created: 11th November 2020
- * Updated: 28th December 2026
+ * Updated: 31st December 2026
  *
  * Home:    http://stlsoft.org/
  *
@@ -206,6 +206,19 @@ STLSOFT_API_INTERNAL_stdio_vsnprintf(
     STLSOFT_ASSERT(0 == cchBuf || NULL != buf);
     STLSOFT_ASSERT(NULL != fmt);
 
+#if defined(STLSOFT_COMPILER_IS_MSVC) && \
+    _MSC_VER >= 1400
+
+    /* _vsnprintf_s(..., _TRUNCATE, ...) treats a NULL buffer with count
+     * _TRUNCATE as an invalid parameter and invokes the handler, which
+     * terminates the process. A zero count is the C99 length query.
+     */
+    if (0 == cchBuf)
+    {
+        return STLSOFT_NS_GLOBAL(_vscprintf)(fmt, args);
+    }
+#endif /* MSVC >= 1400 */
+
     return STLSOFT_vsnprintf_SUPPORT(buf, cchBuf, fmt, args);
 }
 #ifdef STLSOFT_vsnwprintf_SUPPORT
@@ -221,6 +234,18 @@ STLSOFT_API_INTERNAL_stdio_vsnwprintf(
 {
     STLSOFT_ASSERT(0 == cchBuf || NULL != buf);
     STLSOFT_ASSERT(NULL != fmt);
+
+#if defined(STLSOFT_COMPILER_IS_MSVC) && \
+    _MSC_VER >= 1400
+
+    /* Same length-query constraint as the multibyte path: _vsnwprintf_s
+     * with a zero-sized buffer and _TRUNCATE is an invalid parameter.
+     */
+    if (0 == cchBuf)
+    {
+        return STLSOFT_NS_GLOBAL(_vscwprintf)(fmt, args);
+    }
+#endif /* MSVC >= 1400 */
 
     return STLSOFT_vsnwprintf_SUPPORT(buf, cchBuf, fmt, args);
 }
