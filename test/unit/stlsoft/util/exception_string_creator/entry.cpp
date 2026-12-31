@@ -4,7 +4,7 @@
  * Purpose: Unit-tests for wide append on `stlsoft::exception_string_creator`.
  *
  * Created: 28th October 2026
- * Updated: 29th October 2026
+ * Updated: 18th December 2026
  *
  * ////////////////////////////////////////////////////////////////////// */
 
@@ -214,7 +214,6 @@ static void TEST_WIDE_REJECTION()
 }
 
 } // anonymous namespace
-
 
 /* ///////////////////////////// end of file //////////////////////////// */
 

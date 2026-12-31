@@ -4,8 +4,7 @@
  * Purpose: Unit-tests for is_empty shims for `CString`.
  *
  * Created: 9th August 2026
- * Updated: 7th November 2026
- * Note:    Auto-generated on 9th August 2026 (test initiative); regenerate via test/scripts/ rather than hand-editing layout.
+ * Updated: 28th December 2026
  *
  * ////////////////////////////////////////////////////////////////////// */
 
@@ -27,8 +26,8 @@
 
 namespace {
 
-    static void TEST_empty_string(void);
-    static void TEST_non_empty_string(void);
+    static void TEST_EMPTY_STRING();
+    static void TEST_NON_EMPTY_STRING();
 } // anonymous namespace
 
 
@@ -45,8 +44,8 @@ int main(int argc, char* argv[])
 
     if (XTESTS_START_RUNNER(__FILE__, verbosity))
     {
-        XTESTS_RUN_CASE(TEST_empty_string);
-        XTESTS_RUN_CASE(TEST_non_empty_string);
+        XTESTS_RUN_CASE(TEST_EMPTY_STRING);
+        XTESTS_RUN_CASE(TEST_NON_EMPTY_STRING);
 
         XTESTS_PRINT_RESULTS();
 
@@ -63,14 +62,14 @@ int main(int argc, char* argv[])
 
 namespace {
 
-static void TEST_empty_string()
+static void TEST_EMPTY_STRING()
 {
     CString const s;
 
     TEST_BOOLEAN_TRUE(stlsoft::is_empty(s));
 }
 
-static void TEST_non_empty_string()
+static void TEST_NON_EMPTY_STRING()
 {
     CString const s(_T("mfcstl"));
 
@@ -78,5 +77,5 @@ static void TEST_non_empty_string()
 }
 } // anonymous namespace
 
-
 /* ///////////////////////////// end of file //////////////////////////// */
+

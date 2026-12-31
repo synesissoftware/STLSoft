@@ -4,7 +4,7 @@
  * Purpose: Helper functions for ACE strings.
  *
  * Created: 23rd September 2004
- * Updated: 9th November 2026
+ * Updated: 6th December 2026
  *
  * Home:    http://stlsoft.org/
  *
@@ -55,7 +55,7 @@
 # define ACESTL_VER_ACESTL_SHIMS_ACCESS_STRING_HPP_INET_ADDR_MAJOR      2
 # define ACESTL_VER_ACESTL_SHIMS_ACCESS_STRING_HPP_INET_ADDR_MINOR      0
 # define ACESTL_VER_ACESTL_SHIMS_ACCESS_STRING_HPP_INET_ADDR_REVISION   15
-# define ACESTL_VER_ACESTL_SHIMS_ACCESS_STRING_HPP_INET_ADDR_EDIT       65
+# define ACESTL_VER_ACESTL_SHIMS_ACCESS_STRING_HPP_INET_ADDR_EDIT       66
 #endif /* !STLSOFT_DOCUMENTATION_SKIP_SECTION */
 
 
@@ -431,13 +431,13 @@ template <ss_typename_param_k S>
 inline
 S&
 operator <<(
-    S&                      s
+    S&                      stm
 ,   ACE_INET_Addr const&    addr
 )
 {
-    acestl_inet_addr_access_string_util::stream_insert(s, addr);
+    acestl_inet_addr_access_string_util::stream_insert(stm, addr);
 
-    return s;
+    return stm;
 }
 
 /* /////////////////////////////////////////////////////////////////////////
@@ -462,13 +462,13 @@ template <ss_typename_param_k S>
 inline
 S&
 operator <<(
-    S&                      s
+    S&                      stm
 ,   ACE_INET_Addr const&    addr
 )
 {
-    ::acestl::acestl_inet_addr_access_string_util::stream_insert(s, addr);
+    ::acestl::acestl_inet_addr_access_string_util::stream_insert(stm, addr);
 
-    return s;
+    return stm;
 }
 
 

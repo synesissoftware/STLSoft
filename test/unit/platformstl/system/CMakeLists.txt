@@ -7,3 +7,5 @@ if(NOT USE_UNIXEM)
 
 	add_subdirectory(pid_sequence)
 endif()
+
+add_subdirectory(str_set)

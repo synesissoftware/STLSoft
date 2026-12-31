@@ -4,8 +4,7 @@
  * Purpose: Unit-tests for `diagnostics/printf_debug_string`.
  *
  * Created: 9th August 2026
- * Updated: 7th November 2026
- * Note:    Auto-generated on 9th August 2026 (test initiative); regenerate via test/scripts/ rather than hand-editing layout.
+ * Updated: 28th December 2026
  *
  * ////////////////////////////////////////////////////////////////////// */
 
@@ -27,7 +26,7 @@
 
 namespace {
 
-    static void test_output(void);
+    static void TEST_OUTPUT();
 } // anonymous namespace
 
 
@@ -44,7 +43,7 @@ int main(int argc, char* argv[])
 
     if (XTESTS_START_RUNNER(__FILE__, verbosity))
     {
-        XTESTS_RUN_CASE(test_output);
+        XTESTS_RUN_CASE(TEST_OUTPUT);
 
         XTESTS_PRINT_RESULTS();
 
@@ -61,12 +60,12 @@ int main(int argc, char* argv[])
 
 namespace {
 
-static void test_output(void)
+static void TEST_OUTPUT()
 {
     winstl_C_printf_debug_string("STLSoft test");
     TEST_PASSED();
 }
 } // anonymous namespace
 
-
 /* ///////////////////////////// end of file //////////////////////////// */
+

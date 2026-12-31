@@ -4,8 +4,7 @@
  * Purpose: Component-tests for UnixSTL `unixstl/filesystem/handles/memory_mapped_file_view_handle.hpp`.
  *
  * Created: 9th August 2026
- * Updated: 3rd December 2026
- * Note:    Auto-generated on 9th August 2026 (test initiative); regenerate via test/scripts/ rather than hand-editing layout.
+ * Updated: 28th December 2026
  *
  * ////////////////////////////////////////////////////////////////////// */
 
@@ -34,7 +33,7 @@
 
 namespace {
 
-    static void test_view_handle_create_and_destroy(void);
+    static void TEST_VIEW_HANDLE_CREATE_AND_DESTROY();
 } // anonymous namespace
 
 
@@ -51,7 +50,7 @@ int main(int argc, char* argv[])
 
     if (XTESTS_START_RUNNER(__FILE__, verbosity))
     {
-        XTESTS_RUN_CASE(test_view_handle_create_and_destroy);
+        XTESTS_RUN_CASE(TEST_VIEW_HANDLE_CREATE_AND_DESTROY);
 
         XTESTS_PRINT_RESULTS();
 
@@ -79,7 +78,7 @@ typedef unixstl::memory_mapped_file_view_handle<stlsoft::refcount_policy_single_
 
 namespace {
 
-static void test_view_handle_create_and_destroy()
+static void TEST_VIEW_HANDLE_CREATE_AND_DESTROY()
 {
     temp_directory td(temp_directory::EmptyOnOpen | temp_directory::RemoveOnClose);
 
@@ -107,5 +106,5 @@ static void test_view_handle_create_and_destroy()
 }
 } // anonymous namespace
 
-
 /* ///////////////////////////// end of file //////////////////////////// */
+

@@ -5,7 +5,7 @@
  *          Unicode specialisations thereof.
  *
  * Created: 15th November 2002
- * Updated: 13th November 2026
+ * Updated: 29th December 2026
  *
  * Thanks:  To Sergey Nikulov, for spotting a preprocessor typo that broke
  *          GCC -pedantic; to Michal Makowski and Zar Eindl for reporting
@@ -51,7 +51,7 @@
  *
  * \brief [C++] Definition of the unixstl::filesystem_traits traits
  *  class
- *   (\ref group__library__FileSystem "File System" Library).
+ *   (\ref group__library__FileSystem "Filesystem" Library).
  */
 
 #ifndef UNIXSTL_INCL_UNIXSTL_FILESYSTEM_HPP_FILESYSTEM_TRAITS
@@ -60,8 +60,8 @@
 #ifndef STLSOFT_DOCUMENTATION_SKIP_SECTION
 # define UNIXSTL_VER_UNIXSTL_FILESYSTEM_HPP_FILESYSTEM_TRAITS_MAJOR     5
 # define UNIXSTL_VER_UNIXSTL_FILESYSTEM_HPP_FILESYSTEM_TRAITS_MINOR     0
-# define UNIXSTL_VER_UNIXSTL_FILESYSTEM_HPP_FILESYSTEM_TRAITS_REVISION  7
-# define UNIXSTL_VER_UNIXSTL_FILESYSTEM_HPP_FILESYSTEM_TRAITS_EDIT      202
+# define UNIXSTL_VER_UNIXSTL_FILESYSTEM_HPP_FILESYSTEM_TRAITS_REVISION  9
+# define UNIXSTL_VER_UNIXSTL_FILESYSTEM_HPP_FILESYSTEM_TRAITS_EDIT      206
 #endif /* !STLSOFT_DOCUMENTATION_SKIP_SECTION */
 
 
@@ -199,12 +199,12 @@ namespace unixstl_project
 
 #ifdef STLSOFT_DOCUMENTATION_SKIP_SECTION
 
-/** Traits class for file-system operations
+/** Traits class for filesystem operations
  *
  * \ingroup group__library__FileSystem
  *
- * filesystem_traits is a traits class for determining the correct file-system
- * structures and functions for a given character type.
+ * filesystem_traits is a traits class for determining the correct
+ * filesystem structures and functions for a given character type.
  *
  * \param C The character type (e.g. \c char, \c wchar_t)
  */
@@ -298,7 +298,7 @@ public:
 #ifdef PATH_MAX
     enum
     {
-        maxPathLength = PATH_MAX //!< The maximum length of a path for the current file system
+        maxPathLength = PATH_MAX //!< The maximum length of a path for the current filesystem.
     };
 #endif /* PATH_MAX */
 
@@ -448,7 +448,6 @@ public:
     /// \return \c dir
     ///
     /// \pre 0 == len || nullptr != dir
-    /// \pre nullptr != pLenToDecrease
     ///
     /// \see \link #path_name_separator path_name_separator() \endlink
     static
@@ -673,11 +672,20 @@ public:
     ///
     /// \note On UNIX it is '*'
     static char_type const* pattern_all();
-    /// The maximum length of a path on the file-system
+    /// The maximum length of a path on the filesystem.
     ///
     /// \note Because not all systems support fixed maximum path lengths, the value of this function is notionally dynamic
     static size_type    path_max();
     /// Gets the full path name into the given buffer, returning a pointer to the file-part
+    ///
+    /// \param fileName The path to be translated
+    /// \param cchBuffer The number of characters available in \c buffer
+    /// \param buffer The buffer into which the full-path is to be written
+    /// \param ppFile Address of a pointer to receive the file-part. May not
+    ///   be \c NULL. If the complete path is written, \c *ppFile points to
+    ///   the basename, i.e. the character following the last path-name
+    ///   separator; when the path has a trailing separator that is the
+    ///   terminating NUL. Otherwise, \c *ppFile is \c NULL
     static
     size_type
     get_full_path_name(
@@ -767,16 +775,16 @@ public:
 public:
     // opendir/readdir API
 
-    /// Initiate a file-system search
+    /// Initiate a filesystem search.
     static DIR*                 open_dir(char_type const* dir);
-    /// Read an entry from the file-system search
+    /// Read an entry from the filesystem search.
     static struct dirent const* read_dir(DIR* h);
-    /// Resets the file-system search to the first entry, such that the
-    ///   next call to read_dir() returns the first entry
+    /// Resets the filesystem search to the first entry, such that the next
+    /// call to read_dir() returns the first entry.
     ///
     /// \pre nullptr != h
     static void                 rewind_dir(DIR* h);
-    /// Closes the handle of the file-system search
+    /// Closes the handle of the filesystem search.
     static void                 close_dir(DIR* h);
 /// @}
 
@@ -840,9 +848,9 @@ public:
     /// Returns whether the given path represents a link
     static bool_type    is_link(char_type const* path);
 
-    /// Gets the information for a particular file system entry
+    /// Gets the information for a particular filesystem entry.
     static bool_type    stat(char_type const* path, stat_data_type* stat_data);
-    /// Gets the information for a particular file system entry
+    /// Gets the information for a particular filesystem entry.
     static bool_type    lstat(char_type const* path, stat_data_type* stat_data);
     /// Gets the information for a particular open file
     static bool_type    fstat(file_handle_type h, fstat_data_type* fstat_data);
@@ -993,7 +1001,7 @@ public: // constants
 #ifdef PATH_MAX
     enum
     {
-        maxPathLength = PATH_MAX //!< The maximum length of a path for the current file system
+        maxPathLength = PATH_MAX //!< The maximum length of a path for the current filesystem.
     };
 #endif /* PATH_MAX */
 
@@ -1229,7 +1237,7 @@ public: // directory end
     ,   size_type*  pLenToDecrease
     )
     {
-        UNIXSTL_ASSERT(NULL != dir);
+        UNIXSTL_ASSERT(0 == len || NULL != dir);
 
         size_type dummy;
 
@@ -2167,22 +2175,15 @@ public:
 
         *ppFile = NULL;
 
+        // A complete write returns the length (excluding the NUL), which is
+        // always less than cchBuffer; a truncated write returns cchBuffer
         if (NULL != buffer &&
             0 != r &&
-            r <= cchBuffer)
+            r < cchBuffer)
         {
-            size_type cchRequired = get_full_path_name(fileName, static_cast<char_type*>(NULL), 0);
+            char_type* const sep = const_cast<char_type*>(find_last_path_name_separator(buffer));
 
-            if (r == cchRequired)
-            {
-                // Now search for the file separator
-                char_type* pFile = const_cast<char_type*>(find_last_path_name_separator(buffer));
-
-                if (NULL != (*ppFile = pFile))
-                {
-                    (*ppFile)++;
-                }
-            }
+            *ppFile = (NULL != sep) ? sep + 1 : buffer;
         }
 
         return r;
@@ -2858,7 +2859,7 @@ public: // constants
 #ifdef PATH_MAX
     enum
     {
-        maxPathLength = PATH_MAX //!< The maximum length of a path for the current file system
+        maxPathLength = PATH_MAX //!< The maximum length of a path for the current filesystem.
     };
 #endif /* PATH_MAX */
 
@@ -3094,7 +3095,7 @@ public: // directory end
     ,   size_type*  pLenToDecrease
     )
     {
-        UNIXSTL_ASSERT(NULL != dir);
+        UNIXSTL_ASSERT(0 == len || NULL != dir);
 
         size_type dummy;
 

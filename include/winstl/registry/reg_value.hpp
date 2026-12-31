@@ -10,7 +10,7 @@
  *          regretably now implemented as independent classes.
  *
  * Created: 19th January 2002
- * Updated: 13th November 2026
+ * Updated: 28th December 2026
  *
  * Thanks:  To Diego Chanoux for spotting a defect in the value_sz() method.
  *
@@ -68,9 +68,9 @@
 
 #ifndef STLSOFT_DOCUMENTATION_SKIP_SECTION
 # define WINSTL_VER_WINSTL_REGISTRY_HPP_REG_VALUE_MAJOR     3
-# define WINSTL_VER_WINSTL_REGISTRY_HPP_REG_VALUE_MINOR     6
+# define WINSTL_VER_WINSTL_REGISTRY_HPP_REG_VALUE_MINOR     7
 # define WINSTL_VER_WINSTL_REGISTRY_HPP_REG_VALUE_REVISION  1
-# define WINSTL_VER_WINSTL_REGISTRY_HPP_REG_VALUE_EDIT      140
+# define WINSTL_VER_WINSTL_REGISTRY_HPP_REG_VALUE_EDIT      144
 #endif /* !STLSOFT_DOCUMENTATION_SKIP_SECTION */
 
 
@@ -180,14 +180,14 @@ public:
     typedef value_type const&                               const_reference;
     /// The non-mutable (const) pointer type
     typedef value_type const*                               const_pointer;
-    /// The non-mutating (const) iterator type
+    /// The nonmutating (const) iterator type.
     typedef value_type const*                               const_iterator;
     /// The size type
     typedef ws_size_t                                       size_type;
     /// The difference type
     typedef ws_ptrdiff_t                                    difference_type;
 #if defined(STLSOFT_LF_BIDIRECTIONAL_ITERATOR_SUPPORT)
-    /// The non-mutating (const) reverse iterator type
+    /// The nonmutating (const) reverse iterator type.
     typedef const_reverse_iterator_base<
         const_iterator
     ,   value_type const
@@ -237,6 +237,12 @@ public:
     /// \return An iterator representing the end of the sequence
     const_iterator  end() const;
 
+    /// Nonmutating iterator at the start of the sequence.
+    const_iterator  cbegin() const;
+
+    /// Nonmutating iterator at the end of the sequence.
+    const_iterator  cend() const;
+
 #if defined(STLSOFT_LF_BIDIRECTIONAL_ITERATOR_SUPPORT)
     /// Begins the reverse iteration
     ///
@@ -246,6 +252,12 @@ public:
     ///
     /// \return An iterator representing the end of the reverse sequence
     const_reverse_iterator  rend() const;
+
+    /// Nonmutating iterator at the start of the reverse sequence.
+    const_reverse_iterator  crbegin() const;
+
+    /// Nonmutating iterator at the end of the reverse sequence.
+    const_reverse_iterator  crend() const;
 #endif /* STLSOFT_LF_BIDIRECTIONAL_ITERATOR_SUPPORT */
 /// @}
 
@@ -954,6 +966,22 @@ reg_blob<A>::end() const
     return m_buffer.end();
 }
 
+template <ss_typename_param_k A>
+inline
+ss_typename_type_ret_k reg_blob<A>::const_iterator
+reg_blob<A>::cbegin() const
+{
+    return begin();
+}
+
+template <ss_typename_param_k A>
+inline
+ss_typename_type_ret_k reg_blob<A>::const_iterator
+reg_blob<A>::cend() const
+{
+    return end();
+}
+
 #if defined(STLSOFT_LF_BIDIRECTIONAL_ITERATOR_SUPPORT)
 template <ss_typename_param_k A>
 inline
@@ -969,6 +997,22 @@ ss_typename_type_ret_k reg_blob<A>::const_reverse_iterator
 reg_blob<A>::rend() const
 {
     return const_reverse_iterator(begin());
+}
+
+template <ss_typename_param_k A>
+inline
+ss_typename_type_ret_k reg_blob<A>::const_reverse_iterator
+reg_blob<A>::crbegin() const
+{
+    return rbegin();
+}
+
+template <ss_typename_param_k A>
+inline
+ss_typename_type_ret_k reg_blob<A>::const_reverse_iterator
+reg_blob<A>::crend() const
+{
+    return rend();
 }
 #endif /* STLSOFT_LF_BIDIRECTIONAL_ITERATOR_SUPPORT */
 #endif /* !STLSOFT_DOCUMENTATION_SKIP_SECTION */

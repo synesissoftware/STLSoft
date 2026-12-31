@@ -4,8 +4,7 @@
  * Purpose: Component-tests for UnixSTL `unixstl/dl/module.hpp`.
  *
  * Created: 9th August 2026
- * Updated: 7th November 2026
- * Note:    Auto-generated on 9th August 2026 (test initiative); regenerate via test/scripts/ rather than hand-editing layout.
+ * Updated: 29th December 2026
  *
  * ////////////////////////////////////////////////////////////////////// */
 
@@ -29,9 +28,9 @@
 
 namespace {
 
-    static void test_load_self_and_lookup_main(void);
-    static void test_raii_module_loads_libc(void);
-    static void test_get_module_handle_shim(void);
+    static void TEST_LOAD_SELF_AND_LOOKUP_MAIN();
+    static void TEST_RAII_MODULE_LOADS_LIBC();
+    static void TEST_get_module_handle_SHIM();
 } // anonymous namespace
 
 
@@ -48,9 +47,9 @@ int main(int argc, char* argv[])
 
     if (XTESTS_START_RUNNER(__FILE__, verbosity))
     {
-        XTESTS_RUN_CASE(test_load_self_and_lookup_main);
-        XTESTS_RUN_CASE(test_raii_module_loads_libc);
-        XTESTS_RUN_CASE(test_get_module_handle_shim);
+        XTESTS_RUN_CASE(TEST_LOAD_SELF_AND_LOOKUP_MAIN);
+        XTESTS_RUN_CASE(TEST_RAII_MODULE_LOADS_LIBC);
+        XTESTS_RUN_CASE(TEST_get_module_handle_SHIM);
 
         XTESTS_PRINT_RESULTS();
 
@@ -67,8 +66,26 @@ int main(int argc, char* argv[])
 
 namespace {
 
-static void test_load_self_and_lookup_main()
+static void TEST_LOAD_SELF_AND_LOOKUP_MAIN()
 {
+#if defined(_WIN32) && \
+    !defined(__CYGWIN__)
+
+    /* UNIXem maps dlopen() onto LoadLibraryA(). LoadLibraryA(NULL) does not
+     * open the calling process, so this case loads kernel32.dll and looks
+     * up GetCurrentProcessId. kernel32.dll does not export malloc.
+     */
+    void* h = ::dlopen("kernel32.dll", RTLD_LAZY);
+
+    XTESTS_REQUIRE(TEST(NULL != h));
+
+    void* sym = unixstl::dl_module::get_symbol(h, "GetCurrentProcessId");
+
+    TEST_PTR_NE(NULL, sym);
+
+    unixstl::dl_module::unload(h);
+#else
+
     void* h = ::dlopen(NULL, RTLD_LAZY);
 
     XTESTS_REQUIRE(TEST(NULL != h));
@@ -82,29 +99,44 @@ static void test_load_self_and_lookup_main()
     TEST_PTR_NE(NULL, sym);
 
     unixstl::dl_module::unload(h);
+#endif
 }
 
-static void test_raii_module_loads_libc()
+static void TEST_RAII_MODULE_LOADS_LIBC()
 {
-#if defined(UNIXSTL_OS_IS_MACOSX)
-    char const* lib = "libSystem.B.dylib";
+#if defined(_WIN32) && \
+    !defined(__CYGWIN__)
+    /* UNIXem maps dlopen() onto LoadLibraryA(), so the module is a Windows
+     * DLL. kernel32.dll is always present; it does not export malloc, so
+     * the lookup uses GetCurrentProcessId.
+     */
+    char const* lib     =   "kernel32.dll";
+    char const* symbol  =   "GetCurrentProcessId";
+#elif defined(UNIXSTL_OS_IS_MACOSX)
+    char const* lib     =   "libSystem.B.dylib";
+    char const* symbol  =   "malloc";
 #elif defined(UNIXSTL_OS_IS_LINUX)
-    char const* lib = "libc.so.6";
+    char const* lib     =   "libc.so.6";
+    char const* symbol  =   "malloc";
 #else
-    char const* lib = "libc.so";
+    char const* lib     =   "libc.so";
+    char const* symbol  =   "malloc";
 #endif
 
     unixstl::dl_module m(lib, RTLD_LAZY);
 
     TEST_PTR_NE(NULL, m.get());
 
-    void* sym = m.get_symbol("malloc");
+    void* sym = m.get_symbol(symbol);
     TEST_PTR_NE(NULL, sym);
 }
 
-static void test_get_module_handle_shim()
+static void TEST_get_module_handle_SHIM()
 {
-#if defined(UNIXSTL_OS_IS_MACOSX)
+#if defined(_WIN32) && \
+    !defined(__CYGWIN__)
+    char const* lib = "kernel32.dll";
+#elif defined(UNIXSTL_OS_IS_MACOSX)
     char const* lib = "libSystem.B.dylib";
 #elif defined(UNIXSTL_OS_IS_LINUX)
     char const* lib = "libc.so.6";
@@ -118,5 +150,5 @@ static void test_get_module_handle_shim()
 }
 } // anonymous namespace
 
-
 /* ///////////////////////////// end of file //////////////////////////// */
+

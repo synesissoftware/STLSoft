@@ -18,7 +18,7 @@
  *          ownership issues described in the article.
  *
  * Created: 15th January 2002
- * Updated: 13th November 2026
+ * Updated: 28th December 2026
  *
  * Thanks:  To Nevin Liber for pressing upon me the need to lead by example
  *          when writing books about good design/implementation; to Florin L
@@ -63,7 +63,7 @@
  *
  * \brief [C++] Definition of the winstl::basic_findfile_sequence class
  *  template
- *   (\ref group__library__FileSystem "File System" Library).
+ *   (\ref group__library__FileSystem "Filesystem" Library).
  */
 
 #ifndef WINSTL_INCL_WINSTL_FILESYSTEM_HPP_FINDFILE_SEQUENCE
@@ -71,9 +71,9 @@
 
 #ifndef STLSOFT_DOCUMENTATION_SKIP_SECTION
 # define WINSTL_VER_WINSTL_FILESYSTEM_HPP_FINDFILE_SEQUENCE_MAJOR       4
-# define WINSTL_VER_WINSTL_FILESYSTEM_HPP_FINDFILE_SEQUENCE_MINOR       13
-# define WINSTL_VER_WINSTL_FILESYSTEM_HPP_FINDFILE_SEQUENCE_REVISION    1
-# define WINSTL_VER_WINSTL_FILESYSTEM_HPP_FINDFILE_SEQUENCE_EDIT        280
+# define WINSTL_VER_WINSTL_FILESYSTEM_HPP_FINDFILE_SEQUENCE_MINOR       14
+# define WINSTL_VER_WINSTL_FILESYSTEM_HPP_FINDFILE_SEQUENCE_REVISION    2
+# define WINSTL_VER_WINSTL_FILESYSTEM_HPP_FINDFILE_SEQUENCE_EDIT        286
 #endif /* !STLSOFT_DOCUMENTATION_SKIP_SECTION */
 
 
@@ -200,7 +200,8 @@ class basic_findfile_sequence_const_input_iterator;
  */
 
 // class basic_findfile_sequence
-/** Presents an STL-like sequence interface over the items on the file-system
+/** Presents an STL-like sequence interface over the items on the
+ * filesystem.
  *
  * \ingroup group__library__FileSystem
  *
@@ -234,7 +235,7 @@ public:
     typedef basic_findfile_sequence<C, T>                   class_type;
     /// The value type
     typedef basic_findfile_sequence_value_type<C, T>        value_type;
-    /// The non-mutating (const) iterator type
+    /// The nonmutating (const) iterator type.
     typedef basic_findfile_sequence_const_input_iterator<
         C
     ,   T
@@ -343,6 +344,12 @@ public:
     ///
     /// \return An iterator representing the end of the sequence
     const_iterator      end() const;
+
+    /// Nonmutating iterator at the start of the sequence.
+    const_iterator      cbegin() const;
+
+    /// Nonmutating iterator at the end of the sequence.
+    const_iterator      cend() const;
 /// @}
 
 /// \name Attributes
@@ -479,10 +486,10 @@ public:
 /// \name Accessors
 /// @{
 public:
-    /// Returns a non-mutating reference to find-data
+    /// Returns a nonmutating reference to find-data.
     find_data_type const&   get_find_data() const;
 #ifdef STLSOFT_OBSOLETE
-    /// Returns a non-mutating reference to find-data
+    /// Returns a nonmutating reference to find-data.
     ///
     /// \deprecated This method may be removed in a future release. get_find_data() should be used instead
     find_data_type const&   GetFindData() const;   // Deprecated
@@ -842,13 +849,13 @@ template <ss_typename_param_k S, ss_typename_param_k C, ss_typename_param_k T>
 inline
 S&
 operator <<(
-    S&                                              s
+    S&                                              stm
 ,   basic_findfile_sequence_value_type<C, T> const& value
 )
 {
-    s << value.get_path();
+    stm << value.get_path();
 
-    return s;
+    return stm;
 }
 
 
@@ -1251,7 +1258,7 @@ basic_findfile_sequence<C, T>::basic_findfile_sequence(
 )
     : m_delim(delim)
     , m_flags(validate_flags_(flags))
-    , m_directory()
+    , m_directory(1)
     , m_patterns(1 + traits_type::str_len(patterns))
 {
     validate_directory_(directory, m_directory, m_flags);
@@ -1303,6 +1310,28 @@ basic_findfile_sequence<C, T>::end() const
     WINSTL_ASSERT(is_valid());
 
     return const_iterator(*this);
+}
+
+template<
+    ss_typename_param_k C
+,   ss_typename_param_k T
+>
+inline
+ss_typename_type_ret_k basic_findfile_sequence<C, T>::const_iterator
+basic_findfile_sequence<C, T>::cbegin() const
+{
+    return begin();
+}
+
+template<
+    ss_typename_param_k C
+,   ss_typename_param_k T
+>
+inline
+ss_typename_type_ret_k basic_findfile_sequence<C, T>::const_iterator
+basic_findfile_sequence<C, T>::cend() const
+{
+    return end();
 }
 
 // Attributes

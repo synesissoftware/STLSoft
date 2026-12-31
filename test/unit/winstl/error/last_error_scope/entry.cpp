@@ -4,8 +4,7 @@
  * Purpose: Unit-tests for `error/last_error_scope`.
  *
  * Created: 9th August 2026
- * Updated: 7th November 2026
- * Note:    Auto-generated on 9th August 2026 (test initiative); regenerate via test/scripts/ rather than hand-editing layout.
+ * Updated: 28th December 2026
  *
  * ////////////////////////////////////////////////////////////////////// */
 
@@ -28,7 +27,7 @@
 
 namespace {
 
-    static void test_preserves_error(void);
+    static void TEST_PRESERVES_ERROR();
 } // anonymous namespace
 
 
@@ -45,7 +44,7 @@ int main(int argc, char* argv[])
 
     if (XTESTS_START_RUNNER(__FILE__, verbosity))
     {
-        XTESTS_RUN_CASE(test_preserves_error);
+        XTESTS_RUN_CASE(TEST_PRESERVES_ERROR);
 
         XTESTS_PRINT_RESULTS();
 
@@ -62,7 +61,7 @@ int main(int argc, char* argv[])
 
 namespace {
 
-static void test_preserves_error(void)
+static void TEST_PRESERVES_ERROR()
 {
     ::SetLastError(ERROR_ACCESS_DENIED);
     {
@@ -73,5 +72,5 @@ static void test_preserves_error(void)
 }
 } // anonymous namespace
 
-
 /* ///////////////////////////// end of file //////////////////////////// */
+

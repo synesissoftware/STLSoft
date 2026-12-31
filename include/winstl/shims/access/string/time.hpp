@@ -4,7 +4,7 @@
  * Purpose: Helper functions for the Windows time types.
  *
  * Created: 2nd December 2004
- * Updated: 9th November 2026
+ * Updated: 6th December 2026
  *
  * Thanks:  David Wang, for spotting an error in one of the shim functions.
  *
@@ -57,7 +57,7 @@
 # define WINSTL_VER_WINSTL_SHIMS_ACCESS_STRING_HPP_TIME_MAJOR       2
 # define WINSTL_VER_WINSTL_SHIMS_ACCESS_STRING_HPP_TIME_MINOR       3
 # define WINSTL_VER_WINSTL_SHIMS_ACCESS_STRING_HPP_TIME_REVISION    19
-# define WINSTL_VER_WINSTL_SHIMS_ACCESS_STRING_HPP_TIME_EDIT        80
+# define WINSTL_VER_WINSTL_SHIMS_ACCESS_STRING_HPP_TIME_EDIT        81
 #endif /* !STLSOFT_DOCUMENTATION_SKIP_SECTION */
 
 
@@ -1153,13 +1153,13 @@ template <ss_typename_param_k S>
 inline
 S&
 operator <<(
-    S&                  s
+    S&                  stm
 ,   SYSTEMTIME const&   st
 )
 {
-    stream_insert(s, st);
+    stream_insert(stm, st);
 
-    return s;
+    return stm;
 }
 
 /** An inserter function for FILETIME into output streams
@@ -1171,13 +1171,13 @@ template <ss_typename_param_k S>
 inline
 S&
 operator <<(
-    S&              s
+    S&              stm
 ,   FILETIME const& ft
 )
 {
-    stream_insert(s, ft);
+    stream_insert(stm, ft);
 
-    return s;
+    return stm;
 }
 
 #ifdef WINSTL_UDATE_DEFINED
@@ -1191,13 +1191,13 @@ template <ss_typename_param_k S>
 inline
 S&
 operator <<(
-    S&              s
+    S&              stm
 ,   UDATE const&    ud
 )
 {
-    stream_insert(s, ud);
+    stream_insert(stm, ud);
 
-    return s;
+    return stm;
 }
 
 #endif /* WINSTL_UDATE_DEFINED */
@@ -1224,13 +1224,13 @@ template <ss_typename_param_k S>
 inline
 S&
 operator <<(
-    S&                  s
+    S&                  stm
 ,   SYSTEMTIME const&   st
 )
 {
-    ::winstl::stream_insert(s, st);
+    ::winstl::stream_insert(stm, st);
 
-    return s;
+    return stm;
 }
 
 /** An inserter function for FILETIME into output streams
@@ -1242,13 +1242,13 @@ template <ss_typename_param_k S>
 inline
 S&
 operator <<(
-    S&              s
+    S&              stm
 ,   FILETIME const& st
 )
 {
-    ::winstl::stream_insert(s, st);
+    ::winstl::stream_insert(stm, st);
 
-    return s;
+    return stm;
 }
 
 namespace stlsoft

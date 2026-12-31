@@ -4,8 +4,7 @@
  * Purpose: Unit-tests for `comstl::variant`.
  *
  * Created: 9th August 2026
- * Updated: 7th November 2026
- * Note:    Auto-generated on 9th August 2026 (test initiative); regenerate via test/scripts/ rather than hand-editing layout.
+ * Updated: 28th December 2026
  *
  * ////////////////////////////////////////////////////////////////////// */
 
@@ -28,9 +27,9 @@
 
 namespace {
 
-    static void test_default_construction(void);
-    static void test_integer_construction(void);
-    static void test_copy(void);
+    static void TEST_DEFAULT_CONSTRUCTION();
+    static void TEST_INTEGER_CONSTRUCTION();
+    static void TEST_COPY();
 } // anonymous namespace
 
 
@@ -49,9 +48,9 @@ int main(int argc, char* argv[])
 
     if (XTESTS_START_RUNNER(__FILE__, verbosity))
     {
-        XTESTS_RUN_CASE(test_default_construction);
-        XTESTS_RUN_CASE(test_integer_construction);
-        XTESTS_RUN_CASE(test_copy);
+        XTESTS_RUN_CASE(TEST_DEFAULT_CONSTRUCTION);
+        XTESTS_RUN_CASE(TEST_INTEGER_CONSTRUCTION);
+        XTESTS_RUN_CASE(TEST_COPY);
 
         XTESTS_PRINT_RESULTS();
 
@@ -68,14 +67,14 @@ int main(int argc, char* argv[])
 
 namespace {
 
-static void test_default_construction(void)
+static void TEST_DEFAULT_CONSTRUCTION()
 {
     comstl::variant  v;
 
     TEST_INT_EQ((int)VT_EMPTY, (int)v.vt);
 }
 
-static void test_integer_construction(void)
+static void TEST_INTEGER_CONSTRUCTION()
 {
     comstl::variant  v(stlsoft::sint32_t(-42));
 
@@ -83,7 +82,7 @@ static void test_integer_construction(void)
     TEST_INT_EQ(-42, v.lVal);
 }
 
-static void test_copy(void)
+static void TEST_COPY()
 {
     comstl::variant  v1(stlsoft::sint32_t(7));
     comstl::variant  v2(v1);
@@ -92,5 +91,5 @@ static void test_copy(void)
 }
 } // anonymous namespace
 
-
 /* ///////////////////////////// end of file //////////////////////////// */
+

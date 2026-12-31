@@ -4,22 +4,35 @@
  * Purpose: Component-tests for `stlsoft/system/environment/functions`.
  *
  * Created: 9th August 2026
- * Updated: 7th November 2026
- * Note:    Auto-generated on 9th August 2026 (test initiative); regenerate via test/scripts/ rather than hand-editing layout.
+ * Updated: 29th December 2026
  *
  * ////////////////////////////////////////////////////////////////////// */
-
 
 
 /* /////////////////////////////////////////////////////////////////////////
  * includes
  */
 
-#include <stlsoft/system/environment/functions.hpp>
+/* /////////////////////////////////////
+ * test component header file include(s)
+ */
+
 #include <stlsoft/system/environment/functions.h>
-#include <xtests/xtests.h>
+#include <stlsoft/system/environment/functions.hpp>
+
+/* /////////////////////////////////////
+ * general includes
+ */
+
+/* xTests header files */
 #include <xtests/terse-api.h>
+#include <xtests/xtests.h>
+
+/* STLSoft header files */
+#include <platformstl/system/environment_variable_scope.hpp>
 #include <stlsoft/stlsoft.h>
+
+/* Standard C header files */
 #include <stdlib.h>
 
 
@@ -29,7 +42,8 @@
 
 namespace {
 
-    static void test_environment_variable_exists(void);
+    static void TEST_environment_variable_exists();
+    static void TEST_environment_variable_exists_CASE_SENSITIVITY();
 } // anonymous namespace
 
 
@@ -46,7 +60,8 @@ int main(int argc, char* argv[])
 
     if (XTESTS_START_RUNNER(__FILE__, verbosity))
     {
-        XTESTS_RUN_CASE(test_environment_variable_exists);
+        XTESTS_RUN_CASE(TEST_environment_variable_exists);
+        XTESTS_RUN_CASE(TEST_environment_variable_exists_CASE_SENSITIVITY);
 
         XTESTS_PRINT_RESULTS();
 
@@ -63,11 +78,28 @@ int main(int argc, char* argv[])
 
 namespace {
 
-static void test_environment_variable_exists()
+static void TEST_environment_variable_exists()
 {
     TEST_BOOLEAN_TRUE(0 != stlsoft::stlsoft_C_environment_variable_exists_m("PATH"));
 }
+
+/* UNIX names are case-sensitive; the Windows CRT folds case.
+ */
+static void TEST_environment_variable_exists_CASE_SENSITIVITY()
+{
+    platformstl::environment_variable_scope const lower("stlsoft_test_stlsoft_eve", NULL);
+    platformstl::environment_variable_scope const upper("STLSOFT_TEST_STLSOFT_EVE", "1");
+
+    TEST_BOOLEAN_TRUE(0 != stlsoft::stlsoft_C_environment_variable_exists_m("STLSOFT_TEST_STLSOFT_EVE"));
+#ifdef _WIN32
+
+    TEST_BOOLEAN_TRUE(0 != stlsoft::stlsoft_C_environment_variable_exists_m("stlsoft_test_stlsoft_eve"));
+#else
+
+    TEST_BOOLEAN_FALSE(0 != stlsoft::stlsoft_C_environment_variable_exists_m("stlsoft_test_stlsoft_eve"));
+#endif
+}
 } // anonymous namespace
 
-
 /* ///////////////////////////// end of file //////////////////////////// */
+

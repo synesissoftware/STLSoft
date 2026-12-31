@@ -6,7 +6,7 @@
 #           .dev/bin/convert-doxy-groups.rb.
 #
 # Created:  30th May 2006
-# Updated:  14th November 2026
+# Updated:  29th December 2026
 #
 # Format:   <fgf-title>|<sgf-name>[|<sgf-alias>]...
 #
@@ -60,6 +60,8 @@ Member Types|types|member types
 Member Types and Constants|types and constants|member types and constants
 Modifiers|modifiers
 Not to be implemented|not to be implemented
+Operating System Type|operating system type
+Operating System Version|operating system version
 Operations|operations
 Operators|operators
 Overrides|overrides

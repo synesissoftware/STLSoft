@@ -4,7 +4,7 @@
  * Purpose: STL sequence for IEnumXXXX enumerator interfaces.
  *
  * Created: 17th September 1998
- * Updated: 12th November 2026
+ * Updated: 28th December 2026
  *
  * Thanks:  To Eduardo Bezerra and Vivi Orunitia for reporting
  *          incompatibilities with Borland's 5.82 (Turbo C++). The awful
@@ -57,9 +57,9 @@
 
 #ifndef STLSOFT_DOCUMENTATION_SKIP_SECTION
 # define COMSTL_VER_COMSTL_COLLECTIONS_HPP_ENUMERATOR_SEQUENCE_MAJOR    6
-# define COMSTL_VER_COMSTL_COLLECTIONS_HPP_ENUMERATOR_SEQUENCE_MINOR    1
-# define COMSTL_VER_COMSTL_COLLECTIONS_HPP_ENUMERATOR_SEQUENCE_REVISION 16
-# define COMSTL_VER_COMSTL_COLLECTIONS_HPP_ENUMERATOR_SEQUENCE_EDIT     283
+# define COMSTL_VER_COMSTL_COLLECTIONS_HPP_ENUMERATOR_SEQUENCE_MINOR    2
+# define COMSTL_VER_COMSTL_COLLECTIONS_HPP_ENUMERATOR_SEQUENCE_REVISION 1
+# define COMSTL_VER_COMSTL_COLLECTIONS_HPP_ENUMERATOR_SEQUENCE_EDIT     286
 #endif /* !STLSOFT_DOCUMENTATION_SKIP_SECTION */
 
 
@@ -228,7 +228,7 @@ public:
 #else /* ? STLSOFT_META_HAS_SELECT_FIRST_TYPE_IF */
     typedef value_type*                                     pointer;
 #endif /* !STLSOFT_META_HAS_SELECT_FIRST_TYPE_IF */
-    /// The non-mutating (const) pointer type
+    /// The nonmutating (const) pointer type.
     typedef value_type const*                               const_pointer;
     /// Cloning policy type
     typedef CP                                              cloning_policy_type;
@@ -869,7 +869,7 @@ public:
         enumeration_context *m_ctxt;
     /// @}
     };
-    /// The non-mutating (const) iterator type
+    /// The nonmutating (const) iterator type.
     typedef iterator                                                            const_iterator;
 
 public:
@@ -921,6 +921,18 @@ public:
         COMSTL_ASSERT(is_valid());
 
         return iterator();
+    }
+
+    /// Nonmutating iterator at the start of the sequence.
+    iterator cbegin() const
+    {
+        return begin();
+    }
+
+    /// Nonmutating iterator at the end of the sequence.
+    iterator cend() const
+    {
+        return end();
     }
 /// @}
 

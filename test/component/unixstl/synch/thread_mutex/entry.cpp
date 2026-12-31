@@ -4,8 +4,7 @@
  * Purpose: Component-tests for UnixSTL `unixstl/synch/thread_mutex.hpp`.
  *
  * Created: 9th August 2026
- * Updated: 7th November 2026
- * Note:    Auto-generated on 9th August 2026 (test initiative); regenerate via test/scripts/ rather than hand-editing layout.
+ * Updated: 28th December 2026
  *
  * ////////////////////////////////////////////////////////////////////// */
 
@@ -30,8 +29,8 @@
 
 namespace {
 
-    static void test_thread_mutex_lock_unlock(void);
-    static void test_thread_mutex_try_lock(void);
+    static void TEST_thread_mutex_LOCK_UNLOCK();
+    static void TEST_thread_mutex_try_lock();
 } // anonymous namespace
 
 
@@ -48,8 +47,8 @@ int main(int argc, char* argv[])
 
     if (XTESTS_START_RUNNER(__FILE__, verbosity))
     {
-        XTESTS_RUN_CASE(test_thread_mutex_lock_unlock);
-        XTESTS_RUN_CASE(test_thread_mutex_try_lock);
+        XTESTS_RUN_CASE(TEST_thread_mutex_LOCK_UNLOCK);
+        XTESTS_RUN_CASE(TEST_thread_mutex_try_lock);
 
         XTESTS_PRINT_RESULTS();
 
@@ -66,7 +65,7 @@ int main(int argc, char* argv[])
 
 namespace {
 
-static void test_thread_mutex_lock_unlock()
+static void TEST_thread_mutex_LOCK_UNLOCK()
 {
     unixstl::thread_mutex mx;
 
@@ -75,7 +74,7 @@ static void test_thread_mutex_lock_unlock()
     mx.unlock();
 }
 
-static void test_thread_mutex_try_lock()
+static void TEST_thread_mutex_try_lock()
 {
     unixstl::thread_mutex mx;
 
@@ -84,5 +83,5 @@ static void test_thread_mutex_try_lock()
 }
 } // anonymous namespace
 
-
 /* ///////////////////////////// end of file //////////////////////////// */
+

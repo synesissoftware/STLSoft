@@ -4,7 +4,7 @@
  * Purpose: Contains the basic_path_buffer template class.
  *
  * Created: 27th May 2020
- * Updated: 9th November 2026
+ * Updated: 28th December 2026
  *
  * Home:    http://stlsoft.org/
  *
@@ -44,7 +44,7 @@
  *
  * \brief [C++] Definition of the stlsoft::basic_path_buffer class
  *  template
- *   (\ref group__library__FileSystem "File System" Library).
+ *   (\ref group__library__FileSystem "Filesystem" Library).
  */
 
 #ifndef STLSOFT_INCL_STLSOFT_FILESYSTEM_HPP_PATH_BUFFER
@@ -54,7 +54,7 @@
 # define STLSOFT_VER_STLSOFT_FILESYSTEM_HPP_PATH_BUFFER_MAJOR       1
 # define STLSOFT_VER_STLSOFT_FILESYSTEM_HPP_PATH_BUFFER_MINOR       3
 # define STLSOFT_VER_STLSOFT_FILESYSTEM_HPP_PATH_BUFFER_REVISION    6
-# define STLSOFT_VER_STLSOFT_FILESYSTEM_HPP_PATH_BUFFER_EDIT        15
+# define STLSOFT_VER_STLSOFT_FILESYSTEM_HPP_PATH_BUFFER_EDIT        20
 #endif /* !STLSOFT_DOCUMENTATION_SKIP_SECTION */
 
 
@@ -145,24 +145,24 @@ public: // types
     /// The reference type
     typedef ss_typename_type_k allocator_traits_type::value_type&
                                                             reference;
-    /// The non-mutating (const) reference type
+    /// The nonmutating (const) reference type.
     typedef ss_typename_type_k allocator_traits_type::value_type const&
                                                             const_reference;
     /// The pointer type
     typedef ss_typename_type_k allocator_traits_type::pointer
                                                             pointer;
-    /// The non-mutating (const) pointer type
+    /// The nonmutating (const) pointer type.
     typedef ss_typename_type_k allocator_traits_type::const_pointer
                                                             const_pointer;
 #else /* ? STLSOFT_LF_ALLOCATOR_TRAITS_SUPPORT */
     /// The mutating (non-const) reference type
     typedef ss_typename_type_k allocator_type::reference    reference;
-    /// The non-mutating (const) reference type
+    /// The nonmutating (const) reference type.
     typedef ss_typename_type_k allocator_type::const_reference
                                                             const_reference;
     /// The mutating (non-const) pointer type
     typedef ss_typename_type_k allocator_type::pointer      pointer;
-    /// The non-mutating (const) pointer type
+    /// The nonmutating (const) pointer type.
     typedef ss_typename_type_k allocator_type::const_pointer
                                                             const_pointer;
 #endif /* STLSOFT_LF_ALLOCATOR_TRAITS_SUPPORT */
@@ -451,6 +451,14 @@ public: // accessors
         return static_cast<size_type>(-1) / sizeof(char_type);
     }
 
+    /** Returns the character at \c index.
+     *
+     * \param index Index into the buffer;
+     *
+     * \return The character at \c index.
+     *
+     * \pre index < m_buffer.size()
+     */
     reference
     operator [](size_type index) STLSOFT_NOEXCEPT
     {
@@ -459,6 +467,14 @@ public: // accessors
         return m_buffer[index];
     }
 
+    /** Returns the character at \c index.
+     *
+     * \param index Index into the buffer;
+     *
+     * \return The character at \c index.
+     *
+     * \pre index < m_buffer.size()
+     */
     const_reference
     operator [](size_type index) const STLSOFT_NOEXCEPT
     {
@@ -526,6 +542,15 @@ public: // accessors
     }
 
 private: // implementation
+    /** Copies \c n characters into the buffer at \c offset.
+     *
+     * \param dest The destination buffer;
+     * \param offset Index at which to write;
+     * \param src Source characters. May be null only when \c n is 0;
+     * \param n Number of characters to copy;
+     *
+     * \pre 0 == n || ss_nullptr_k != src
+     */
     static
     void
     memcpy_(

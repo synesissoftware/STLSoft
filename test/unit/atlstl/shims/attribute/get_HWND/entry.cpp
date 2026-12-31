@@ -4,8 +4,7 @@
  * Purpose: Unit-tests for `atlstl::get_HWND` attribute shim for `CWindow`.
  *
  * Created: 9th August 2026
- * Updated: 7th November 2026
- * Note:    Auto-generated on 9th August 2026 (test initiative); regenerate via test/scripts/ rather than hand-editing layout.
+ * Updated: 28th December 2026
  *
  * ////////////////////////////////////////////////////////////////////// */
 
@@ -30,8 +29,8 @@
 
 namespace {
 
-    static void TEST_null_hwnd(void);
-    static void TEST_explicit_hwnd_value(void);
+    static void TEST_NULL_HWND();
+    static void TEST_EXPLICIT_HWND_VALUE();
 } // anonymous namespace
 
 
@@ -48,8 +47,8 @@ int main(int argc, char* argv[])
 
     if (XTESTS_START_RUNNER(__FILE__, verbosity))
     {
-        XTESTS_RUN_CASE(TEST_null_hwnd);
-        XTESTS_RUN_CASE(TEST_explicit_hwnd_value);
+        XTESTS_RUN_CASE(TEST_NULL_HWND);
+        XTESTS_RUN_CASE(TEST_EXPLICIT_HWND_VALUE);
 
         XTESTS_PRINT_RESULTS();
 
@@ -66,7 +65,7 @@ int main(int argc, char* argv[])
 
 namespace {
 
-static void TEST_null_hwnd()
+static void TEST_NULL_HWND()
 {
     CWindow w;
 
@@ -75,7 +74,7 @@ static void TEST_null_hwnd()
     TEST_PTR_EQ(NULL, atlstl::get_HWND(w));
 }
 
-static void TEST_explicit_hwnd_value()
+static void TEST_EXPLICIT_HWND_VALUE()
 {
     CWindow w;
 
@@ -85,5 +84,5 @@ static void TEST_explicit_hwnd_value()
 }
 } // anonymous namespace
 
-
 /* ///////////////////////////// end of file //////////////////////////// */
+

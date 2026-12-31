@@ -4,8 +4,7 @@
  * Purpose: Component-tests for UnixSTL `unixstl/synch/tss_index.hpp`.
  *
  * Created: 9th August 2026
- * Updated: 7th November 2026
- * Note:    Auto-generated on 9th August 2026 (test initiative); regenerate via test/scripts/ rather than hand-editing layout.
+ * Updated: 28th December 2026
  *
  * ////////////////////////////////////////////////////////////////////// */
 
@@ -28,7 +27,7 @@
 
 namespace {
 
-    static void test_tss_index_set_get(void);
+    static void TEST_tss_index_SET_GET();
 } // anonymous namespace
 
 
@@ -45,7 +44,7 @@ int main(int argc, char* argv[])
 
     if (XTESTS_START_RUNNER(__FILE__, verbosity))
     {
-        XTESTS_RUN_CASE(test_tss_index_set_get);
+        XTESTS_RUN_CASE(TEST_tss_index_SET_GET);
 
         XTESTS_PRINT_RESULTS();
 
@@ -62,7 +61,7 @@ int main(int argc, char* argv[])
 
 namespace {
 
-static void test_tss_index_set_get()
+static void TEST_tss_index_SET_GET()
 {
     unixstl::tss_index idx;
 
@@ -71,5 +70,5 @@ static void test_tss_index_set_get()
 }
 } // anonymous namespace
 
-
 /* ///////////////////////////// end of file //////////////////////////// */
+

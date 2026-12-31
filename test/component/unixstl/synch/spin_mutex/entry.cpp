@@ -4,8 +4,7 @@
  * Purpose: Component-tests for UnixSTL `unixstl/synch/spin_mutex.hpp`.
  *
  * Created: 9th August 2026
- * Updated: 7th November 2026
- * Note:    Auto-generated on 9th August 2026 (test initiative); regenerate via test/scripts/ rather than hand-editing layout.
+ * Updated: 28th December 2026
  *
  * ////////////////////////////////////////////////////////////////////// */
 
@@ -30,8 +29,8 @@
 
 namespace {
 
-    static void test_lock_unlock(void);
-    static void test_lock_scope(void);
+    static void TEST_LOCK_UNLOCK();
+    static void TEST_lock_scope();
 } // anonymous namespace
 
 
@@ -48,8 +47,8 @@ int main(int argc, char* argv[])
 
     if (XTESTS_START_RUNNER(__FILE__, verbosity))
     {
-        XTESTS_RUN_CASE(test_lock_unlock);
-        XTESTS_RUN_CASE(test_lock_scope);
+        XTESTS_RUN_CASE(TEST_LOCK_UNLOCK);
+        XTESTS_RUN_CASE(TEST_lock_scope);
 
         XTESTS_PRINT_RESULTS();
 
@@ -66,7 +65,7 @@ int main(int argc, char* argv[])
 
 namespace {
 
-static void test_lock_unlock()
+static void TEST_LOCK_UNLOCK()
 {
     unixstl::spin_mutex mx;
 
@@ -75,7 +74,7 @@ static void test_lock_unlock()
     mx.unlock();
 }
 
-static void test_lock_scope()
+static void TEST_lock_scope()
 {
     unixstl::spin_mutex mx;
     stlsoft::lock_scope<unixstl::spin_mutex> lock(mx);
@@ -83,5 +82,5 @@ static void test_lock_scope()
 }
 } // anonymous namespace
 
-
 /* ///////////////////////////// end of file //////////////////////////// */
+

@@ -7,7 +7,7 @@
  *          result-slice locks for sealed kinds; wchar dots/parts parity).
  *
  * Created: 20th October 2026
- * Updated: 30th November 2026
+ * Updated: 28th December 2026
  *
  * ////////////////////////////////////////////////////////////////////// */
 
@@ -45,14 +45,14 @@
 
 namespace {
 
-    static void TEST_matrix_PORTABLE_CORE();
-    static void TEST_matrix_PORTABLE_HOME();
-    static void TEST_matrix_PORTABLE_FLAGS();
-    static void TEST_matrix_PORTABLE_CORE_wchar();
-    static void TEST_matrix_WINDOWS_DRIVE();
-    static void TEST_matrix_WINDOWS_UNC();
-    static void TEST_matrix_WINDOWS_LONG_PATH();
-    static void TEST_matrix_WINDOWS_SLASH_ROOTED();
+    static void TEST_MATRIX_PORTABLE_CORE();
+    static void TEST_MATRIX_PORTABLE_HOME();
+    static void TEST_MATRIX_PORTABLE_FLAGS();
+    static void TEST_MATRIX_PORTABLE_CORE_WCHAR();
+    static void TEST_MATRIX_WINDOWS_DRIVE();
+    static void TEST_MATRIX_WINDOWS_UNC();
+    static void TEST_MATRIX_WINDOWS_LONG_PATH();
+    static void TEST_MATRIX_WINDOWS_SLASH_ROOTED();
     static void TEST_slices_SEALED_KINDS();
     static void TEST_slices_SEALED_KINDS_wchar();
     static void TEST_slices_EARLY_RETURN_BLANK();
@@ -80,14 +80,14 @@ int main(int argc, char* argv[])
 
     if (XTESTS_START_RUNNER(__FILE__, verbosity))
     {
-        XTESTS_RUN_CASE(TEST_matrix_PORTABLE_CORE);
-        XTESTS_RUN_CASE(TEST_matrix_PORTABLE_HOME);
-        XTESTS_RUN_CASE(TEST_matrix_PORTABLE_FLAGS);
-        XTESTS_RUN_CASE(TEST_matrix_PORTABLE_CORE_wchar);
-        XTESTS_RUN_CASE(TEST_matrix_WINDOWS_DRIVE);
-        XTESTS_RUN_CASE(TEST_matrix_WINDOWS_UNC);
-        XTESTS_RUN_CASE(TEST_matrix_WINDOWS_LONG_PATH);
-        XTESTS_RUN_CASE(TEST_matrix_WINDOWS_SLASH_ROOTED);
+        XTESTS_RUN_CASE(TEST_MATRIX_PORTABLE_CORE);
+        XTESTS_RUN_CASE(TEST_MATRIX_PORTABLE_HOME);
+        XTESTS_RUN_CASE(TEST_MATRIX_PORTABLE_FLAGS);
+        XTESTS_RUN_CASE(TEST_MATRIX_PORTABLE_CORE_WCHAR);
+        XTESTS_RUN_CASE(TEST_MATRIX_WINDOWS_DRIVE);
+        XTESTS_RUN_CASE(TEST_MATRIX_WINDOWS_UNC);
+        XTESTS_RUN_CASE(TEST_MATRIX_WINDOWS_LONG_PATH);
+        XTESTS_RUN_CASE(TEST_MATRIX_WINDOWS_SLASH_ROOTED);
         XTESTS_RUN_CASE(TEST_slices_SEALED_KINDS);
         XTESTS_RUN_CASE(TEST_slices_SEALED_KINDS_wchar);
         XTESTS_RUN_CASE(TEST_slices_EARLY_RETURN_BLANK);
@@ -362,7 +362,7 @@ namespace {
 
 /* Matrix section A — portable core (Win: slash-rooted ≠ absolute). */
 
-static void TEST_matrix_PORTABLE_CORE()
+static void TEST_MATRIX_PORTABLE_CORE()
 {
     CLASSIFY_EXPECT_KIND_("", 0, winstl_C_PathType_Empty, 0, 0);
     CLASSIFY_EXPECT_KIND_("file.txt", 0, winstl_C_PathType_Relative, 0, 0);
@@ -376,7 +376,7 @@ static void TEST_matrix_PORTABLE_CORE()
     CLASSIFY_EXPECT_KIND_("\\a\\b", 0, winstl_C_PathType_SlashRooted, 1, 0);
 }
 
-static void TEST_matrix_PORTABLE_HOME()
+static void TEST_MATRIX_PORTABLE_HOME()
 {
     CLASSIFY_EXPECT_KIND_("~", 0, winstl_C_PathType_Relative, 0, 0);
     CLASSIFY_EXPECT_KIND_(
@@ -395,7 +395,7 @@ static void TEST_matrix_PORTABLE_HOME()
     );
 }
 
-static void TEST_matrix_PORTABLE_FLAGS()
+static void TEST_MATRIX_PORTABLE_FLAGS()
 {
     CLASSIFY_EXPECT_KIND_(
         "a//b"
@@ -425,7 +425,7 @@ static void TEST_matrix_PORTABLE_FLAGS()
     );
 }
 
-static void TEST_matrix_PORTABLE_CORE_wchar()
+static void TEST_MATRIX_PORTABLE_CORE_WCHAR()
 {
     CLASSIFY_EXPECT_KIND_W_(L"", 0, winstl_C_PathType_Empty, 0, 0);
     CLASSIFY_EXPECT_KIND_W_(L"file.txt", 0, winstl_C_PathType_Relative, 0, 0);
@@ -435,7 +435,7 @@ static void TEST_matrix_PORTABLE_CORE_wchar()
 
 /* Matrix section D — Windows host-only. */
 
-static void TEST_matrix_WINDOWS_DRIVE()
+static void TEST_MATRIX_WINDOWS_DRIVE()
 {
     CLASSIFY_EXPECT_KIND_("C:foo", 0, winstl_C_PathType_DriveLetterRelative, 0, 0);
     CLASSIFY_EXPECT_KIND_("C:", 0, winstl_C_PathType_DriveLetterRelative, 0, 0);
@@ -449,7 +449,7 @@ static void TEST_matrix_WINDOWS_DRIVE()
     CLASSIFY_EXPECT_KIND_W_(L"\u00C0:\\a", 0, winstl_C_PathType_InvalidChars, 0, 0);
 }
 
-static void TEST_matrix_WINDOWS_UNC()
+static void TEST_MATRIX_WINDOWS_UNC()
 {
     /* W-unc-share: complete root, no trailing separator (R8 / R1). */
     CLASSIFY_EXPECT_KIND_("\\\\svr\\share", 0, winstl_C_PathType_UncRooted, 1, 1);
@@ -531,7 +531,7 @@ static void TEST_matrix_WINDOWS_UNC()
     CLASSIFY_EXPECT_KIND_W_(L"\\\\.\\", 0, winstl_C_PathType_Invalid, 0, 0);
 }
 
-static void TEST_matrix_WINDOWS_LONG_PATH()
+static void TEST_MATRIX_WINDOWS_LONG_PATH()
 {
     /* L-q-drive: extended drive via \\?\ (R11). */
     CLASSIFY_EXPECT_KIND_("\\\\?\\C:\\", 0, winstl_C_PathType_DriveLetterRooted, 1, 1);
@@ -579,7 +579,7 @@ static void TEST_matrix_WINDOWS_LONG_PATH()
     CLASSIFY_EXPECT_KIND_W_(L"\\\\.\\PhysicalDrive0", 0, winstl_C_PathType_Invalid, 0, 0);
 }
 
-static void TEST_matrix_WINDOWS_SLASH_ROOTED()
+static void TEST_MATRIX_WINDOWS_SLASH_ROOTED()
 {
     CLASSIFY_EXPECT_KIND_("\\foo", 0, winstl_C_PathType_SlashRooted, 1, 0);
 }
@@ -832,5 +832,5 @@ static void TEST_numDotsDirectoryParts_wchar()
 
 } // anonymous namespace
 
-
 /* ///////////////////////////// end of file //////////////////////////// */
+

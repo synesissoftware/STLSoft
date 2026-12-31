@@ -4,8 +4,7 @@
  * Purpose: Unit-tests for `stlsoft/shims/logical/is_null/std/shared_ptr`.
  *
  * Created: 9th August 2026
- * Updated: 7th November 2026
- * Note:    Auto-generated on 9th August 2026 (test initiative); regenerate via test/scripts/ rather than hand-editing layout.
+ * Updated: 28th December 2026
  *
  * ////////////////////////////////////////////////////////////////////// */
 
@@ -30,7 +29,7 @@
 
 namespace {
 
-    static void test_is_null_shared_ptr(void);
+    static void TEST_is_null_SHARED_PTR();
 } // anonymous namespace
 
 
@@ -47,7 +46,7 @@ int main(int argc, char* argv[])
 
     if (XTESTS_START_RUNNER(__FILE__, verbosity))
     {
-        XTESTS_RUN_CASE(test_is_null_shared_ptr);
+        XTESTS_RUN_CASE(TEST_is_null_SHARED_PTR);
 
         XTESTS_PRINT_RESULTS();
 
@@ -64,7 +63,7 @@ int main(int argc, char* argv[])
 
 namespace {
 
-static void test_is_null_shared_ptr()
+static void TEST_is_null_SHARED_PTR()
 {
     std::shared_ptr<int> empty;
     std::shared_ptr<int> nonempty(new int(1));
@@ -74,5 +73,5 @@ static void test_is_null_shared_ptr()
 }
 } // anonymous namespace
 
-
 /* ///////////////////////////// end of file //////////////////////////// */
+

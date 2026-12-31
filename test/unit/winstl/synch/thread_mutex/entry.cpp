@@ -4,8 +4,7 @@
  * Purpose: Unit-tests for `synch/thread_mutex`.
  *
  * Created: 9th August 2026
- * Updated: 7th November 2026
- * Note:    Auto-generated on 9th August 2026 (test initiative); regenerate via test/scripts/ rather than hand-editing layout.
+ * Updated: 28th December 2026
  *
  * ////////////////////////////////////////////////////////////////////// */
 
@@ -27,7 +26,7 @@
 
 namespace {
 
-    static void test_lock(void);
+    static void TEST_LOCK();
 } // anonymous namespace
 
 
@@ -44,7 +43,7 @@ int main(int argc, char* argv[])
 
     if (XTESTS_START_RUNNER(__FILE__, verbosity))
     {
-        XTESTS_RUN_CASE(test_lock);
+        XTESTS_RUN_CASE(TEST_LOCK);
 
         XTESTS_PRINT_RESULTS();
 
@@ -61,7 +60,7 @@ int main(int argc, char* argv[])
 
 namespace {
 
-static void test_lock(void)
+static void TEST_LOCK()
 {
     winstl::thread_mutex mx;
     mx.lock();
@@ -70,5 +69,5 @@ static void test_lock(void)
 }
 } // anonymous namespace
 
-
 /* ///////////////////////////// end of file //////////////////////////// */
+

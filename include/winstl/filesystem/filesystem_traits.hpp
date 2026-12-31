@@ -5,11 +5,11 @@
  *          Unicode specialisations thereof.
  *
  * Created: 15th November 2002
- * Updated: 13th November 2026
+ * Updated: 1st January 2027
  *
  * Home:    http://stlsoft.org/
  *
- * Copyright (c) 2019-2026, Matthew Wilson and Synesis Information Systems
+ * Copyright (c) 2019-2027, Matthew Wilson and Synesis Information Systems
  * Copyright (c) 2002-2019, Matthew Wilson and Synesis Software
  * All rights reserved.
  *
@@ -46,7 +46,7 @@
  *
  * \brief [C++] Definition of the winstl::filesystem_traits traits
  *  class
- *   (\ref group__library__FileSystem "File System" Library).
+ *   (\ref group__library__FileSystem "Filesystem" Library).
  */
 
 #ifndef WINSTL_INCL_WINSTL_FILESYSTEM_HPP_FILESYSTEM_TRAITS
@@ -55,8 +55,8 @@
 #ifndef STLSOFT_DOCUMENTATION_SKIP_SECTION
 # define WINSTL_VER_WINSTL_FILESYSTEM_HPP_FILESYSTEM_TRAITS_MAJOR       4
 # define WINSTL_VER_WINSTL_FILESYSTEM_HPP_FILESYSTEM_TRAITS_MINOR       22
-# define WINSTL_VER_WINSTL_FILESYSTEM_HPP_FILESYSTEM_TRAITS_REVISION    15
-# define WINSTL_VER_WINSTL_FILESYSTEM_HPP_FILESYSTEM_TRAITS_EDIT        202
+# define WINSTL_VER_WINSTL_FILESYSTEM_HPP_FILESYSTEM_TRAITS_REVISION    17
+# define WINSTL_VER_WINSTL_FILESYSTEM_HPP_FILESYSTEM_TRAITS_EDIT        207
 #endif /* !STLSOFT_DOCUMENTATION_SKIP_SECTION */
 
 
@@ -170,12 +170,12 @@ namespace winstl_project
 
 #ifdef STLSOFT_DOCUMENTATION_SKIP_SECTION
 
-/** Traits class for file-system operations
+/** Traits class for filesystem operations.
  *
  * \ingroup group__library__FileSystem
  *
- * filesystem_traits is a traits class for determining the correct file-system
- * structures and functions for a given character type.
+ * filesystem_traits is a traits class for determining the correct
+ * filesystem structures and functions for a given character type.
  *
  * \param C The character type (e.g. \c char, \c wchar_t)
  */
@@ -265,7 +265,7 @@ public:
 public:
     enum
     {
-        maxPathLength = WINSTL_CONST_MAX_PATH   //!< The maximum length of a path for the current file system
+        maxPathLength = WINSTL_CONST_MAX_PATH   //!< The maximum length of a path for the current filesystem.
     };
 
     enum
@@ -414,7 +414,6 @@ public:
     /// \return \c dir
     ///
     /// \pre 0 == len || nullptr != dir
-    /// \pre nullptr != pLenToDecrease
     ///
     /// \see \link #path_name_separator path_name_separator() \endlink
     static
@@ -662,11 +661,15 @@ public:
     static char_type const*[] patterns_all(
         size_type*          pNumElements    =   NULL
     );
-    /// The maximum length of a path on the file-system
+    /// The maximum length of a path on the filesystem.
     ///
     /// \note Because not all systems support fixed maximum path lengths, the value of this function is notionally dynamic
     static size_type    path_max();
-    /// Gets the full path name into the given buffer, returning a pointer to the file-part
+    /// Gets the full path name into the given buffer. When \c ppFile is
+    /// non-null, \c *ppFile is set to null unless the complete path was
+    /// written; then it addresses the basename (the terminating NUL when
+    /// the path ends in a separator, or the closing quote for a quoted
+    /// multibyte path).
     static
     size_type
     get_full_path_name(
@@ -755,25 +758,25 @@ public:
 public:
     // FindFirstFile/FindNextFile API
 
-    /// Initiate a file-system search
+    /// Initiate a filesystem search.
     static HANDLE       find_first_file(char_type const* spec, find_data_type* findData);
 #if WINSTL_WIN32_WINNT >= WINSTL_WIN32_WINNT_NT4
 
-    /// Initiate a file-system search - NT4+-only
+    /// Initiate a filesystem search - NT4+-only.
     static HANDLE       find_first_file_ex(char_type const* spec, FINDEX_SEARCH_OPS flags, find_data_type* findData);
 #endif /* _WIN32_WINNT >= _WIN32_WINNT_NT4 */
-    /// Advance a given file-system search
+    /// Advance a given filesystem search.
     static bool_type    find_next_file(HANDLE h, find_data_type* findData);
-    /// Closes the handle of the file-system search
+    /// Closes the handle of the filesystem search.
     static void         find_file_close(HANDLE h);
 
     // FindFirstVolume/FindNextVolume API
 
 #ifndef WINSTL_FINDVOLUME_API_NOT_DECLARED
 
-    /// Initiate a file-system volume search
+    /// Initiate a filesystem volume search.
     static HANDLE       find_first_volume(char_type* volume_name, size_type cch_volume_name);
-    /// Advance a given file-system volume search
+    /// Advance a given filesystem volume search.
     static bool_type    find_next_volume(HANDLE h, char_type* volume_name, size_type cch_volume_name);
     /// Closes the handle of the file-volume search
     static void         find_volume_close(HANDLE h);
@@ -833,7 +836,7 @@ public:
     static bool_type    is_file(char_type const* path);
     /// Returns whether the given path represents a directory
     static bool_type    is_directory(char_type const* path);
-    /// Gets the information for a particular file system entry
+    /// Gets the information for a particular filesystem entry.
     static bool_type    stat(char_type const* path, stat_data_type* stat_data);
     /// Gets the information for a particular open file
     static bool_type    fstat(file_handle_type fd, fstat_data_type* fstat_data);
@@ -938,7 +941,7 @@ public:
 
     enum
     {
-        maxPathLength = WINSTL_CONST_MAX_PATH   //!< The maximum length of a path for the current file system
+        maxPathLength = WINSTL_CONST_MAX_PATH   //!< The maximum length of a path for the current filesystem.
     };
 
     enum
@@ -1017,7 +1020,7 @@ private:
 public: // constants
     enum
     {
-        maxPathLength = WINSTL_CONST_MAX_PATH   //!< The maximum length of a path for the current file system
+        maxPathLength = WINSTL_CONST_MAX_PATH   //!< The maximum length of a path for the current filesystem.
     };
 
     enum
@@ -1231,7 +1234,7 @@ public: // directory end
     ,   size_type*  pLenToDecrease
     )
     {
-        WINSTL_ASSERT(NULL != dir);
+        WINSTL_ASSERT(0 == len || NULL != dir);
 
         size_type dummy;
 
@@ -1768,6 +1771,32 @@ public:
     {
         return WINSTL_CONST_MAX_PATH;
     }
+private:
+    static
+    void
+    set_get_full_path_name_file_part_(
+        size_type   n
+    ,   size_type   cchBuffer
+    ,   char_type   buffer[]
+    ,   char_type** ppFile
+    )
+    {
+        if (NULL != ppFile)
+        {
+            *ppFile = NULL;
+
+            if (NULL != buffer &&
+                0 != n &&
+                n < cchBuffer)
+            {
+                char_type const* const sep = class_type::find_last_path_name_separator(buffer);
+
+                *ppFile = (NULL != sep) ? const_cast<char_type*>(sep) + 1 : buffer;
+            }
+        }
+    }
+
+public:
 #if 0
 #elif defined(STLSOFT_COMPILER_IS_MSVC) &&\
       _MSC_VER < 1200
@@ -1809,13 +1838,21 @@ public:
                     {
                         buffer[res-- - 1] = '\0';
 
+                        class_type::set_get_full_path_name_file_part_(res, cchBuffer, buffer, ppFile);
+
                         return res;
                     }
                 }
             }
         }
 
-        return WINSTL_API_EXTERNAL_FileManagement_GetFullPathNameA(fileName, cchBuffer, buffer, ppFile);
+        {
+            size_type const n = WINSTL_API_EXTERNAL_FileManagement_GetFullPathNameA(fileName, cchBuffer, buffer, ppFile);
+
+            class_type::set_get_full_path_name_file_part_(n, cchBuffer, buffer, ppFile);
+
+            return n;
+        }
     }
 #else /* ? compiler */
 private:
@@ -2052,6 +2089,8 @@ public:
         {
             WINSTL_API_EXTERNAL_ErrorHandling_SetLastError(ERROR_FILENAME_EXCED_RANGE);
         }
+
+        class_type::set_get_full_path_name_file_part_(n, cchBuffer, buffer, ppFile);
 
         return n;
     }
@@ -2430,11 +2469,6 @@ public:
         return FALSE != WINSTL_API_EXTERNAL_FileManagement_SetFileAttributesA(path, attr);
     }
 
-#if 0
-    /// \pre nullptr != path
-    /// \pre INVALID_FILE_ATTRIBUTES != attr
-#endif
-
     static bool_type is_file(stat_data_type const* stat_data)
     {
         return FILE_ATTRIBUTE_DIRECTORY != (stat_data->dwFileAttributes & FILE_ATTRIBUTE_DIRECTORY);
@@ -2718,7 +2752,7 @@ private:
 public: // constants
     enum
     {
-        maxPathLength = CONST_NT_MAX_PATH   //!< The maximum length of a path for the current file system
+        maxPathLength = CONST_NT_MAX_PATH   //!< The maximum length of a path for the current filesystem.
     };
 
 public: // general string handling
@@ -2927,7 +2961,7 @@ public: // directory end
     ,   size_type*  pLenToDecrease
     )
     {
-        WINSTL_ASSERT(NULL != dir);
+        WINSTL_ASSERT(0 == len || NULL != dir);
 
         size_type dummy;
 
@@ -3487,6 +3521,32 @@ public:
         return winstl_C_internal_IsWindows9x(NULL, NULL, NULL) ? WINSTL_CONST_MAX_PATH : CONST_NT_MAX_PATH;
     }
 
+private:
+    static
+    void
+    set_get_full_path_name_file_part_(
+        size_type   n
+    ,   size_type   cchBuffer
+    ,   char_type   buffer[]
+    ,   char_type** ppFile
+    )
+    {
+        if (NULL != ppFile)
+        {
+            *ppFile = NULL;
+
+            if (NULL != buffer &&
+                0 != n &&
+                n < cchBuffer)
+            {
+                char_type const* const sep = class_type::find_last_path_name_separator(buffer);
+
+                *ppFile = (NULL != sep) ? const_cast<char_type*>(sep) + 1 : buffer;
+            }
+        }
+    }
+
+public:
     static
     size_type
     get_full_path_name(
@@ -3498,7 +3558,11 @@ public:
     {
         WINSTL_MESSAGE_ASSERT("GetFullPathNameW() will crash when the file-name and buffer parameters are the same", fileName != buffer);
 
-        return class_type::GetFullPathNameW(fileName, cchBuffer, buffer, ppFile);
+        size_type const n = class_type::GetFullPathNameW(fileName, cchBuffer, buffer, ppFile);
+
+        class_type::set_get_full_path_name_file_part_(n, cchBuffer, buffer, ppFile);
+
+        return n;
     }
 
     static

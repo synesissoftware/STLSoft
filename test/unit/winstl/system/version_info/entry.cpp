@@ -4,8 +4,7 @@
  * Purpose: Unit-tests for `system/version_info`.
  *
  * Created: 9th August 2026
- * Updated: 7th November 2026
- * Note:    Auto-generated on 9th August 2026 (test initiative); regenerate via test/scripts/ rather than hand-editing layout.
+ * Updated: 28th December 2026
  *
  * ////////////////////////////////////////////////////////////////////// */
 
@@ -29,7 +28,7 @@
 
 namespace {
 
-    static void test_query(void);
+    static void TEST_QUERY();
 } // anonymous namespace
 
 
@@ -46,7 +45,7 @@ int main(int argc, char* argv[])
 
     if (XTESTS_START_RUNNER(__FILE__, verbosity))
     {
-        XTESTS_RUN_CASE(test_query);
+        XTESTS_RUN_CASE(TEST_QUERY);
 
         XTESTS_PRINT_RESULTS();
 
@@ -63,7 +62,7 @@ int main(int argc, char* argv[])
 
 namespace {
 
-static void test_query(void)
+static void TEST_QUERY()
 {
     winstl::version_info const vi("kernel32.dll");
 
@@ -71,5 +70,5 @@ static void test_query(void)
 }
 } // anonymous namespace
 
-
 /* ///////////////////////////// end of file //////////////////////////// */
+
