@@ -6,6 +6,13 @@
 ## Table of Contents <!-- omit in toc -->
 
 - [Active](#active)
+  - [misc.](#misc)
+- [In-preparation](#in-preparation)
+  - [1.12](#112)
+    - [Requires clarification by project maintainers](#requires-clarification-by-project-maintainers)
+- [In-planning](#in-planning)
+  - [1.13](#113)
+- [Released](#released)
   - [1.11](#111)
     - [1.11.1](#1111)
     - [1.11.2](#1112)
@@ -22,16 +29,131 @@
     - [1.11.13](#11113)
     - [1.11.14](#11114)
     - [Cross-publish to STLSoft-1.11](#cross-publish-to-stlsoft-111)
-- [In-preparation](#in-preparation)
-  - [1.12](#112)
-    - [Requires clarification by project maintainers](#requires-clarification-by-project-maintainers)
-- [In-planning](#in-planning)
-  - [1.13](#113)
-- [Released](#released)
 - [Abandoned](#abandoned)
 
 
 ## Active
+
+
+### misc.
+
+* \<none>
+
+
+## In-preparation
+
+### 1.12
+
+From **1.12** onwards, every new component or feature must ship with an **example**, **unit tests**, and a **blog entry** on the new Website (website work is contemporaneous with 1.12). See **oss-library-modernisation** (STLSoft 1.12+ feature completeness).
+
+* [ ] Land **path-classify**: **include/platformstl/filesystem/path_classify_functions.h**, the unixstl `path_classify_root` / `path_is_absolute` exposure (R13), and the platformstl unit tests. (The unixstl/winstl UNC / `\\?\` / `\\.\` / ASCII drive-letter fixes, `numDotsDirectoryParts`, the R9 documentation, and the unixstl/winstl host test suites landed in **1.11.7**.) Cherry onto this line from the **STLSoft.b** local `path-classify` tip (`18035dbe`); the `ss/path-classify` tip predates **1.11.2**;
+* [ ] Land **path-classify.full** after **path-classify**: callers prefer `path_is_*`, deprecation-warning suppression, and removal of `get_root_len_` (R24, already done on that branch). Same tip on both clones (`4d907dcd`), and that tip also predates **1.11.2**;
+
+
+* [ ] Take down https://github.com/synesissoftware/STLSoft-1.10-delta;
+* [ ] Bring in **include/stlsoft/string/trim_functions.h** and **test/unit/stlsoft/string/trim_functions** from `mwsis/trim_functions` (on the **STLSoft** clone);
+* [ ] `basic_environment_block`: `begin()` / `end()` / `cbegin()` / `cend()` over the environment entries (`char_type const*`), excluding the terminating null that `base()` keeps. `value_type` is the character type and must match the entry iterator. Unit tests for an empty block, one entry, and several entries;
+* [ ] Cover `winstl::searchpath_sequence` environment-variable name case-insensitivity on Windows (noted in **CHANGES.md** **1.11.14**);
+* [ ] `stlsoft::string_tokeniser<>` **1.12** follow-ups (defect hardening landed in **1.11** on the `str-tok` line). Per **1.12** feature completeness: ship **example(s)**, **unit tests**, and a **blog entry** with each landed feature:
+  * [ ] `find_next_token` integration — use the `tokeniser_functions.hpp` char-delimiter walk (or the same shape) inside `string_tokeniser` for unit-length delimiters to close the remaining gap vs the free function;
+  * [ ] Deferred / lighter walk — reduce eager sequence-copy and general-iterator cost so char tokenisation can behave more like the restartable pointer walk;
+* [ ] Make **include/stlsoft/api/external** the lowest layer of abstraction: no `STLSOFT_API_EXTERNAL_*` alias may be implemented in terms of an `stlsoft_C_*` function (e.g. `STLSOFT_API_EXTERNAL_string_strnicmp` / `STLSOFT_API_EXTERNAL_string_wcsnicmp` currently fall back to `stlsoft_C_strnicmp` / `stlsoft_C_wcsnicmp`, which inverts the layering). Where the platform lacks a function, leave the alias undefined and put the portable fallback in **include/stlsoft/api/internal**, then fix the consumers (`stricmp` / `wcsicmp` have no portable fallback at all, and the `lstrcmpiA` / `lstrcmpiW` fallbacks need `<windows.h>`);
+* [ ] Review the relationship between **include/\*stl\*/error** and **include/\*stl\*/diagnostics**, and retain or consolidate only distinct responsibilities (physical rename → **1.13**);
+* [ ] Assess all **1.12** (separate internal repository) contents for inclusion, component by component;
+* [ ] Inventory remaining C++11/14/17/20/23/26 gaps and record concrete per-standard fixes (see NOTE above);
+* [ ] Further `system_traits` structural refactoring (CRTP common code; string abstraction into `stlsoft::`; safe-string sorting; `#make_writeable()` / `#make_readonly()`);
+* [ ] `stlsoft::auto_buffer<>::copy_from()` — template across differing `V_internalSize`;
+* [ ] Hash specialisations for all appropriate key types (incl. `stlsoft::basic_simple_string<>`, etc.);
+* [ ] Syslog in variadic templates, a la `winstl::output_debug_line()`;
+* [ ] Simple thread-pool (bring from **SS** work circa 2000);
+* [ ] Bring in `platformstl::properties_file` from the unpublished 1.12 tree;
+* [ ] Bring in `platformstl::temporary_directory_contents` from the unpublished 1.12 tree;
+* [ ] Bring in the remaining CONCEPTS documentation:
+  * [ ] auto-buffer;
+  * [ ] string-access shims;
+  * [ ] Null Object (variable);
+  * [ ] String-elicitation function taxonomy;
+  * [ ] Externals (esp. not introducing sub-project's headers proper);
+  * [ ] Conformance: Structural, Semantic, Intersecting;
+* [ ] Resizeable Buffer — follow-ups deferred from the **1.11.1** concept/implementation lock, and from **1.11.14** (do **not** reopen C1–C5, D1–D4, G2, G3, G5–G7 without cause; gold contract is **CONCEPTS.md** — *The Resizeable Buffer concept* and *Contract for traits overloads that take an `rb`*; helper **stlsoft/util/resizeable_buffer_helpers.hpp**; exemplar `rb` overloads include `get_current_process_path(rb)` and winstl `get_module_directory(rb)`):
+  * [ ] **G1** — unixstl `system_traits::expand_environment_strings` is **declare-only** (ANSI + wide; both the C-string `(src, buffer, cch)` and `rb` overloads have no definitions in **include/unixstl/system/system_traits.hpp**); WinSTL already implements both (incl. an `rb` overload); callers such as **include/platformstl/filesystem/cwd_stack.hpp** invoke it and will fail to link on UNIX if used — **either** implement (gold probe-then-fill; env/expansion demand must account for trailing NUL; resize failure → `ENOMEM`; unit/component tests) **or** undeclare/remove the stubs and fix/guard callers; same gap is noted under **1.11.6**;
+  * [ ] **G4** — settle **caller empty-`rb` policy**: whether traits `rb` overloads require / document that callers always pass an empty buffer (`0 == rb.size()`) versus allowing a pre-sized/`capacity`-bearing `rb` (today gold probes with a null buffer + zero capacity and only resizes when `rb.size() < cchRequired`; some older `rb` overloads still probe via `0 == rb.size() ? NULL : &rb[0]`) — record the decision in **CONCEPTS.md** and align overload docs/impls/tests to it;
+  * [ ] **C6** — Resizeable Buffer is **structurally typed** only: look-alike types can compile without honouring trailing-NUL / `size()`-includes-NUL invariants; **path_buffer** / **file_path_buffer** remain documented non-models in **CONCEPTS.md** — decide whether to add debug asserts (e.g. trailing NUL when `!empty()`), concept-check helpers, and/or harden docs/tests so misuse is caught;
+  * [ ] **C7** — gold probe-then-fill has **no retry** if the required size changes between the null probe and the fill (TOCTOU on env/cwd/path); rare in practice — either document as accepted limitation in **CONCEPTS.md** or add a bounded grow-and-retry loop with tests;
+  * [ ] **P1** — several winstl `system_traits` `rb` overloads (e.g. `get_module_filename`, `get_home_directory`, `expand_environment_strings`) always perform a **second** fill API call even when the first call already succeeded with `rb.size() >= cchRequired`; prefer returning the first-call result when the buffer was already large enough (no behaviour change on the normative path) — measure/guard with existing unit coverage;
+  * [ ] **P2** — unixstl `filesystem_traits` `rb` path helpers (notably relative `get_full_path_name(rb)`) **query twice** and/or allocate heavy scratch (`path_max()`-sized `auto_buffer`, large stack cwd) — reduce duplicate work (compute once into scratch then copy, or reuse probe data) without changing the public contract; add/extend component tests under **test/component/unixstl/filesystem/filesystem_traits/**;
+  * [ ] **P3** — `ensure_dir_end(rb)` grows by exactly **+1**, which forces a heap realloc when an `auto_buffer` is already on its internal array boundary; internal callers often avoid the `rb` form for this reason — consider amortized growth or document that pointer/`&sz[0]` forms remain preferred for hot paths; cover with unit tests if behaviour changes;
+* [ ] Complete per-member Doxygen API documentation (`\param` / `\return` / `\pre`), populate or retire the empty `group__techniques` group, and consider a CI `documentation` job — see also [**KNOWN_ISSUES.md**](./KNOWN_ISSUES.md);
+* [ ] Bring in **include/stlsoft/diagnostics/par_strip.hpp** (example, unit test, and performance test) from `par_strip`. Cherry the component; that branch predates **1.11.1-rc10**;
+* [ ] `exception_string` `swap()`, ADL `swap` tests, and gated `std::swap` specialisations, from `1_12.std-swap` on the **STLSoft** clone;
+* [ ] Memory-mapped-file class minor issues;
+* [ ] Deprecate various iterator types;
+* [ ] Standard names of integer-to-string and string-to-integer (for multiple bases; may already be done — verify);
+* [ ] `stlsoft::fast_strftime()` / `fast_wcsftime()` missing features (partial `strftime` drop-in; defect hardening landed in **1.11** on the `fast_strftime` line). Per **1.12** feature completeness: ship **example(s)**, **unit tests**, and a **blog entry** with each landed feature:
+  * [ ] GNU `%-` as an unpadded alias of MSVC `#` (same codes `#` already modifies: `C`, `d`, `e`, `F`, `H`, `I`, `j`, `m`, `M`, `R`, `S`, `T`, `U`, `W`, `y`). Scope:
+    * [ ] Parser: accept `%-` in the same role as `%#` (including combinations such as `%-%` vs `%#%` policy — match `#` behaviour unless a documented difference is required);
+    * [ ] Emit unpadded forms identical to the corresponding `%#…` results for the codes above; codes unmodified by `#` stay unmodified under `-`;
+    * [ ] Unit lock-ins: parity of `%-X` vs `%#X` for each modified code (narrow + wide); exact-fit buffer cases where `-` shortens the field (same class as hashed exact-fit);
+    * [ ] Doxygen: document `-` alongside `#`; note GNU affinity and that this is an extension beyond ISO C `strftime`;
+  * [ ] Implement the remaining recognised-but-stubbed (and any still-absent) conversion codes currently listed as unsupported — at least `%c`, `%g`, `%G`, `%p`, `%r`, `%V`, `%x`, `%X`, `%z`, `%Z`. Scope:
+    * [ ] Decide locale policy per code: keep English fixed tables where that matches the existing `fast_strftime` model, or document a deliberate locale/`setlocale` boundary; do not silently claim full libc locale fidelity without tests;
+    * [ ] `%p` / `%r` — AM/PM and 12-hour clock composite (depends on `%p` / time fields already present);
+    * [ ] `%z` / `%Z` — UTC offset and timezone abbreviation (may need `tm_gmtoff` / `tm_zone` / platform facilities; document when unavailable);
+    * [ ] `%c` / `%x` / `%X` — locale-oriented date/time composites (define concrete English or documented formats if locale-independent);
+    * [ ] `%V` / `%G` / `%g` — ISO 8601 week number and week-based year;
+    * [ ] Unit lock-ins for each newly implemented code (normative values + buffer exact-fit / one-too-small); ensure following literals still work (an unknown or unsupported specifier consumes only itself);
+    * [ ] Update the public “not supported” / “supported” Doxygen lists and any performance-suite format samples as codes land;
+* [ ] Remove defunct / outmoded components;
+* [ ] New Website (contemporaneous with 1.12);
+* [ ] STLSoft-related blog posts on the new Website (focusing on new components);
+* [ ] Search, by several different means, for existing facilities worth future blog posts and articles on stlsoft.org. Starting candidates include:
+  * [ ] fast string-searching functions;
+  * [ ] fine-grained microsecond wait on Windows (`winstl::micro_sleep()`);
+  * [ ] the fast integer-to-string functions;
+  * [ ] `doomgram`;
+  * [ ] `par_strip`;
+  * [ ] ... and many more ...;
+* [ ] Set-up donation;
+* [ ] Work out how to provide compiler/language-dialect compatibility reporting in an automated or semi-automated manner henceforth (replaces the retired manual matrix);
+
+* [ ] Flesh out declared-but-undefined `unixstl::system_traits` methods (Linux system calls; emulations/workarounds elsewhere) — see also [**KNOWN_ISSUES.md**](./KNOWN_ISSUES.md):
+  * [ ] `expand_environment_strings` (ANSI + wide; C-string and `rb` overloads) — implement or undeclare; full pickup brief under **1.12** Resizeable Buffer **G1**;
+
+* [ ] **Build helper scripts:** Thorough review of the build helper scripts (especially the run scripts) and the means by which executable files are identified; separate those aspects correctly and clearly. Same concern applies across other SIS freelib projects. Scope includes discovery globs, execute-bit / artifact restore, zero-match failure, verbosity, and CI wiring for **run_all_unit_tests.sh**, **run_all_scratch_tests.sh**, **run_all_examples.sh**, **execute_performance_tests.sh**, and Windows `.cmd` counterparts;
+* [ ] **CMake scripts:** Diff all CMake script files (**CMakeLists.txt**, **\*.cmake**) since **1.11.1-rc4**; discuss each change — likely adding comments in the scripts and/or notes in the project documentation guidelines — so the newer techniques are clearly explained;
+* [ ] **CI configuration:** Thorough review of **ci.yml** and **ci-cell.yml** — identify and separate the various aspects correctly and clearly. Same concern applies across other SIS freelib projects;
+* [ ] Reduce considerably the time it takes to run performance tests in GitHub CI;
+
+* [ ] Existing test consistency (deep analysis) — many new tests are compile-verified or smoke-level; behavioural depth still to be improved;
+* [ ] Complete coverage of currently tested components (improvement / completion);
+* [ ] Complete coverage of currently untested components (improvement / completion);
+* [ ] Coverage of currently untested components. Some previously unreleased tests landed in **1.11.1**. The remaining candidate tree is `test-coverage` (about 662 new entries, **TESTING.md**, **TESTING-C.md**, and **test/scripts** generators). That branch predates **1.11.1-rc10** and still uses the old `test.<kind>.*` directory names; rebase it before any merge;
+* [ ] STLSoft — deepen behavioural tests for the ~100 compile-only scaffolds; remove or fix vestigial targets;
+
+* [ ] Exception invocations:
+  * [ ] `comstl::comstl_exception` should be a root exception:
+    * [ ] add `comstl::unsupported_interface_exception`;
+  * [ ]
+
+
+#### Requires clarification by project maintainers
+
+* [ ] Integrate **STLSoft**'s exception hierarchies with the new standard exception design — **1.12**; requires further elaboration by the project maintainer before implementation;
+
+
+## In-planning
+
+
+### 1.13
+
+* [ ] Remove deprecated mixed-case C API wrappers and enumerator aliases (`STLSoft_C_*`, `WinSTL_C_*`, `UNIXSTL_C_PathType_*`, and any later-deprecated forms);
+* [ ] Recognise the Tiny C Compiler for C translation units (**include/stlsoft/internal/cccap/tinycc.h**). Cherry the recognition from `ss/tcc`; the rest of that branch predates **1.11.1**;
+* [ ] Remove **WTL**;
+* [ ] Remove defunct compilers;
+* [ ] Rename `include/*stl*/error` → `include/*stl*/diagnostics` (with deprecation aliases as needed; responsibility review under **1.12**);
+
+
+## Released
 
 
 ### 1.11
@@ -264,121 +386,6 @@ When tip **1.11** is finally complete, cross-publish into the versioned line **[
 The **`prospective-msvc`** branch is absent from both the **STLSoft** and **STLSoft.b** clones. Recover the warn-not-error forward-warning before this cross-publish.
 
 * [ ] Cross-publish the completed tip **1.11** tree into **STLSoft-1.11**, including the unknown-newer Visual C++ warn-not-error forward-warning from the **`prospective-msvc`** branch (and any related recognition / semi-freeze messaging needed for historical consumers);
-
-
-## In-preparation
-
-### 1.12
-
-From **1.12** onwards, every new component or feature must ship with an **example**, **unit tests**, and a **blog entry** on the new Website (website work is contemporaneous with 1.12). See **oss-library-modernisation** (STLSoft 1.12+ feature completeness).
-
-* [ ] Land **path-classify**: **include/platformstl/filesystem/path_classify_functions.h**, the unixstl `path_classify_root` / `path_is_absolute` exposure (R13), and the platformstl unit tests. (The unixstl/winstl UNC / `\\?\` / `\\.\` / ASCII drive-letter fixes, `numDotsDirectoryParts`, the R9 documentation, and the unixstl/winstl host test suites landed in **1.11.7**.) Cherry onto this line from the **STLSoft.b** local `path-classify` tip (`18035dbe`); the `ss/path-classify` tip predates **1.11.2**;
-* [ ] Land **path-classify.full** after **path-classify**: callers prefer `path_is_*`, deprecation-warning suppression, and removal of `get_root_len_` (R24, already done on that branch). Same tip on both clones (`4d907dcd`), and that tip also predates **1.11.2**;
-
-
-* [ ] Take down https://github.com/synesissoftware/STLSoft-1.10-delta;
-* [ ] Bring in **include/stlsoft/string/trim_functions.h** and **test/unit/stlsoft/string/trim_functions** from `mwsis/trim_functions` (on the **STLSoft** clone);
-* [ ] `basic_environment_block`: `begin()` / `end()` / `cbegin()` / `cend()` over the environment entries (`char_type const*`), excluding the terminating null that `base()` keeps. `value_type` is the character type and must match the entry iterator. Unit tests for an empty block, one entry, and several entries;
-* [ ] Cover `winstl::searchpath_sequence` environment-variable name case-insensitivity on Windows (noted in **CHANGES.md** **1.11.14**);
-* [ ] `stlsoft::string_tokeniser<>` **1.12** follow-ups (defect hardening landed in **1.11** on the `str-tok` line). Per **1.12** feature completeness: ship **example(s)**, **unit tests**, and a **blog entry** with each landed feature:
-  * [ ] `find_next_token` integration — use the `tokeniser_functions.hpp` char-delimiter walk (or the same shape) inside `string_tokeniser` for unit-length delimiters to close the remaining gap vs the free function;
-  * [ ] Deferred / lighter walk — reduce eager sequence-copy and general-iterator cost so char tokenisation can behave more like the restartable pointer walk;
-* [ ] Make **include/stlsoft/api/external** the lowest layer of abstraction: no `STLSOFT_API_EXTERNAL_*` alias may be implemented in terms of an `stlsoft_C_*` function (e.g. `STLSOFT_API_EXTERNAL_string_strnicmp` / `STLSOFT_API_EXTERNAL_string_wcsnicmp` currently fall back to `stlsoft_C_strnicmp` / `stlsoft_C_wcsnicmp`, which inverts the layering). Where the platform lacks a function, leave the alias undefined and put the portable fallback in **include/stlsoft/api/internal**, then fix the consumers (`stricmp` / `wcsicmp` have no portable fallback at all, and the `lstrcmpiA` / `lstrcmpiW` fallbacks need `<windows.h>`);
-* [ ] Review the relationship between **include/\*stl\*/error** and **include/\*stl\*/diagnostics**, and retain or consolidate only distinct responsibilities (physical rename → **1.13**);
-* [ ] Assess all **1.12** (separate internal repository) contents for inclusion, component by component;
-* [ ] Inventory remaining C++11/14/17/20/23/26 gaps and record concrete per-standard fixes (see NOTE above);
-* [ ] Further `system_traits` structural refactoring (CRTP common code; string abstraction into `stlsoft::`; safe-string sorting; `#make_writeable()` / `#make_readonly()`);
-* [ ] `stlsoft::auto_buffer<>::copy_from()` — template across differing `V_internalSize`;
-* [ ] Hash specialisations for all appropriate key types (incl. `stlsoft::basic_simple_string<>`, etc.);
-* [ ] Syslog in variadic templates, a la `winstl::output_debug_line()`;
-* [ ] Simple thread-pool (bring from **SS** work circa 2000);
-* [ ] Bring in `platformstl::properties_file` from the unpublished 1.12 tree;
-* [ ] Bring in `platformstl::temporary_directory_contents` from the unpublished 1.12 tree;
-* [ ] Bring in the remaining CONCEPTS documentation:
-  * [ ] auto-buffer;
-  * [ ] string-access shims;
-  * [ ] Null Object (variable);
-  * [ ] Externals (esp. not introducing sub-project's headers proper);
-  * [ ] Conformance: Structural, Semantic, Intersecting;
-* [ ] Resizeable Buffer — follow-ups deferred from the **1.11.1** concept/implementation lock, and from **1.11.14** (do **not** reopen C1–C5, D1–D4, G2, G3, G5–G7 without cause; gold contract is **CONCEPTS.md** — *The Resizeable Buffer concept* and *Contract for traits overloads that take an `rb`*; helper **stlsoft/util/resizeable_buffer_helpers.hpp**; exemplar `rb` overloads include `get_current_process_path(rb)` and winstl `get_module_directory(rb)`):
-  * [ ] **G1** — unixstl `system_traits::expand_environment_strings` is **declare-only** (ANSI + wide; both the C-string `(src, buffer, cch)` and `rb` overloads have no definitions in **include/unixstl/system/system_traits.hpp**); WinSTL already implements both (incl. an `rb` overload); callers such as **include/platformstl/filesystem/cwd_stack.hpp** invoke it and will fail to link on UNIX if used — **either** implement (gold probe-then-fill; env/expansion demand must account for trailing NUL; resize failure → `ENOMEM`; unit/component tests) **or** undeclare/remove the stubs and fix/guard callers; same gap is noted under **1.11.6**;
-  * [ ] **G4** — settle **caller empty-`rb` policy**: whether traits `rb` overloads require / document that callers always pass an empty buffer (`0 == rb.size()`) versus allowing a pre-sized/`capacity`-bearing `rb` (today gold probes with a null buffer + zero capacity and only resizes when `rb.size() < cchRequired`; some older `rb` overloads still probe via `0 == rb.size() ? NULL : &rb[0]`) — record the decision in **CONCEPTS.md** and align overload docs/impls/tests to it;
-  * [ ] **C6** — Resizeable Buffer is **structurally typed** only: look-alike types can compile without honouring trailing-NUL / `size()`-includes-NUL invariants; **path_buffer** / **file_path_buffer** remain documented non-models in **CONCEPTS.md** — decide whether to add debug asserts (e.g. trailing NUL when `!empty()`), concept-check helpers, and/or harden docs/tests so misuse is caught;
-  * [ ] **C7** — gold probe-then-fill has **no retry** if the required size changes between the null probe and the fill (TOCTOU on env/cwd/path); rare in practice — either document as accepted limitation in **CONCEPTS.md** or add a bounded grow-and-retry loop with tests;
-  * [ ] **P1** — several winstl `system_traits` `rb` overloads (e.g. `get_module_filename`, `get_home_directory`, `expand_environment_strings`) always perform a **second** fill API call even when the first call already succeeded with `rb.size() >= cchRequired`; prefer returning the first-call result when the buffer was already large enough (no behaviour change on the normative path) — measure/guard with existing unit coverage;
-  * [ ] **P2** — unixstl `filesystem_traits` `rb` path helpers (notably relative `get_full_path_name(rb)`) **query twice** and/or allocate heavy scratch (`path_max()`-sized `auto_buffer`, large stack cwd) — reduce duplicate work (compute once into scratch then copy, or reuse probe data) without changing the public contract; add/extend component tests under **test/component/unixstl/filesystem/filesystem_traits/**;
-  * [ ] **P3** — `ensure_dir_end(rb)` grows by exactly **+1**, which forces a heap realloc when an `auto_buffer` is already on its internal array boundary; internal callers often avoid the `rb` form for this reason — consider amortized growth or document that pointer/`&sz[0]` forms remain preferred for hot paths; cover with unit tests if behaviour changes;
-* [ ] Complete per-member Doxygen API documentation (`\param` / `\return` / `\pre`), populate or retire the empty `group__techniques` group, and consider a CI `documentation` job — see also [**KNOWN_ISSUES.md**](./KNOWN_ISSUES.md);
-* [ ] Bring in **include/stlsoft/diagnostics/par_strip.hpp** (example, unit test, and performance test) from `par_strip`. Cherry the component; that branch predates **1.11.1-rc10**;
-* [ ] `exception_string` `swap()`, ADL `swap` tests, and gated `std::swap` specialisations, from `1_12.std-swap` on the **STLSoft** clone;
-* [ ] Memory-mapped-file class minor issues;
-* [ ] Deprecate various iterator types;
-* [ ] Standard names of integer-to-string and string-to-integer (for multiple bases; may already be done — verify);
-* [ ] `stlsoft::fast_strftime()` / `fast_wcsftime()` missing features (partial `strftime` drop-in; defect hardening landed in **1.11** on the `fast_strftime` line). Per **1.12** feature completeness: ship **example(s)**, **unit tests**, and a **blog entry** with each landed feature:
-  * [ ] GNU `%-` as an unpadded alias of MSVC `#` (same codes `#` already modifies: `C`, `d`, `e`, `F`, `H`, `I`, `j`, `m`, `M`, `R`, `S`, `T`, `U`, `W`, `y`). Scope:
-    * [ ] Parser: accept `%-` in the same role as `%#` (including combinations such as `%-%` vs `%#%` policy — match `#` behaviour unless a documented difference is required);
-    * [ ] Emit unpadded forms identical to the corresponding `%#…` results for the codes above; codes unmodified by `#` stay unmodified under `-`;
-    * [ ] Unit lock-ins: parity of `%-X` vs `%#X` for each modified code (narrow + wide); exact-fit buffer cases where `-` shortens the field (same class as hashed exact-fit);
-    * [ ] Doxygen: document `-` alongside `#`; note GNU affinity and that this is an extension beyond ISO C `strftime`;
-  * [ ] Implement the remaining recognised-but-stubbed (and any still-absent) conversion codes currently listed as unsupported — at least `%c`, `%g`, `%G`, `%p`, `%r`, `%V`, `%x`, `%X`, `%z`, `%Z`. Scope:
-    * [ ] Decide locale policy per code: keep English fixed tables where that matches the existing `fast_strftime` model, or document a deliberate locale/`setlocale` boundary; do not silently claim full libc locale fidelity without tests;
-    * [ ] `%p` / `%r` — AM/PM and 12-hour clock composite (depends on `%p` / time fields already present);
-    * [ ] `%z` / `%Z` — UTC offset and timezone abbreviation (may need `tm_gmtoff` / `tm_zone` / platform facilities; document when unavailable);
-    * [ ] `%c` / `%x` / `%X` — locale-oriented date/time composites (define concrete English or documented formats if locale-independent);
-    * [ ] `%V` / `%G` / `%g` — ISO 8601 week number and week-based year;
-    * [ ] Unit lock-ins for each newly implemented code (normative values + buffer exact-fit / one-too-small); ensure following literals still work (an unknown or unsupported specifier consumes only itself);
-    * [ ] Update the public “not supported” / “supported” Doxygen lists and any performance-suite format samples as codes land;
-* [ ] Remove defunct / outmoded components;
-* [ ] New Website (contemporaneous with 1.12);
-* [ ] STLSoft-related blog posts on the new Website (focusing on new components);
-* [ ] Search, by several different means, for existing facilities worth future blog posts and articles on stlsoft.org. Starting candidates include:
-  * [ ] fast string-searching functions;
-  * [ ] fine-grained microsecond wait on Windows (`winstl::micro_sleep()`);
-  * [ ] the fast integer-to-string functions;
-  * [ ] `doomgram`;
-  * [ ] `par_strip`;
-  * [ ] ... and many more ...;
-* [ ] Set-up donation;
-* [ ] Work out how to provide compiler/language-dialect compatibility reporting in an automated or semi-automated manner henceforth (replaces the retired manual matrix);
-
-* [ ] Flesh out declared-but-undefined `unixstl::system_traits` methods (Linux system calls; emulations/workarounds elsewhere) — see also [**KNOWN_ISSUES.md**](./KNOWN_ISSUES.md):
-  * [ ] `expand_environment_strings` (ANSI + wide; C-string and `rb` overloads) — implement or undeclare; full pickup brief under **1.12** Resizeable Buffer **G1**;
-
-* [ ] **Build helper scripts:** Thorough review of the build helper scripts (especially the run scripts) and the means by which executable files are identified; separate those aspects correctly and clearly. Same concern applies across other SIS freelib projects. Scope includes discovery globs, execute-bit / artifact restore, zero-match failure, verbosity, and CI wiring for **run_all_unit_tests.sh**, **run_all_scratch_tests.sh**, **run_all_examples.sh**, **execute_performance_tests.sh**, and Windows `.cmd` counterparts;
-* [ ] **CMake scripts:** Diff all CMake script files (**CMakeLists.txt**, **\*.cmake**) since **1.11.1-rc4**; discuss each change — likely adding comments in the scripts and/or notes in the project documentation guidelines — so the newer techniques are clearly explained;
-* [ ] **CI configuration:** Thorough review of **ci.yml** and **ci-cell.yml** — identify and separate the various aspects correctly and clearly. Same concern applies across other SIS freelib projects;
-* [ ] Reduce considerably the time it takes to run performance tests in GitHub CI;
-
-* [ ] Existing test consistency (deep analysis) — many new tests are compile-verified or smoke-level; behavioural depth still to be improved;
-* [ ] Complete coverage of currently tested components (improvement / completion);
-* [ ] Complete coverage of currently untested components (improvement / completion);
-* [ ] Coverage of currently untested components. Some previously unreleased tests landed in **1.11.1**. The remaining candidate tree is `test-coverage` (about 662 new entries, **TESTING.md**, **TESTING-C.md**, and **test/scripts** generators). That branch predates **1.11.1-rc10** and still uses the old `test.<kind>.*` directory names; rebase it before any merge;
-* [ ] STLSoft — deepen behavioural tests for the ~100 compile-only scaffolds; remove or fix vestigial targets;
-
-* [ ] Exception invocations:
-  * [ ] `comstl::comstl_exception` should be a root exception:
-    * [ ] add `comstl::unsupported_interface_exception`;
-  * [ ]
-
-
-#### Requires clarification by project maintainers
-
-* [ ] Integrate **STLSoft**'s exception hierarchies with the new standard exception design — **1.12**; requires further elaboration by the project maintainer before implementation;
-
-
-## In-planning
-
-
-### 1.13
-
-* [ ] Remove deprecated mixed-case C API wrappers and enumerator aliases (`STLSoft_C_*`, `WinSTL_C_*`, `UNIXSTL_C_PathType_*`, and any later-deprecated forms);
-* [ ] Recognise the Tiny C Compiler for C translation units (**include/stlsoft/internal/cccap/tinycc.h**). Cherry the recognition from `ss/tcc`; the rest of that branch predates **1.11.1**;
-* [ ] Remove **WTL**;
-* [ ] Remove defunct compilers;
-* [ ] Rename `include/*stl*/error` → `include/*stl*/diagnostics` (with deprecation aliases as needed; responsibility review under **1.12**);
-
-
-## Released
 
 
 ## Abandoned
