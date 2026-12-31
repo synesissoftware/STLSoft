@@ -290,5 +290,5 @@ static void TEST_comstl_C_BSTR_compare_PREFIX_LENGTH(void)
     comstl_C_BSTR_destroy(abc_full);
 }
 
-
 /* ///////////////////////////// end of file //////////////////////////// */
+

@@ -160,6 +160,5 @@ static void TEST_reg_value_sequence_FOUR_VALUES()
 }
 } // anonymous namespace
 
-
 /* ///////////////////////////// end of file //////////////////////////// */
 

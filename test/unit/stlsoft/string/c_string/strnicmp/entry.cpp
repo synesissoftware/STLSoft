@@ -334,6 +334,5 @@ static void TEST_c_string_wcsnicmp_HIGH_BIT()
 }
 } // anonymous namespace
 
-
 /* ///////////////////////////// end of file //////////////////////////// */
 

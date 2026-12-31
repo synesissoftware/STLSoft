@@ -5,7 +5,7 @@
  *          Unicode specialisations thereof.
  *
  * Created: 15th November 2002
- * Updated: 12th November 2026
+ * Updated: 29th December 2026
  *
  * Thanks:  Austin Ziegler for spotting the defective pre-condition
  *          enforcement of expand_environment_strings().
@@ -58,8 +58,8 @@
 #ifndef STLSOFT_DOCUMENTATION_SKIP_SECTION
 # define WINSTL_VER_WINSTL_SYSTEM_HPP_SYSTEM_TRAITS_MAJOR       6
 # define WINSTL_VER_WINSTL_SYSTEM_HPP_SYSTEM_TRAITS_MINOR       1
-# define WINSTL_VER_WINSTL_SYSTEM_HPP_SYSTEM_TRAITS_REVISION    5
-# define WINSTL_VER_WINSTL_SYSTEM_HPP_SYSTEM_TRAITS_EDIT        177
+# define WINSTL_VER_WINSTL_SYSTEM_HPP_SYSTEM_TRAITS_REVISION    6
+# define WINSTL_VER_WINSTL_SYSTEM_HPP_SYSTEM_TRAITS_EDIT        178
 #endif /* !STLSOFT_DOCUMENTATION_SKIP_SECTION */
 
 
@@ -282,8 +282,9 @@ public:
     /// \param ppFile Optional pointer to receive a mutating pointer. When
     ///   non-<code>nullptr</code>, <code>*ppFile</code> is always set to
     ///   <code>nullptr</code>; then, if and only if the full path was
-    ///   written into \c buff, <code>*ppFile</code> is set to the last
-    ///   path-name separator in \c buff, if any;
+    ///   written into \c buff, <code>*ppFile</code> is set to the basename,
+    ///   i.e. the character following the last path-name separator in
+    ///   \c buff, or \c buff itself if it contains no separator;
     ///
     /// \return If \c buff is sufficient for the full path and a terminating
     ///   NUL character then this returns the length of the path (excluding
@@ -845,7 +846,9 @@ public:
         {
             if (NULL != ppFile)
             {
-                *ppFile = const_cast<char_type*>(winstl_C_find_last_path_name_separator_len_m(buff, n));
+                char_type* const sep = const_cast<char_type*>(winstl_C_find_last_path_name_separator_len_m(buff, n));
+
+                *ppFile = (NULL != sep) ? sep + 1 : buff;
             }
         }
 
@@ -1564,7 +1567,9 @@ public:
         {
             if (NULL != ppFile)
             {
-                *ppFile = const_cast<char_type*>(winstl_C_find_last_path_name_separator_len_w(buff, n));
+                char_type* const sep = const_cast<char_type*>(winstl_C_find_last_path_name_separator_len_w(buff, n));
+
+                *ppFile = (NULL != sep) ? sep + 1 : buff;
             }
         }
 

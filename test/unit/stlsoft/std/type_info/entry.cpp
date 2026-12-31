@@ -4,7 +4,7 @@
  * Purpose: Unit-tests for the `std::type_info` string-access shims.
  *
  * Created: 28th October 2026
- * Updated: 29th October 2026
+ * Updated: 18th December 2026
  *
  * ////////////////////////////////////////////////////////////////////// */
 
@@ -161,7 +161,6 @@ static void TEST_c_str_ptr_null_w_MATCHES_DATA_W()
 }
 
 } // anonymous namespace
-
 
 /* ///////////////////////////// end of file //////////////////////////// */
 

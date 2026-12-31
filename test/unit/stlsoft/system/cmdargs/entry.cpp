@@ -356,6 +356,5 @@ static void TEST_DOUBLE_DASH_WITH_VALUES_AND_OPTIONS()
 }
 } // anonymous namespace
 
-
 /* ///////////////////////////// end of file //////////////////////////// */
 

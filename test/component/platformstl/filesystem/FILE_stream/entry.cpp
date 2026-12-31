@@ -136,6 +136,5 @@ static void TEST_FILE_stream_WRITES_LINES()
 }
 } // anonymous namespace
 
-
 /* ///////////////////////////// end of file //////////////////////////// */
 

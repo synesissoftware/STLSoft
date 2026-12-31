@@ -747,6 +747,5 @@ static void TEST_find_highest_bit_by_intrinsic_FOR_64_BIT()
 #endif
 } // anonymous namespace
 
-
 /* ///////////////////////////// end of file //////////////////////////// */
 

@@ -4,7 +4,7 @@
  * Purpose: Unit-tests for EXCEPINFO helper functions.
  *
  * Created: 9th August 2026
- * Updated: 10th December 2026
+ * Updated: 18th December 2026
  *
  * ////////////////////////////////////////////////////////////////////// */
 
@@ -93,5 +93,5 @@ static void TEST_EXCEPINFO_free_NULL()
 
 } // anonymous namespace
 
-
 /* ///////////////////////////// end of file //////////////////////////// */
+

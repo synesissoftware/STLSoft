@@ -4309,6 +4309,5 @@ static void TEST_CONST_ITERATORS()
 #endif /* !USE_std_string */
 } // anonymous namespace
 
-
 /* ///////////////////////////// end of file //////////////////////////// */
 

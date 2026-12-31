@@ -240,6 +240,5 @@ static void TEST_c_str_ptr_FOR_255_255_255_255()
 }
 } // anonymous namespace
 
-
 /* ///////////////////////////// end of file //////////////////////////// */
 

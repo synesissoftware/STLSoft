@@ -298,6 +298,5 @@ static void TEST_winstl_C_map_readonly_view_of_file_by_name_a_MULTIPLE_VIEWS(voi
     }}
 }
 
-
 /* ///////////////////////////// end of file //////////////////////////// */
 

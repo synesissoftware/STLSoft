@@ -116,5 +116,5 @@ static void TEST_get_object_FAILURE_RETURNS_ZERO(void)
     TEST_INT_EQ(0u, winstl_C_get_LOGBRUSH(NULL, &lb));
 }
 
-
 /* ///////////////////////////// end of file //////////////////////////// */
+

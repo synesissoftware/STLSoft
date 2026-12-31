@@ -76,13 +76,13 @@ IF %UnitOnly% NEQ 0 IF %ComponentOnly% NEQ 0 (
 )
 
 IF %UnitOnly% NEQ 0 (
-	CALL "%SCRIPT_DIRECTORY%run_all_unit_tests.cmd"
-	EXIT /B %ERRORLEVEL%
+	CALL "%SCRIPT_DIRECTORY%run_all_unit_tests.cmd" || EXIT /B 1
+	EXIT /B 0
 )
 
 IF %ComponentOnly% NEQ 0 (
-	CALL "%SCRIPT_DIRECTORY%run_all_component_tests.cmd"
-	EXIT /B %ERRORLEVEL%
+	CALL "%SCRIPT_DIRECTORY%run_all_component_tests.cmd" || EXIT /B 1
+	EXIT /B 0
 )
 
 SET "ProjectName="

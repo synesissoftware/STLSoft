@@ -5,7 +5,7 @@
  *          enumerator interfaces.
  *
  * Created: 17th September 1998
- * Updated: 9th November 2026
+ * Updated: 29th December 2026
  *
  * Home:    http://stlsoft.org/
  *
@@ -54,8 +54,8 @@
 #ifndef STLSOFT_DOCUMENTATION_SKIP_SECTION
 # define COMSTL_VER_COMSTL_UTIL_HPP_VALUE_POLICIES_MAJOR    5
 # define COMSTL_VER_COMSTL_UTIL_HPP_VALUE_POLICIES_MINOR    1
-# define COMSTL_VER_COMSTL_UTIL_HPP_VALUE_POLICIES_REVISION 9
-# define COMSTL_VER_COMSTL_UTIL_HPP_VALUE_POLICIES_EDIT     183
+# define COMSTL_VER_COMSTL_UTIL_HPP_VALUE_POLICIES_REVISION 10
+# define COMSTL_VER_COMSTL_UTIL_HPP_VALUE_POLICIES_EDIT     184
 #endif /* !STLSOFT_DOCUMENTATION_SKIP_SECTION */
 
 
@@ -187,10 +187,12 @@ public:
     /// Releases an instance
     ///
     /// In the case of the <code>BSTR</code> type, this involves calling
-    /// <code>SysFreeString()</code>
+    /// <code>SysFreeString()</code> and setting the value to
+    /// <code>nullptr</code>
     static void clear(value_type* p) STLSOFT_NOEXCEPT
     {
         ::SysFreeString(*p);
+        *p = NULL;
     }
 };
 

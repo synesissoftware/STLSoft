@@ -457,4 +457,3 @@ static void TEST_unsigned_short_CONSTRUCTION()
 
 /* ///////////////////////////// end of file //////////////////////////// */
 
-

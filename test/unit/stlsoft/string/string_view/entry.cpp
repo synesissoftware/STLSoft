@@ -1272,5 +1272,5 @@ static void TEST_string_traits()
 }
 } // anonymous namespace
 
-
 /* ///////////////////////////// end of file //////////////////////////// */
+

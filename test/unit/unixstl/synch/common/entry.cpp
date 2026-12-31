@@ -72,5 +72,5 @@ static void TEST_COMMON_HEADER_COMPILES()
 }
 } // anonymous namespace
 
-
 /* ///////////////////////////// end of file //////////////////////////// */
+

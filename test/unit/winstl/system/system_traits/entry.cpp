@@ -1,10 +1,13 @@
 /* /////////////////////////////////////////////////////////////////////////
  * File:    test/unit/winstl/system/system_traits/entry.cpp
  *
- * Purpose: Unit-tests for `winstl::system_traits`.
+ * Purpose: Unit-tests for `winstl::system_traits`;
+ *          `get_current_process_path(..., ppFile)` — when `*ppFile` is
+ *          non-`nullptr` it must address the basename, not the last
+ *          path-name separator.
  *
  * Created: 22nd May 2025
- * Updated: 28th December 2026
+ * Updated: 29th December 2026
  *
  * ////////////////////////////////////////////////////////////////////// */
 
@@ -24,14 +27,15 @@
  */
 
 /* xTests header files */
-#include <xtests/xtests.h>
 #include <xtests/terse-api.h>
+#include <xtests/xtests.h>
 
 /* STLSoft header files */
+#include <platformstl/system/environment_variable_scope.hpp>
 #include <stlsoft/limits/integral_limits.hpp>
 #include <stlsoft/memory/auto_buffer.hpp>
 #include <stlsoft/smartptr/scoped_handle.hpp>
-#include <platformstl/system/environment_variable_scope.hpp>
+#include <winstl/filesystem/filesystem_traits.hpp>
 
 /* Standard C++ header files */
 #include <vector>
@@ -50,10 +54,13 @@ namespace {
     static void TEST_expand_environment_strings_NONEXISTING_VARIABLE();
     static void TEST_expand_environment_strings_SHORT_VALUE();
     static void TEST_expand_environment_strings_LONG_VALUE();
+    static void TEST_expand_environment_strings_CASE_INSENSITIVITY();
 
     static void TEST_get_environment_variable();
+    static void TEST_get_environment_variable_CASE_INSENSITIVITY();
 
     static void TEST_get_home_directory();
+    static void TEST_get_home_directory_CASE_INSENSITIVITY();
 
     static void TEST_get_module_directory();
 
@@ -62,6 +69,11 @@ namespace {
     static void TEST_get_system_directory();
 
     static void TEST_get_windows_directory();
+
+    static void TEST_get_current_process_path_ppFile_IS_BASENAME_m();
+    static void TEST_get_current_process_path_ppFile_IS_BASENAME_w();
+    static void TEST_get_current_process_path_rb_ppFile_IS_BASENAME_m();
+    static void TEST_get_current_process_path_rb_ppFile_IS_BASENAME_w();
 } // anonymous namespace
 
 
@@ -69,7 +81,7 @@ namespace {
  * main()
  */
 
-int main(int argc, char *argv[])
+int main(int argc, char* argv[])
 {
     int retCode = EXIT_SUCCESS;
     int verbosity = 2;
@@ -82,10 +94,13 @@ int main(int argc, char *argv[])
         XTESTS_RUN_CASE(TEST_expand_environment_strings_NONEXISTING_VARIABLE);
         XTESTS_RUN_CASE(TEST_expand_environment_strings_SHORT_VALUE);
         XTESTS_RUN_CASE(TEST_expand_environment_strings_LONG_VALUE);
+        XTESTS_RUN_CASE(TEST_expand_environment_strings_CASE_INSENSITIVITY);
 
         XTESTS_RUN_CASE(TEST_get_environment_variable);
+        XTESTS_RUN_CASE(TEST_get_environment_variable_CASE_INSENSITIVITY);
 
         XTESTS_RUN_CASE(TEST_get_home_directory);
+        XTESTS_RUN_CASE(TEST_get_home_directory_CASE_INSENSITIVITY);
 
         XTESTS_RUN_CASE(TEST_get_module_directory);
 
@@ -94,6 +109,11 @@ int main(int argc, char *argv[])
         XTESTS_RUN_CASE(TEST_get_system_directory);
 
         XTESTS_RUN_CASE(TEST_get_windows_directory);
+
+        XTESTS_RUN_CASE(TEST_get_current_process_path_ppFile_IS_BASENAME_m);
+        XTESTS_RUN_CASE(TEST_get_current_process_path_ppFile_IS_BASENAME_w);
+        XTESTS_RUN_CASE(TEST_get_current_process_path_rb_ppFile_IS_BASENAME_m);
+        XTESTS_RUN_CASE(TEST_get_current_process_path_rb_ppFile_IS_BASENAME_w);
 
         XTESTS_PRINT_RESULTS();
 
@@ -492,6 +512,47 @@ static void TEST_expand_environment_strings_LONG_VALUE()
     }
 }
 
+static void TEST_expand_environment_strings_CASE_INSENSITIVITY()
+{
+    platformstl::environment_variable_scope const scope("STLSOFT_TEST_WINSTL_ST", "Value-1");
+
+    // passing character array (char)
+    {
+        char            buff[101];
+        ss_size_t const r = system_traits_m_t::expand_environment_strings("<%stlsoft_test_winstl_st%|%StlSoft_Test_WinStl_St%>", &buff[0], STLSOFT_NUM_ELEMENTS(buff));
+
+        TEST_INT_EQ(18, r);
+        TEST_MS_EQ("<Value-1|Value-1>", buff);
+    }
+
+    // passing character array (wchar_t)
+    {
+        wchar_t         buff[101];
+        ss_size_t const r = system_traits_w_t::expand_environment_strings(L"<%stlsoft_test_winstl_st%|%StlSoft_Test_WinStl_St%>", &buff[0], STLSOFT_NUM_ELEMENTS(buff));
+
+        TEST_INT_EQ(18, r);
+        TEST_WS_EQ(L"<Value-1|Value-1>", buff);
+    }
+
+    // passing resizeable buffer (auto_buffer<char>)
+    {
+        ab_m_t          buff(1);
+
+        system_traits_m_t::expand_environment_strings("<%stlsoft_test_winstl_st%>", buff);
+
+        TEST_MS_EQ("<Value-1>", buff.data());
+    }
+
+    // passing resizeable buffer (auto_buffer<wchar_t>)
+    {
+        ab_w_t          buff(1);
+
+        system_traits_w_t::expand_environment_strings(L"<%stlsoft_test_winstl_st%>", buff);
+
+        TEST_WS_EQ(L"<Value-1>", buff.data());
+    }
+}
+
 static void TEST_get_environment_variable()
 {
     platformstl::environment_variable_scope scope_X("XYZ", "xyz");
@@ -697,6 +758,47 @@ static void TEST_get_environment_variable()
     }
 }
 
+static void TEST_get_environment_variable_CASE_INSENSITIVITY()
+{
+    platformstl::environment_variable_scope const scope("STLSOFT_TEST_WINSTL_ST", "Value-1");
+
+    // passing character array (char)
+    {
+        char            buff[101];
+        ss_size_t const r = system_traits_m_t::get_environment_variable("stlsoft_test_winstl_st", &buff[0], STLSOFT_NUM_ELEMENTS(buff));
+
+        REQUIRE(TEST_INT_EQ(7, r));
+        TEST_MS_EQ("Value-1", buff);
+    }
+
+    // passing character array (wchar_t)
+    {
+        wchar_t         buff[101];
+        ss_size_t const r = system_traits_w_t::get_environment_variable(L"stlsoft_test_winstl_st", &buff[0], STLSOFT_NUM_ELEMENTS(buff));
+
+        REQUIRE(TEST_INT_EQ(7, r));
+        TEST_WS_EQ(L"Value-1", buff);
+    }
+
+    // passing resizeable buffer (auto_buffer<char>)
+    {
+        ab_m_t          buff(1);
+        ss_size_t const n = system_traits_m_t::get_environment_variable("StlSoft_Test_WinStl_St", buff);
+
+        REQUIRE(TEST_INT_EQ(7, n));
+        TEST_MS_EQ("Value-1", buff.data());
+    }
+
+    // passing resizeable buffer (auto_buffer<wchar_t>)
+    {
+        ab_w_t          buff(1);
+        ss_size_t const n = system_traits_w_t::get_environment_variable(L"StlSoft_Test_WinStl_St", buff);
+
+        REQUIRE(TEST_INT_EQ(7, n));
+        TEST_WS_EQ(L"Value-1", buff.data());
+    }
+}
+
 static void TEST_get_home_directory()
 {
     // insufficient memory
@@ -808,6 +910,35 @@ static void TEST_get_home_directory()
 
     // sufficient memory
     {
+    }
+}
+
+/* The names the library uses are absent, so only a lookup that ignores case
+ * can find the differently-cased names.
+ */
+static void TEST_get_home_directory_CASE_INSENSITIVITY()
+{
+    platformstl::environment_variable_scope const scope_HOMEDRIVE("HOMEDRIVE", NULL);
+    platformstl::environment_variable_scope const scope_HOMEPATH("HOMEPATH", NULL);
+    platformstl::environment_variable_scope const scope_USERPROFILE("USERPROFILE", NULL);
+    platformstl::environment_variable_scope const scope_UserProfile("UserProfile", "X:\\Users\\me");
+
+    // passing character array (char)
+    {
+        char            buff[101];
+        ss_size_t const n = system_traits_m_t::get_home_directory(&buff[0], STLSOFT_NUM_ELEMENTS(buff));
+
+        REQUIRE(TEST_INT_EQ(11, n));
+        TEST_MS_EQ("X:\\Users\\me", buff);
+    }
+
+    // passing character array (wchar_t)
+    {
+        wchar_t         buff[101];
+        ss_size_t const n = system_traits_w_t::get_home_directory(&buff[0], STLSOFT_NUM_ELEMENTS(buff));
+
+        REQUIRE(TEST_INT_EQ(11, n));
+        TEST_WS_EQ(L"X:\\Users\\me", buff);
     }
 }
 
@@ -1626,8 +1757,127 @@ static void TEST_get_windows_directory()
         }
     }
 }
-} // anonymous namespace
 
+static void TEST_get_current_process_path_ppFile_IS_BASENAME_m()
+{
+    typedef winstl::filesystem_traits<char>                 fs_traits_m_t;
+
+    ss_size_t const need    =   system_traits_m_t::get_current_process_path(
+                                    0
+                                ,   static_cast<char*>(NULL)
+                                ,   static_cast<char**>(NULL)
+                                );
+
+    XTESTS_REQUIRE(TEST_INT_GT(1, need));
+
+    ab_m_t          buff(need);
+    char*           pFile   =   NULL;
+    ss_size_t const n       =   system_traits_m_t::get_current_process_path(
+                                    buff.size()
+                                ,   &buff[0]
+                                ,   &pFile
+                                );
+
+    XTESTS_REQUIRE(TEST_INT_GT(0, n));
+    XTESTS_REQUIRE(TEST_INT_GE(n + 1, buff.size()));
+
+    char const* const   sep =   fs_traits_m_t::find_last_path_name_separator(&buff[0]);
+
+    /* absent any separator, the whole path is the basename */
+    TEST_PTR_NOT_NULL(pFile);
+    TEST_PTR_EQ((NULL == sep) ? &buff[0] : sep + 1, pFile);
+
+    if (NULL != pFile)
+    {
+        TEST_BOOLEAN_FALSE(fs_traits_m_t::is_path_name_separator(*pFile));
+        TEST_CHAR_NE('\0', *pFile);
+    }
+}
+
+static void TEST_get_current_process_path_ppFile_IS_BASENAME_w()
+{
+    typedef winstl::filesystem_traits<wchar_t>              fs_traits_w_t;
+
+    ss_size_t const need    =   system_traits_w_t::get_current_process_path(
+                                    0
+                                ,   static_cast<wchar_t*>(NULL)
+                                ,   static_cast<wchar_t**>(NULL)
+                                );
+
+    XTESTS_REQUIRE(TEST_INT_GT(1, need));
+
+    ab_w_t          buff(need);
+    wchar_t*        pFile   =   NULL;
+    ss_size_t const n       =   system_traits_w_t::get_current_process_path(
+                                    buff.size()
+                                ,   &buff[0]
+                                ,   &pFile
+                                );
+
+    XTESTS_REQUIRE(TEST_INT_GT(0, n));
+    XTESTS_REQUIRE(TEST_INT_GE(n + 1, buff.size()));
+
+    wchar_t const* const    sep =   fs_traits_w_t::find_last_path_name_separator(&buff[0]);
+
+    /* absent any separator, the whole path is the basename */
+    TEST_PTR_NOT_NULL(pFile);
+    TEST_PTR_EQ((NULL == sep) ? &buff[0] : sep + 1, pFile);
+
+    if (NULL != pFile)
+    {
+        TEST_BOOLEAN_FALSE(fs_traits_w_t::is_path_name_separator(*pFile));
+        TEST_CHAR_NE(L'\0', *pFile);
+    }
+}
+
+static void TEST_get_current_process_path_rb_ppFile_IS_BASENAME_m()
+{
+    typedef winstl::filesystem_traits<char>                 fs_traits_m_t;
+
+    ab_m_t          rb(0);
+    char*           pFile   =   NULL;
+    ss_size_t const n       =   system_traits_m_t::get_current_process_path(rb, &pFile);
+
+    XTESTS_REQUIRE(TEST_INT_GT(0, n));
+    XTESTS_REQUIRE(TEST_INT_GE(n + 1, rb.size()));
+
+    char const* const   sep =   fs_traits_m_t::find_last_path_name_separator(&rb[0]);
+
+    /* absent any separator, the whole path is the basename */
+    TEST_PTR_NOT_NULL(pFile);
+    TEST_PTR_EQ((NULL == sep) ? &rb[0] : sep + 1, pFile);
+
+    if (NULL != pFile)
+    {
+        TEST_BOOLEAN_FALSE(fs_traits_m_t::is_path_name_separator(*pFile));
+        TEST_CHAR_NE('\0', *pFile);
+    }
+}
+
+static void TEST_get_current_process_path_rb_ppFile_IS_BASENAME_w()
+{
+    typedef winstl::filesystem_traits<wchar_t>              fs_traits_w_t;
+
+    ab_w_t          rb(0);
+    wchar_t*        pFile   =   NULL;
+    ss_size_t const n       =   system_traits_w_t::get_current_process_path(rb, &pFile);
+
+    XTESTS_REQUIRE(TEST_INT_GT(0, n));
+    XTESTS_REQUIRE(TEST_INT_GE(n + 1, rb.size()));
+
+    wchar_t const* const    sep =   fs_traits_w_t::find_last_path_name_separator(&rb[0]);
+
+    /* absent any separator, the whole path is the basename */
+    TEST_PTR_NOT_NULL(pFile);
+    TEST_PTR_EQ((NULL == sep) ? &rb[0] : sep + 1, pFile);
+
+    if (NULL != pFile)
+    {
+        TEST_BOOLEAN_FALSE(fs_traits_w_t::is_path_name_separator(*pFile));
+        TEST_CHAR_NE(L'\0', *pFile);
+    }
+}
+} // anonymous namespace
 
 /* ///////////////////////////// end of file //////////////////////////// */
 

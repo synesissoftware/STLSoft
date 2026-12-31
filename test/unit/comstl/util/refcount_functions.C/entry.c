@@ -5,7 +5,7 @@
  *          headers also claim C++-only).
  *
  * Created: 9th August 2026
- * Updated: 10th December 2026
+ * Updated: 18th December 2026
  *
  * ////////////////////////////////////////////////////////////////////// */
 
@@ -84,5 +84,5 @@ static void TEST_safe_addref_safe_release_NULL(void)
     comstl_C_safe_release(NULL);
 }
 
-
 /* ///////////////////////////// end of file //////////////////////////// */
+

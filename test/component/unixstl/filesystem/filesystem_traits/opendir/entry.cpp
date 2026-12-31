@@ -444,6 +444,5 @@ static void TEST_rewind_dir_MULTIPLE_TIMES()
 }
 } // anonymous namespace
 
-
 /* ///////////////////////////// end of file //////////////////////////// */
 
