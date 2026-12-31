@@ -4,7 +4,7 @@
  * Purpose: STL sequence for COM collection interfaces.
  *
  * Created: 17th September 1998
- * Updated: 13th November 2026
+ * Updated: 28th December 2026
  *
  * Thanks:  To Eduardo Bezerra and Vivi Orunitia for reporting
  *          incompatibilities with Borland's 5.82 (Turbo C++). The awful
@@ -57,9 +57,9 @@
 
 #ifndef STLSOFT_DOCUMENTATION_SKIP_SECTION
 # define COMSTL_VER_COMSTL_COLLECTIONS_HPP_COLLECTION_SEQUENCE_MAJOR    6
-# define COMSTL_VER_COMSTL_COLLECTIONS_HPP_COLLECTION_SEQUENCE_MINOR    2
+# define COMSTL_VER_COMSTL_COLLECTIONS_HPP_COLLECTION_SEQUENCE_MINOR    3
 # define COMSTL_VER_COMSTL_COLLECTIONS_HPP_COLLECTION_SEQUENCE_REVISION 1
-# define COMSTL_VER_COMSTL_COLLECTIONS_HPP_COLLECTION_SEQUENCE_EDIT     130
+# define COMSTL_VER_COMSTL_COLLECTIONS_HPP_COLLECTION_SEQUENCE_EDIT     133
 #endif /* !STLSOFT_DOCUMENTATION_SKIP_SECTION */
 
 
@@ -238,13 +238,13 @@ public:
     /// The mutating (non-const) pointer type
     typedef ss_typename_type_k enumerator_sequence_type::pointer
                                                             pointer;
-    /// The non-mutating (const) pointer type
+    /// The nonmutating (const) pointer type.
     typedef ss_typename_type_k enumerator_sequence_type::const_pointer
                                                             const_pointer;
     /// The mutating (non-const) iterator type
     typedef ss_typename_type_k enumerator_sequence_type::iterator
                                                             iterator;
-    /// The non-mutating (const) iterator type
+    /// The nonmutating (const) iterator type.
     typedef ss_typename_type_k enumerator_sequence_type::const_iterator
                                                             const_iterator;
     /// Cloning policy type
@@ -376,6 +376,18 @@ public:
         COMSTL_ASSERT(is_valid());
 
         return iterator();
+    }
+
+    /// Nonmutating iterator at the start of the sequence.
+    iterator cbegin() const
+    {
+        return begin();
+    }
+
+    /// Nonmutating iterator at the end of the sequence.
+    iterator cend() const
+    {
+        return end();
     }
 /// @}
 

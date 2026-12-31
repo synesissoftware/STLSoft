@@ -4,8 +4,7 @@
  * Purpose: Unit-tests for COM type functionals.
  *
  * Created: 9th August 2026
- * Updated: 14th November 2026
- * Note:    Auto-generated on 9th August 2026 (test initiative); regenerate via test/scripts/ rather than hand-editing layout.
+ * Updated: 28th December 2026
  *
  * ////////////////////////////////////////////////////////////////////// */
 
@@ -29,8 +28,8 @@
 namespace {
 
     static void TEST__BSTR__CLOSE();
-    static void TEST_OLESTRING_CLOSE();
-    static void TEST_TASK_MEMORY_CLOSE();
+    static void TEST_olestring_close();
+    static void TEST_task_memory_close();
     static void TEST__VARIANT__CLOSE();
 } // anonymous namespace
 
@@ -51,8 +50,8 @@ int main(int argc, char* argv[])
     if (XTESTS_START_RUNNER(__FILE__, verbosity))
     {
         XTESTS_RUN_CASE(TEST__BSTR__CLOSE);
-        XTESTS_RUN_CASE(TEST_OLESTRING_CLOSE);
-        XTESTS_RUN_CASE(TEST_TASK_MEMORY_CLOSE);
+        XTESTS_RUN_CASE(TEST_olestring_close);
+        XTESTS_RUN_CASE(TEST_task_memory_close);
         XTESTS_RUN_CASE(TEST__VARIANT__CLOSE);
 
         XTESTS_PRINT_RESULTS();
@@ -79,7 +78,7 @@ static void TEST__BSTR__CLOSE()
     closer(s);
 }
 
-static void TEST_OLESTRING_CLOSE()
+static void TEST_olestring_close()
 {
     comstl::olestring_close  closer;
     LPOLESTR                 s = static_cast<LPOLESTR>(::CoTaskMemAlloc(4 * sizeof(OLECHAR)));
@@ -88,7 +87,7 @@ static void TEST_OLESTRING_CLOSE()
     closer(s);
 }
 
-static void TEST_TASK_MEMORY_CLOSE()
+static void TEST_task_memory_close()
 {
     comstl::task_memory_close  closer;
     void*                      p = ::CoTaskMemAlloc(16);
@@ -111,5 +110,5 @@ static void TEST__VARIANT__CLOSE()
 }
 } // anonymous namespace
 
-
 /* ///////////////////////////// end of file //////////////////////////// */
+

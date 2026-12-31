@@ -1,12 +1,13 @@
 # STLSoft - CHANGES <!-- omit in toc -->
 
 
-## 1.12.0-alpha2 - 15th December 2026
+## 1.12.0-alpha2 - 8th January 2027
 
 * additions:
   * **include/stlsoft/string/trim_functions.h** — C slice-trimming API: `stlsoft_C_string_trim_left_m()`, `stlsoft_C_string_trim_right_m()`, `stlsoft_C_string_trim_all_m()`, the `_chars_` forms, and wide counterparts (`_w`). Each returns a non-owning `stlsoft_C_string_slice_m_t` / `stlsoft_C_string_slice_w_t`. An empty result has `ptr` of `""` / `L""`, never `NULL`. Default whitespace is space, newline, carriage return, tab, and vertical tab;
 * testing:
-  * **test.unit.stlsoft.string.trim_functions** — new C suite for the multibyte and wide trim functions, including empty slices, each default whitespace character, custom character sets, bounded slices, and the empty-result C-string contract;
+  * **test.unit.stlsoft.string.trim_functions.C** — new C suite for the multibyte and wide trim functions, including empty slices, each default whitespace character, custom character sets, bounded slices, and the empty-result C-string contract;
+  * **test.unit.stlsoft.string.trim_functions** — C++ suite for `stlsoft::trim_left()`, `trim_right()`, `trim_all()`, and `remove_all()` retained;
 * build:
   * **.github/workflows/ci-cell.yml** installs **woad** before **xTests** (xTests 0.29 requires **woad** 0.2);
 * documentation and boilerplate:
@@ -17,7 +18,172 @@
   * **_STLSOFT_VER** is **1.12.0-alpha1** (**_STLSOFT_VER_1_12_0_A1** = `0x010C0041`); **test.unit.versions** asserts it. No subproject composite version changed;
 
 
-## 1.12.0-alpha1 - 10th December 2026
+## 1.12.0-alpha1 - 2nd January 2027
+
+* fixes:
+  * **include/stlsoft/internal/cccap/clang.h** now defines `STLSOFT_ASSERT()` and `__STLSOFT_CF_ASSERT_INCLUDE_NAME` for **1.12** and later, matching the other compiler-capability headers; the previous `STLSOFT_STOCK_ASSERT_()` forms left Clang without those macros once `STLSOFT_HEAD_VER` reached **1.12**, and **stlsoft.h** then `#error`ed;
+  * **include/unixstl/unixstl.h** no longer defines `_UNIXSTL_VER_1_8_3` twice;
+* testing:
+  * **test.unit.stlsoft.string.exception_string** swap cases remain gated until **1.13** (`_STLSOFT_VER` >= `0x010D0000`); **exception_string** still has no `swap`;
+* layout:
+  * **include/unixstl/filesystem/filesystem_traits.hpp** keeps the `get_root_len_()` `#error` for **1.12.0-beta1** (`0x010C0081`) and later, so **1.12.0-alpha1** still compiles;
+* compatibility:
+  * subproject root headers require **STLSoft** **1.12.0-alpha1** (**ACESTL**, **ATLSTL**, **COMSTL**, **InetSTL**, **MFCSTL**, **PlatformSTL**, **RangeLib**, **UNIXSTL**, **WinSTL**, **WTLSTL**);
+* documentation:
+  * Current-release stamps moved to **1.12.0-alpha1** (2nd January 2027): **INSTALL.md** archive and install paths, **README.md** “current release”, **Doxyfile** `PROJECT_NUMBER`, **strategy/COMPONENTS-INVENTORY.md** **Version** cell;
+* version:
+  * **_STLSOFT_VER** is **1.12.0-alpha1** (**_STLSOFT_VER_1_12_0_A01** = `0x010C0041`); **test.unit.versions** asserts it. No subproject composite version changed;
+
+
+## 1.11.14 - 31st December 2026
+
+* fixes:
+  * **include/comstl/util/value_policies.hpp** — `BSTR_policy::clear()` now sets the `BSTR` to `nullptr` after `SysFreeString()`; previously the freed pointer was left in place;
+  * **include/inetstl/filesystem/filesystem_traits.hpp** — `filesystem_traits<char>::get_full_path_name(..., ppFile)` and the `wchar_t` specialisation now leave `*ppFile` as `nullptr` unless the complete path is written, and then set it to the basename; previously a size probe left `*ppFile` unchanged and a short buffer set it from the truncated path;
+  * **include/unixstl/filesystem/filesystem_traits.hpp** — `filesystem_traits<char>::get_full_path_name(..., ppFile)` now sets `*ppFile` to the basename when the complete path is written; previously it was always `nullptr`, because the returned length (excluding the `NUL`) was compared with the required size (including the `NUL`);
+  * **include/unixstl/system/system_traits.hpp** — `system_traits<char>::get_current_process_path()` (raw and resizeable-buffer overloads) now sets `*ppFile` to the basename, rather than to the last path-name separator;
+  * **include/stlsoft/api/internal/stdio.h** — a zero-count `vsnprintf` / `vsnwprintf` length query on Visual C++ 8.0 and later now uses `_vscprintf()` / `_vscwprintf()`; previously `_vsnprintf_s(..., _TRUNCATE, ...)` treated a `NULL` buffer as an invalid parameter and the default handler terminated the process;
+  * **include/winstl/clipboard/clipboard_scope.hpp** — `clipboard_scope::owner()` now clears the last error before `GetClipboardOwner()`, so a clipboard with no owner is not reported as a failure because of a stale error code;
+  * **include/winstl/conversion/resource_id.hpp** — `basic_resource_id(int)` now zeros the pointer-sized union storage before storing the identifier; previously a 64-bit conversion to the name form could keep unrelated high bits, so the pointer was not equal to `MAKEINTRESOURCE`;
+  * **include/winstl/filesystem/filesystem_traits.hpp** — `filesystem_traits<char>::get_full_path_name(..., ppFile)` and the `wchar_t` specialisation now leave `*ppFile` as `nullptr` unless the complete path is written, and then set it to the basename; previously `GetFullPathName` could leave `*ppFile` unchanged on a size probe and could return a null file-part for a trailing separator;
+  * **include/winstl/filesystem/path.hpp** — `basic_path::pop()` now removes the last part of a path that ends in a separator; previously `"H:\\abc\\"` became `"H:\\abc"` and `"H:\\xyz\\"` was left unchanged;
+  * **include/winstl/system/system_traits.hpp** — `system_traits<char>::get_current_process_path()` and `system_traits<wchar_t>::get_current_process_path()` (raw and resizeable-buffer overloads) now set `*ppFile` to the basename, rather than to the last path-name separator;
+* testing:
+  * **unixstl** / **winstl** / **inetstl** `ppFile` out-parameters — unit tests (and the existing **process_paths** component cases) now require that a non-`nullptr` `*ppFile` addresses the basename of the written path, not the last path-name separator;
+  * **unixstl** / **winstl** / **inetstl** `filesystem_traits::get_full_path_name(..., ppFile)` — unit tests now require that a path with a trailing separator yields a non-`nullptr` `*ppFile` that addresses the terminating `NUL` (the empty basename) or, for a quoted path with **winstl** multibyte, the closing quote; and that `*ppFile` is `nullptr` when the complete path is not written;
+  * **run_all_unit_tests.cmd** / **run_all_component_tests.cmd** / **run_all_performance_tests.cmd** / **run_all_automated_tests.cmd** — a failing program now yields a non-zero exit status; previously `%ERRORLEVEL%` was expanded before the enclosing block was executed, so the runner stopped at the first failure but reported success. These runners and **run_all_examples.cmd** now also detect negative exit statuses (e.g. crashes);
+  * **test.unit.comstl.security.security_initialisers** — COM is now initialised before `CoInitSecurity()` is called, and an unexpected `HRESULT` is reported by value;
+  * **test.unit.comstl.shims.access.string.VARIANT** — the `VT_VARIANT | VT_BYREF` case now expects the text of the referenced `VARIANT`, which `VariantChangeTypeEx()` dereferences, rather than the empty string;
+  * Unit and component tests that look up environment variables by name now verify that names are case-insensitive on Windows, by setting a variable under one case and using it under another. `winstl::searchpath_sequence` is not yet covered. No library behaviour changed;
+  * **WinSTL** — `environment_variable`, `environment_sequence` (which matches only the exact name when `ignoreCase` is not specified), `get_home_directory()`, `home_directory`, `path_compare_env` / `path_exists_env`, `reg_value::value_expand_sz()`, `system_traits` (`expand_environment_strings()`, `get_environment_variable()`, `get_home_directory()`), and the internal `GetEnvironmentVariableA()` / `GetEnvironmentVariableW()` wrappers;
+  * **PlatformSTL** and **STLSoft** — `environment_variable`, `environment_variable_scope`, `environment_variable_traits`, `environment_map`, `system_traits`, `get_home_directory()`, `home_directory`, `cwd_stack`, and `stlsoft_C_environment_variable_exists_m()`. All but the `cwd_stack` and home-directory cases also verify that names are case-sensitive on UNIX;
+  * **UNIXSTL** — `environment_variable`, `system_traits`, `get_home_directory()`, and `home_directory` are verified as case-insensitive under **UNIXem**, and all but `home_directory` as case-sensitive on UNIX;
+  * **test.component.winstl.system.environment_block** and **test.component.winstl.filesystem.functionals** — placeholder cases replaced with runtime coverage; the former passes the block to a child process, which looks up the variable;
+  * **test.component.platformstl.system.environment_map** — the `PATH` enumeration case compares the name without regard to case on Windows, where it is usually spelled `Path`;
+  * **test.component.platformstl.dl.module** — under **UNIXem** the case loads `kernel32.dll` and looks up `GetCurrentProcessId`; previously it requested `libc.so` and `malloc`, and **UNIXem** `dlopen()` failed with "Module not found";
+  * **test.component.platformstl.filesystem.current_directory_scope** — under **UNIXem** the case resolves both the temporary directory and the current directory with `realpath()` before comparing them; previously it required the two strings to match, and **UNIXem** `getcwd()` returns a drive-rooted path while the temporary directory is named with a leading `/`;
+  * **test.component.unixstl.dl.module** — under **UNIXem** the cases load `kernel32.dll` and look up `GetCurrentProcessId`; previously they requested `dlopen(NULL)`, `libc.so`, and `malloc`, and **UNIXem** `dlopen()` failed;
+  * **UNIXem** test and example programs — the **PThreads4W** runtime DLL (`pthreadVC3.dll`) is copied beside each executable, so a downloaded build tree can load it; previously the **UNIXem** unit job stopped at `test.unit.platformstl.synch.semaphore` with no runner output, because that job does not put the vcpkg `bin` directory on `PATH`;
+  * **test.unit.comstl.util.creation_functions** — COM is now initialised before `co_create_instance()` creates `Scripting.FileSystemObject`; previously the call ran with COM uninitialised;
+  * **test.component.winstl.filesystem.path** — `canonicalise()` is expected to write `\`, and `pop()` is expected to leave the root, including the trailing separator of a drive, UNC share, or slash root;
+  * **test.unit.inetstl.filesystem.filesystem_traits** — `TEST_ensure_dir_end` now gives each growing path one spare slot for the separator; previously `"abc"` had no room for `"abc/"`, and MSVC `/GS` aborted the process with no runner output;
+  * **test.component.platformstl.system.system_traits** — under **UNIXem**, `TEST_get_home_directory` sizes the buffer from the library and compares against `HOME`, or against `HOMEDRIVE`+`HOMEPATH` when `HOME` is absent; previously it sized the buffer from raw `HOME` and compared against that empty name;
+  * **test.component.unixstl.system.system_traits** — the resizeable home-directory cases use the same **UNIXem** `HOME` synthesis oracle;
+  * **test.unit.winstl.controls.creation_functions** — `TEST_CreateEditA_PRESERVES_HIGH_WORD_STYLES` now checks `WS_GROUP`; `GetWindowLong(GWL_STYLE)` always reports `WS_BORDER` clear on an `EDIT` control;
+  * **test.unit.winstl.controls.creation_functions.C** — the C lock-in uses the same `WS_GROUP` check;
+  * **test.component.unixstl.system.directory_functions** and **test.component.unixstl.system.home_directory** — under **UNIXem**, a synthesised home path may be drive-rooted; the cases no longer require a leading `/`;
+  * **test.unit.stlsoft.string.c_string.wcscpy** and **test.unit.stlsoft.string.c_string.wcsncpy** — the secure short-buffer cases install an invalid-parameter handler that returns, so `wcscpy_s` / `wcsncpy_s` can report `ERANGE`; previously the default MSVC handler terminated the process with no runner output;
+  * **test.unit.winstl.shims.access.string.time** — the milliseconds shim cases now expect `GetTimeFormat_msA()` output; previously they required the plain `GetTimeFormatA()` time, which is not a contiguous substring once milliseconds are inserted;
+* layout:
+  * The environment-variable test programs follow the canonical layout: grouped and sorted includes, file headers, section banners, anonymous namespaces, and `char* argv[]`;
+* documentation:
+  * **generate_doxygen.sh** converts **doc/** and **include/** once, in a single Ruby process, to a line-preserving Full Group Form tree under `<build-dir>/doxygen/fgf/`, then runs Doxygen on that copy. The **Doxyfile** `INPUT_FILTER` is gone, so generation no longer starts **.dev/bin/convert-doxy-groups.rb** twice per input file. Line numbers stay aligned with the SGF sources; displayed include names stay relative to **include/**; `SOURCE_BROWSER` listings show the FGF copy. **strategy/DOXYGEN_GROUPS.md** describes the new generation path;
+  * Completed the partial `\param` lists on the nine **WinSTL** control functions that Doxygen reported as documentation errors: `winstl_C_combobox_gettext()`, `winstl_C_listbox_gettext()`, `winstl_C_edit_getline_a()`, `winstl_C_edit_getline_w()`, `winstl_C_CreateStaticFrame()`, `winstl_C_CreateEditA()`, `winstl_C_CreateEditW()`, `winstl_C_CreateCheckboxA()`, and `winstl_C_CreateCheckboxW()`;
+  * **include/stlsoft/stlsoft.h** now defines `STLSOFT_FASTCALL` and `STLSOFT_STDCALL` on the `STLSOFT_DOCUMENTATION_SKIP_SECTION` path, immediately after their `\def` blocks, so Doxygen no longer reports documentation for an unknown define; the compiler-discrimination `#error` path is unchanged;
+  * Canonicalised unmapped SGF labels: **include/winstl/system/system_version.hpp** now uses `operating system type` and `operating system version`, with matching **.dev/config/doc/group-section-mappings.PSV** rows, and the empty `public: // accessors` opener is gone; **include/winstl/system/version_info.hpp** nested `const_iterator` groups now use `operators`;
+  * **.dev/bin/convert-doxy-groups.rb** leaves SGF-like sample text unchanged inside `\htmlonly`, `\verbatim`, `\code`, and `<pre>` regions, so catalogue examples are no longer converted or reported as unmapped groups;
+  * Current-release stamps moved to **1.11.14** (31st December 2026): **INSTALL.md** archive and install paths, **README.md** “current release”, **Doxyfile** `PROJECT_NUMBER`, **strategy/COMPONENTS-INVENTORY.md** **Version** cell;
+  * **TODO.md** — **1.11.14** Doxygen-generation speed-up marked done; open Resizeable Buffer follow-ups (**G1**, **G4**, **C6**, **C7**, **P1**–**P3**) deferred to **1.12**, with the **KNOWN_ISSUES.md** **G1** pointer retargeted;
+* version:
+  * **_STLSOFT_VER** is **1.11.14** (**_STLSOFT_VER_1_11_14** = `0x010B0EFF`); **test.unit.versions** asserts it. No subproject composite version changed;
+
+
+## 1.11.13 - 28th December 2026
+
+* fixes:
+  * **include/stlsoft/string/split_functions.hpp** — annotated the intentional Duff-device fall-through in the vector `split()` overloads with `STLSOFT_FALLTHROUGH()` so GCC `-Wimplicit-fallthrough` is not treated as an error once the restored unit tests instantiate those overloads;
+  * **include/winstl/filesystem/findfile_sequence.hpp** — the `(directory, patterns, delim, flags)` constructor now initialises `m_directory` with size 1, matching the other constructors; `auto_buffer` has no default constructor, so the restored multi-pattern directory tests could not compile that overload;
+  * **include/stlsoft/string/view_slice_functions.hpp** — MSVC now includes **simple_string.hpp** before the `left_view` / `right_view` / `mid_view` templates, matching the existing Clang / GCC workaround, so qualified `c_str_len()` sees the `basic_simple_string` overload;
+  * **include/stlsoft/limits/integral_limits.hpp** — C++17 inline definitions for the `minimum_value` / `maximum_value` member constants, so odr-use (including **xTests** `const&` assertions in the restored **limit_traits** unit) links on MinGW;
+* testing:
+  * unit- and component-test case function names brought to the house `TEST_` form: construct names keep exact case, leftover prose is shouted, numbered scaffolding is replaced with descriptive names, and signatures are C `(void)` / C++ `()`;
+  * Restored runtime unit and component coverage from the internal **1.9-rel** / **1.10** / **1.12** archive testers, replacing compile-only, smoke, and numbered `TEST_1_N` scaffolds. Cases use house `TEST_` names. Empty numbered archive stubs were dropped. Dropped APIs stay unrestored (`sorted_eraser()`, `unsorted_eraser()`, `filter_end()`, and archive `util/resource_id` parse / format / compare);
+  * **STLSoft** string — `split()` (including the vector-returning form), `trim_*()`, `left_view` / `right_view` / `mid_view` and `left` / `right` / `mid`, both `find_next_token()` overloads, and `replace()` (`std::string` and `wchar_t`);
+  * **STLSoft** conversion — `string_to_integer_range()` / `try_parse_range_of()` for `int`, `sint64_t`, and `uint64_t`; `integer_to_decimal_string()` / `integer_to_hexadecimal_string()` / `integer_to_octal_string()` / `integer_to_zeropadded_decimal_string()` across native and fixed-width types; `sas_to_string`; `union_cast`;
+  * **STLSoft** iterators — `eraser()`, `assoc_eraser()`, `string_inserter()`, `string_concatenator()`, `transformer()`, associative select, `filter()`, `push_inserter()`, and `FILE_iterator` integer / double / string writes;
+  * **STLSoft** traits, meta, and util — `is_printf_type`, `limit_traits`, `integral_printf_traits`, `integral_format_width_limits`, `must_init`, `std_swap`, `count_decimal_digits()`, and `count_hexadecimal_digits()`;
+  * **STLSoft** string-access shims — `std.time` and `std.exception`;
+  * **COMSTL** — `method_cast` getter casts, and per-`VT_*` VARIANT string-shim cases (DISPATCH / UNKNOWN skipped: optional CoClass);
+  * **WinSTL** — `clipboard_scope` (component: construct, ANSI / Unicode round-trip, counted `set_data`, format availability, `clear()`); `winstl::path` construct / assign / push / pop / canonicalise; `path_squeeze` ladders; memory-mapped-file, readonly map, and view-handle cases; `GetTimeFormat_msA` / `GetTimeFormat_msExA` / `GetTimeFormat_msW`; live-clock SYSTEMTIME / FILETIME elicitation (C and C++); `time_cast` identity, cross-cast, and invalid-value `conversion_error`; `identify_operating_system` mocks plus a live host query (C and C++); `basic_resource_id` integer / `MAKEINTRESOURCE` / name construction; `wait_for_multiple_objects`; FormatMessage-backed `format_message` / `strerror` (C and C++); `findfile_sequence` pattern / files-only / directories-only / multi-pattern against a temporary fixture; FILETIME / SYSTEMTIME string shims;
+  * **UNIXSTL** / **PlatformSTL** — memory-mapped-file equality and swap; **test.unit.platformstl.system.str_set** for `system_traits::str_set`;
+  * New programs wired into CMake: **test.unit.stlsoft.meta.is_printf_type**, **test.unit.comstl.conversion.method_cast**, **test.component.winstl.clipboard.clipboard_scope**, and **test.unit.platformstl.system.str_set**;
+  * Restored programs use the grouped includes layout (component header, **xTests**, **STLSoft**, Standard C++, Standard C);
+  * **test.component.winstl.filesystem.path_functions** — the `path_squeeze` zero-capacity cases no longer pass `NULL` through `TEST_MS_EQ`, which MinGW instantiates even behind a runtime buffer-size guard;
+  * **test.unit.comstl.conversion.method_cast** — the VARIANT `transfer_resource()` helper is defined in `stlsoft::comstl_project` rather than reopening the `comstl` namespace alias, which MinGW rejects;
+  * **test.unit.winstl.system.os_version** — the mock `OSVERSIONINFOEX` / `SYSTEM_INFO` objects rely on namespace-scope zero-initialisation instead of `{ 0 }`, so GCC `-Wmissing-field-initializers` is not treated as an error;
+  * MSVC `/WX` residuals in restored tests: **findfile_sequence** copies paths with `memcpy` instead of `strcpy` / `strcat`; VARIANT HRESULT hex literals are cast to `LONG`; **sas_to_string**, **integer_to_string**, and **os_version** (C and C++) suppress C4996 (and **os_version** C4232) via **CMakeLists.txt**; WinSTL time string-shim tests rename the local `string_t` typedef so it does not hide the header typedef; **wait_functions** includes `event` / `process_mutex` / `semaphore` before the component header; **wait_functions** checks the two signalled-event wait results with `TEST_BOOLEAN_TRUE` so MSVC does not instantiate **xTests** `TEST_INT_EQ_ANY_OF2` (C4702 after noreturn `xtests_abend`);
+* layout:
+  * End-of-file tails across **include/**, **examples/**, and **test/** are normalised with `foss_eof -b 1`: exactly one blank line before the `end of file` marker and one after it, with the marker added where it was missing. Touched files advance **Updated:**, the Synesis Information Systems copyright year, and, in headers, the `_EDIT` counter;
+  * The `Note: Auto-generated on 9th August 2026` header line is removed from test programs that exercise their component; it remains on placeholder and generic scaffold programs;
+* documentation:
+  * Comment and Doxygen prose now spells **filesystem** (the two-word **file system** / **File System** forms are gone; Doxygen library titles use **Filesystem Library**) and **nonmutating** (the hyphenated **non-mutating** form is gone). No identifier or behaviour changed. **Updated:** is **28th December 2026**, and each touched header's EDIT counter advanced. **README.md** heading **Sub-projects** matches the existing **sub-projects** prose;
+  * Deeper API documentation on the **1.11.1** Doxygen build: **generate_doxygen.sh** scrapes `PROJECT_NUMBER` from **stlsoft.h** and propagates Doxygen’s exit status; **Doxyfile** excludes `internal/`, `api/`, and `*_X_.h` and sets `QUIET = NO` so progress is shown unless `--quiet` is given; **doc/mainpage.md** links Concepts, Libraries, Patterns, Principles, and Projects; current public headers that lacked file-level markup now carry `\file` / `\brief`; **RangeLib** file briefs filled; listed `\retval` and mixed `@`/`\` introducer defects repaired. Exhaustive per-member documentation remains **1.12**;
+  * **strategy/COMPONENTS-INVENTORY.md** refreshed from **1.11.1-rc9** to **1.11.13**: the seven headers added since then, current sub-project versions, **enhanced** badges, includer counts, and changed library and description cells. The citation of the nonexistent **COMPONENTS.md** is dropped, leaving **README.md** as the public catalogue;
+  * **README.md** — added the **Developer Experience** section; the component tables follow **strategy/COMPONENTS-INVENTORY.md**, with the **1.11.5** string C-API headers and an *Enhanced* column under **New in 1.11**, refreshed *Enhanced* badges, and `stlsoft/meta/size_of` dropped from the legacy table;
+  * Current-release stamps moved to **1.11.13** (28th December 2026): **INSTALL.md** archive and install paths, **README.md** “current release”, **Doxyfile** `PROJECT_NUMBER`;
+  * **TODO.md** — **1.11.13** internal-repo unit-test, end-of-file normalisation, and auto-generated `Note:` cleanup items marked done;
+  * **TODO.md** — open Resizeable Buffer follow-ups (**G1**, **G4**, **C6**, **C7**, **P1**–**P3**) moved to **1.11.14**, with the **KNOWN_ISSUES.md** **G1** pointer retargeted; completed c-string performance and C API prefix items filed under **1.11.3** and **1.11.5**;
+* version:
+  * **_STLSOFT_VER** is **1.11.13** (**_STLSOFT_VER_1_11_13** = `0x010B0DFF`); **test.unit.versions** asserts it. No subproject composite version changed;
+
+
+## 1.11.12 - 14th December 2026
+
+* fixes:
+  * **include/stlsoft/conversion/byte_format_functions.hpp** — `format_bytes()`: a null or empty `lineSeparator` disables line wrapping so group separators are still written between every pair of groups (previously the wrap path dropped the group separator and ran groups together, e.g. `"03"`+`"04"` → `"0304"`); size arithmetic uses checked multiplies/adds and returns the maximum `ss_size_t` on overflow; documents the `groupsPerLine` `< 1` / default `-1` convention versus the unsigned wrap check;
+  * **include/comstl/string/olestring_functions.h** — `comstl_C_olestring_create_a()` allocates `cch` OLECHARs after a `MultiByteToWideChar(-1)` size query (that count already includes the NUL), matching `comstl_C_olestring_create_w()`; a failed second conversion frees the buffer and returns NULL instead of a leading-NUL stub; `comstl_C_olestring_destroy(NULL)` is a no-op like `CoTaskMemFree(NULL)`; destroy requires `CoTaskMemDidAlloc == 1` (does not treat −1 as ownership);
+  * **include/comstl/error/errorinfo_functions.h** — `comstl_C_set_error_info_w_()` keeps the first failing setter `HRESULT` and does not `SetErrorInfo` a partial object; `comstl_C_set_error_info_a_helper_()` frees the `CoTaskMemAlloc` block when `MultiByteToWideChar` fails; added `comstl_C_set_error_info_description_source_and_guid_{a,w}` (C++ three-arg `set_error_info` forwards);
+  * **include/comstl/error/excepinfo_functions.h** — `comstl_C_EXCEPINFO_free(NULL)` is a no-op;
+  * **include/comstl/memory/functions.h** — `comstl_C_CoTaskMemGetSize()` returns `(cs_size_t)-1` (and sets last-error) when `CoGetMalloc` fails, distinct from a zero-length block; `CoTaskMemDidAlloc` docs require `1` before free/destroy;
+  * **include/comstl/util/refcount_functions.h** — `comstl_C_release()` asserts non-NULL like `addref`; file brief is C/C++;
+  * **include/comstl/util/stream_functions.h** — `comstl_C_get_stream_size()` returns `E_POINTER` for null `pstm`/`psize` without writing `*psize`; documents pointers; failed `Stat` still leaves `*psize`; file brief is C/C++;
+  * **include/winstl/controls/creation_functions.h** — `winstl_C_setchildfont_()` copies the parent font onto the child; `CreateEdit` / `CreateCheckbox` no longer mask styles with `0xFFFF`; C++ `CreateStaticFrame` defaults `id` to `0`; restored the ill-formed `CreateEdit(` overload;
+  * **include/winstl/controls/functions.h** — ambient combo/list `gettext` buffers are `LPTSTR`; `insertstring` templates dispatch like `addstring`; `edit_getline` documents the `EM_GETLINE` size contract with a size assert; `getitemdata` documents the `CB_ERR` / `LB_ERR` collision with a stored `0xFFFFFFFF`;
+  * **include/winstl/shell/memory/functions.h** — `winstl_C_SHMemGetSize()` returns `(ws_size_t)-1` (and sets last-error) when `SHGetMalloc` fails; `SHMemDidAlloc` docs require `1` before free; Free/Realloc/HeapMinimise briefs name the shell allocator; failed `SHMemRealloc` leaves the original block allocated and valid;
+  * **include/winstl/window/gdi_functions.h** — `get_LOGBRUSH` / `get_LOGFONT` parameters are `hbr` / `hfont` (were misnamed `hpal`);
+  * **include/winstl/window/menu_functions.h** — menu helpers value-initialise `MENUITEMINFO` before Get/Set;
+  * **include/winstl/controls/commctrl_functions.h** — C++ `treeview_getchilditem` / `getrootitem` / `getcaretitem` forward to the matching `winstl_C_treeview_get*` helpers;
+* documentation:
+  * Retained deprecated C-API wrappers (`comstl__*`, `winstl__*`, and kin) stay in `STLSOFT_DOCUMENTATION_SKIP_SECTION` and are **not** surfaced in generated Doxygen with a documentation-only `\deprecated`; the compiler deprecation message continues to name the `*_C_*` successor; removal remains **1.13**;
+  * **include/inetstl/util/uds_helpers.h** — null `path` is documented as empty; exact-fill `sun_path` without a terminating NUL is documented; `EINVAL` “exceeds” markup corrected;
+  * **include/winstl/window/message_functions.h** — Doxygen for `winstl_C_SendMessage{,A,W}` and namespaced A/W wrappers; no unsuffixed C++ `SendMessage` (Win32 `TCHAR` macro);
+  * **include/winstl/window/creation_functions.h** — file brief is window creation; C docs for all six `CreateWindow*` wrappers; C++ keeps `CreateWindowExA` / `CreateWindowExW` only (`CreateWindowA` / `CreateWindowW` are Win32 macros);
+  * **include/winstl/window/font_functions.h**, **gdi_functions.h**, **menu_functions.h**, **scale_functions.h**, **textmetrics_functions.h** — Doxygen for helpers and failure contracts (zero metrics, value-initialised `get_object_helper`, signed inverted `RECT`s, `FALSE` on menu-query failure);
+  * Current-release stamps moved to **1.11.12** (14th December 2026): **INSTALL.md** archive and install paths, **README.md** “current release”, **Doxyfile** `PROJECT_NUMBER`;
+* testing:
+  * **test.unit.stlsoft.conversion.byte_format_functions** — line-separator wrap and overflow lock-ins;
+  * **test.unit.comstl.string.olestring_functions.C** — ANSI/wide create content, `create_a` vs `create_w` allocation-size parity, dup parity, and `destroy(NULL)`;
+  * **test.unit.comstl.error.errorinfo_functions** / **.C** and **excepinfo_functions** / **.C** — description/source/GUID/help paths, helper NULL input, `description_source_and_guid`, and `EXCEPINFO_free(NULL)`;
+  * **test.unit.comstl.memory.functions**, **util/refcount_functions** / **.C**, **util/stream_functions** / **.C** — zero-length/`DidAlloc(NULL)`, C refcount via `IStream`, `get_stream_size` success/failed-`Stat`/NULL contracts;
+  * **test.unit.winstl.controls.functions** / **.C**, **creation_functions** / **.C**, **commctrl_functions** / **.C** — combo/list/edit, creation HWND, and treeview lock-ins;
+  * **test.unit.winstl.shell.memory.functions** — `SHMemGetSize` sentinel and DidAlloc contract;
+  * **test.unit.winstl.window.message_functions.C**, **creation_functions.C**, **gdi_functions** / **.C**, **menu_functions.C**, **scale_functions** / **.C**, **textmetrics_functions.C**, **font_functions.C** — SendMessage/CreateWindow smoke and GDI/menu/scale/text-metrics/font coverage;
+* version:
+  * **_STLSOFT_VER** is **1.11.12** (**_STLSOFT_VER_1_11_12** = `0x010B0CFF`); **test.unit.versions** asserts it;
+  * **comstl** — **1.10.5** (**_COMSTL_VER_1_10_5**), with **STLSoft 1.11.12**;
+  * **winstl** — **1.13.1** (**_WINSTL_VER_1_13_1**), with **STLSoft 1.11.12**;
+  * No other subproject composite version changed (**inetstl** UDS work was documentation-only; **unixstl** / **platformstl** / **acestl** / **atlstl** / **mfcstl** unchanged);
+
+
+## 1.11.11 - 10th December 2026
+
+* enhancements:
+  * Range, container, string, and sequence components that already provide const `begin()` / `end()` now also provide `cbegin()` / `cend()`, forwarding to those overloads; where const reverse iteration already exists, `crbegin()` / `crend()` forward to `rbegin()` / `rend()`. Components that only expose mutable iterators (for example **winstl** `reg_key_sequence` and `reg_value_sequence`) are unchanged. Per-header version quadruples on the touched headers were bumped;
+* fixes:
+  * **include/stlsoft/time/fast_strftime.hpp** — `stlsoft::fast_strftime()` / `fast_wcsftime()` defect hardening: unsupported and unknown conversion codes (and `%#%`) consume only the specifier so following text is emitted; `%#j` formats day-of-year values below 100 correctly (including day 10); `cchDest == 0` returns `0` without writing through `dest` (strftime-style; unlike `snprintf()`, a zero or undersized buffer does not report a required length); years ≥ 10000 use variable-width decimal; MSVC `#` (unpadded) fields size the destination by characters actually written so exact-fit buffers succeed; cautious `v >= 10` on the hashed three-digit day path;
+  * **include/stlsoft/time/fast_strftime.hpp** — `finish_one_digit` writes `T_char('0' + v)` so MSVC C4244 (`int` → `T_char`) is not treated as an error under `/WX` (char and `wchar_t` instantiations);
+* refactoring:
+  * **include/stlsoft/time/fast_strftime.hpp** — `stlsoft::fast_strftime()` / `fast_wcsftime()` scans until the format NUL (no length pre-pass) and dispatches each conversion once; unhashed `%Y-%m-%d` is recognised as `%F` and unhashed `%H:%M:%S` as `%T` (a hashed year or hour still formats that field only);
+* testing:
+  * **test.unit.stlsoft.containers.pod_vector**, **test.unit.stlsoft.containers.fixed_array**, **test.unit.stlsoft.containers.static_array**, **test.unit.stlsoft.containers.unsorted_map**, **test.unit.stlsoft.collections.array_view**, **test.unit.stlsoft.collections.array_proxy**, **test.unit.stlsoft.string.string_view**, **test.unit.stlsoft.string.string_slice**, **test.unit.stlsoft.string.simple_string**, and **test.unit.stlsoft.string.static_string** lock `cbegin()` / `cend()` to the const `begin()` / `end()` range, and `crbegin()` / `crend()` where const reverse iteration exists;
+  * **test.unit.stlsoft.time.fast_strftime** — unit lock-ins for supported conversion codes and the hardening cases above (narrow + wide where applicable); **TESTING.md** regenerated;
+  * **test.performance.stlsoft.time.fast_strftime** — performance comparison against `strftime()` / `wcsftime()`, including a hashed leading-zero format, a year ≥ 10000, and a 120-character literal format; under MSVC the year ≥ 10000 row does not call `strftime()` because the UCRT invalid-parameter handler terminates when `tm_year` is outside `[-1900, 8099]`;
+* documentation:
+  * Doxygen for `fast_strftime` / `fast_wcsftime` documents the zero/undersized-buffer return contract versus `snprintf()`, and aligns `#` / `%n` notes with behaviour;
+  * **TODO.md** — 1.11 hardening marked done; **1.12** tracks GNU `%-` and the remaining stubbed conversion codes (`%c`, `%g`, `%G`, `%p`, `%r`, `%V`, `%x`, `%X`, `%z`, `%Z`) with example/unit/blog completeness;
+  * Current-release stamps moved to **1.11.11** (10th December 2026): **INSTALL.md** archive and install paths, **README.md** “current release”, **Doxyfile** `PROJECT_NUMBER`;
+* version:
+  * **_STLSOFT_VER** is **1.11.11** (**_STLSOFT_VER_1_11_11** = `0x010B0BFF`); **test.unit.versions** asserts it. No subproject composite version changed;
 
 
 ## 1.11.10 - 8th December 2026
@@ -115,12 +281,6 @@
   * Test infrastructure scripts under **`test/scripts/`** (`scaffold_missing_tests.py`, `generate_*_tests.py`, `fix_failed_tests.py`, …);
   * **`test.unit.versions`** — aligned with **1.11.1-rc6** (**`_STLSOFT_VER_1_11_1_RC6`**);
   * new suites **test.unit.unixstl.filesystem.path_classify** and **test.unit.winstl.filesystem.path_classify**; R9/R10 cases added to both **`filesystem_traits`** unit suites;
-* path classification (defect fixes from **path-classify**; new functionality withheld for a later release):
-  * **WinSTL** — a complete UNC root without a trailing separator (e.g. `"\\\\server\share"`) now classifies as `UncRooted` (was `UncIncomplete`); `"\\?\"` / `"\\?\UNC\"` long-path prefixes hardened (non-UNC, non-drive forms classify as `Invalid`); the `"\\.\"` device namespace classifies as `Invalid`; UNC server/share parsing rewritten; invalid-character rules now applied to the UNC root;
-  * **STLSoft / UnixSTL / WinSTL** — Windows drive letters are recognised as ASCII `A`–`Z` / `a`–`z` only, replacing locale-dependent `isalpha()` / `iswalpha()`;
-  * **UnixSTL** — Windows invalid-character rules and backslash-as-separator now apply only under `_WIN32` (incl. **UNIXem**); on native UNIX, `\` is an ordinary name character and only NUL is invalid;
-  * **STLSoft** — path-classification results now populate `numDotsDirectoryParts` (exact `"."` / `".."` directory parts; entry excluded);
-  * documentation — coarse traits string predicates vs `path_classify` completeness documented (**unixstl/filesystem/filesystem_traits.hpp**, **unixstl/filesystem/path_classify_functions.h**);
 * version:
   * **_STLSOFT_VER** is **1.11.7** (**_STLSOFT_VER_1_11_7** = `0x010B07FF`); **test.unit.versions** asserts it. No subproject composite version changed;
 
@@ -500,7 +660,7 @@
 * **stlsoft/api/external/string.h** — case-insensitive aliases (`STLSOFT_API_EXTERNAL_string_stricmp` and kin) for Clang as well as GCC, and for macOS (`__APPLE__`); added **test.unit.stlsoft.api.external.string**;
 
 
-## 1.11.1-rc5 - 9th August 2026
+## 1.11.1-rc5 - 4th August 2026
 
 * Fixed `stlsoft::basic_simple_string<>#resize()` — expanding a non-empty string no longer over-reads the source buffer (MinGW unit-test segfault in **test.unit.stlsoft.string.simple_string**);
 * Converted **CHANGES.txt** to **CHANGES.md** and removed **HISTORY.md**;
@@ -3943,5 +4103,5 @@
 * stlsoft::string_tokeniser::const_iterator declared as forward iterator;
 * winstl/find_file_sequence.hpp - fix for bug when zero-length sub-path matched;
 
-
 <!-- ########################### end of file ########################### -->
+

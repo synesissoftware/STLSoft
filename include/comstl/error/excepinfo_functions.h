@@ -4,7 +4,7 @@
  * Purpose: EXCEPINFO functions.
  *
  * Created: 11th August 2007
- * Updated: 14th November 2026
+ * Updated: 10th December 2026
  *
  * Home:    http://stlsoft.org/
  *
@@ -52,9 +52,9 @@
 
 #ifndef STLSOFT_DOCUMENTATION_SKIP_SECTION
 # define COMSTL_VER_COMSTL_ERROR_H_EXCEPINFO_FUNCTIONS_MAJOR    1
-# define COMSTL_VER_COMSTL_ERROR_H_EXCEPINFO_FUNCTIONS_MINOR    0
-# define COMSTL_VER_COMSTL_ERROR_H_EXCEPINFO_FUNCTIONS_REVISION 10
-# define COMSTL_VER_COMSTL_ERROR_H_EXCEPINFO_FUNCTIONS_EDIT     19
+# define COMSTL_VER_COMSTL_ERROR_H_EXCEPINFO_FUNCTIONS_MINOR    1
+# define COMSTL_VER_COMSTL_ERROR_H_EXCEPINFO_FUNCTIONS_REVISION 1
+# define COMSTL_VER_COMSTL_ERROR_H_EXCEPINFO_FUNCTIONS_EDIT     20
 #endif /* !STLSOFT_DOCUMENTATION_SKIP_SECTION */
 
 
@@ -106,8 +106,10 @@ comstl_C_EXCEPINFO_free(
     EXCEPINFO *pxi
 )
 {
-    /* Precondition tests */
-    COMSTL_ASSERT(NULL != pxi);
+    if (NULL == pxi)
+    {
+        return;
+    }
 
     comstl_C_BSTR_destroy(pxi->bstrSource);
     pxi->bstrSource = NULL;
@@ -138,6 +140,8 @@ namespace comstl
 /** Releases the resources associated with the EXCEPINFO instance.
  *
  * \ingroup group__library__Error
+ *
+ * \param pxi The instance to free; \c NULL is accepted (no-op)
  */
 inline
 void

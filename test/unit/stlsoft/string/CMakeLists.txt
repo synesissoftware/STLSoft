@@ -1,4 +1,3 @@
-# SIS:AUTO_GENERATED: Remove this line if you edit the file, otherwise it will be overwritten
 add_subdirectory(c_string)
 add_subdirectory(c_string_traits)
 add_subdirectory(char_traits)
@@ -31,6 +30,7 @@ add_subdirectory(string_traits)
 add_subdirectory(string_traits_fwd)
 add_subdirectory(tokeniser_functions)
 add_subdirectory(trim_functions)
+add_subdirectory(trim_functions.C)
 add_subdirectory(view_slice_functions)
 if(CMAKE_CXX_COMPILER_ID STREQUAL "MSVC" AND MSVC_VERSION LESS 1200)
 	add_subdirectory(shim_string_vc5_)

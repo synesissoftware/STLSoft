@@ -4,7 +4,7 @@
  * Purpose: Define the status_code_provider inteface.
  *
  * Created: 13th May 2010
- * Updated: 9th November 2026
+ * Updated: 28th December 2026
  *
  * Home:    http://stlsoft.org/
  *
@@ -41,6 +41,11 @@
  * ////////////////////////////////////////////////////////////////////// */
 
 
+/** \file stlsoft/exception/status_code_provider.hpp
+ *
+ * \brief [C++] Definition of the stlsoft::status_code_provider class
+ *   template (\ref group__library__Exception "Exception" Library).
+ */
 
 #ifndef STLSOFT_INCL_STLSOFT_EXCEPTION_HPP_STATUS_CODE_PROVIDER
 #define STLSOFT_INCL_STLSOFT_EXCEPTION_HPP_STATUS_CODE_PROVIDER
@@ -49,7 +54,7 @@
 # define STLSOFT_VER_STLSOFT_EXCEPTION_HPP_STATUS_CODE_PROVIDER_MAJOR       2
 # define STLSOFT_VER_STLSOFT_EXCEPTION_HPP_STATUS_CODE_PROVIDER_MINOR       1
 # define STLSOFT_VER_STLSOFT_EXCEPTION_HPP_STATUS_CODE_PROVIDER_REVISION    4
-# define STLSOFT_VER_STLSOFT_EXCEPTION_HPP_STATUS_CODE_PROVIDER_EDIT        25
+# define STLSOFT_VER_STLSOFT_EXCEPTION_HPP_STATUS_CODE_PROVIDER_EDIT        26
 #endif /* !STLSOFT_DOCUMENTATION_SKIP_SECTION */
 
 
@@ -87,6 +92,12 @@ namespace stlsoft
  */
 
 
+/** Interface that supplies a status code.
+ *
+ * \ingroup group__library__Exception
+ *
+ * \tparam T_statusCode The status-code type;
+ */
 template<
     /* ss_typename_type_k  T_implementingClass
 ,    */ss_typename_type_k  T_statusCode
@@ -117,6 +128,10 @@ public: // modifiers
     {}
 
 public: // overrides
+    /** Obtains the status code.
+     *
+     * \return The status code.
+     */
     virtual status_code_type
     status_code() const = 0;
 

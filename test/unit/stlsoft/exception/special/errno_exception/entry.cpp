@@ -4,7 +4,7 @@
  * Purpose: Unit-tests for `stlsoft::errno_exception`.
  *
  * Created: 1st November 2026
- * Updated: 1st November 2026
+ * Updated: 28th December 2026
  *
  * ////////////////////////////////////////////////////////////////////// */
 
@@ -81,7 +81,7 @@ namespace {
 
     static std::string crt_message_(int e);
 
-    static void TEST_ERRNO_0();
+    static void TEST_errno_exception_ERRNO_0();
     static void TEST_EACCES();
     static void TEST_EEXIST();
     static void TEST_EINVAL();
@@ -116,7 +116,7 @@ int main(int argc, char* argv[])
 
     if (XTESTS_START_RUNNER(__FILE__, verbosity))
     {
-        XTESTS_RUN_CASE(TEST_ERRNO_0);
+        XTESTS_RUN_CASE(TEST_errno_exception_ERRNO_0);
         XTESTS_RUN_CASE(TEST_EACCES);
         XTESTS_RUN_CASE(TEST_EEXIST);
         XTESTS_RUN_CASE(TEST_EINVAL);
@@ -178,7 +178,7 @@ namespace {
 
 namespace {
 
-static void TEST_ERRNO_0()
+static void TEST_errno_exception_ERRNO_0()
 {
     stlsoft::errno_exception const  x(0);
     std::string const               crt(crt_message_(0));
@@ -406,3 +406,4 @@ static void TEST_CAUGHT_AS_RUNTIME_ERROR()
 } // anonymous namespace
 
 /* ///////////////////////////// end of file //////////////////////////// */
+

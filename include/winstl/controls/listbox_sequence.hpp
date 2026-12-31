@@ -4,7 +4,7 @@
  * Purpose: Contains the listbox_sequence class.
  *
  * Created: 10th November 2002
- * Updated: 12th November 2026
+ * Updated: 28th December 2026
  *
  * Thanks:  To Pablo Aguilar for some patches.
  *
@@ -55,9 +55,9 @@
 
 #ifndef STLSOFT_DOCUMENTATION_SKIP_SECTION
 # define WINSTL_VER_WINSTL_CONTROLS_HPP_LISTBOX_SEQUENCE_MAJOR      4
-# define WINSTL_VER_WINSTL_CONTROLS_HPP_LISTBOX_SEQUENCE_MINOR      2
-# define WINSTL_VER_WINSTL_CONTROLS_HPP_LISTBOX_SEQUENCE_REVISION   8
-# define WINSTL_VER_WINSTL_CONTROLS_HPP_LISTBOX_SEQUENCE_EDIT       85
+# define WINSTL_VER_WINSTL_CONTROLS_HPP_LISTBOX_SEQUENCE_MINOR      3
+# define WINSTL_VER_WINSTL_CONTROLS_HPP_LISTBOX_SEQUENCE_REVISION   1
+# define WINSTL_VER_WINSTL_CONTROLS_HPP_LISTBOX_SEQUENCE_EDIT       88
 #endif /* !STLSOFT_DOCUMENTATION_SKIP_SECTION */
 
 
@@ -154,7 +154,7 @@ class listbox_sequence
 public:
     /// The current specialisation of the type
     typedef listbox_sequence<S>                                             class_type;
-    /// The non-mutating (const) iterator type
+    /// The nonmutating (const) iterator type.
     typedef listbox_const_iterator<S, listbox_sequence_traits>              const_iterator;
     /// The character type
     typedef ss_typename_type_k const_iterator::char_type                    char_type;
@@ -167,7 +167,7 @@ public:
     /// The difference type
     typedef ss_typename_type_k const_iterator::difference_type              difference_type;
 #if defined(STLSOFT_LF_BIDIRECTIONAL_ITERATOR_SUPPORT)
-    /// The non-mutating (const) reverse iterator type
+    /// The nonmutating (const) reverse iterator type.
     typedef ss_typename_type_k const_iterator::const_reverse_iterator_type  const_reverse_iterator;
 #endif /* STLSOFT_LF_BIDIRECTIONAL_ITERATOR_SUPPORT */
     /// The allocator type
@@ -224,6 +224,18 @@ public:
         return const_iterator(m_hwnd, static_cast<int>(size()));
     }
 
+    /// Nonmutating iterator at the start of the sequence.
+    const_iterator  cbegin() const
+    {
+        return begin();
+    }
+
+    /// Nonmutating iterator at the end of the sequence.
+    const_iterator  cend() const
+    {
+        return end();
+    }
+
 #if defined(STLSOFT_LF_BIDIRECTIONAL_ITERATOR_SUPPORT)
     /// Begins the reverse iteration
     ///
@@ -238,6 +250,18 @@ public:
     const_reverse_iterator rend() const
     {
         return const_reverse_iterator(begin());
+    }
+
+    /// Nonmutating iterator at the start of the reverse sequence.
+    const_reverse_iterator crbegin() const
+    {
+        return rbegin();
+    }
+
+    /// Nonmutating iterator at the end of the reverse sequence.
+    const_reverse_iterator crend() const
+    {
+        return rend();
     }
 #endif /* STLSOFT_LF_BIDIRECTIONAL_ITERATOR_SUPPORT */
 /// @}

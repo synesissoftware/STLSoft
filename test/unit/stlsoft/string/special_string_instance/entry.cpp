@@ -4,7 +4,7 @@
  * Purpose: Unit-tests for special_string_instance::equal.
  *
  * Created: 29th September 2026
- * Updated: 5th November 2026
+ * Updated: 18th December 2026
  *
  * ////////////////////////////////////////////////////////////////////// */
 
@@ -267,7 +267,6 @@ static void TEST_equal_WCHAR()
     TEST_BOOLEAN_FALSE(wabc.equal(L"abcd"));
 }
 } // anonymous namespace
-
 
 /* ///////////////////////////// end of file //////////////////////////// */
 

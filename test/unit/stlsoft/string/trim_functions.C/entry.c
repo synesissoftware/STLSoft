@@ -1,10 +1,10 @@
 /* /////////////////////////////////////////////////////////////////////////
- * File:    test/unit/stlsoft/string/trim_functions/entry.c
+ * File:    test/unit/stlsoft/string/trim_functions.C/entry.c
  *
  * Purpose: Unit-tests for the C string trimming functions.
  *
  * Created: 10th August 2026
- * Updated: 4th November 2026
+ * Updated: 1st January 2027
  *
  * ////////////////////////////////////////////////////////////////////// */
 
@@ -71,7 +71,7 @@ int main(int argc, char* argv[])
 
     XTESTS_COMMANDLINE_PARSEVERBOSITY(argc, argv, &verbosity);
 
-    if (XTESTS_START_RUNNER("test.unit.stlsoft.string.trim_functions", verbosity))
+    if (XTESTS_START_RUNNER("test.unit.stlsoft.string.trim_functions.C", verbosity))
     {
         XTESTS_RUN_CASE(TEST_EMPTY_SLICE);
         XTESTS_RUN_CASE(TEST_EMPTY_SLICE_w);

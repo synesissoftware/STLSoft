@@ -9,7 +9,7 @@
  *          coverage.
  *
  * Created: 18th June 2006
- * Updated: 12th November 2026
+ * Updated: 28th December 2026
  *
  * Home:    http://stlsoft.org/
  *
@@ -59,7 +59,7 @@
 # define STLSOFT_VER_STLSOFT_UTIL_HPP_MUST_INIT_MAJOR       1
 # define STLSOFT_VER_STLSOFT_UTIL_HPP_MUST_INIT_MINOR       1
 # define STLSOFT_VER_STLSOFT_UTIL_HPP_MUST_INIT_REVISION    10
-# define STLSOFT_VER_STLSOFT_UTIL_HPP_MUST_INIT_EDIT        35
+# define STLSOFT_VER_STLSOFT_UTIL_HPP_MUST_INIT_EDIT        36
 #endif /* !STLSOFT_DOCUMENTATION_SKIP_SECTION */
 
 
@@ -135,7 +135,7 @@ public:
     typedef must_init_builtin<T>    class_type;
     /// The reference type
     typedef T&                      reference;
-    /// The non-mutating (const) reference type
+    /// The nonmutating (const) reference type.
     typedef T const&                const_reference;
 /// @}
 
@@ -164,7 +164,7 @@ public:
 /// \name Fields
 /// @{
 public:
-    /// Provides non-mutating (const) access to the base type value
+    /// Provides nonmutating (const) access to the base type value.
     const_reference base_type_value() const
     {
         return value;
@@ -175,7 +175,7 @@ public:
         return value;
     }
 
-    /// Provides non-mutating (const) access to the base type value
+    /// Provides nonmutating (const) access to the base type value.
     const_reference get() const
     {
         return base_type_value();
@@ -217,7 +217,7 @@ public:
     typedef must_init<T>    class_type;
     /// The reference type
     typedef T&              reference;
-    /// The non-mutating (const) reference type
+    /// The nonmutating (const) reference type.
     typedef T const&        const_reference;
 /// @}
 
@@ -246,7 +246,7 @@ public:
 /// \name Fields
 /// @{
 public:
-    /// Provides non-mutating (const) access to the base type value
+    /// Provides nonmutating (const) access to the base type value.
     const_reference base_type_value() const
     {
         return value;
@@ -257,7 +257,7 @@ public:
         return value;
     }
 
-    /// Provides non-mutating (const) access to the base type value
+    /// Provides nonmutating (const) access to the base type value.
     const_reference get() const
     {
         return base_type_value();

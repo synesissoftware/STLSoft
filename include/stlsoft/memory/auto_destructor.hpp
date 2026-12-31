@@ -5,7 +5,7 @@
  *          classes.
  *
  * Created: 1st November 1994
- * Updated: 12th November 2026
+ * Updated: 28th December 2026
  *
  * Home:    http://stlsoft.org/
  *
@@ -56,7 +56,7 @@
 # define STLSOFT_VER_STLSOFT_MEMORY_HPP_AUTO_DESTRUCTOR_MAJOR       5
 # define STLSOFT_VER_STLSOFT_MEMORY_HPP_AUTO_DESTRUCTOR_MINOR       3
 # define STLSOFT_VER_STLSOFT_MEMORY_HPP_AUTO_DESTRUCTOR_REVISION    2
-# define STLSOFT_VER_STLSOFT_MEMORY_HPP_AUTO_DESTRUCTOR_EDIT        97
+# define STLSOFT_VER_STLSOFT_MEMORY_HPP_AUTO_DESTRUCTOR_EDIT        98
 #endif /* !STLSOFT_DOCUMENTATION_SKIP_SECTION */
 
 
@@ -417,7 +417,7 @@ public:
         return get()[index];
     }
 
-    /// Obtains a non-mutating reference to the given element
+    /// Obtains a nonmutating reference to the given element.
     ///
     /// \param index The 0-based index of the element within the array
     ///   passed to the constructor. NOTE: this is not checked

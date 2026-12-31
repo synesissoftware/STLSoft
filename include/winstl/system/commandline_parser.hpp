@@ -4,7 +4,7 @@
  * Purpose: commandline_parser class.
  *
  * Created: 20th May 2000
- * Updated: 9th November 2026
+ * Updated: 28th December 2026
  *
  * Home:    http://stlsoft.org/
  *
@@ -54,9 +54,9 @@
 
 #ifndef STLSOFT_DOCUMENTATION_SKIP_SECTION
 # define WINSTL_VER_WINSTL_SYSTEM_HPP_COMMANDLINE_PARSER_MAJOR      2
-# define WINSTL_VER_WINSTL_SYSTEM_HPP_COMMANDLINE_PARSER_MINOR      2
-# define WINSTL_VER_WINSTL_SYSTEM_HPP_COMMANDLINE_PARSER_REVISION   2
-# define WINSTL_VER_WINSTL_SYSTEM_HPP_COMMANDLINE_PARSER_EDIT       57
+# define WINSTL_VER_WINSTL_SYSTEM_HPP_COMMANDLINE_PARSER_MINOR      3
+# define WINSTL_VER_WINSTL_SYSTEM_HPP_COMMANDLINE_PARSER_REVISION   1
+# define WINSTL_VER_WINSTL_SYSTEM_HPP_COMMANDLINE_PARSER_EDIT       60
 #endif /* !STLSOFT_DOCUMENTATION_SKIP_SECTION */
 
 
@@ -148,7 +148,7 @@ private:
 public:
     /// The value type
     typedef ss_typename_type_k ss_clp_type_::value_type     value_type;
-    /// The non-mutating (const) iterator type
+    /// The nonmutating (const) iterator type.
     typedef ss_typename_type_k ss_clp_type_::const_iterator
                                                             const_iterator;
     /// The size type
@@ -181,7 +181,7 @@ public: // accessors
         return m_clp.size();
     }
 
-    /** Returns a non-mutating (const) pointer to each argument
+    /** Returns a nonmutating (const) pointer to each argument
      *   string.
      *
      * \param index The index of the argument
@@ -209,6 +209,18 @@ public: // iteration
     const_iterator  end() const
     {
         return m_clp.end();
+    }
+
+    /// Nonmutating iterator at the start of the sequence.
+    const_iterator  cbegin() const
+    {
+        return begin();
+    }
+
+    /// Nonmutating iterator at the end of the sequence.
+    const_iterator  cend() const
+    {
+        return end();
     }
 
 private: // implementation

@@ -4,7 +4,7 @@
  * Purpose: Unit-tests for `stlsoft::format_bytes()`.
  *
  * Created: 12th September 2019
- * Updated: 14th November 2026
+ * Updated: 28th December 2026
  *
  * ////////////////////////////////////////////////////////////////////// */
 
@@ -72,7 +72,7 @@ namespace {
     static void TEST_format_bytes_32_BYTES_32_GROUPING();
     static void TEST_format_bytes_3_BYTES_32_GROUPING();
     static void TEST_format_bytes_33_BYTES_32_GROUPING();
-    static void TEST_format_bytes_0_GROUPING__DEFAULTS__TO_4();
+    static void TEST_format_bytes_WHEN_GROUPING_IS_0_DEFAULTS_TO_4();
     static void TEST_format_bytes_NULL_GROUP_SEPARATOR();
     static void TEST_format_bytes__EMPTY__GROUP_SEPARATOR();
     static void TEST_format_bytes__MULTI__CHAR__SEPARATORS();
@@ -81,11 +81,14 @@ namespace {
     static void TEST_format_bytes_LINES__ONE__GROUP__PER__LINE();
     static void TEST_format_bytes_LINES__MORE__GROUPS__PER__LINE__THAN__GROUPS();
     static void TEST_format_bytes_LINES__NONPOSITIVE__groupsPerLine();
+    static void TEST_format_bytes_LINES__NULL__LINE__SEPARATOR__KEEPS__GROUP__SEPARATOR();
+    static void TEST_format_bytes_LINES__EMPTY__LINE__SEPARATOR__KEEPS__GROUP__SEPARATOR();
     static void TEST_format_bytes_LINES_32__BYTE__GROUPS();
     static void TEST_format_bytes__BUFFER__EXACT__PLUS__NUL();
     static void TEST_format_bytes__BUFFER__EXACT__NO__NUL();
     static void TEST_format_bytes__BUFFER__TOO__SMALL__RETURNS__REQUIRED__SIZE();
     static void TEST_format_bytes_NULL__BUFFER__QUERIES__REQUIRED__SIZE();
+    static void TEST_format_bytes__SIZE__ARITHMETIC__OVERFLOW();
 
 #ifndef STLSOFT_CONVERSION_BYTE_FORMAT_FUNCTIONS_USE_SPRINTF
     static void TEST_FORMAT_HEX_IMPL_UINT8__CASE();
@@ -143,7 +146,7 @@ int main(int argc, char *argv[])
         XTESTS_RUN_CASE(TEST_format_bytes_32_BYTES_32_GROUPING);
         XTESTS_RUN_CASE(TEST_format_bytes_3_BYTES_32_GROUPING);
         XTESTS_RUN_CASE(TEST_format_bytes_33_BYTES_32_GROUPING);
-        XTESTS_RUN_CASE(TEST_format_bytes_0_GROUPING__DEFAULTS__TO_4);
+        XTESTS_RUN_CASE(TEST_format_bytes_WHEN_GROUPING_IS_0_DEFAULTS_TO_4);
         XTESTS_RUN_CASE(TEST_format_bytes_NULL_GROUP_SEPARATOR);
         XTESTS_RUN_CASE(TEST_format_bytes__EMPTY__GROUP_SEPARATOR);
         XTESTS_RUN_CASE(TEST_format_bytes__MULTI__CHAR__SEPARATORS);
@@ -152,11 +155,14 @@ int main(int argc, char *argv[])
         XTESTS_RUN_CASE(TEST_format_bytes_LINES__ONE__GROUP__PER__LINE);
         XTESTS_RUN_CASE(TEST_format_bytes_LINES__MORE__GROUPS__PER__LINE__THAN__GROUPS);
         XTESTS_RUN_CASE(TEST_format_bytes_LINES__NONPOSITIVE__groupsPerLine);
+        XTESTS_RUN_CASE(TEST_format_bytes_LINES__NULL__LINE__SEPARATOR__KEEPS__GROUP__SEPARATOR);
+        XTESTS_RUN_CASE(TEST_format_bytes_LINES__EMPTY__LINE__SEPARATOR__KEEPS__GROUP__SEPARATOR);
         XTESTS_RUN_CASE(TEST_format_bytes_LINES_32__BYTE__GROUPS);
         XTESTS_RUN_CASE(TEST_format_bytes__BUFFER__EXACT__PLUS__NUL);
         XTESTS_RUN_CASE(TEST_format_bytes__BUFFER__EXACT__NO__NUL);
         XTESTS_RUN_CASE(TEST_format_bytes__BUFFER__TOO__SMALL__RETURNS__REQUIRED__SIZE);
         XTESTS_RUN_CASE(TEST_format_bytes_NULL__BUFFER__QUERIES__REQUIRED__SIZE);
+        XTESTS_RUN_CASE(TEST_format_bytes__SIZE__ARITHMETIC__OVERFLOW);
 
 #ifndef STLSOFT_CONVERSION_BYTE_FORMAT_FUNCTIONS_USE_SPRINTF
         XTESTS_RUN_CASE(TEST_FORMAT_HEX_IMPL_UINT8__CASE);
@@ -431,7 +437,7 @@ static void TEST_format_bytes_33_BYTES_32_GROUPING()
         "1f1e1d1c1b1a191817161514131211100f0e0d0c0b0a09080706050403020100 0000000000000000000000000000000000000000000000000000000000000020");
 }
 
-static void TEST_format_bytes_0_GROUPING__DEFAULTS__TO_4()
+static void TEST_format_bytes_WHEN_GROUPING_IS_0_DEFAULTS_TO_4()
 {
     stlsoft::byte_t const   bytes[] = { 0x01, 0x02, 0x03, 0x04, 0x05, 0x06, 0x07, 0x08 };
 
@@ -508,6 +514,48 @@ static void TEST_format_bytes_LINES__NONPOSITIVE__groupsPerLine()
         "01 02 03 04 05 06 07 08");
 }
 
+/* A null lineSeparator means no line breaks are inserted. Group separators
+ * must still appear between every pair of groups — including at what would
+ * have been a wrap point — otherwise the last group of a "line" runs into
+ * the first of the next (e.g. "03" + "04" => "0304").
+ */
+static void TEST_format_bytes_LINES__NULL__LINE__SEPARATOR__KEEPS__GROUP__SEPARATOR()
+{
+    stlsoft::byte_t const   bytes[] = { 0x01, 0x02, 0x03, 0x04, 0x05, 0x06, 0x07, 0x08 };
+
+    FORMAT_BYTES_EXPECT_(bytes, 1, " ", 3, NULL,
+        "01 02 03 04 05 06 07 08");
+
+    FORMAT_BYTES_EXPECT_(bytes, 1, "::", 3, NULL,
+        "01::02::03::04::05::06::07::08");
+
+    FORMAT_BYTES_EXPECT_(bytes, 2, " ", 2, NULL,
+        "0201 0403 0605 0807");
+
+    TEST_INT_EQ(
+        23
+    ,   static_cast<int>(stlsoft::format_bytes(
+                &bytes[0], sizeof(bytes)
+            ,   NULL, 0
+            ,   1
+            ,   " "
+            ,   3
+            ,   NULL
+            ))
+    );
+}
+
+/* An empty lineSeparator is the same length as a null one (0). Group
+ * separators must still be written at wrap points.
+ */
+static void TEST_format_bytes_LINES__EMPTY__LINE__SEPARATOR__KEEPS__GROUP__SEPARATOR()
+{
+    stlsoft::byte_t const   bytes[] = { 0x01, 0x02, 0x03, 0x04, 0x05, 0x06, 0x07, 0x08 };
+
+    FORMAT_BYTES_EXPECT_(bytes, 1, " ", 3, "",
+        "01 02 03 04 05 06 07 08");
+}
+
 static void TEST_format_bytes_LINES_32__BYTE__GROUPS()
 {
     stlsoft::byte_t const   bytes[] = { 0x00, 0x01, 0x02, 0x03, 0x04, 0x05, 0x06, 0x07, 0x08, 0x09, 0x0a, 0x0b, 0x0c, 0x0d, 0x0e, 0x0f, 0x10, 0x11, 0x12, 0x13, 0x14, 0x15, 0x16, 0x17, 0x18, 0x19, 0x1a, 0x1b, 0x1c, 0x1d, 0x1e, 0x1f, 0x20, 0x21, 0x22, 0x23, 0x24, 0x25, 0x26, 0x27, 0x28, 0x29, 0x2a, 0x2b, 0x2c, 0x2d, 0x2e, 0x2f, 0x30, 0x31, 0x32, 0x33, 0x34, 0x35, 0x36, 0x37, 0x38, 0x39, 0x3a, 0x3b, 0x3c, 0x3d, 0x3e, 0x3f };
@@ -561,6 +609,66 @@ static void TEST_format_bytes_NULL__BUFFER__QUERIES__REQUIRED__SIZE()
     TEST_INT_EQ(14, static_cast<int>(stlsoft::format_bytes(&bytes[0], sizeof(bytes), NULL, 0, 1, " ")));
     TEST_INT_EQ(17, static_cast<int>(stlsoft::format_bytes(&bytes[0], sizeof(bytes), NULL, 0, 4, " ")));
     TEST_INT_EQ(14, static_cast<int>(stlsoft::format_bytes(&bytes[0], sizeof(bytes), NULL, 0, 2, " ")));
+}
+
+/* `numGroups * (cchSeparator + 2 * byteGrouping)` can wrap for a huge `cb`.
+ * Size-query only (cchBuff == 0): do not pass a non-zero buffer until the
+ * overflow guard exists, or a wrapped size that fits the buffer would make
+ * the formatter walk an impossible range. Intended return is SIZE_MAX.
+ *
+ * `groupsPerLine` defaults to -1 (no line separation). That value is an
+ * `int`; after the unsigned cast used at the wrap check it is far larger
+ * than any `groupIndex`, so it never matches — the overflow cases below
+ * rely on that single-line size formula.
+ */
+static void TEST_format_bytes__SIZE__ARITHMETIC__OVERFLOW()
+{
+    stlsoft::byte_t const   bytes[] = { 0x00 };
+    std::size_t const       size_max = ~static_cast<std::size_t>(0);
+
+    /* byteGrouping 1, groupSeparator " " → factor 3; product wraps when
+     * numGroups > SIZE_MAX / 3.
+     */
+    {
+        std::size_t const cb = size_max / 3 + 1;
+        std::size_t const n  = stlsoft::format_bytes(
+                                    &bytes[0], cb
+                                ,   NULL, 0
+                                ,   1
+                                ,   " "
+                                );
+
+        TEST_INT_EQ(size_max, n);
+    }
+
+    /* byteGrouping 1, groupSeparator "::" → factor 4. */
+    {
+        std::size_t const cb = size_max / 4 + 1;
+        std::size_t const n  = stlsoft::format_bytes(
+                                    &bytes[0], cb
+                                ,   NULL, 0
+                                ,   1
+                                ,   "::"
+                                );
+
+        TEST_INT_EQ(size_max, n);
+    }
+
+    /* byteGrouping 2, groupSeparator " " → factor 5 (1 + 2*2). Choose
+     * `cb` so `numGroups` itself exceeds SIZE_MAX / 5.
+     */
+    {
+        std::size_t const num_groups = size_max / 5 + 1;
+        std::size_t const cb         = num_groups * 2;
+        std::size_t const n          = stlsoft::format_bytes(
+                                            &bytes[0], cb
+                                        ,   NULL, 0
+                                        ,   2
+                                        ,   " "
+                                        );
+
+        TEST_INT_EQ(size_max, n);
+    }
 }
 
 #ifndef STLSOFT_CONVERSION_BYTE_FORMAT_FUNCTIONS_USE_SPRINTF
@@ -675,7 +783,6 @@ static void TEST_FORMAT_HEX_IMPL_UINT256__CASE__AND__ORDER()
 
 #undef FORMAT_BYTES_EXPECT_
 } // anonymous namespace
-
 
 /* ///////////////////////////// end of file //////////////////////////// */
 

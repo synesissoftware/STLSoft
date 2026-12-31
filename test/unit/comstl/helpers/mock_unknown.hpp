@@ -69,3 +69,4 @@ struct mock_unknown
 #endif /* TEST_COMSTL_HELPERS_MOCK_UNKNOWN_HPP */
 
 /* ///////////////////////////// end of file //////////////////////////// */
+

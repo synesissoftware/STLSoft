@@ -4,7 +4,7 @@
  * Purpose: Unit-tests for `stlsoft::basic_static_string`.
  *
  * Created: 4th November 2008
- * Updated: 14th November 2026
+ * Updated: 28th December 2026
  *
  * ////////////////////////////////////////////////////////////////////// */
 
@@ -108,9 +108,9 @@ namespace {
 
     static void TEST_RESERVE();
     static void TEST_RESERVE_TOO_LARGE();
-    static void TEST_SWAP_1();
-    static void TEST_SWAP_2();
-    static void TEST_SWAP_3();
+    static void TEST_SWAP_MEMBER();
+    static void TEST_SWAP_FREE();
+    static void TEST_SWAP_std_swap();
     static void TEST_RESIZE();
     static void TEST_RESIZE_TOO_LARGE();
     static void TEST_CLEAR();
@@ -127,20 +127,20 @@ namespace {
     static void TEST_compare_EMPTY();
     static void TEST_compare_EMBEDDED_NUL();
     static void TEST_compare_WCHAR();
-    static void TEST_CONTAINS_1();
-    static void TEST_CONTAINS_2();
-    static void TEST_CONTAINS_3();
-    static void TEST_starts_with_1();
-    static void TEST_starts_with_2();
-    static void TEST_ends_with_1();
-    static void TEST_ends_with_2();
+    static void TEST_contains_EMPTY();
+    static void TEST_contains_NONEMPTY();
+    static void TEST_contains_SUBSTRING();
+    static void TEST_starts_with_EMPTY();
+    static void TEST_starts_with_ALPHABET();
+    static void TEST_ends_with_EMPTY();
+    static void TEST_ends_with_ALPHABET();
 
 
     // accessors
 
     static void TEST_AT();
-    static void TEST_AT_OUT_OF_RANGE_1();
-    static void TEST_AT_OUT_OF_RANGE_2();
+    static void TEST_at_EMPTY_OUT_OF_RANGE();
+    static void TEST_at_NONEMPTY_OUT_OF_RANGE();
     static void TEST_COPY();
     static void TEST_SUBSTR();
     static void TEST_SUBSTR_THROW();
@@ -162,15 +162,16 @@ namespace {
 
     // operators : insertion
 
-    static void TEST_INSERTION_1();
-    static void TEST_INSERTION_2();
-    static void TEST_INSERTION_3();
-    static void TEST_INSERTION_4();
+    static void TEST_INSERTION_DEFAULT();
+    static void TEST_INSERTION_WITH_WIDTH();
+    static void TEST_INSERTION_WITH_FILL_AND_WIDTH();
+    static void TEST_INSERTION_FIELD_WIDTH();
 
 
     // shims : sas
 
     static void TEST_STRING_ACCESS_SHIMS();
+    static void TEST_CONST_ITERATORS();
 } // anonymous namespace
 
 
@@ -244,9 +245,9 @@ int main(int argc, char* argv[])
 
         XTESTS_RUN_CASE(TEST_RESERVE);
         XTESTS_RUN_CASE_THAT_THROWS(TEST_RESERVE_TOO_LARGE, std::length_error);
-        XTESTS_RUN_CASE(TEST_SWAP_1);
-        XTESTS_RUN_CASE(TEST_SWAP_2);
-        XTESTS_RUN_CASE(TEST_SWAP_3);
+        XTESTS_RUN_CASE(TEST_SWAP_MEMBER);
+        XTESTS_RUN_CASE(TEST_SWAP_FREE);
+        XTESTS_RUN_CASE(TEST_SWAP_std_swap);
         XTESTS_RUN_CASE(TEST_RESIZE);
         XTESTS_RUN_CASE_THAT_THROWS(TEST_RESIZE_TOO_LARGE, std::length_error);
         XTESTS_RUN_CASE(TEST_CLEAR);
@@ -262,19 +263,19 @@ int main(int argc, char* argv[])
         XTESTS_RUN_CASE(TEST_compare_EMPTY);
         XTESTS_RUN_CASE(TEST_compare_EMBEDDED_NUL);
         XTESTS_RUN_CASE(TEST_compare_WCHAR);
-        XTESTS_RUN_CASE(TEST_CONTAINS_1);
-        XTESTS_RUN_CASE(TEST_CONTAINS_2);
-        XTESTS_RUN_CASE(TEST_CONTAINS_3);
-        XTESTS_RUN_CASE(TEST_starts_with_1);
-        XTESTS_RUN_CASE(TEST_starts_with_2);
-        XTESTS_RUN_CASE(TEST_ends_with_1);
-        XTESTS_RUN_CASE(TEST_ends_with_2);
+        XTESTS_RUN_CASE(TEST_contains_EMPTY);
+        XTESTS_RUN_CASE(TEST_contains_NONEMPTY);
+        XTESTS_RUN_CASE(TEST_contains_SUBSTRING);
+        XTESTS_RUN_CASE(TEST_starts_with_EMPTY);
+        XTESTS_RUN_CASE(TEST_starts_with_ALPHABET);
+        XTESTS_RUN_CASE(TEST_ends_with_EMPTY);
+        XTESTS_RUN_CASE(TEST_ends_with_ALPHABET);
 
         // accessors
 
         XTESTS_RUN_CASE(TEST_AT);
-        XTESTS_RUN_CASE_THAT_THROWS(TEST_AT_OUT_OF_RANGE_1, std::out_of_range);
-        XTESTS_RUN_CASE_THAT_THROWS(TEST_AT_OUT_OF_RANGE_2, std::out_of_range);
+        XTESTS_RUN_CASE_THAT_THROWS(TEST_at_EMPTY_OUT_OF_RANGE, std::out_of_range);
+        XTESTS_RUN_CASE_THAT_THROWS(TEST_at_NONEMPTY_OUT_OF_RANGE, std::out_of_range);
         XTESTS_RUN_CASE(TEST_COPY);
         XTESTS_RUN_CASE(TEST_SUBSTR);
         XTESTS_RUN_CASE_THAT_THROWS(TEST_SUBSTR_THROW, std::out_of_range);
@@ -297,15 +298,16 @@ int main(int argc, char* argv[])
 
         // operators : insertion
 
-        XTESTS_RUN_CASE(TEST_INSERTION_1);
-        XTESTS_RUN_CASE(TEST_INSERTION_2);
-        XTESTS_RUN_CASE(TEST_INSERTION_3);
-        XTESTS_RUN_CASE(TEST_INSERTION_4);
+        XTESTS_RUN_CASE(TEST_INSERTION_DEFAULT);
+        XTESTS_RUN_CASE(TEST_INSERTION_WITH_WIDTH);
+        XTESTS_RUN_CASE(TEST_INSERTION_WITH_FILL_AND_WIDTH);
+        XTESTS_RUN_CASE(TEST_INSERTION_FIELD_WIDTH);
 
 
         // shims : sas
 
         XTESTS_RUN_CASE(TEST_STRING_ACCESS_SHIMS);
+        XTESTS_RUN_CASE(TEST_CONST_ITERATORS);
 
 
         XTESTS_PRINT_RESULTS();
@@ -1250,7 +1252,7 @@ static void TEST_RESERVE_TOO_LARGE()
     s.reserve(11);
 }
 
-static void TEST_SWAP_1()
+static void TEST_SWAP_MEMBER()
 {
     typedef string_10_t string_t;
 
@@ -1287,7 +1289,7 @@ static void TEST_SWAP_1()
     }
 }
 
-static void TEST_SWAP_2()
+static void TEST_SWAP_FREE()
 {
     typedef string_10_t string_t;
 
@@ -1324,7 +1326,7 @@ static void TEST_SWAP_2()
     }
 }
 
-static void TEST_SWAP_3()
+static void TEST_SWAP_std_swap()
 {
     typedef string_10_t string_t;
 
@@ -1569,7 +1571,7 @@ static void TEST_compare_WCHAR()
     TEST_INT_LT(0, w_ax.compare(w_ay));
 }
 
-static void TEST_CONTAINS_1()
+static void TEST_contains_EMPTY()
 {
     typedef string_30_t string_t;
 
@@ -1642,7 +1644,7 @@ static void TEST_CONTAINS_1()
     }
 }
 
-static void TEST_CONTAINS_2()
+static void TEST_contains_NONEMPTY()
 {
     typedef string_30_t string_t;
 
@@ -1718,7 +1720,7 @@ static void TEST_CONTAINS_2()
     }
 }
 
-static void TEST_CONTAINS_3()
+static void TEST_contains_SUBSTRING()
 {
     typedef string_30_t string_t;
 
@@ -1748,7 +1750,7 @@ static void TEST_CONTAINS_3()
     }
 }
 
-static void TEST_starts_with_1()
+static void TEST_starts_with_EMPTY()
 {
     typedef string_30_t string_t;
 
@@ -1821,7 +1823,7 @@ static void TEST_starts_with_1()
     }
 }
 
-static void TEST_starts_with_2()
+static void TEST_starts_with_ALPHABET()
 {
     typedef string_30_t string_t;
 
@@ -1894,7 +1896,7 @@ static void TEST_starts_with_2()
     }
 }
 
-static void TEST_ends_with_1()
+static void TEST_ends_with_EMPTY()
 {
     typedef string_30_t string_t;
 
@@ -1968,7 +1970,7 @@ static void TEST_ends_with_1()
     }
 }
 
-static void TEST_ends_with_2()
+static void TEST_ends_with_ALPHABET()
 {
     typedef string_30_t string_t;
 
@@ -2078,7 +2080,7 @@ static void TEST_AT()
     }
 }
 
-static void TEST_AT_OUT_OF_RANGE_1()
+static void TEST_at_EMPTY_OUT_OF_RANGE()
 {
     typedef string_10_t string_t;
 
@@ -2087,7 +2089,7 @@ static void TEST_AT_OUT_OF_RANGE_1()
     s.at(0u);
 }
 
-static void TEST_AT_OUT_OF_RANGE_2()
+static void TEST_at_NONEMPTY_OUT_OF_RANGE()
 {
     typedef string_10_t string_t;
 
@@ -2267,7 +2269,7 @@ static void TEST_OVERLONG_RESIZE()
 
 // operators : insertion
 
-static void TEST_INSERTION_1()
+static void TEST_INSERTION_DEFAULT()
 {
     typedef string_10_t string_t;
 
@@ -2302,7 +2304,7 @@ static void TEST_INSERTION_1()
     }
 }
 
-static void TEST_INSERTION_2()
+static void TEST_INSERTION_WITH_WIDTH()
 {
     typedef string_10_t string_t;
 
@@ -2324,7 +2326,7 @@ static void TEST_INSERTION_2()
     }
 }
 
-static void TEST_INSERTION_3()
+static void TEST_INSERTION_WITH_FILL_AND_WIDTH()
 {
     typedef string_10_t string_t;
 
@@ -2349,7 +2351,7 @@ static void TEST_INSERTION_3()
     }
 }
 
-static void TEST_INSERTION_4()
+static void TEST_INSERTION_FIELD_WIDTH()
 {
     typedef string_10_t string_t;
 
@@ -2475,8 +2477,38 @@ static void TEST_STRING_ACCESS_SHIMS()
 //      TEST_PTR_NULL(stlsoft::c_str_ptr_null(s));
     }
 }
-} // anonymous namespace
 
+static void TEST_CONST_ITERATORS()
+{
+    {
+        string_10_t const empty;
+
+        TEST_BOOLEAN_TRUE(empty.cbegin() == empty.begin());
+        TEST_BOOLEAN_TRUE(empty.cend() == empty.end());
+        TEST_BOOLEAN_TRUE(empty.cbegin() == empty.cend());
+#ifdef STLSOFT_LF_BIDIRECTIONAL_ITERATOR_SUPPORT
+        TEST_BOOLEAN_TRUE(empty.crbegin() == empty.rbegin());
+        TEST_BOOLEAN_TRUE(empty.crend() == empty.rend());
+        TEST_BOOLEAN_TRUE(empty.crbegin() == empty.crend());
+#endif /* STLSOFT_LF_BIDIRECTIONAL_ITERATOR_SUPPORT */
+    }
+
+    {
+        string_10_t const s("abcd");
+
+        TEST_BOOLEAN_TRUE(s.cbegin() == s.begin());
+        TEST_BOOLEAN_TRUE(s.cend() == s.end());
+        TEST_CHAR_EQ('a', *s.cbegin());
+        TEST_CHAR_EQ('d', *(s.cend() - 1));
+#ifdef STLSOFT_LF_BIDIRECTIONAL_ITERATOR_SUPPORT
+        TEST_BOOLEAN_TRUE(s.crbegin() == s.rbegin());
+        TEST_BOOLEAN_TRUE(s.crend() == s.rend());
+        TEST_CHAR_EQ('d', *s.crbegin());
+        TEST_CHAR_EQ('a', *(s.crend() - 1));
+#endif /* STLSOFT_LF_BIDIRECTIONAL_ITERATOR_SUPPORT */
+    }
+}
+} // anonymous namespace
 
 /* ///////////////////////////// end of file //////////////////////////// */
 

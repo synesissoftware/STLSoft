@@ -4,11 +4,11 @@
  * Purpose: Helper for accessing version information.
  *
  * Created: 16th February 1998
- * Updated: 13th November 2026
+ * Updated: 1st January 2027
  *
  * Home:    http://stlsoft.org/
  *
- * Copyright (c) 2019-2026, Matthew Wilson and Synesis Information Systems
+ * Copyright (c) 2019-2027, Matthew Wilson and Synesis Information Systems
  * Copyright (c) 1998-2019, Matthew Wilson and Synesis Software
  * All rights reserved.
  *
@@ -53,9 +53,9 @@
 
 #ifndef STLSOFT_DOCUMENTATION_SKIP_SECTION
 # define WINSTL_VER_WINSTL_SYSTEM_HPP_VERSION_INFO_MAJOR    5
-# define WINSTL_VER_WINSTL_SYSTEM_HPP_VERSION_INFO_MINOR    4
+# define WINSTL_VER_WINSTL_SYSTEM_HPP_VERSION_INFO_MINOR    5
 # define WINSTL_VER_WINSTL_SYSTEM_HPP_VERSION_INFO_REVISION 1
-# define WINSTL_VER_WINSTL_SYSTEM_HPP_VERSION_INFO_EDIT     163
+# define WINSTL_VER_WINSTL_SYSTEM_HPP_VERSION_INFO_EDIT     168
 #endif /* !STLSOFT_DOCUMENTATION_SKIP_SECTION */
 
 
@@ -433,7 +433,7 @@ public: // construction
     /// The key
     wchar_t const* Key() const;
 
-    /// The non-mutating (const) iterator
+    /// The nonmutating (const) iterator.
     class const_iterator
         : public STLSOFT_NS_QUAL(iterator_base)<
                 STLSOFT_NS_QUAL_STD(forward_iterator_tag)
@@ -454,7 +454,7 @@ public: // construction
         ss_explicit_k
         const_iterator(void const*);
 
-    public: // input iterator operators
+    public: // operators
         /// Pre-increment operator
         class_type& operator ++();
 
@@ -474,6 +474,12 @@ public: // construction
     const_iterator begin() const;
 
     const_iterator end() const;
+
+    /// Nonmutating iterator at the start of the sequence.
+    const_iterator cbegin() const;
+
+    /// Nonmutating iterator at the end of the sequence.
+    const_iterator cend() const;
 
 private: // fields
     resource_type_ const*   m_p;
@@ -527,7 +533,7 @@ public: // construction
         ss_explicit_k
         const_iterator(void const*);
 
-    public: // input iterator operators
+    public: // operators
         /// Pre-increment operator
         class_type& operator ++();
 
@@ -547,6 +553,12 @@ public: // construction
     const_iterator begin() const;
 
     const_iterator end() const;
+
+    /// Nonmutating iterator at the start of the sequence.
+    const_iterator cbegin() const;
+
+    /// Nonmutating iterator at the end of the sequence.
+    const_iterator cend() const;
 
 private: // fields
     resource_type_ const*   m_p;
@@ -581,7 +593,7 @@ public: // construction
     /// The key of the StringFileInfo block
     wchar_t const* Key() const;
 
-    /// Non-mutating (const) iterator type for the StringFileInfo block
+    /// Nonmutating (const) iterator type for the StringFileInfo block.
     ///
     /// \note The value type is \c VsStringTable
     class const_iterator
@@ -604,7 +616,7 @@ public: // construction
         ss_explicit_k
         const_iterator(void const*);
 
-    public: // input iterator operators
+    public: // operators
         /// Pre-increment operator
         class_type& operator ++();
 
@@ -624,6 +636,12 @@ public: // construction
     const_iterator begin() const;
 
     const_iterator end() const;
+
+    /// Nonmutating iterator at the start of the sequence.
+    const_iterator cbegin() const;
+
+    /// Nonmutating iterator at the end of the sequence.
+    const_iterator cend() const;
 
 private: // fields
     resource_type_ const*   m_p;
@@ -1014,6 +1032,20 @@ VsStringTable::end() const
 }
 
 inline
+VsStringTable::const_iterator
+VsStringTable::cbegin() const
+{
+    return begin();
+}
+
+inline
+VsStringTable::const_iterator
+VsStringTable::cend() const
+{
+    return end();
+}
+
+inline
 VsVarFileInfo::VsVarFileInfo(resource_type_ const* p)
     : m_p(p)
 {
@@ -1096,6 +1128,20 @@ VsVarFileInfo::end() const
 }
 
 inline
+VsVarFileInfo::const_iterator
+VsVarFileInfo::cbegin() const
+{
+    return begin();
+}
+
+inline
+VsVarFileInfo::const_iterator
+VsVarFileInfo::cend() const
+{
+    return end();
+}
+
+inline
 VsStringFileInfo::VsStringFileInfo(resource_type_ const* p)
     : m_p(p)
 {
@@ -1175,6 +1221,20 @@ VsStringFileInfo::const_iterator
 VsStringFileInfo::end() const
 {
     return const_iterator(STLSOFT_WORKER_NS_QUAL_(ximpl_winstl_version_info_, rounded_ptr)(m_p, m_p->wLength, 4));
+}
+
+inline
+VsStringFileInfo::const_iterator
+VsStringFileInfo::cbegin() const
+{
+    return begin();
+}
+
+inline
+VsStringFileInfo::const_iterator
+VsStringFileInfo::cend() const
+{
+    return end();
 }
 
 inline

@@ -1,16 +1,16 @@
 
 /*
  * Created: 23rd May 2006
- * Updated: 14th November 2026
+ * Updated: 28th December 2026
  */
 
-/** \defgroup group__library__FileSystem File System Library
+/** \defgroup group__library__FileSystem Filesystem Library
  * \ingroup group__libraries
  *
  * \brief This library defines path, directory, file, and related
  *   filesystem components across the STLSoft projects.
  *
- * Highlights from the File System Library include:
+ * Highlights from the Filesystem Library include:
  *
  * - stlsoft::basic_path_buffer
  * - stlsoft::searchspec_sequence

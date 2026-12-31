@@ -4,8 +4,7 @@
  * Purpose: Unit-tests for `inetstl::path_compare`.
  *
  * Created: 9th August 2026
- * Updated: 14th November 2026
- * Note:    Auto-generated on 9th August 2026 (test initiative); regenerate via test/scripts/ rather than hand-editing layout.
+ * Updated: 28th December 2026
  *
  * ////////////////////////////////////////////////////////////////////// */
 
@@ -130,5 +129,5 @@ static void TEST_PATH_COMPARE_TRAILING_SEPARATORS()
 }
 } // anonymous namespace
 
-
 /* ///////////////////////////// end of file //////////////////////////// */
+

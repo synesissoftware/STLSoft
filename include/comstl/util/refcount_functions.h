@@ -4,7 +4,7 @@
  * Purpose: Reference-counting helper functions.
  *
  * Created: 25th June 2002
- * Updated: 9th November 2026
+ * Updated: 10th December 2026
  *
  * Home:    http://stlsoft.org/
  *
@@ -43,7 +43,7 @@
 
 /** \file comstl/util/refcount_functions.h
  *
- * \brief [C++; requires COM] Reference-counting helper functions
+ * \brief [C, C++; requires COM] Reference-counting helper functions
  *   (\ref group__library__COM_Utility "COM Utility" Library).
  */
 
@@ -52,9 +52,9 @@
 
 #ifndef STLSOFT_DOCUMENTATION_SKIP_SECTION
 # define COMSTL_VER_COMSTL_UTIL_H_REFCOUNT_FUNCTIONS_MAJOR      4
-# define COMSTL_VER_COMSTL_UTIL_H_REFCOUNT_FUNCTIONS_MINOR      1
-# define COMSTL_VER_COMSTL_UTIL_H_REFCOUNT_FUNCTIONS_REVISION   8
-# define COMSTL_VER_COMSTL_UTIL_H_REFCOUNT_FUNCTIONS_EDIT       77
+# define COMSTL_VER_COMSTL_UTIL_H_REFCOUNT_FUNCTIONS_MINOR      2
+# define COMSTL_VER_COMSTL_UTIL_H_REFCOUNT_FUNCTIONS_REVISION   1
+# define COMSTL_VER_COMSTL_UTIL_H_REFCOUNT_FUNCTIONS_EDIT       78
 #endif /* !STLSOFT_DOCUMENTATION_SKIP_SECTION */
 
 
@@ -116,11 +116,15 @@ comstl_C_addref(LPUNKNOWN punk)
  * \ingroup group__library__COM_Utility
  *
  * \param punk The interface pointer on which to release the reference. Cannot be null
+ *
+ * \pre nullptr != punk
  */
 STLSOFT_INLINE
 void
 comstl_C_release(LPUNKNOWN punk)
 {
+    COMSTL_MESSAGE_ASSERT("Cannot call Release() on NULL interface pointer", NULL != punk);
+
     COMSTL_ITF_CALL(punk)->Release(COMSTL_ITF_THIS0(punk));
 }
 
@@ -193,6 +197,8 @@ addref(LPUNKNOWN punk)
  * \ingroup group__library__COM_Utility
  *
  * \param punk The interface pointer on which to release the reference. Cannot be null
+ *
+ * \pre nullptr != punk
  */
 inline
 void

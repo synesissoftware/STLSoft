@@ -4,7 +4,7 @@
  * Purpose: Unit-tests for stlsoft_C_strdup() and stlsoft_C_wcsdup().
  *
  * Created: 1st November 2026
- * Updated: 1st November 2026
+ * Updated: 18th December 2026
  *
  * ////////////////////////////////////////////////////////////////////// */
 
@@ -234,3 +234,4 @@ static void TEST_COPY_IS_INDEPENDENT()
 } // anonymous namespace
 
 /* ///////////////////////////// end of file //////////////////////////// */
+

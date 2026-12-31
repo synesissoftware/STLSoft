@@ -4,8 +4,7 @@
  * Purpose: Component-tests for is_empty shims for `ACE_Message_Queue`.
  *
  * Created: 9th August 2026
- * Updated: 14th November 2026
- * Note:    Auto-generated on 9th August 2026 (test initiative); regenerate via test/scripts/ rather than hand-editing layout.
+ * Updated: 28th December 2026
  *
  * ////////////////////////////////////////////////////////////////////// */
 
@@ -103,5 +102,5 @@ static void TEST_NON_EMPTY_QUEUE()
 }
 } // anonymous namespace
 
-
 /* ///////////////////////////// end of file //////////////////////////// */
+

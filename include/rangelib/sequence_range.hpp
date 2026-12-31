@@ -4,7 +4,7 @@
  * Purpose: Sequence container range adaptor.
  *
  * Created: 4th November 2003
- * Updated: 11th November 2026
+ * Updated: 28th December 2026
  *
  * Thanks:  To Luoyi (whom I could not thank by email), for pointing out
  *          some gaps with the sequence_range
@@ -44,16 +44,20 @@
  * ////////////////////////////////////////////////////////////////////// */
 
 
-/** \file rangelib/sequence_range.hpp Sequence container range adaptor */
+/** \file rangelib/sequence_range.hpp
+ *
+ * \brief [C++] Sequence container range adaptor
+ *   (\ref group__library__Range "Range" Library).
+ */
 
 #ifndef RANGELIB_INCL_RANGELIB_HPP_SEQUENCE_RANGE
 #define RANGELIB_INCL_RANGELIB_HPP_SEQUENCE_RANGE
 
 #ifndef STLSOFT_DOCUMENTATION_SKIP_SECTION
 # define RANGELIB_VER_RANGELIB_HPP_SEQUENCE_RANGE_MAJOR     2
-# define RANGELIB_VER_RANGELIB_HPP_SEQUENCE_RANGE_MINOR     12
-# define RANGELIB_VER_RANGELIB_HPP_SEQUENCE_RANGE_REVISION  7
-# define RANGELIB_VER_RANGELIB_HPP_SEQUENCE_RANGE_EDIT      81
+# define RANGELIB_VER_RANGELIB_HPP_SEQUENCE_RANGE_MINOR     13
+# define RANGELIB_VER_RANGELIB_HPP_SEQUENCE_RANGE_REVISION  1
+# define RANGELIB_VER_RANGELIB_HPP_SEQUENCE_RANGE_EDIT      85
 #endif /* !STLSOFT_DOCUMENTATION_SKIP_SECTION */
 
 
@@ -166,7 +170,7 @@ public:
                                                 ,   ss_typename_type_k ::stlsoft::typefixer::fixer_const_iterator<S, HAS_MEMBER_CONST_ITERATOR>::const_iterator
                                                 ,   HAS_MEMBER_ITERATOR
                                                 >::type             iterator;
-    /// The non-mutating (const) iterator type
+    /// The nonmutating (const) iterator type.
     typedef ss_typename_type_k ::stlsoft::typefixer::fixer_const_iterator<S, HAS_MEMBER_CONST_ITERATOR>::const_iterator
                                                                     const_iterator;
     /// The mutating (non-const) reference type
@@ -174,7 +178,7 @@ public:
                                                 ,   ss_typename_type_k ::stlsoft::typefixer::fixer_const_reference<sequence_type, HAS_MEMBER_CONST_REFERENCE>::const_reference
                                                 ,   HAS_MEMBER_REFERENCE
                                                 >::type             reference;
-    /// The non-mutating (const) reference type
+    /// The nonmutating (const) reference type.
     typedef ss_typename_type_k ::stlsoft::typefixer::fixer_const_reference<S, HAS_MEMBER_CONST_REFERENCE>::const_reference
                                                                     const_reference;
     /// The mutating (non-const) pointer type
@@ -182,7 +186,7 @@ public:
                                                 ,   ss_typename_type_k ::stlsoft::typefixer::fixer_const_pointer<sequence_type, HAS_MEMBER_CONST_POINTER>::const_pointer
                                                 ,   HAS_MEMBER_POINTER
                                                 >::type             pointer;
-    /// The non-mutating (const) pointer type
+    /// The nonmutating (const) pointer type.
     typedef ss_typename_type_k ::stlsoft::typefixer::fixer_const_pointer<S, HAS_MEMBER_CONST_POINTER>::const_pointer
                                                                     const_pointer;
     /// The difference type
@@ -211,11 +215,11 @@ public:
     typedef ss_typename_type_k sequence_type::value_type            value_type;
     /// The mutating (non-const) iterator type
     typedef ss_typename_type_k sequence_type::const_iterator        iterator;
-    /// The non-mutating (const) iterator type
+    /// The nonmutating (const) iterator type.
     typedef ss_typename_type_k sequence_type::const_iterator        const_iterator;
-    /// The non-mutating (const) iterator type
+    /// The nonmutating (const) iterator type.
     typedef ss_typename_type_k sequence_type::const_reference       reference;
-    /// The non-mutating (const) reference type
+    /// The nonmutating (const) reference type.
     typedef ss_typename_type_k sequence_type::const_reference       const_reference;
 // TODO: Stick in the member-finder stuff here, so can assume ptrdiff_t if none found
     /// The difference type
@@ -321,11 +325,11 @@ public:
     typedef ss_typename_type_k traits_type::value_type              value_type;
     /// The mutating (non-const) iterator type
     typedef ss_typename_type_k traits_type::iterator                iterator;
-    /// The non-mutating (const) iterator type
+    /// The nonmutating (const) iterator type.
     typedef ss_typename_type_k traits_type::const_iterator          const_iterator;
     /// The mutating (non-const) reference type
     typedef ss_typename_type_k traits_type::reference               reference;
-    /// The non-mutating (const) reference type
+    /// The nonmutating (const) reference type.
     typedef ss_typename_type_k traits_type::const_reference         const_reference;
     /// The difference type
     typedef ss_typename_type_k traits_type::difference_type         difference_type;
@@ -453,6 +457,18 @@ public:
     const_iterator end() const
     {
         return m_last;
+    }
+
+    /// Nonmutating iterator at the start of the sequence.
+    const_iterator cbegin() const
+    {
+        return begin();
+    }
+
+    /// Nonmutating iterator at the end of the sequence.
+    const_iterator cend() const
+    {
+        return end();
     }
 /// @}
 

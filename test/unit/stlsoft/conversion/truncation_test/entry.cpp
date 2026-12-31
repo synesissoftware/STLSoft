@@ -4,7 +4,7 @@
  * Purpose: Unit-tests for `stlsoft::truncation_test<>`.
  *
  * Created: 7th November 2008
- * Updated: 14th November 2026
+ * Updated: 28th December 2026
  *
  * ////////////////////////////////////////////////////////////////////// */
 
@@ -45,7 +45,7 @@
 
 namespace {
 
-    static void TEST_12();
+    static void TEST_truncation_test_INTEGER_BOUNDS();
     static void TEST_ZERO();
     static void TEST_SIGN();
     static void TEST_RANGE_SIGNED();
@@ -70,7 +70,7 @@ int main(int argc, char* argv[])
 
     if (XTESTS_START_RUNNER("test.unit.stlsoft.conversion.truncation_test", verbosity))
     {
-        XTESTS_RUN_CASE(TEST_12);
+        XTESTS_RUN_CASE(TEST_truncation_test_INTEGER_BOUNDS);
         XTESTS_RUN_CASE(TEST_ZERO);
         XTESTS_RUN_CASE(TEST_SIGN);
         XTESTS_RUN_CASE(TEST_RANGE_SIGNED);
@@ -103,7 +103,7 @@ namespace {
     using stlsoft::sint64_t;
     using stlsoft::uint64_t;
 
-static void TEST_12()
+static void TEST_truncation_test_INTEGER_BOUNDS()
 {
     // 1a
     TEST_BOOLEAN_TRUE(stlsoft::truncation_test<sint16_t>(sint8_t(stlsoft::integral_limits<sint8_t>::minimum())));
@@ -402,7 +402,6 @@ static void TEST_TO_SINT16()
     }}
 }
 } // anonymous namespace
-
 
 /* ///////////////////////////// end of file //////////////////////////// */
 

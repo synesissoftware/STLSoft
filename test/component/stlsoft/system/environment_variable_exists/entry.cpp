@@ -4,7 +4,7 @@
  * Purpose: Component-tests for `stlsoft::environment_variable_exists()`.
  *
  * Created: 28th September 2026
- * Updated: 29th October 2026
+ * Updated: 18th December 2026
  *
  * ////////////////////////////////////////////////////////////////////// */
 
@@ -281,7 +281,6 @@ static void TEST_environment_variable_exists_CASE_SENSITIVITY()
 #endif
 }
 } // anonymous namespace
-
 
 /* ///////////////////////////// end of file //////////////////////////// */
 

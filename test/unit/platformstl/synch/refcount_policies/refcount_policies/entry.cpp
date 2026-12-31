@@ -26,3 +26,5 @@ static void TEST_TYPES_EXIST()
     TEST_PASSED();
 }
 
+/* ///////////////////////////// end of file //////////////////////////// */
+

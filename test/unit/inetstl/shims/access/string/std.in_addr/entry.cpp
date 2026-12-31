@@ -4,7 +4,7 @@
  * Purpose: Unit-tests for string-access-shims for `struct in_addr`.
  *
  * Created: ...
- * Updated: 14th November 2026
+ * Updated: 28th December 2026
  *
  * ////////////////////////////////////////////////////////////////////// */
 
@@ -62,9 +62,9 @@
 namespace {
 
     static void TEST_NULLPTR();
-    static void TEST_127_0_0_1();
-    static void TEST_254_120_99_7();
-    static void TEST_255_255_255_255();
+    static void TEST_c_str_ptr_FOR_127_0_0_1();
+    static void TEST_c_str_ptr_FOR_254_120_99_7();
+    static void TEST_c_str_ptr_FOR_255_255_255_255();
 } // anonymous namespace
 
 
@@ -97,9 +97,9 @@ int main(int argc, char *argv[])
     if (XTESTS_START_RUNNER("test.unit.inetstl.shims.access.string.std.in_addr", verbosity))
     {
         XTESTS_RUN_CASE(TEST_NULLPTR);
-        XTESTS_RUN_CASE(TEST_127_0_0_1);
-        XTESTS_RUN_CASE(TEST_254_120_99_7);
-        XTESTS_RUN_CASE(TEST_255_255_255_255);
+        XTESTS_RUN_CASE(TEST_c_str_ptr_FOR_127_0_0_1);
+        XTESTS_RUN_CASE(TEST_c_str_ptr_FOR_254_120_99_7);
+        XTESTS_RUN_CASE(TEST_c_str_ptr_FOR_255_255_255_255);
 
         XTESTS_PRINT_RESULTS();
 
@@ -171,7 +171,7 @@ static void TEST_NULLPTR()
     }
 }
 
-static void TEST_127_0_0_1()
+static void TEST_c_str_ptr_FOR_127_0_0_1()
 {
     struct in_addr addr;
 
@@ -205,7 +205,7 @@ static void TEST_127_0_0_1()
     }
 }
 
-static void TEST_254_120_99_7()
+static void TEST_c_str_ptr_FOR_254_120_99_7()
 {
     struct in_addr addr;
 
@@ -222,7 +222,7 @@ static void TEST_254_120_99_7()
 #endif
 }
 
-static void TEST_255_255_255_255()
+static void TEST_c_str_ptr_FOR_255_255_255_255()
 {
     struct in_addr addr;
 
@@ -239,7 +239,6 @@ static void TEST_255_255_255_255()
 #endif
 }
 } // anonymous namespace
-
 
 /* ///////////////////////////// end of file //////////////////////////// */
 

@@ -173,7 +173,7 @@ should follow this gold sequence:
    `&rb[0]` on an empty buffer;
 4. **Fill** via the raw overload into `&rb[0]` with capacity `rb.size()`;
 5. Optional out-parameters that point into the result (e.g. a basename
-   separator pointer) are computed **only after** the final fill — never
+   pointer) are computed **only after** the final fill — never
    across a resize;
 
 On success, the return value matches the raw fill overload (typically

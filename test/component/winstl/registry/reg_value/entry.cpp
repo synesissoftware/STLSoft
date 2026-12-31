@@ -4,7 +4,7 @@
  * Purpose: Unit-tests for `winstl::reg_value`.
  *
  * Created: 23rd February 2009
- * Updated: 14th November 2026
+ * Updated: 29th December 2026
  *
  * ////////////////////////////////////////////////////////////////////// */
 
@@ -24,12 +24,13 @@
  */
 
 /* xTests header files */
-#include <xtests/xtests.h>
 #include <xtests/terse-api.h>
+#include <xtests/xtests.h>
 
 /* STLSoft header files */
-#include <stlsoft/conversion/integer_to_string/integer_to_decimal_string.hpp>
 #include <comstl/util/guid.hpp>
+#include <platformstl/system/environment_variable_scope.hpp>
+#include <stlsoft/conversion/integer_to_string/integer_to_decimal_string.hpp>
 #include <winstl/registry/reg_key.hpp>
 
 /* Standard C++ header files */
@@ -49,8 +50,9 @@ namespace {
     static void TEST_MISSING_VALUE();
 #endif /* 0 */
     static void TEST_NONE_VALUE();
-    static void TEST_0__DWORD();
+    static void TEST_DWORD_ZERO();
     static void TEST_EMPTY_STRING();
+    static void TEST_value_expand_sz_CASE_INSENSITIVITY();
     static void TEST_MANY_DWORDS();
     static void TEST_MANY_STRINGS();
     static void TEST_EMPTY_MULTISTRING();
@@ -105,7 +107,7 @@ static int teardown(void* /* arg */)
  * main()
  */
 
-int main(int argc, char **argv)
+int main(int argc, char* argv[])
 {
     int retCode = EXIT_SUCCESS;
     int verbosity = 2;
@@ -118,8 +120,9 @@ int main(int argc, char **argv)
         XTESTS_RUN_CASE_THAT_THROWS(TEST_MISSING_VALUE, winstl::registry_exception);
 #endif /* 0 */
         XTESTS_RUN_CASE(TEST_NONE_VALUE);
-        XTESTS_RUN_CASE(TEST_0__DWORD);
+        XTESTS_RUN_CASE(TEST_DWORD_ZERO);
         XTESTS_RUN_CASE(TEST_EMPTY_STRING);
+        XTESTS_RUN_CASE(TEST_value_expand_sz_CASE_INSENSITIVITY);
         XTESTS_RUN_CASE(TEST_MANY_DWORDS);
         XTESTS_RUN_CASE(TEST_MANY_STRINGS);
         XTESTS_RUN_CASE(TEST_EMPTY_MULTISTRING);
@@ -133,6 +136,7 @@ int main(int argc, char **argv)
 
     return retCode;
 }
+
 
 /* /////////////////////////////////////////////////////////////////////////
  * test function implementations
@@ -178,7 +182,7 @@ static void TEST_NONE_VALUE()
     TEST_INT_EQ(DWORD(REG_NONE), rootKey->get_value(guid).type());
 }
 
-static void TEST_0__DWORD()
+static void TEST_DWORD_ZERO()
 {
     const comstl::guid  guid;
     const DWORD         value = 0u;
@@ -198,6 +202,20 @@ static void TEST_EMPTY_STRING()
 
     TEST_INT_EQ(DWORD(REG_SZ), rootKey->get_value(guid).type());
     TEST_MS_EQ(value, rootKey->get_value(guid).value_sz());
+}
+
+static void TEST_value_expand_sz_CASE_INSENSITIVITY()
+{
+    platformstl::environment_variable_scope const scope("STLSOFT_TEST_WINSTL_RV", "Value-1");
+
+    static char const   name[]  = "value_expand_sz-case-insensitivity";
+    static char const   value[] = "<%stlsoft_test_winstl_rv%|%StlSoft_Test_WinStl_Rv%>";
+
+    REQUIRE(TEST_INT_EQ(ERROR_SUCCESS, ::RegSetValueExA(rootKey->get(), name, 0, REG_EXPAND_SZ, reinterpret_cast<BYTE const*>(value), sizeof(value))));
+
+    TEST_INT_EQ(DWORD(REG_EXPAND_SZ), rootKey->get_value(name).type());
+    TEST_MS_EQ(value, rootKey->get_value(name).value_sz());
+    TEST_MS_EQ("<Value-1|Value-1>", rootKey->get_value(name).value_expand_sz().c_str());
 }
 
 static void TEST_MANY_DWORDS()
@@ -296,7 +314,6 @@ static void TEST_MULTISTRING_WIDE()
     }}
 }
 } // anonymous namespace
-
 
 /* ///////////////////////////// end of file //////////////////////////// */
 
