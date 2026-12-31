@@ -5,32 +5,39 @@
 
 ## Table of Contents <!-- omit in toc -->
 
-- [1.11](#111)
-  - [1.11.1](#1111)
-  - [1.11.2](#1112)
-  - [1.11.3](#1113)
-  - [1.11.4](#1114)
-  - [1.11.5](#1115)
-  - [1.11.6](#1116)
-  - [1.11.7](#1117)
-  - [1.11.8](#1118)
-  - [1.11.9](#1119)
-  - [1.11.10](#11110)
-  - [1.11.11](#11111)
-  - [1.11.12](#11112)
-  - [1.11.13](#11113)
-  - [1.11.14](#11114)
-  - [Cross-publish to STLSoft-1.11](#cross-publish-to-stlsoft-111)
-- [1.12](#112)
-- [1.13](#113)
-- [Requires clarification by project maintainers](#requires-clarification-by-project-maintainers)
+- [Active](#active)
+  - [1.11](#111)
+    - [1.11.1](#1111)
+    - [1.11.2](#1112)
+    - [1.11.3](#1113)
+    - [1.11.4](#1114)
+    - [1.11.5](#1115)
+    - [1.11.6](#1116)
+    - [1.11.7](#1117)
+    - [1.11.8](#1118)
+    - [1.11.9](#1119)
+    - [1.11.10](#11110)
+    - [1.11.11](#11111)
+    - [1.11.12](#11112)
+    - [1.11.13](#11113)
+    - [1.11.14](#11114)
+    - [Cross-publish to STLSoft-1.11](#cross-publish-to-stlsoft-111)
+- [In-preparation](#in-preparation)
+  - [1.12](#112)
+    - [Requires clarification by project maintainers](#requires-clarification-by-project-maintainers)
+- [In-planning](#in-planning)
+  - [1.13](#113)
+- [Released](#released)
 - [Abandoned](#abandoned)
 
 
-## 1.11
+## Active
 
 
-### 1.11.1
+### 1.11
+
+
+#### 1.11.1
 
 Released 21st October 2026 (`43541c13`). Unmet items moved to **1.11.3** and **1.12**.
 
@@ -41,7 +48,7 @@ Released 21st October 2026 (`43541c13`). Unmet items moved to **1.11.3** and **1
 * [x] ~~~Bring in the Resizeable Buffer concept (**CONCEPTS.md**)~~~ - ✅;
 
 
-### 1.11.2
+#### 1.11.2
 
 Released 25th October 2026 (`17526622`). The planned test-coverage mission and the pre-release gate moved to **1.11.3**.
 
@@ -53,7 +60,7 @@ Released 25th October 2026 (`17526622`). The planned test-coverage mission and t
 * [x] ~~~`strnistrn` correctness fix and `c_string` unit tests~~~ - ✅;
 
 
-### 1.11.3
+#### 1.11.3
 
 Released 27th October 2026. Coverage, **path-classify**, the CMake / helper-script / CI review, and the Resizeable Buffer follow-ups moved to **1.11.4**.
 
@@ -64,7 +71,7 @@ Released 27th October 2026. Coverage, **path-classify**, the CMake / helper-scri
 * [x] ~~~Subproject root headers require **STLSoft** 1.11.2 or later~~~ - ✅;
 
 
-### 1.11.4
+#### 1.11.4
 
 Released 29th October 2026. `STLSOFT_USING_SAFE_STR_FUNCTIONS` worker abstraction and `platformstl::FILE_stream` in terms of **stlsoft/api/internal/memfns.h** moved to **1.11.5**.
 
@@ -82,7 +89,7 @@ Released 29th October 2026. `STLSOFT_USING_SAFE_STR_FUNCTIONS` worker abstractio
 * [x] ~~~**.dev/bin/check_unit_test_names.rb** — project-relative `File:` labels, runner names from the test directory, `--project-root`, and one CI job~~~ - ✅;
 
 
-### 1.11.5
+#### 1.11.5
 
 The enumerator-comma fix, the CMake program-name generator, the secure-CRT worker functions, the `STLSOFT_API_EXTERNAL_*` / `STLSOFT_API_INTERNAL_*` revisions, and the `<subproject>_C_` renames are in the tree. The items below remain.
 
@@ -113,18 +120,18 @@ The **1.11** prefix work is complete. Removal of the deprecated aliases is **1.1
 * [x] ~~~Decide policy for `STLSOFT_C_AUTO_BUFFER_*` / `STLSOFT_C_CAST`~~~ - ❌ (ALL_UPPERCASE is the house form; keep);
 
 
-### 1.11.6
+#### 1.11.6
 
 * \<none>
 
 
-### 1.11.7
+#### 1.11.7
 
 * [x] ~~~Canonicalise C-language test/example program names to **`subject.C`** (suffix, not infix `.C.`); update inventories after the rename;~~~ - ✅;
 * [x] ~~~WinSTL / COMSTL / ATLSTL / MFCSTL — Windows CI verification of new suites~~~ - ✅;
 
 
-### 1.11.8
+#### 1.11.8
 
 * [x] ~~~Replace the duplicated ASCII case-fold helpers with one shared pair: `stlsoft_C_strnicmp_fold_char_m_()` / `stlsoft_C_strnistrn_fold_char_m_()`, and `stlsoft_C_strnicmp_fold_char_w_()` / `stlsoft_C_strnistrn_fold_char_w_()`~~~ - ✅;
 * [X] ~~~Have `basic_path_buffer` use pre and post eye-catchers (`STLSOFT_DEBUG`-only)~~~ - ❌ (it's deprecated and going to be removed in future version);
@@ -134,7 +141,7 @@ The **1.11** prefix work is complete. Removal of the deprecated aliases is **1.1
 * [x] ~~~Apply **woad** colours (as in **test.scratch.versions.iostreams**) to **test.scratch.versions.format**~~~ - ✅;
 
 
-### 1.11.9
+#### 1.11.9
 
 * [x] ~~~Exception messages (consistency)~~~ - ✅;
   * [x] ~~~Identify those that pertain to programmer error (invalid use) vs runtime conditions, as the former should be more "precise" (e.g. include construct names) and the latter should be more "readable"~~~ - ✅;
@@ -143,7 +150,7 @@ The **1.11** prefix work is complete. Removal of the deprecated aliases is **1.1
   * [x] ~~~" : " clausing~~~ - ✅;
 
 
-### 1.11.10
+#### 1.11.10
 
 * [x] ~~~Collection and Container designation: `environment_map` in the Collection library; `CString` adaptors in the String library; `array_view` brief; `associative_container_veneer` parameter; drop empty `pod_collections`; `unicode_point_map` no longer aliases itself as `collection_type`; **Collection.cxx** lists its members~~~ - ✅;
 * [x] ~~~Windows MSVC **UNIXem** CI (`USE_UNIXEM` + **PThreads4W**); `unixstl::pipe` invalidates handles before the exception policy; POSIX `environ` declared on native UNIX hosts; `pid_sequence` skipped under `USE_UNIXEM`~~~ - ✅;
@@ -153,7 +160,7 @@ The **1.11** prefix work is complete. Removal of the deprecated aliases is **1.1
 * [x] ~~~IOStream tidying: stream-inserter layout and unit coverage; `current_directory_scope::get_previous()` returns `m_previous.data()`; `LSA_UNICODE_STRING::Length` as a byte count; field and method properties deprecated~~~ - ✅;
 
 
-### 1.11.11
+#### 1.11.11
 
 Landing 10th December 2026. Unmet items moved to **1.11.12** and **1.12**.
 
@@ -171,7 +178,7 @@ Landing 10th December 2026. Unmet items moved to **1.11.12** and **1.12**.
 * [x] ~~~C-API rename follow-up fixes noticed while checking retained wrappers~~~ - ✅ (`BSTR_compare()` equality wording; `comstl_C_olestring_create_w()` via `stlsoft_C_wcscpy()`; **font_functions.h** purpose line; no other Synesis project still calls the obsolete `<subproject>__` / `_c_` spellings. Remaining C-API defect clusters → **1.11.12**; generated-docs `\deprecated` decision → **1.11.12**);
 
 
-### 1.11.12
+#### 1.11.12
 
 Landed 14th December 2026. Scope: `format_bytes()` residuals; C-API defect clusters (**COMSTL**, **InetSTL** UDS docs, **WinSTL** controls / SHMem / window / GDI). Resizeable Buffer **G1**/**G4**/**C6**/**C7**/**P1**–**P3** deferred to **1.11.13**, then moved to **1.11.14**, then deferred to **1.12**.
 
@@ -224,7 +231,7 @@ Landed 14th December 2026. Scope: `format_bytes()` residuals; C-API defect clust
   * [x] ~~~The C++ `treeview_getchilditem`, `treeview_getrootitem`, and `treeview_getcaretitem` call `winstl_C_treeview_getnextitem` directly, rather than the C functions of the same role~~~ - ✅ (forward to matching `winstl_C_treeview_get*`; 🧪 `commctrl_functions[.C]`);
 
 
-### 1.11.13
+#### 1.11.13
 
 Released 28th December 2026. Resizeable Buffer follow-ups moved to **1.11.14**, then deferred to **1.12**.
 
@@ -239,7 +246,7 @@ Released 28th December 2026. Resizeable Buffer follow-ups moved to **1.11.14**, 
 * [x] ~~~Remove the `Note: Auto-generated on 9th August 2026` header line from test programs that exercise their component~~~ - ✅ (retained on placeholder and generic scaffold programs);
 
 
-### 1.11.14
+#### 1.11.14
 
 Landed 31st December 2026. Scope: defect fixes (`ppFile` basename; `get_full_path_name` size-probe / trailing-separator `ppFile`; COM / WinSTL residuals; Visual C++ `vsnprintf` length query); Windows `.cmd` runner exit status; environment-variable case-sensitivity tests; Doxygen-generation speed-up. Resizeable Buffer **G1**/**G4**/**C6**/**C7**/**P1**–**P3** deferred to **1.12**.
 
@@ -250,7 +257,7 @@ Landed 31st December 2026. Scope: defect fixes (`ppFile` basename; `get_full_pat
 * [x] ~~~Speed up **generate_doxygen.sh**: the **Doxyfile** `INPUT_FILTER` starts a new Ruby process for **.dev/bin/convert-doxy-groups.rb** twice per input file (about 4½ minutes in total). Convert the whole tree once in a single Ruby process and generate from that copy, preserving line numbers and the stripped include paths; update **strategy/DOXYGEN_GROUPS.md** to match~~~ - ✅ (**generate_doxygen.sh** converts **doc/** and **include/** once with **.dev/bin/convert-doxy-groups.rb** `--output-root` into `<build-dir>/doxygen/fgf/`, then runs Doxygen on that copy; line-preserving FGF keeps original line numbers; `STRIP_FROM_PATH` keeps include names relative to **include/**; `SOURCE_BROWSER` shows the FGF copy; **strategy/DOXYGEN_GROUPS.md** matches);
 
 
-### Cross-publish to STLSoft-1.11
+#### Cross-publish to STLSoft-1.11
 
 When tip **1.11** is finally complete, cross-publish into the versioned line **[synesissoftware/STLSoft-1.11](https://github.com/synesissoftware/STLSoft-1.11)** (not done for the interim VOLE / historical-consumer recognition work — that line was left unpushed on purpose).
 
@@ -259,7 +266,9 @@ The **`prospective-msvc`** branch is absent from both the **STLSoft** and **STLS
 * [ ] Cross-publish the completed tip **1.11** tree into **STLSoft-1.11**, including the unknown-newer Visual C++ warn-not-error forward-warning from the **`prospective-msvc`** branch (and any related recognition / semi-freeze messaging needed for historical consumers);
 
 
-## 1.12
+## In-preparation
+
+### 1.12
 
 From **1.12** onwards, every new component or feature must ship with an **example**, **unit tests**, and a **blog entry** on the new Website (website work is contemporaneous with 1.12). See **oss-library-modernisation** (STLSoft 1.12+ feature completeness).
 
@@ -352,7 +361,15 @@ From **1.12** onwards, every new component or feature must ship with an **exampl
   * [ ]
 
 
-## 1.13
+#### Requires clarification by project maintainers
+
+* [ ] Integrate **STLSoft**'s exception hierarchies with the new standard exception design — **1.12**; requires further elaboration by the project maintainer before implementation;
+
+
+## In-planning
+
+
+### 1.13
 
 * [ ] Remove deprecated mixed-case C API wrappers and enumerator aliases (`STLSoft_C_*`, `WinSTL_C_*`, `UNIXSTL_C_PathType_*`, and any later-deprecated forms);
 * [ ] Recognise the Tiny C Compiler for C translation units (**include/stlsoft/internal/cccap/tinycc.h**). Cherry the recognition from `ss/tcc`; the rest of that branch predates **1.11.1**;
@@ -361,9 +378,7 @@ From **1.12** onwards, every new component or feature must ship with an **exampl
 * [ ] Rename `include/*stl*/error` → `include/*stl*/diagnostics` (with deprecation aliases as needed; responsibility review under **1.12**);
 
 
-## Requires clarification by project maintainers
-
-* [ ] Integrate **STLSoft**'s exception hierarchies with the new standard exception design — **1.12**; requires further elaboration by the project maintainer before implementation;
+## Released
 
 
 ## Abandoned
