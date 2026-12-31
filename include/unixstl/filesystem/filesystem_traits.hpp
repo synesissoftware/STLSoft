@@ -60,8 +60,8 @@
 #ifndef STLSOFT_DOCUMENTATION_SKIP_SECTION
 # define UNIXSTL_VER_UNIXSTL_FILESYSTEM_HPP_FILESYSTEM_TRAITS_MAJOR     5
 # define UNIXSTL_VER_UNIXSTL_FILESYSTEM_HPP_FILESYSTEM_TRAITS_MINOR     0
-# define UNIXSTL_VER_UNIXSTL_FILESYSTEM_HPP_FILESYSTEM_TRAITS_REVISION  9
-# define UNIXSTL_VER_UNIXSTL_FILESYSTEM_HPP_FILESYSTEM_TRAITS_EDIT      206
+# define UNIXSTL_VER_UNIXSTL_FILESYSTEM_HPP_FILESYSTEM_TRAITS_REVISION  10
+# define UNIXSTL_VER_UNIXSTL_FILESYSTEM_HPP_FILESYSTEM_TRAITS_EDIT      207
 #endif /* !STLSOFT_DOCUMENTATION_SKIP_SECTION */
 
 
@@ -280,11 +280,8 @@ public:
 
         /// The number of elements currently managed
         ///
-        /// \post empty() || value_type(0) == operator[](size() - 1)
+        /// \post 0 == size() || value_type(0) == operator[](size() - 1)
         size_type size() const noexcept;
-
-        /// Indicates whether any elements are managed
-        bool_type empty() const noexcept;
 
     public: // operations
 
@@ -416,8 +413,10 @@ public:
     ///
     /// \see \link #path_name_separator path_name_separator() \endlink
     ///
-    /// \retval true !rb.empty() && is_path_name_separator(rb[-2])
-    /// \retval false rb.empty() || !is_path_name_separator(rb[-2])
+    /// \retval true 2 <= rb.size() &&
+    ///   is_path_name_separator(rb[rb.size() - 2])
+    /// \retval false rb.size() < 2 ||
+    ///   !is_path_name_separator(rb[rb.size() - 2])
     template<
         ss_typename_param_k T_resizeableBuffer
     >
@@ -1126,7 +1125,7 @@ public: // directory end
             }
         }
 
-        return rb.empty() ? 0 : rb.size() - 1;
+        return 0 == rb.size() ? 0 : rb.size() - 1;
     }
 
     static
@@ -1267,7 +1266,7 @@ public: // directory end
 
         size_type lenToDecrease = n - 1;
 
-        remove_dir_end(rb.data(), n - 1, &lenToDecrease);
+        remove_dir_end(&rb[0], n - 1, &lenToDecrease);
 
         size_type const cchRequired = lenToDecrease + 1;
 
@@ -2972,7 +2971,7 @@ public: // directory end
             }
         }
 
-        return rb.empty() ? 0 : rb.size() - 1;
+        return 0 == rb.size() ? 0 : rb.size() - 1;
     }
 
     static
@@ -3113,7 +3112,7 @@ public: // directory end
 
         size_type lenToDecrease = n - 1;
 
-        remove_dir_end(rb.data(), n - 1, &lenToDecrease);
+        remove_dir_end(&rb[0], n - 1, &lenToDecrease);
 
         size_type const cchRequired = lenToDecrease + 1;
 

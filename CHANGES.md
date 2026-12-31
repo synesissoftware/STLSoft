@@ -1,6 +1,21 @@
 # STLSoft - CHANGES <!-- omit in toc -->
 
 
+## Unreleased
+
+* fixes:
+  * **include/unixstl/process/functions.h** — macOS fallback `unixstl_C_get_current_process_path_m()` now sets `errno` to `ERANGE` when `_NSGetExecutablePath()` still reports a short buffer after resize to the required size; dyld does not set `errno` on that `-1` return;
+  * **unixstl** / **winstl** `system_traits::get_current_process_path(rb, ppFile)` — when `ppFile` is non-null, `*ppFile` is set to `NULL` on entry, including query and resize failure;
+* testing:
+  * **test.component.unixstl.system.process_paths** and **test.component.winstl.system.process_paths** — the resize-failure cases now pass `ppFile` and require `*ppFile` to be `NULL`;
+  * **test.component.platformstl.system.system_traits** — `TEST_get_home_directory_INSUFFICIENT_SPACE_ARRAY` fills a fixed array with capacities `1 .. required-1` and applies the same UNIX truncation / Windows required-size checks as the `auto_buffer` case;
+* documentation:
+  * **strategy/concepts/resizable_buffer.md** holds the full **Resizeable Buffer** note (requirements, gold contract, instance inventory, underlying-function insufficient-buffer behaviour, UnixSTL / WinSTL pairing inconsistencies, and drill-down graphs); **CONCEPTS.md** keeps a short summary and points at that file;
+  * **strategy/concepts/resizable_buffer.md** names Model A for classic buffer-and-length APIs: caller-supplied, complete-on-sufficient, probe-when-insufficient, write-result-value-length, probe-result-includes-terminator, zero-on-empty-write-or-failure; remaining leaf behaviours stay as provisional labels;
+  * **Resizeable Buffer** no longer requires `empty()` or `data()`; generic code tests `0 == size()` and addresses the contiguous base as `&rb[0]` when `0 != size()`;
+  * **include/unixstl/system/directory_functions.h** — documented `unixstl_C_get_home_directory_a()` / `_w()` and the C++ `get_home_directory()` overloads, including the non-zero insufficient-buffer contract (truncated write, last-slot `NUL` when the multibyte capacity is at least 2, multibyte capacity 1 leaves the buffer unchanged and returns 0; wide always writes the last-slot `NUL`) and the two recommended use-cases (probe with `cchBuffer` of 0, or fill once and treat the write as complete only when the return is smaller than `cchBuffer - 1`); `\pre 0 == cchBuffer || NULL != buffer` is asserted on the C entry points;
+
+
 ## 1.11.14 - 31st December 2026
 
 * fixes:

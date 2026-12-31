@@ -5,7 +5,7 @@
  *          Unicode specialisations thereof.
  *
  * Created: 15th November 2002
- * Updated: 29th December 2026
+ * Updated: 30th December 2026
  *
  * Home:    http://stlsoft.org/
  *
@@ -727,6 +727,11 @@ public:
     ,   char_type**         ppFile = NULL
     )
     {
+        if (NULL != ppFile)
+        {
+            *ppFile = NULL;
+        }
+
         size_type const cchRequired = get_current_process_path(
                                           0
                                       ,   static_cast<char_type*>(NULL)

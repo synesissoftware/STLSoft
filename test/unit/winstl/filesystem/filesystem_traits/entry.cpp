@@ -189,12 +189,6 @@ namespace {
             return storage.size();
         }
 
-        bool
-        empty() const
-        {
-            return storage.empty();
-        }
-
         char&
         operator [](size_type i)
         {

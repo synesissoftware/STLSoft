@@ -8,7 +8,7 @@
  *          path-name separator.
  *
  * Created: 15th October 2026
- * Updated: 29th December 2026
+ * Updated: 30th December 2026
  *
  * ////////////////////////////////////////////////////////////////////// */
 
@@ -550,12 +550,14 @@ static void TEST_RESIZEABLE_resize_FAILURE_LEAVES_rb_UNTOUCHED()
 
     size_t const    priorSize   =   rb.size();
     int const       priorErrno  =   errno;
+    char*           pFile       =   invalid_file_pointer();
 
     errno = 0;
 
-    size_t const    cch = traits_m_t::get_current_process_path(rb);
+    size_t const    cch = traits_m_t::get_current_process_path(rb, &pFile);
 
     TEST_INT_EQ(0, cch);
+    TEST_PTR_NULL(pFile);
     TEST_INT_EQ(ENOMEM, errno);
     TEST_INT_EQ(priorSize, rb.size());
     TEST_CHAR_EQ('X', rb.storage[0]);
