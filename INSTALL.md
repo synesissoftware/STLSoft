@@ -154,4 +154,3 @@ This project comes with a number of scripts useful for building with **CMake**, 
 | **remove_cmake_artefacts.sh** | Removes all known **CMake** artefacts.<br/><br/>Removes known **CMake** build artefacts from the build directory (currently `./_build`) to prepare for complete regeneration using `prepare_cmake.sh`.<br/><br/>Use `./remove_cmake_artefacts.sh --help` for further information. |
 
 <!-- ########################### end of file ########################### -->
-

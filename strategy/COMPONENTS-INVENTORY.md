@@ -615,6 +615,7 @@ Not in C or D; every row below is an analysis nomination, accepted by the operat
 
 ## Other signals
 
+
 ### Obsolete / deprecated legacy paths
 
 * `stlsoft/algorithms/deprecated`;
@@ -702,6 +703,7 @@ Bullets matching performance / optimisation / enhancement keywords, for the oper
 
 
 ## Full inventory
+
 
 ### Files
 

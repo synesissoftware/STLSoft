@@ -126,5 +126,4 @@ Intrinsic is a clear win on Apple Clang and Linux Clang; mixed or similar on Lin
 * Real **GNU GCC or non-Apple Clang on Darwin** (not the `gcc` → Clang driver).
 * Correct INTERNAL `clz(0)` to full width (`32` / `64`), then optionally drive `find_highest_bit_by_intrinsic` through those adapters.
 
-
 <!-- ########################### end of file ########################### -->

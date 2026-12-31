@@ -13,6 +13,7 @@
 * compatibility:
   * subproject root headers require **STLSoft** **1.12.0-alpha1** (**ACESTL**, **ATLSTL**, **COMSTL**, **InetSTL**, **MFCSTL**, **PlatformSTL**, **RangeLib**, **UNIXSTL**, **WinSTL**, **WTLSTL**);
 * documentation:
+  * **Resizeable Buffer** gold note moved from **CONCEPTS.md** to **strategy/concepts/resizable_buffer.md**; **CONCEPTS.md** keeps a short summary and points at that file;
   * Current-release stamps moved to **1.12.0-alpha1** (1st January 2027): **INSTALL.md** archive and install paths, **README.md** “current release”, **Doxyfile** `PROJECT_NUMBER`, **strategy/COMPONENTS-INVENTORY.md** **Version** cell;
 * version:
   * **_STLSOFT_VER** is **1.12.0-alpha1** (**_STLSOFT_VER_1_12_0_A01** = `0x010C0041`); **test.unit.versions** asserts it. No subproject composite version changed;
@@ -4087,4 +4088,3 @@
 * winstl/find_file_sequence.hpp - fix for bug when zero-length sub-path matched;
 
 <!-- ########################### end of file ########################### -->
-

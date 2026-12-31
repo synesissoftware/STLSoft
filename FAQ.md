@@ -78,10 +78,11 @@ capacity, resize only when needed (via
 `ERROR_OUTOFMEMORY` on resize failure, and never take `&rb[0]` on an
 empty buffer.
 
-See [**CONCEPTS.md**](./CONCEPTS.md), the helper
+See [**CONCEPTS.md**](./CONCEPTS.md) for the summary,
+[**strategy/concepts/resizable_buffer.md**](./strategy/concepts/resizable_buffer.md)
+for the full note, the helper
 [`stlsoft/util/resizeable_buffer_helpers.hpp`](./include/stlsoft/util/resizeable_buffer_helpers.hpp),
 and the example
 [`examples/by_concept/resizeable_buffer/`](./examples/by_concept/resizeable_buffer/main.cpp).
-
 
 <!-- ########################### end of file ########################### -->
