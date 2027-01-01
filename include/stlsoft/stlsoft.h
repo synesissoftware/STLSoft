@@ -5,11 +5,11 @@
  *          and platform discriminations, and definitions of types.
  *
  * Created: 15th January 2002
- * Updated: 31st December 2026
+ * Updated: 1st January 2027
  *
  * Home:    http://stlsoft.org/
  *
- * Copyright (c) 2019-2026, Matthew Wilson and Synesis Information Systems
+ * Copyright (c) 2019-2027, Matthew Wilson and Synesis Information Systems
  * Copyright (c) 2002-2019, Matthew Wilson and Synesis Software
  * All rights reserved.
  *
@@ -56,7 +56,7 @@
 # define STLSOFT_VER_STLSOFT_H_STLSOFT_MAJOR    3
 # define STLSOFT_VER_STLSOFT_H_STLSOFT_MINOR    57
 # define STLSOFT_VER_STLSOFT_H_STLSOFT_REVISION 34
-# define STLSOFT_VER_STLSOFT_H_STLSOFT_EDIT     631
+# define STLSOFT_VER_STLSOFT_H_STLSOFT_EDIT     633
 #else /* ? STLSOFT_DOCUMENTATION_SKIP_SECTION */
 /* # include "./internal/doxygen_defs.h" */
 #endif /* !STLSOFT_DOCUMENTATION_SKIP_SECTION */
@@ -439,12 +439,13 @@
 # define _STLSOFT_VER_1_11_12       0x010B0CFF  /*!< Version 1.11.12 (14th December 2026) */
 # define _STLSOFT_VER_1_11_13       0x010B0DFF  /*!< Version 1.11.13 (28th December 2026) */
 # define _STLSOFT_VER_1_11_14       0x010B0EFF  /*!< Version 1.11.14 (31st December 2026) */
+# define _STLSOFT_VER_1_12_0_A01    0x010C0041  /*!< Version 1.12.0-alpha1 (1st January 2027) */
 #endif /* !STLSOFT_DOCUMENTATION_SKIP_SECTION */
 
 #define _STLSOFT_VER_MAJOR          1
-#define _STLSOFT_VER_MINOR          11
-#define _STLSOFT_VER_PATCH          14
-#define _STLSOFT_VER_RELSTATUS      0xFF
+#define _STLSOFT_VER_MINOR          12
+#define _STLSOFT_VER_PATCH          0
+#define _STLSOFT_VER_RELSTATUS      0x41
 
 #define _STLSOFT_VER \
     (0\

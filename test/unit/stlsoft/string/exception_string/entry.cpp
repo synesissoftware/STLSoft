@@ -66,7 +66,7 @@ namespace {
 
     static void TEST_STRING_CONCATENATION_SHORT();
     static void TEST_STRING_CONCATENATION_GROWING_LENGTHS();
-#if _STLSOFT_VER >= 0x010c0000
+#if _STLSOFT_VER >= 0x010D0000
 
     static void TEST_SWAP_MEMBER();
     static void TEST_SWAP_stlsoft_swap();
@@ -105,7 +105,7 @@ int main(int argc, char *argv[])
 
         XTESTS_RUN_CASE(TEST_STRING_CONCATENATION_SHORT);
         XTESTS_RUN_CASE(TEST_STRING_CONCATENATION_GROWING_LENGTHS);
-#if _STLSOFT_VER >= 0x010c0000
+#if _STLSOFT_VER >= 0x010D0000
 
         XTESTS_RUN_CASE(TEST_SWAP_MEMBER);
         XTESTS_RUN_CASE(TEST_SWAP_stlsoft_swap);
@@ -334,7 +334,7 @@ static void TEST_STRING_CONCATENATION_GROWING_LENGTHS()
     }}
 }
 
-#if _STLSOFT_VER >= 0x010c0000
+#if _STLSOFT_VER >= 0x010D0000
 
 static void TEST_SWAP_MEMBER()
 {

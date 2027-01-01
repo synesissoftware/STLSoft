@@ -1,6 +1,24 @@
 # STLSoft - CHANGES <!-- omit in toc -->
 
 
+## 1.12.0-alpha1 - 1st January 2027
+
+* fixes:
+  * **include/stlsoft/internal/cccap/clang.h** now defines `STLSOFT_ASSERT()` and `__STLSOFT_CF_ASSERT_INCLUDE_NAME` for **1.12** and later, matching the other compiler-capability headers; the previous `STLSOFT_STOCK_ASSERT_()` forms left Clang without those macros once `STLSOFT_HEAD_VER` reached **1.12**, and **stlsoft.h** then `#error`ed;
+  * **include/unixstl/unixstl.h** no longer defines `_UNIXSTL_VER_1_8_3` twice;
+* testing:
+  * **test.unit.stlsoft.string.exception_string** swap cases remain gated until **1.13** (`_STLSOFT_VER` >= `0x010D0000`); **exception_string** still has no `swap`;
+* layout:
+  * **include/unixstl/filesystem/filesystem_traits.hpp** keeps the `get_root_len_()` `#error` for **1.12.0-beta1** (`0x010C0081`) and later, so **1.12.0-alpha1** still compiles;
+* compatibility:
+  * subproject root headers require **STLSoft** **1.12.0-alpha1** (**ACESTL**, **ATLSTL**, **COMSTL**, **InetSTL**, **MFCSTL**, **PlatformSTL**, **RangeLib**, **UNIXSTL**, **WinSTL**, **WTLSTL**);
+* documentation:
+  * **Resizeable Buffer** gold note moved from **CONCEPTS.md** to **strategy/concepts/resizable_buffer.md**; **CONCEPTS.md** keeps a short summary and points at that file;
+  * Current-release stamps moved to **1.12.0-alpha1** (1st January 2027): **INSTALL.md** archive and install paths, **README.md** “current release”, **Doxyfile** `PROJECT_NUMBER`, **strategy/COMPONENTS-INVENTORY.md** **Version** cell;
+* version:
+  * **_STLSOFT_VER** is **1.12.0-alpha1** (**_STLSOFT_VER_1_12_0_A01** = `0x010C0041`); **test.unit.versions** asserts it. No subproject composite version changed;
+
+
 ## 1.11.14 - 31st December 2026
 
 * fixes:
@@ -4070,4 +4088,3 @@
 * winstl/find_file_sequence.hpp - fix for bug when zero-length sub-path matched;
 
 <!-- ########################### end of file ########################### -->
-
