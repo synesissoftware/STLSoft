@@ -6,7 +6,7 @@
 * enhancements:
   * **include/stlsoft/util/exception_string.hpp** — added a `noexcept` `exception_string::swap()` member and a free `stlsoft::swap()` overload, so unqualified (ADL) `swap()` works even though copy assignment is proscribed; a legacy `std::swap` forwarder is kept for Intel behaving as VC++ 7.0 or earlier;
 * fixes:
-  * `swap()` semantics clarified and standardised, to adherence to pattern `{ using std::swap; swap(x, y); }`;
+  * `swap()` usage standardised to the pattern `{ using std::swap; swap(x, y); }`, so Argument-Dependent Lookup finds a type's free `swap()`; qualified `std::swap()` does not use ADL;
   * the `std::swap` specialisations in **include/stlsoft/containers/frequency_map.hpp**, **include/stlsoft/containers/unicode_point_map.hpp**, **include/stlsoft/smartptr/shared_ptr.hpp**, **include/stlsoft/string/simple_string.hpp**, **include/stlsoft/string/static_string.hpp**, and **include/stlsoft/string/string_view.hpp** are now gated behind `STLSOFT_ALLOW_std_swap_SPECIALISATIONS`, replacing the legacy compiler-specific checks;
 * testing:
   * **test.unit.stlsoft.containers.frequency_map**, **test.unit.stlsoft.containers.unicode_point_map**, **test.unit.stlsoft.smartptr.shared_ptr**, **test.unit.stlsoft.string.simple_string**, **test.unit.stlsoft.string.static_string**, and **test.unit.stlsoft.string.string_view** — added ADL `swap()` (`TEST_SWAP_BY_ADL`) and `stlsoft::swap()` (`TEST_SWAP_stlsoft_swap`) cases, and replaced qualified `std::swap()` calls with the `using std::swap; swap(x, y);` idiom (`TEST_SWAP_USING_std_swap`);
@@ -15,6 +15,7 @@
   * subproject root headers require **STLSoft** **1.12.0-alpha2** (**ACESTL**, **ATLSTL**, **COMSTL**, **InetSTL**, **MFCSTL**, **PlatformSTL**, **RangeLib**, **UNIXSTL**, **WinSTL**, **WTLSTL**);
 * documentation:
   * **TODO.md** — **1.12** `1_12.std-swap` item marked done, with a follow-up for the remaining ungated `std::swap` specialisations;
+  * **swap** gold note added as **strategy/concepts/swap.md**; **CONCEPTS.md** keeps a short summary; **FAQ.md** Q7 and **README.md** point at that note;
   * Current-release stamps moved to **1.12.0-alpha2** (2nd January 2027): **INSTALL.md** archive and install paths, **README.md** “current release”, **Doxyfile** `PROJECT_NUMBER`, **strategy/COMPONENTS-INVENTORY.md** **Version** cell;
 * version:
   * **_STLSOFT_VER** is **1.12.0-alpha2** (**_STLSOFT_VER_1_12_0_A02** = `0x010C0042`); **test.unit.versions** asserts it. No subproject composite version changed;

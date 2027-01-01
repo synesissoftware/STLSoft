@@ -13,6 +13,7 @@ it will be used to create one.
 - [Q4: "Does STLSoft have unit-tests?"](#q4-does-stlsoft-have-unit-tests)
 - [Q5: "Is STLSoft still relevant given the widespread support for 'Modern C++'?"](#q5-is-stlsoft-still-relevant-given-the-widespread-support-for-modern-c)
 - [Q6: "What is a Resizeable Buffer?"](#q6-what-is-a-resizeable-buffer)
+- [Q7: "How should I swap STLSoft objects?"](#q7-how-should-i-swap-stlsoft-objects)
 
 
 # FAQs: <!-- omit in toc -->
@@ -84,5 +85,23 @@ for the full note, the helper
 [`stlsoft/util/resizeable_buffer_helpers.hpp`](./include/stlsoft/util/resizeable_buffer_helpers.hpp),
 and the example
 [`examples/by_concept/resizeable_buffer/`](./examples/by_concept/resizeable_buffer/main.cpp).
+
+
+## Q7: "How should I swap STLSoft objects?"
+
+Use the gold form `{ using std::swap; swap(x, y); }`. Unqualified
+`swap()` then finds a free `swap()` in the type's namespace by
+Argument-Dependent Lookup, or falls back to `std::swap`. Qualified
+`std::swap(x, y)` skips ADL; write that form when the generic
+copy-and-assign algorithm is intended.
+
+From **1.12.0-alpha2**, the `std::swap` specialisations for
+`frequency_map`, `unicode_point_map`, `shared_ptr`, `simple_string`,
+`static_string`, and `string_view` compile only when
+`STLSOFT_ALLOW_std_swap_SPECIALISATIONS` is defined.
+
+See [**CONCEPTS.md**](./CONCEPTS.md) for the summary, and
+[**strategy/concepts/swap.md**](./strategy/concepts/swap.md) for the
+full note.
 
 <!-- ########################### end of file ########################### -->
