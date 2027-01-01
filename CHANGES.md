@@ -1,25 +1,39 @@
 # STLSoft - CHANGES <!-- omit in toc -->
 
 
-## 1.12.0-alpha1 - 2nd January 2027
+## 1.12.0-alpha2 - 2nd January 2027
 
 * enhancements:
   * **include/stlsoft/util/exception_string.hpp** — added a `noexcept` `exception_string::swap()` member and a free `stlsoft::swap()` overload, so unqualified (ADL) `swap()` works even though copy assignment is proscribed; a legacy `std::swap` forwarder is kept for Intel behaving as VC++ 7.0 or earlier;
 * fixes:
   * `swap()` semantics clarified and standardised, to adherence to pattern `{ using std::swap; swap(x, y); }`;
   * the `std::swap` specialisations in **include/stlsoft/containers/frequency_map.hpp**, **include/stlsoft/containers/unicode_point_map.hpp**, **include/stlsoft/smartptr/shared_ptr.hpp**, **include/stlsoft/string/simple_string.hpp**, **include/stlsoft/string/static_string.hpp**, and **include/stlsoft/string/string_view.hpp** are now gated behind `STLSOFT_ALLOW_std_swap_SPECIALISATIONS`, replacing the legacy compiler-specific checks;
-  * **include/stlsoft/internal/cccap/clang.h** now defines `STLSOFT_ASSERT()` and `__STLSOFT_CF_ASSERT_INCLUDE_NAME` for **1.12** and later, matching the other compiler-capability headers; the previous `STLSOFT_STOCK_ASSERT_()` forms left Clang without those macros once `STLSOFT_HEAD_VER` reached **1.12**, and **stlsoft.h** then `#error`ed;
-  * **include/unixstl/unixstl.h** no longer defines `_UNIXSTL_VER_1_8_3` twice;
 * testing:
   * **test.unit.stlsoft.containers.frequency_map**, **test.unit.stlsoft.containers.unicode_point_map**, **test.unit.stlsoft.smartptr.shared_ptr**, **test.unit.stlsoft.string.simple_string**, **test.unit.stlsoft.string.static_string**, and **test.unit.stlsoft.string.string_view** — added ADL `swap()` (`TEST_SWAP_BY_ADL`) and `stlsoft::swap()` (`TEST_SWAP_stlsoft_swap`) cases, and replaced qualified `std::swap()` calls with the `using std::swap; swap(x, y);` idiom (`TEST_SWAP_USING_std_swap`);
   * **test.unit.stlsoft.string.exception_string** — enabled the previously 1.13-gated swap cases and `TEST_CTOR_CHAR_THEN_APPEND_DISABLED`, and moved the former `std::swap()` case to the `using std::swap; swap(x, y);` idiom;
+* compatibility:
+  * subproject root headers require **STLSoft** **1.12.0-alpha2** (**ACESTL**, **ATLSTL**, **COMSTL**, **InetSTL**, **MFCSTL**, **PlatformSTL**, **RangeLib**, **UNIXSTL**, **WinSTL**, **WTLSTL**);
+* documentation:
+  * **TODO.md** — **1.12** `1_12.std-swap` item marked done, with a follow-up for the remaining ungated `std::swap` specialisations;
+  * Current-release stamps moved to **1.12.0-alpha2** (2nd January 2027): **INSTALL.md** archive and install paths, **README.md** “current release”, **Doxyfile** `PROJECT_NUMBER`, **strategy/COMPONENTS-INVENTORY.md** **Version** cell;
+* version:
+  * **_STLSOFT_VER** is **1.12.0-alpha2** (**_STLSOFT_VER_1_12_0_A02** = `0x010C0042`); **test.unit.versions** asserts it. No subproject composite version changed;
+
+
+## 1.12.0-alpha1 - 1st January 2027
+
+* fixes:
+  * **include/stlsoft/internal/cccap/clang.h** now defines `STLSOFT_ASSERT()` and `__STLSOFT_CF_ASSERT_INCLUDE_NAME` for **1.12** and later, matching the other compiler-capability headers; the previous `STLSOFT_STOCK_ASSERT_()` forms left Clang without those macros once `STLSOFT_HEAD_VER` reached **1.12**, and **stlsoft.h** then `#error`ed;
+  * **include/unixstl/unixstl.h** no longer defines `_UNIXSTL_VER_1_8_3` twice;
+* testing:
+  * **test.unit.stlsoft.string.exception_string** swap cases remain gated until **1.13** (`_STLSOFT_VER` >= `0x010D0000`); **exception_string** still has no `swap`;
 * layout:
   * **include/unixstl/filesystem/filesystem_traits.hpp** keeps the `get_root_len_()` `#error` for **1.12.0-beta1** (`0x010C0081`) and later, so **1.12.0-alpha1** still compiles;
 * compatibility:
   * subproject root headers require **STLSoft** **1.12.0-alpha1** (**ACESTL**, **ATLSTL**, **COMSTL**, **InetSTL**, **MFCSTL**, **PlatformSTL**, **RangeLib**, **UNIXSTL**, **WinSTL**, **WTLSTL**);
 * documentation:
-  * **TODO.md** — **1.12** `1_12.std-swap` item marked done, with a follow-up for the remaining ungated `std::swap` specialisations;
-  * Current-release stamps moved to **1.12.0-alpha1** (2nd January 2027): **INSTALL.md** archive and install paths, **README.md** “current release”, **Doxyfile** `PROJECT_NUMBER`, **strategy/COMPONENTS-INVENTORY.md** **Version** cell;
+  * **Resizeable Buffer** gold note moved from **CONCEPTS.md** to **strategy/concepts/resizable_buffer.md**; **CONCEPTS.md** keeps a short summary and points at that file;
+  * Current-release stamps moved to **1.12.0-alpha1** (1st January 2027): **INSTALL.md** archive and install paths, **README.md** “current release”, **Doxyfile** `PROJECT_NUMBER`, **strategy/COMPONENTS-INVENTORY.md** **Version** cell;
 * version:
   * **_STLSOFT_VER** is **1.12.0-alpha1** (**_STLSOFT_VER_1_12_0_A01** = `0x010C0041`); **test.unit.versions** asserts it. No subproject composite version changed;
 
@@ -4093,4 +4107,3 @@
 * winstl/find_file_sequence.hpp - fix for bug when zero-length sub-path matched;
 
 <!-- ########################### end of file ########################### -->
-

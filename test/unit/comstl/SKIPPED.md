@@ -22,3 +22,5 @@ The following `include/comstl/` components are intentionally not covered by auto
 | `functional/com_predicate_adaptors.hpp` | Predicate adaptor templates; no standalone runtime surface beyond included functionals. |
 | `functional/functionals.hpp` | Umbrella include for `interface_functionals.hpp` and `type_functionals.hpp` (both tested). |
 | `auto/dispatch_functions.h` | Exercised indirectly via `VARIANT_functions` tests that create `IDispatch` instances when the SynesisValue component is present. |
+
+<!-- ########################### end of file ########################### -->

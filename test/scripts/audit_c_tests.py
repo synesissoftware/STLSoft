@@ -24,6 +24,7 @@ ROOT = Path(__file__).resolve().parents[2]
 INCLUDE = ROOT / "include"
 TEST = ROOT / "test"
 OUTPUT = ROOT / "TESTING-C.md"
+EOF_MARKER = '<!-- ########################### end of file ########################### -->'
 
 PROJECTS = (
     "acestl",
@@ -249,6 +250,60 @@ REC_LABELS = {
 }
 
 
+def heading_level(line: str) -> int:
+    if not line.startswith('#'):
+        return 0
+    i = 0
+    while i < len(line) and line[i] == '#':
+        i += 1
+    if i < 2 or i > 6:
+        return 0
+    if i < len(line) and line[i] != ' ':
+        return 0
+    return i
+
+
+def normalize_markdown(text: str) -> str:
+    """Two blank lines before ##+ headings; one blank line before the EOF marker."""
+    lines = text.splitlines()
+    out: list[str] = []
+    in_fence = False
+    for line in lines:
+        stripped = line.strip()
+        if stripped.startswith('```'):
+            in_fence = not in_fence
+            out.append(line)
+            continue
+        if (not in_fence) and heading_level(line) >= 2:
+            while out and out[-1] == '':
+                out.pop()
+            if out:
+                out.append('')
+                out.append('')
+            out.append(line)
+            continue
+        out.append(line)
+
+    while out and out[-1] == '':
+        out.pop()
+
+    eof_idx = None
+    for i in range(len(out) - 1, -1, -1):
+        if 'end of file' in out[i].lower():
+            eof_idx = i
+            break
+    if eof_idx is None:
+        out.append('')
+        out.append(EOF_MARKER)
+    else:
+        body = out[:eof_idx]
+        while body and body[-1] == '':
+            body.pop()
+        out = body + ['', out[eof_idx]]
+
+    return '\n'.join(out) + '\n'
+
+
 def render_document(rows: list[CApiHeader]) -> str:
     total = len(rows)
     has_c = sum(1 for r in rows if r.c_tests)
@@ -375,7 +430,7 @@ def main() -> int:
         attach_tests(row, by_c, by_cpp, sym_users)
         recommend(row)
 
-    OUTPUT.write_text(render_document(rows), encoding="utf-8")
+    OUTPUT.write_text(normalize_markdown(render_document(rows)), encoding="utf-8")
     print(f"Wrote {OUTPUT.relative_to(ROOT)} ({len(rows)} C API headers)")
     return 0
 

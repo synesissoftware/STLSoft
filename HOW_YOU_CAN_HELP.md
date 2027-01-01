@@ -78,6 +78,4 @@ there's lots more to be done. You can help out by updating the page at:
 
   https://en.wikipedia.org/wiki/STLSoft
 
-
 <!-- ########################### end of file ########################### -->
-
