@@ -5,7 +5,7 @@
  *          Unicode specialisations thereof.
  *
  * Created: 15th November 2002
- * Updated: 29th December 2026
+ * Updated: 2nd January 2027
  *
  * Thanks:  To Sergey Nikulov, for spotting a preprocessor typo that broke
  *          GCC -pedantic; to Michal Makowski and Zar Eindl for reporting
@@ -14,7 +14,7 @@
  *
  * Home:    http://stlsoft.org/
  *
- * Copyright (c) 2019-2026, Matthew Wilson and Synesis Information Systems
+ * Copyright (c) 2019-2027, Matthew Wilson and Synesis Information Systems
  * Copyright (c) 2002-2019, Matthew Wilson and Synesis Software
  * All rights reserved.
  *
@@ -61,7 +61,7 @@
 # define UNIXSTL_VER_UNIXSTL_FILESYSTEM_HPP_FILESYSTEM_TRAITS_MAJOR     5
 # define UNIXSTL_VER_UNIXSTL_FILESYSTEM_HPP_FILESYSTEM_TRAITS_MINOR     1
 # define UNIXSTL_VER_UNIXSTL_FILESYSTEM_HPP_FILESYSTEM_TRAITS_REVISION  3
-# define UNIXSTL_VER_UNIXSTL_FILESYSTEM_HPP_FILESYSTEM_TRAITS_EDIT      207
+# define UNIXSTL_VER_UNIXSTL_FILESYSTEM_HPP_FILESYSTEM_TRAITS_EDIT      208
 #endif /* !STLSOFT_DOCUMENTATION_SKIP_SECTION */
 
 
@@ -622,8 +622,8 @@ public:
     );
 #endif /* !STLSOFT_DOCUMENTATION_SKIP_SECTION */
     /// Complete string predicate: absolute ≡ rooted under UNIXSTL path
-    /// classification (native Unix: leading <code>/</code>; Win-hosted:
-    /// classify when <code>\\\\</code>-prefixed).
+    /// classification (leading path-name separator). Drive-rooted forms
+    /// are not UNIXSTL-absolute.
     static bool_type    path_is_absolute(char_type const* path);
 #ifndef STLSOFT_DOCUMENTATION_SKIP_SECTION
     static bool_type    path_is_absolute(

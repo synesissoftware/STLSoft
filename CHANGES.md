@@ -9,11 +9,13 @@
   * **unixstl** / **winstl** `filesystem_traits` — dual predicates: deprecated coarse `is_path_*` (historical orthography) and complete-classification `path_is_*`;
 * fixes:
   * **unixstl** — removed defective `filesystem_traits::get_root_len_` (and its **1.11.2** `#error` tripwire); under `_WIN32`/UNIXem, `basic_path::pop` mirrors WinSTL via `path_classify` and `get_full_path_name` `..` uses `path_classify_root` → `root.len`; on native Unix both keep the cheap slash-root (0/1) path (R24);
+  * **unixstl** — `glob_sequence` `absolutePath` treats Win-hosted drive-rooted directories as already full; previously complete `path_is_rooted` rejected **UNIXem** `get_full_path_name` results and re-entered conversion;
 * docs:
   * **CONCEPTS.md** — Path classification (dual model; PlatformSTL intersecting rules; root length via classify, not a private helper);
   * Doxygen `\file` briefs on **platformstl** / **unixstl** / **winstl** `path_classify_functions.h` point at that CONCEPTS section;
 * testing:
   * Unit suites `test.unit.unixstl.filesystem.path_classify`, `test.unit.winstl.filesystem.path_classify`, `test.unit.platformstl.filesystem.path_classify`;
+  * **test.unit.unixstl.filesystem.filesystem_traits** — complete `path_is_absolute` / `path_is_UNC` expects on Win-hosted builds; **test.component.winstl.filesystem.findfile_sequence** uses `path_is_absolute`; **test.component.unixstl.filesystem.glob_sequence** accepts drive-rooted `absolutePath` results under **UNIXem**;
   * **test.unit.versions** — aligned with **1.11.2** (**_STLSOFT_VER_1_11_2**);
 * version:
   * **STLSoft** — **1.11.2** (**_STLSOFT_VER_1_11_2**);

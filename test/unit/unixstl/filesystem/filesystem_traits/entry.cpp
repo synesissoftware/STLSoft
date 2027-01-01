@@ -4,8 +4,8 @@
  * Purpose: Unit-tests for `unixstl::filesystem_traits` resizeable-buffer
  *          `ensure_dir_end` / `remove_dir_end` (C2 empty-`""` behaviour;
  *          buffer size after remove; G3 strip-all trailing separators);
- *          and wide path classification / separator finders (Win-hosted
- *          absolute/UNC expects follow `_WIN32` traits rules);
+ *          and wide path classification / separator finders (complete
+ *          `path_is_absolute` ≡ rooted; `path_is_UNC` always false);
  *          `get_full_path_name(..., ppFile)` — when `*ppFile` is
  *          non-`nullptr` it must address the basename, not the last
  *          path-name separator; with a trailing separator it must
@@ -13,7 +13,7 @@
  *          declared but not defined, so it is not instantiated here.
  *
  * Created: 15th October 2026
- * Updated: 29th December 2026
+ * Updated: 2nd January 2027
  *
  * ////////////////////////////////////////////////////////////////////// */
 
@@ -449,21 +449,11 @@ static void TEST_PATH_CLASSIFICATION_W()
     TEST_BOOLEAN_FALSE(traits_w_t::path_is_absolute(L"tmp"));
     TEST_BOOLEAN_FALSE(traits_w_t::path_is_absolute(L"", 0));
 
-#ifdef _WIN32
-
-    /* Win-hosted UNIXSTL: slash-rooted is not absolute; "\\" is UNC. */
-    TEST_BOOLEAN_FALSE(traits_w_t::path_is_absolute(L"/tmp"));
-    TEST_BOOLEAN_FALSE(traits_w_t::path_is_UNC(L"/tmp"));
-    TEST_BOOLEAN_TRUE(traits_w_t::path_is_UNC(L"\\\\server\\share"));
-    TEST_BOOLEAN_FALSE(traits_w_t::path_is_UNC(L"/tmp", 4));
-#else /* ? _WIN32 */
-
-    /* Native Unix: absolute ≡ rooted; UNC always false. */
+    /* Complete UNIXSTL: absolute ≡ rooted; UNC always false. */
     TEST_BOOLEAN_TRUE(traits_w_t::path_is_absolute(L"/tmp"));
     TEST_BOOLEAN_FALSE(traits_w_t::path_is_UNC(L"/tmp"));
     TEST_BOOLEAN_FALSE(traits_w_t::path_is_UNC(L"\\\\server\\share"));
     TEST_BOOLEAN_FALSE(traits_w_t::path_is_UNC(L"/tmp", 4));
-#endif /* _WIN32 */
 }
 
 static void TEST_PATH_CLASSIFICATION_M_MATCHES_W()

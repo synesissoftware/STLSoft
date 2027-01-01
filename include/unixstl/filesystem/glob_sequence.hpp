@@ -4,7 +4,7 @@
  * Purpose: glob_sequence class.
  *
  * Created: 15th January 2002
- * Updated: 28th December 2026
+ * Updated: 2nd January 2027
  *
  * Thanks:  To Carlos Santander Bernal for helping with Mac compatibility.
  *          To Nevin Liber for pressing upon me the need to lead by example
@@ -12,7 +12,7 @@
  *
  * Home:    http://stlsoft.org/
  *
- * Copyright (c) 2019-2026, Matthew Wilson and Synesis Information Systems
+ * Copyright (c) 2019-2027, Matthew Wilson and Synesis Information Systems
  * Copyright (c) 2002-2019, Matthew Wilson and Synesis Software
  * All rights reserved.
  *
@@ -57,8 +57,8 @@
 #ifndef STLSOFT_DOCUMENTATION_SKIP_SECTION
 # define UNIXSTL_VER_UNIXSTL_FILESYSTEM_HPP_GLOB_SEQUENCE_MAJOR     5
 # define UNIXSTL_VER_UNIXSTL_FILESYSTEM_HPP_GLOB_SEQUENCE_MINOR     7
-# define UNIXSTL_VER_UNIXSTL_FILESYSTEM_HPP_GLOB_SEQUENCE_REVISION  1
-# define UNIXSTL_VER_UNIXSTL_FILESYSTEM_HPP_GLOB_SEQUENCE_EDIT      199
+# define UNIXSTL_VER_UNIXSTL_FILESYSTEM_HPP_GLOB_SEQUENCE_REVISION  2
+# define UNIXSTL_VER_UNIXSTL_FILESYSTEM_HPP_GLOB_SEQUENCE_EDIT      200
 #endif /* !STLSOFT_DOCUMENTATION_SKIP_SECTION */
 
 
@@ -680,6 +680,11 @@ private:
     // Returns true if pch is a path separator "/" (or "\\"); false otherwise
     static us_bool_t    is_path_separator_(char_type ch) STLSOFT_NOEXCEPT;
 
+    // True if directory is already a host-full glob base (slash-rooted, or
+    // Win-hosted drive-rooted). Complete UNIXSTL path_is_rooted is not
+    // sufficient under UNIXem, where get_full_path_name yields "D:\...".
+    static us_bool_t    is_glob_directory_rooted_(char_type const* directory) STLSOFT_NOEXCEPT;
+
     // Returns true if pch == "" or "/" (or "\\"); false otherwise
     static us_bool_t    is_end_of_path_elements_(char_type const* pch, difference_type index) STLSOFT_NOEXCEPT;
 
@@ -982,6 +987,30 @@ glob_sequence::is_path_separator_(
             ;
 }
 
+inline /* static */ us_bool_t
+glob_sequence::is_glob_directory_rooted_(
+    glob_sequence::char_type const* directory
+) STLSOFT_NOEXCEPT
+{
+    UNIXSTL_ASSERT(NULL != directory);
+
+    if (traits_type::path_is_rooted(directory))
+    {
+        return true;
+    }
+
+#ifdef _WIN32
+
+    return  ((directory[0] >= 'A' && directory[0] <= 'Z') ||
+             (directory[0] >= 'a' && directory[0] <= 'z')) &&
+            ':' == directory[1] &&
+            traits_type::is_path_name_separator(directory[2]);
+#else /* ? _WIN32 */
+
+    return false;
+#endif /* _WIN32 */
+}
+
 
 inline /* static */ us_bool_t
 glob_sequence::is_end_of_path_elements_(
@@ -1080,7 +1109,7 @@ glob_sequence::init_glob_(
     }
     else
     {
-        if (traits_type::path_is_rooted(pattern))
+        if (is_glob_directory_rooted_(pattern))
         {
             directory = NULL;
         }
@@ -1164,10 +1193,13 @@ glob_sequence::init_glob_2_(
     if (NULL != directory &&
         '\0' != directory[0])
     {
+        auto_buffer<char_type>  absDirectory_(1);
+        char_type const*        directory1  =   directory;
+
         if (absolutePath == (m_flags & absolutePath) &&
-            !traits_type::path_is_rooted(directory))
+            !is_glob_directory_rooted_(directory1))
         {
-            us_bool_t const isPatternDirWild = (NULL != traits_type::str_pbrk(directory, s_wildChars));
+            us_bool_t const isPatternDirWild = (NULL != traits_type::str_pbrk(directory1, s_wildChars));
 
             if (isPatternDirWild)
             {
@@ -1179,9 +1211,7 @@ glob_sequence::init_glob_2_(
             }
             else
             {
-                auto_buffer<char_type> scratch2_(1);
-
-                size_type absLen = traits_type::get_full_path_name(directory, scratch2_);
+                size_type absLen = traits_type::get_full_path_name(directory1, absDirectory_);
 
                 if (0 == absLen)
                 {
@@ -1189,16 +1219,24 @@ glob_sequence::init_glob_2_(
 
                     return 0;
                 }
+                else if (0 != traits_type::str_compare(directory1, absDirectory_.data()))
+                {
+                    return init_glob_2_(absDirectory_.data(), pattern0);
+                }
                 else
                 {
-                    return init_glob_2_(scratch2_.data(), pattern0);
+                    /* Conversion was a no-op. Do not recurse: a Win-hosted
+                     * drive-rooted result is still rejected by complete
+                     * path_is_rooted, and re-entry would not terminate.
+                     */
+                    directory1 = absDirectory_.data();
                 }
             }
         }
-        else
+
         {
-            us_bool_t const         reqEnd  =   !traits_type::has_dir_end(directory);
-            size_type const         dirLen  =   traits_type::str_len(directory);
+            us_bool_t const         reqEnd  =   !traits_type::has_dir_end(directory1);
+            size_type const         dirLen  =   traits_type::str_len(directory1);
             size_type const         patLen  =   traits_type::str_len(pattern0);
             size_type const         baseLen =   dirLen + (reqEnd ? 1 : 0);
             size_type const         totLen  =   baseLen + patLen;
@@ -1216,7 +1254,7 @@ glob_sequence::init_glob_2_(
 
             if (0 != dirLen)
             {
-                traits_type::char_copy(&scratch_[0] + 0, directory, dirLen);
+                traits_type::char_copy(&scratch_[0] + 0, directory1, dirLen);
                 scratch_[dirLen] = '\0';
 
                 if (reqEnd)
