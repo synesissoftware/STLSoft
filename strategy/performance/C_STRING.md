@@ -742,6 +742,4 @@ Local Mac plus `linux-gcc`, `linux-clang`, `macos-gcc`, `macos-clang`, `windows-
 * Record compiler banners for each cell, and the local `CMAKE_BUILD_TYPE`. The `macos-gcc` log does not say whether that job's `gcc` is GNU or Apple Clang.
 * Write the settled performance claim from the seven runs above, once those banners are known.
 
-
-
 <!-- ########################### end of file ########################### -->

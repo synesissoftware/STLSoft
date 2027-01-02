@@ -1,6 +1,6 @@
 # STLSoft - Components Inventory (working ledger) <!-- omit in toc -->
 
-This is the working ledger of the components of **STLSoft** 1.12.0-alpha1: every substantive component introduced in 1.10.x and 1.11.x, the legacy components that matter (used by other STLSoft components, used by other Synesis projects, or nominated on analysis), and a full per-file and per-sub-project inventory of **include/**. It is the source of truth for the Components tables in **README.md**, which is the public catalogue. It was generated on 19th October 2026 from the **package-and-documentation** working tree at tag **1.11.1-rc9**, and refreshed on 28th December 2026 from the **STLSoft.b** working tree at **1.11.13**. The refresh adds the headers introduced since **1.11.1-rc9** and updates sub-project versions, **enhanced** badges, **C** includer counts, and changed **lib** and **desc** cells. **D** usage of the pre-existing headers is as surveyed at **1.11.1-rc9**; the added headers were surveyed at the refresh. The **Version** cell follows **stlsoft.h** at **1.12.0-alpha1**; the last full component survey remains the **1.11.13** refresh.
+This is the working ledger of the components of **STLSoft** 1.12.0-alpha2: every substantive component introduced in 1.10.x and 1.11.x, the legacy components that matter (used by other STLSoft components, used by other Synesis projects, or nominated on analysis), and a full per-file and per-sub-project inventory of **include/**. It is the source of truth for the Components tables in **README.md**, which is the public catalogue. It was generated on 19th October 2026 from the **package-and-documentation** working tree at tag **1.11.1-rc9**, and refreshed on 28th December 2026 from the **STLSoft.b** working tree at **1.11.13**. The refresh adds the headers introduced since **1.11.1-rc9** and updates sub-project versions, **enhanced** badges, **C** includer counts, and changed **lib** and **desc** cells. **D** usage of the pre-existing headers is as surveyed at **1.11.1-rc9**; the added headers were surveyed at the refresh. The **Version** cell follows **stlsoft.h** at **1.12.0-alpha2**; the last full component survey remains the **1.11.13** refresh.
 
 
 ## Table of Contents <!-- omit in toc -->
@@ -615,6 +615,7 @@ Not in C or D; every row below is an analysis nomination, accepted by the operat
 
 ## Other signals
 
+
 ### Obsolete / deprecated legacy paths
 
 * `stlsoft/algorithms/deprecated`;
@@ -702,6 +703,7 @@ Bullets matching performance / optimisation / enhancement keywords, for the oper
 
 
 ## Full inventory
+
 
 ### Files
 
@@ -1724,7 +1726,7 @@ Abstraction Level abbreviations:
 | | |
 | --- | --- |
 | **Purpose** | A suite of lightweight, header-only C and C++ libraries developed by the STLSoft organization that provides STL extensions, general-purpose utility components, and facades over operating-system and technology-specific APIs |
-| **Version** | `1.12.0-alpha1` (from [`stlsoft/stlsoft.h`](../include/stlsoft/stlsoft.h)) |
+| **Version** | `1.12.0-alpha2` (from [`stlsoft/stlsoft.h`](../include/stlsoft/stlsoft.h)) |
 | **Introduced** | [![since 1.9.118](https://img.shields.io/badge/since-%E2%89%A41.9.118-404040.svg)](https://github.com/synesissoftware/STLSoft/releases/tag/1.9.118) |
 | **Components** | 349 |
 

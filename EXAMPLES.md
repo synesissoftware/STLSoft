@@ -3,7 +3,7 @@
 | Name | Source & Description | Platform | Summary |
 | ---- | -------------------- | -------- | ------- |
 | **By concept**: | | | |
-| **resizeable_buffer** | [by_concept/resizeable_buffer](./examples/by_concept/resizeable_buffer/main.cpp) | * | Probe-then-fill into `auto_buffer` / `vector` via traits `rb` overloads ([CONCEPTS.md](./CONCEPTS.md)) |
+| **resizeable_buffer** | [by_concept/resizeable_buffer](./examples/by_concept/resizeable_buffer/main.cpp) | * | Probe-then-fill into `auto_buffer` / `vector` via traits `rb` overloads ([CONCEPTS.md](./CONCEPTS.md); [strategy/concepts/resizable_buffer.md](./strategy/concepts/resizable_buffer.md)) |
 | **time_functions** | [by_concept/string_access_shims/time_functions](./examples/by_concept/string_access_shims/time_functions/main.cpp) | * | Format time-related types via string-access shims (e.g. `struct tm`, `std::chrono`) |
 | | | | |
 | **By project**: | | | |
@@ -60,6 +60,5 @@
 | **process_sequence** | [by_library/windows_toolhelp/process_sequence](./examples/by_library/windows_toolhelp/process_sequence/main.cpp) | Windows | List processes with `winstl::process_sequence` |
 | | | | |
 | **shell_functions** | [by_library/windows_shell/shell_functions](./examples/by_library/windows_shell/shell_functions/main.cpp) | Windows | Browse for folders and related shell operations with **WinSTL** shell helpers |
-
 
 <!-- ########################### end of file ########################### -->
