@@ -20,6 +20,7 @@
   - [Sub-projects](#sub-projects)
   - [Libraries](#libraries)
   - [Notable components](#notable-components)
+    - [New in 1.12](#new-in-112)
     - [New in 1.11](#new-in-111)
     - [New in 1.10](#new-in-110)
     - [Notable legacy components](#notable-legacy-components)
@@ -34,7 +35,7 @@
 
 ## Introduction
 
-**STLSoft** is a suite of C and C++ libraries (currently the **1.11** line) that provides:
+**STLSoft** is a suite of C and C++ libraries (currently the **1.12** line) that provides:
 
 * STL extensions;
 * general-purpose utility components;
@@ -49,7 +50,7 @@ The overarching characteristic of **STLSoft** is that it is *lightweight*. Speci
 
 **NOTE**: **STLSoft** is *not* a framework. Each library component is as thin as possible for its given function. The intent is that **STLSoft** components are used as building blocks for higher-level software — applications, classes, libraries, servers. **STLSoft** has been used extensively in all these guises.
 
-Further reading: [CONCEPTS.md](./CONCEPTS.md), [FAQ.md](./FAQ.md), [INSTALL.md](./INSTALL.md), [http://www.stlsoft.org/](http://www.stlsoft.org/). API reference is generated with **generate_doxygen.sh** (catalogues under **doc/src/**; member-group form in [strategy/DOXYGEN_GROUPS.md](./strategy/DOXYGEN_GROUPS.md)).
+Further reading: [CONCEPTS.md](./CONCEPTS.md) (including [Resizeable Buffer](./strategy/concepts/resizable_buffer.md) and [swap](./strategy/concepts/swap.md)), [FAQ.md](./FAQ.md), [INSTALL.md](./INSTALL.md), [http://www.stlsoft.org/](http://www.stlsoft.org/). API reference is generated with **generate_doxygen.sh** (catalogues under **doc/src/**; member-group form in [strategy/DOXYGEN_GROUPS.md](./strategy/DOXYGEN_GROUPS.md)).
 
 
 ## Developer Experience
@@ -96,7 +97,7 @@ STLSOFT_C_AUTO_BUFFER_FREE(buff);
 
 Consumer **CMake** projects use `find_package(STLSoft)` and link `STLSoft::STLSoft`.
 
-**Read next**: [INSTALL.md](./INSTALL.md) for installation, [EXAMPLES.md](./EXAMPLES.md) for usage (starting with **examples/by_library/memory/auto_buffer**), [FAQ.md](./FAQ.md) for common questions, and `./generate_doxygen.sh` for the generated API reference.
+**Read next**: [INSTALL.md](./INSTALL.md) for installation, [EXAMPLES.md](./EXAMPLES.md) for usage (starting with **examples/by_library/memory/auto_buffer**), [CONCEPTS.md](./CONCEPTS.md) for Resizeable Buffer and swap, [FAQ.md](./FAQ.md) for common questions, and `./generate_doxygen.sh` for the generated API reference.
 
 
 ## Installation
@@ -175,7 +176,17 @@ The significant libraries include (examples are illustrative, not exhaustive):
 
 ### Notable components
 
-The tables below list the significant components of **STLSoft** by *header stem* (a `.h` and `.hpp` pair counts once), each with the release in which it first appeared. Badges are coloured by era: dark grey for 1.9.118 and earlier, orange for 1.9.119+, blue for 1.10+, green for 1.11+. Tag history in this repository begins at 1.9.118, so *since* values for earlier components are estimates derived from header `Created:` dates and **CHANGES.md** (`≤1.9.1-beta1` means created before the first release recorded there). *Enhanced* is the latest tag at which the header's major or minor version changed, i.e. a significant enhancement; `-` means no such change since 1.9.118 (or since introduction). The full per-file ledger is [strategy/COMPONENTS-INVENTORY.md](./strategy/COMPONENTS-INVENTORY.md).
+The tables below list the significant components of **STLSoft** by *header stem* (a `.h` and `.hpp` pair counts once), each with the release in which it first appeared. Badges are coloured by era: dark grey for 1.9.118 and earlier, orange for 1.9.119+, blue for 1.10+, green for 1.11+, purple for 1.12+. Tag history in this repository begins at 1.9.118, so *since* values for earlier components are estimates derived from header `Created:` dates and **CHANGES.md** (`≤1.9.1-beta1` means created before the first release recorded there). *Enhanced* is the latest tag at which the header's major or minor version changed, i.e. a significant enhancement; `-` means no such change since 1.9.118 (or since introduction). The full per-file ledger is [strategy/COMPONENTS-INVENTORY.md](./strategy/COMPONENTS-INVENTORY.md).
+
+
+#### New in 1.12
+
+| Component | Sub-project | Since |
+| --- | --- | --- |
+| [`stlsoft/inserters/ljust`](include/stlsoft/inserters/ljust.hpp) | STLSoft | [![since 1.12.0-alpha7](https://img.shields.io/badge/since-1.12.0--alpha7-8250df.svg)](https://github.com/synesissoftware/STLSoft/releases/tag/1.12.0-alpha7) |
+| [`stlsoft/inserters/mjust`](include/stlsoft/inserters/mjust.hpp) | STLSoft | [![since 1.12.0-alpha7](https://img.shields.io/badge/since-1.12.0--alpha7-8250df.svg)](https://github.com/synesissoftware/STLSoft/releases/tag/1.12.0-alpha7) |
+| [`stlsoft/inserters/rjust`](include/stlsoft/inserters/rjust.hpp) | STLSoft | [![since 1.12.0-alpha7](https://img.shields.io/badge/since-1.12.0--alpha7-8250df.svg)](https://github.com/synesissoftware/STLSoft/releases/tag/1.12.0-alpha7) |
+| [`stlsoft/string/trim_functions`](include/stlsoft/string/trim_functions.h) | STLSoft | [![since 1.12.0-alpha1](https://img.shields.io/badge/since-1.12.0--alpha1-8250df.svg)](https://github.com/synesissoftware/STLSoft/releases/tag/1.12.0-alpha1) |
 
 
 #### New in 1.11
@@ -585,7 +596,7 @@ Examples are provided in the `examples` directory, along with a markdown descrip
 * [FAQ.md](./FAQ.md);
 * [HOW_YOU_CAN_HELP.md](./HOW_YOU_CAN_HELP.md);
 * [KNOWN_ISSUES.md](./KNOWN_ISSUES.md);
-* [CHANGES.md](./CHANGES.md) and [NEWS.md](./NEWS.md) — current release is **1.12.0-alpha3** (25th December 2026);
+* [CHANGES.md](./CHANGES.md) and [NEWS.md](./NEWS.md) — current release is **1.12.0-alpha7** (7th January 2027);
 * [http://www.stlsoft.org/](http://www.stlsoft.org/);
 
 

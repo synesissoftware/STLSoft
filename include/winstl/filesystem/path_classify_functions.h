@@ -4,11 +4,11 @@
  * Purpose: Path classification functions
  *
  * Created: 28th November 2020
- * Updated: 28th December 2026
+ * Updated: 1st January 2027
  *
  * Home:    http://stlsoft.org/
  *
- * Copyright (c) 2020-2026, Matthew Wilson and Synesis Information Systems
+ * Copyright (c) 2020-2027, Matthew Wilson and Synesis Information Systems
  * All rights reserved.
  *
  * Redistribution and use in source and binary forms, with or without
@@ -44,6 +44,24 @@
  *
  * \brief [C, C++] Path classification functions
  *   (\ref group__library__FileSystem "Filesystem" Library).
+ *
+ * Fine Windows path classification (drive / UNC / long-path / device
+ * forms). For portable intersecting behaviour see
+ * \c platformstl/filesystem/path_classify_functions.h and
+ * <strong>CONCEPTS.md</strong> (Path classification). Coarse vs complete
+ * traits predicates live on \c winstl::filesystem_traits
+ * (\c is_path_* deprecated orthography; \c path_is_* complete
+ * classification).
+ *
+ * \note Under the Win32 long-path prefix <code>"\\?\"</code>, only
+ *   drive-rooted forms <code>"\\?\X:\…"</code> and extended UNC
+ *   <code>"\\?\UNC\…"</code> are accepted. Drive-relative forms such as
+ *   <code>"\\?\C:"</code> and <code>"\\?\C:foo"</code> classify as
+ *   \c Invalid, because <code>"\\?\"</code> disables the path
+ *   normalisation those forms require.
+ *
+ * \see CONCEPTS.md
+ * \see platformstl/filesystem/path_classify_functions.h
  */
 
 #ifndef WINSTL_INCL_WINSTL_FILESYSTEM_H_PATH_CLASSIFY_FUNCTIONS
@@ -52,8 +70,8 @@
 #ifndef STLSOFT_DOCUMENTATION_SKIP_SECTION
 # define WINSTL_VER_WINSTL_FILESYSTEM_H_PATH_CLASSIFY_FUNCTIONS_MAJOR       1
 # define WINSTL_VER_WINSTL_FILESYSTEM_H_PATH_CLASSIFY_FUNCTIONS_MINOR       3
-# define WINSTL_VER_WINSTL_FILESYSTEM_H_PATH_CLASSIFY_FUNCTIONS_REVISION    9
-# define WINSTL_VER_WINSTL_FILESYSTEM_H_PATH_CLASSIFY_FUNCTIONS_EDIT        22
+# define WINSTL_VER_WINSTL_FILESYSTEM_H_PATH_CLASSIFY_FUNCTIONS_REVISION    16
+# define WINSTL_VER_WINSTL_FILESYSTEM_H_PATH_CLASSIFY_FUNCTIONS_EDIT        27
 #endif /* !STLSOFT_DOCUMENTATION_SKIP_SECTION */
 
 
@@ -157,6 +175,12 @@ typedef struct winstl_C_path_classification_results_w_t     winstl_C_path_classi
 #define WINSTL_PATH_CLASSIFY_F_NONE                         (0)
 
 #define WINSTL_PATH_CLASSIFY_F_IGNORESLASHRUNS              (0x00000001)
+/** When set, characters that would otherwise yield \c InvalidChars are
+ * accepted in the path remainder <em>and</em> in a complete UNC root
+ * (host + share). Without this flag, e.g. <code>"\\\\sv|r\\share"</code>
+ * and <code>"\\\\svr\\sha?re"</code> classify as \c InvalidChars; with it
+ * they classify as \c UncRooted.
+ */
 #define WINSTL_PATH_CLASSIFY_F_IGNOREINVALIDCHARS           (0x00000002)
 #define WINSTL_PATH_CLASSIFY_F_RECOGNISETILDEHOME           (0x00000004)
 #define WINSTL_PATH_CLASSIFY_F_IGNOREINVALIDCHARSINLONGPATH (0x00000008)
@@ -357,7 +381,7 @@ winstl_C_path_is_rooted(
     }
 }
 
-/** Absolute in the classification lattice: drive-rooted, UNC-rooted, or
+/** Absolute under path classification: drive-rooted, UNC-rooted, or
  * home-rooted — not merely slash-rooted, and not \c UncIncomplete.
  *
  * Distinct from the coarse string predicates

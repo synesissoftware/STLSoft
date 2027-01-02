@@ -4,11 +4,11 @@
  * Purpose: Interface management helper classes.
  *
  * Created: 2nd November 1994
- * Updated: 12th November 2026
+ * Updated: 2nd January 2027
  *
  * Home:    http://stlsoft.org/
  *
- * Copyright (c) 2019-2026, Matthew Wilson and Synesis Information Systems
+ * Copyright (c) 2019-2027, Matthew Wilson and Synesis Information Systems
  * Copyright (c) 1994-2019, Matthew Wilson and Synesis Software
  * All rights reserved.
  *
@@ -54,8 +54,8 @@
 #ifndef STLSOFT_DOCUMENTATION_SKIP_SECTION
 # define COMSTL_VER_COMSTL_SMARTPTR_HPP_INTERFACE_PTR_MAJOR     7
 # define COMSTL_VER_COMSTL_SMARTPTR_HPP_INTERFACE_PTR_MINOR     4
-# define COMSTL_VER_COMSTL_SMARTPTR_HPP_INTERFACE_PTR_REVISION  2
-# define COMSTL_VER_COMSTL_SMARTPTR_HPP_INTERFACE_PTR_EDIT      519
+# define COMSTL_VER_COMSTL_SMARTPTR_HPP_INTERFACE_PTR_REVISION  3
+# define COMSTL_VER_COMSTL_SMARTPTR_HPP_INTERFACE_PTR_EDIT      520
 #endif /* !STLSOFT_DOCUMENTATION_SKIP_SECTION */
 
 
@@ -388,6 +388,7 @@ using ::comstl::is_empty;
 # if ( ( defined(STLSOFT_COMPILER_IS_INTEL) && \
          defined(_MSC_VER))) && \
      _MSC_VER < 1310
+#  ifdef STLSOFT_ALLOW_std_swap_SPECIALISATIONS
 namespace std
 {
     template <ss_typename_param_k T>
@@ -401,6 +402,7 @@ namespace std
         lhs.swap(rhs);
     }
 } // namespace std
+#  endif /* STLSOFT_ALLOW_std_swap_SPECIALISATIONS */
 # endif /* INTEL && _MSC_VER < 1310 */
 #endif /* STLSOFT_CF_std_NAMESPACE */
 

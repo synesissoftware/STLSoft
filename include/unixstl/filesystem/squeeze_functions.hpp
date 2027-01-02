@@ -167,7 +167,7 @@ path_squeeze_impl(
     defined(_WIN64)
                 if (p.is_absolute())
                 {
-                    if (traits_t::is_path_UNC(path_ptr))
+                    if (traits_t::path_is_UNC(path_ptr))
                     {
                         // 1. UNC
 

@@ -4,14 +4,14 @@
  * Purpose: Simple class that represents a path.
  *
  * Created: 1st May 1993
- * Updated: 28th December 2026
+ * Updated: 2nd January 2027
  *
  * Thanks:  Pablo Aguilar for reporting defect in push_ext() (which doesn't
  *          work for wide-string builds).
  *
  * Home:    http://stlsoft.org/
  *
- * Copyright (c) 2019-2026, Matthew Wilson and Synesis Information Systems
+ * Copyright (c) 2019-2027, Matthew Wilson and Synesis Information Systems
  * Copyright (c) 1993-2019, Matthew Wilson and Synesis Software
  * All rights reserved.
  *
@@ -56,8 +56,8 @@
 #ifndef STLSOFT_DOCUMENTATION_SKIP_SECTION
 # define UNIXSTL_VER_UNIXSTL_FILESYSTEM_HPP_PATH_MAJOR      7
 # define UNIXSTL_VER_UNIXSTL_FILESYSTEM_HPP_PATH_MINOR      2
-# define UNIXSTL_VER_UNIXSTL_FILESYSTEM_HPP_PATH_REVISION   3
-# define UNIXSTL_VER_UNIXSTL_FILESYSTEM_HPP_PATH_EDIT       290
+# define UNIXSTL_VER_UNIXSTL_FILESYSTEM_HPP_PATH_REVISION   4
+# define UNIXSTL_VER_UNIXSTL_FILESYSTEM_HPP_PATH_EDIT       291
 #endif /* !STLSOFT_DOCUMENTATION_SKIP_SECTION */
 
 
@@ -1451,7 +1451,7 @@ basic_path<C, T, A>::push_(
 
     if (0 != cch)
     {
-        if (traits_type::is_path_rooted(rhs))
+        if (traits_type::path_is_rooted(rhs))
         {
             class_type  newPath(rhs);
 
@@ -1547,7 +1547,81 @@ basic_path<C, T, A>::pop(
     bool_type bRemoveTrailingPathNameSeparator /* = true */
 ) STLSOFT_NOEXCEPT
 {
-    size_type const rootLen = traits_type::get_root_len_(data_(), size_());
+#ifdef _WIN32
+
+    // UNIXem / Windows-shaped paths: classify (WinSTL pop), not a cheap
+    // slash-root length — drive / UNC roots need path classification.
+    typedef ss_typename_type_k traits_type::path_classification_type            classification_t_;
+    typedef ss_typename_type_k traits_type::path_classification_results_type    results_t_;
+
+    results_t_              results;
+    int const               parseFlags  =   0
+                                        ;
+    classification_t_ const pcls        =   traits_type::path_classify(data_(), size_(), parseFlags, &results);
+    bool const              is_rooted   =   traits_type::path_is_rooted(pcls);
+
+    if (0 != results.entry.len)
+    {
+        m_buffer.resize(m_buffer.size() - results.entry.len);
+
+        if (bRemoveTrailingPathNameSeparator)
+        {
+            if (results.numDirectoryParts > (is_rooted ? 1u : 0u))
+            {
+                UNIXSTL_MESSAGE_ASSERT("must have directory", 0 != results.directory.len);
+                UNIXSTL_MESSAGE_ASSERT("directory must end with slash", traits_type::is_path_name_separator(results.directory.ptr[results.directory.len - 1]));
+                UNIXSTL_MESSAGE_ASSERT("directory must end with slash", traits_type::is_path_name_separator(m_buffer.data()[m_buffer.size() - 1]));
+
+                m_buffer.pop_last();
+            }
+        }
+    }
+    else
+    {
+        if (is_rooted)
+        {
+            UNIXSTL_ASSERT(0 != results.numDirectoryParts);
+
+            if (1 == results.numDirectoryParts)
+            {
+                return *this;
+            }
+        }
+        else
+        {
+            if (0 == results.numDirectoryParts)
+            {
+                return *this;
+            }
+        }
+
+        UNIXSTL_MESSAGE_ASSERT("must have directory", 0 != results.directory.len);
+        UNIXSTL_MESSAGE_ASSERT("directory must end with slash", traits_type::is_path_name_separator(results.directory.ptr[results.directory.len - 1]));
+
+        --results.directory.len;
+
+        char_type* const    slash   =   const_cast<char_type*>(last_slash_(results.directory.ptr, results.directory.len));
+        size_t const        cchLess =    slash - results.directory.ptr;
+
+        class_type newPath(results.location.ptr, results.location.len - cchLess);
+
+        if (bRemoveTrailingPathNameSeparator)
+        {
+            newPath.pop_sep();
+        }
+
+        swap(newPath);
+    }
+
+#else /* ? _WIN32 */
+
+    // Native Unix: O(1) slash-root span + last-separator trim (former
+    // get_root_len_ normative path; no classify cost).
+    size_type const rootLen =
+        (0 != size_() && traits_type::is_path_name_separator(data_()[0]))
+            ?   1u
+            :   0u
+            ;
 
     if (rootLen < size_())
     {
@@ -1583,6 +1657,8 @@ basic_path<C, T, A>::pop(
             m_buffer.resize(size_type(lslash - data_()));
         }
     }
+
+#endif /* _WIN32 */
 
     return *this;
 }
@@ -1818,7 +1894,7 @@ basic_path<C, T, A>::canonicalise(
     {
 #ifdef _WIN32
 
-        if (traits_type::is_path_UNC(this->c_str()))
+        if (traits_type::path_is_UNC(this->c_str()))
         {
             UNIXSTL_ASSERT('\\' == m_buffer[0]);
             UNIXSTL_ASSERT('\\' == m_buffer[1]);
@@ -2284,7 +2360,7 @@ inline
 ss_typename_type_k basic_path<C, T, A>::bool_type
 basic_path<C, T, A>::is_rooted() const STLSOFT_NOEXCEPT
 {
-    return traits_type::is_path_rooted(this->c_str());
+    return traits_type::path_is_rooted(this->c_str());
 }
 
 template<
@@ -2296,7 +2372,7 @@ inline
 ss_typename_type_k basic_path<C, T, A>::bool_type
 basic_path<C, T, A>::is_absolute() const STLSOFT_NOEXCEPT
 {
-    return traits_type::is_path_absolute(this->c_str());
+    return traits_type::path_is_absolute(this->c_str());
 }
 
 template<
@@ -2458,6 +2534,7 @@ basic_path<C, T, A>::equal(
 # if ( ( defined(STLSOFT_COMPILER_IS_INTEL) && \
          defined(_MSC_VER))) && \
      _MSC_VER < 1310
+#  ifdef STLSOFT_ALLOW_std_swap_SPECIALISATIONS
 namespace std
 {
     template<
@@ -2475,6 +2552,7 @@ namespace std
         lhs.swap(rhs);
     }
 } // namespace std
+#  endif /* STLSOFT_ALLOW_std_swap_SPECIALISATIONS */
 # endif /* INTEL && _MSC_VER < 1310 */
 #endif /* STLSOFT_CF_std_NAMESPACE */
 

@@ -1,15 +1,107 @@
 # STLSoft - CHANGES <!-- omit in toc -->
 
 
-## 1.12.0-alpha3 - 14th January 2027
+## 1.12.0-alpha7 - 7th January 2027
+
+* additions:
+  * **include/stlsoft/inserters/ljust.hpp**, **include/stlsoft/inserters/mjust.hpp**, and **include/stlsoft/inserters/rjust.hpp** — `stlsoft::ljust()`, `stlsoft::mjust()`, and `stlsoft::rjust()` stream inserters that pad a value to a requested width; **include/stlsoft/inserters.hpp** includes the three headers;
+* testing:
+  * **test.unit.stlsoft.inserters.ljust**, **test.unit.stlsoft.inserters.mjust**, and **test.unit.stlsoft.inserters.rjust** — unit suites for padding, exact width, overlong values, empty values, fill character, and wide strings;
+* documentation:
+  * **README.md** lists **ljust**, **mjust**, and **rjust** under **New in 1.12**;
+  * Current-release stamps moved to **1.12.0-alpha7** (7th January 2027): **INSTALL.md** archive and install paths, **README.md** “current release”, **Doxyfile** `PROJECT_NUMBER`, **strategy/COMPONENTS-INVENTORY.md** **Version** cell;
+* version:
+  * **_STLSOFT_VER** is **1.12.0-alpha7** (**_STLSOFT_VER_1_12_0_A07** = `0x010C0047`); **test.unit.versions** asserts it. No subproject composite version changed;
 
 
+## 1.12.0-alpha6 - 6th January 2027
 
-## 1.12.0-alpha2 - 8th January 2027
+* additions:
+  * **platformstl** — `platformstl/filesystem/path_classify_functions.h`: intersecting path-classify façade (portable kinds / flags / predicates; host-only inputs → `platformstl_C_PathType_Invalid`);
+  * **unixstl** — `path_classify_root` and `path_is_absolute` / related helpers aligned with complete classification semantics; UNIXem `\` as slash-rooted where applicable;
+  * **unixstl** / **winstl** `filesystem_traits` — dual predicates: deprecated coarse `is_path_*` (historical orthography) and complete-classification `path_is_*`;
+* fixes:
+  * **unixstl** — removed defective `filesystem_traits::get_root_len_` (and its `#error` tripwire); under `_WIN32`/UNIXem, `basic_path::pop` mirrors WinSTL via `path_classify` and `get_full_path_name` `..` uses `path_classify_root` → `root.len`; on native Unix both keep the cheap slash-root (0/1) path (R24);
+  * **unixstl** — `glob_sequence` `absolutePath` treats Win-hosted drive-rooted directories as already full; previously complete `path_is_rooted` rejected **UNIXem** `get_full_path_name` results and re-entered conversion;
+* docs:
+  * **CONCEPTS.md** — Path classification (dual model; PlatformSTL intersecting rules; root length via classify, not a private helper);
+  * Doxygen `\file` briefs on **platformstl** / **unixstl** / **winstl** `path_classify_functions.h` point at that CONCEPTS section;
+* testing:
+  * Unit suites `test.unit.unixstl.filesystem.path_classify`, `test.unit.winstl.filesystem.path_classify`, `test.unit.platformstl.filesystem.path_classify`;
+  * **test.unit.unixstl.filesystem.filesystem_traits** — complete `path_is_absolute` / `path_is_UNC` expects on Win-hosted builds; **test.component.winstl.filesystem.findfile_sequence** uses `path_is_absolute`; **test.component.unixstl.filesystem.glob_sequence** accepts drive-rooted `absolutePath` results under **UNIXem**;
+  * **test.unit.winstl.filesystem.filesystem_traits** — `TEST_path_is_string_vs_pc` expects complete string `path_is_absolute` / `path_is_rooted` to agree with `path_is_*(pc)` on incomplete / Invalid `\\`-prefixed forms; coarse `is_path_UNC` still over-accepts those prefixes;
+* compatibility:
+  * **PlatformSTL**, **UNIXSTL**, and **WinSTL** root headers require **STLSoft** **1.12.0-alpha6**; unchanged subproject root headers keep their previous **STLSoft** floor;
+* documentation:
+  * Current-release stamps moved to **1.12.0-alpha6** (6th January 2027): **INSTALL.md** archive and install paths, **README.md** “current release”, **Doxyfile** `PROJECT_NUMBER`, **strategy/COMPONENTS-INVENTORY.md** **Version** cell;
+* version:
+  * **_STLSOFT_VER** is **1.12.0-alpha6** (**_STLSOFT_VER_1_12_0_A06** = `0x010C0046`); **test.unit.versions** asserts it. No subproject composite version changed;
 
 
+## 1.12.0-alpha5 - 5th January 2027
 
-## 1.12.0-alpha1 - 2nd January 2027
+* documentation:
+  * Current-release stamps moved to **1.12.0-alpha5** (5th January 2027): **INSTALL.md** archive and install paths, **README.md** “current release”, **Doxyfile** `PROJECT_NUMBER`, **strategy/COMPONENTS-INVENTORY.md** **Version** cell;
+* version:
+  * **_STLSOFT_VER** is **1.12.0-alpha5** (**_STLSOFT_VER_1_12_0_A05** = `0x010C0045`); **test.unit.versions** asserts it. No subproject composite version changed;
+
+
+## 1.12.0-alpha4 - 4th January 2027
+
+* additions:
+  * **include/stlsoft/string/trim_functions.h** — C slice-trimming API: `stlsoft_C_string_trim_left_m()`, `stlsoft_C_string_trim_right_m()`, `stlsoft_C_string_trim_all_m()`, the `_chars_` forms, and wide counterparts (`_w`). Each returns a non-owning `stlsoft_C_string_slice_m_t` / `stlsoft_C_string_slice_w_t`. An empty result has `ptr` of `""` / `L""`, never `NULL`. Default whitespace is space, newline, carriage return, tab, and vertical tab;
+* testing:
+  * **test.unit.stlsoft.string.trim_functions.C** — new C suite for the multibyte and wide trim functions, including empty slices, each default whitespace character, custom character sets, bounded slices, and the empty-result C-string contract;
+  * **test.unit.stlsoft.string.trim_functions** — C++ suite for `stlsoft::trim_left()`, `trim_right()`, `trim_all()`, and `remove_all()` retained;
+* build:
+  * **.github/workflows/ci-cell.yml** installs **woad** before **xTests** (xTests 0.29 requires **woad** 0.2);
+* documentation and boilerplate:
+  * **INSTALL.md** archive examples name **STLSoft-1.12.0-alpha1**;
+  * **Doxyfile** `PROJECT_NUMBER` is **1.12.0-alpha1**;
+  * **README.md** records the **1.12** line and lists **trim_functions.h** under **New in 1.12**;
+* version:
+  * **_STLSOFT_VER** is **1.12.0-alpha1** (**_STLSOFT_VER_1_12_0_A1** = `0x010C0041`); **test.unit.versions** asserts it. No subproject composite version changed;
+
+
+## 1.12.0-alpha3 - 3rd January 2027
+
+* enhancements:
+  * **include/winstl/registry/reg_key.hpp** — added a free `winstl::swap()` for `basic_reg_key` that forwards to the member `swap()`, so the gold call form works after the `std::swap` specialisation is gated;
+* fixes:
+  * the remaining `std::swap` specialisations in **include/comstl/smartptr/interface_ptr.hpp**, **include/stlsoft/memory/auto_buffer.hpp**, **include/stlsoft/util/exception_string.hpp**, **include/stlsoft/containers/pod_vector.hpp**, **include/stlsoft/smartptr/ref_ptr.hpp**, **include/stlsoft/smartptr/scoped_handle/scoped_handle_cc.hpp**, **include/unixstl/filesystem/path.hpp**, **include/winstl/filesystem/path.hpp**, **include/unixstl/filesystem/file_path_buffer.hpp**, **include/winstl/filesystem/file_path_buffer.hpp**, **include/unixstl/filesystem/memory_mapped_file.hpp**, **include/winstl/filesystem/memory_mapped_file.hpp**, and **include/winstl/registry/reg_key.hpp** are now gated behind `STLSOFT_ALLOW_std_swap_SPECIALISATIONS`; existing Intel / VC++ 7.0 guards, and the Borland omission on `reg_key`, are retained;
+* testing:
+  * **test.component.unixstl.filesystem.memory_mapped_file**, **test.component.winstl.filesystem.memory_mapped_file**, and **test.component.platformstl.filesystem.memory_mapped_file** — replaced qualified `std::swap()` with the `using std::swap; swap(x, y);` idiom;
+* compatibility:
+  * **COMSTL**, **UNIXSTL**, and **WinSTL** root headers require **STLSoft** **1.12.0-alpha3**; unchanged subproject root headers keep their previous **STLSoft** floor;
+* documentation:
+  * **TODO.md** — remaining `std::swap` gating item marked done;
+  * **strategy/concepts/swap.md**, **CONCEPTS.md**, and **FAQ.md** Q7 record the **1.12.0-alpha3** gating, the `reg_key` free `swap()`, and the **memory_mapped_file** tests using the gold idiom;
+  * Current-release stamps moved to **1.12.0-alpha3** (3rd January 2027): **INSTALL.md** archive and install paths, **README.md** “current release”, **Doxyfile** `PROJECT_NUMBER`, **strategy/COMPONENTS-INVENTORY.md** **Version** cell;
+* version:
+  * **_STLSOFT_VER** is **1.12.0-alpha3** (**_STLSOFT_VER_1_12_0_A03** = `0x010C0043`); **test.unit.versions** asserts it. No subproject composite version changed;
+
+
+## 1.12.0-alpha2 - 2nd January 2027
+
+* enhancements:
+  * **include/stlsoft/util/exception_string.hpp** — added a `noexcept` `exception_string::swap()` member and a free `stlsoft::swap()` overload, so unqualified (ADL) `swap()` works even though copy assignment is proscribed; a legacy `std::swap` forwarder is kept for Intel behaving as VC++ 7.0 or earlier;
+* fixes:
+  * `swap()` usage standardised to the pattern `{ using std::swap; swap(x, y); }`, so Argument-Dependent Lookup finds a type's free `swap()`; qualified `std::swap()` does not use ADL;
+  * the `std::swap` specialisations in **include/stlsoft/containers/frequency_map.hpp**, **include/stlsoft/containers/unicode_point_map.hpp**, **include/stlsoft/smartptr/shared_ptr.hpp**, **include/stlsoft/string/simple_string.hpp**, **include/stlsoft/string/static_string.hpp**, and **include/stlsoft/string/string_view.hpp** are now gated behind `STLSOFT_ALLOW_std_swap_SPECIALISATIONS`, replacing the legacy compiler-specific checks;
+* testing:
+  * **test.unit.stlsoft.containers.frequency_map**, **test.unit.stlsoft.containers.unicode_point_map**, **test.unit.stlsoft.smartptr.shared_ptr**, **test.unit.stlsoft.string.simple_string**, **test.unit.stlsoft.string.static_string**, and **test.unit.stlsoft.string.string_view** — added ADL `swap()` (`TEST_SWAP_BY_ADL`) and `stlsoft::swap()` (`TEST_SWAP_stlsoft_swap`) cases, and replaced qualified `std::swap()` calls with the `using std::swap; swap(x, y);` idiom (`TEST_SWAP_USING_std_swap`);
+  * **test.unit.stlsoft.string.exception_string** — enabled the previously 1.13-gated swap cases and `TEST_CTOR_CHAR_THEN_APPEND_DISABLED`, and moved the former `std::swap()` case to the `using std::swap; swap(x, y);` idiom;
+* compatibility:
+  * subproject root headers require **STLSoft** **1.12.0-alpha2** (**ACESTL**, **ATLSTL**, **COMSTL**, **InetSTL**, **MFCSTL**, **PlatformSTL**, **RangeLib**, **UNIXSTL**, **WinSTL**, **WTLSTL**);
+* documentation:
+  * **TODO.md** — **1.12** `1_12.std-swap` item marked done, with a follow-up for the remaining ungated `std::swap` specialisations;
+  * **swap** gold note added as **strategy/concepts/swap.md**; **CONCEPTS.md** keeps a short summary; **FAQ.md** Q7 and **README.md** point at that note;
+  * Current-release stamps moved to **1.12.0-alpha2** (2nd January 2027): **INSTALL.md** archive and install paths, **README.md** “current release”, **Doxyfile** `PROJECT_NUMBER`, **strategy/COMPONENTS-INVENTORY.md** **Version** cell;
+* version:
+  * **_STLSOFT_VER** is **1.12.0-alpha2** (**_STLSOFT_VER_1_12_0_A02** = `0x010C0042`); **test.unit.versions** asserts it. No subproject composite version changed;
+
+
+## 1.12.0-alpha1 - 1st January 2027
 
 * fixes:
   * **include/stlsoft/internal/cccap/clang.h** now defines `STLSOFT_ASSERT()` and `__STLSOFT_CF_ASSERT_INCLUDE_NAME` for **1.12** and later, matching the other compiler-capability headers; the previous `STLSOFT_STOCK_ASSERT_()` forms left Clang without those macros once `STLSOFT_HEAD_VER` reached **1.12**, and **stlsoft.h** then `#error`ed;
@@ -21,7 +113,8 @@
 * compatibility:
   * subproject root headers require **STLSoft** **1.12.0-alpha1** (**ACESTL**, **ATLSTL**, **COMSTL**, **InetSTL**, **MFCSTL**, **PlatformSTL**, **RangeLib**, **UNIXSTL**, **WinSTL**, **WTLSTL**);
 * documentation:
-  * Current-release stamps moved to **1.12.0-alpha1** (2nd January 2027): **INSTALL.md** archive and install paths, **README.md** “current release”, **Doxyfile** `PROJECT_NUMBER`, **strategy/COMPONENTS-INVENTORY.md** **Version** cell;
+  * **Resizeable Buffer** gold note moved from **CONCEPTS.md** to **strategy/concepts/resizable_buffer.md**; **CONCEPTS.md** keeps a short summary and points at that file;
+  * Current-release stamps moved to **1.12.0-alpha1** (1st January 2027): **INSTALL.md** archive and install paths, **README.md** “current release”, **Doxyfile** `PROJECT_NUMBER`, **strategy/COMPONENTS-INVENTORY.md** **Version** cell;
 * version:
   * **_STLSOFT_VER** is **1.12.0-alpha1** (**_STLSOFT_VER_1_12_0_A01** = `0x010C0041`); **test.unit.versions** asserts it. No subproject composite version changed;
 
@@ -4095,4 +4188,3 @@
 * winstl/find_file_sequence.hpp - fix for bug when zero-length sub-path matched;
 
 <!-- ########################### end of file ########################### -->
-

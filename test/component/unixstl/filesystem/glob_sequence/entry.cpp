@@ -4,7 +4,7 @@
  * Purpose: Component test for `unixstl::glob_sequence`.
  *
  * Created: 24th January 2009
- * Updated: 18th December 2026
+ * Updated: 2nd January 2027
  *
  * ////////////////////////////////////////////////////////////////////// */
 
@@ -179,6 +179,34 @@ namespace {
     using ::xtests::cpp::util::temp_directory;
 
 
+    static
+    bool
+    entry_is_absolute_path_result_(
+        char const* path
+    )
+    {
+        if (traits_m_t::path_is_absolute(path))
+        {
+            return true;
+        }
+
+#ifdef _WIN32
+
+        /* glob absolutePath uses get_full_path_name, which under UNIXem
+         * yields drive-rooted forms. UNIXSTL complete path_is_absolute is
+         * slash-rooted only.
+         */
+        return  ((path[0] >= 'A' && path[0] <= 'Z') ||
+                 (path[0] >= 'a' && path[0] <= 'z')) &&
+                ':' == path[1] &&
+                traits_m_t::is_path_name_separator(path[2]);
+#else /* ? _WIN32 */
+
+        return false;
+#endif /* _WIN32 */
+    }
+
+
 static void TEST_EMPTY_DIRECTORY()
 {
     temp_directory temp_dir(temp_directory::EmptyOnClose | temp_directory::EmptyOnOpen | temp_directory::RemoveOnClose);
@@ -233,7 +261,7 @@ static void TEST_DOTDOT()
     { for (glob_sequence_t::const_iterator b = files.begin(); b != files.end(); ++b)
     {
         TEST_BOOLEAN_TRUE(traits_m_t::is_directory(stlsoft::c_str_ptr(*b)));
-        TEST_BOOLEAN_TRUE(!traits_m_t::is_path_absolute(stlsoft::c_str_ptr(*b)));
+        TEST_BOOLEAN_TRUE(!traits_m_t::path_is_absolute(stlsoft::c_str_ptr(*b)));
     }}
 
     TEST_PASSED();
@@ -246,7 +274,7 @@ static void TEST_DOTDOT_AND_includeDots()
     { for (glob_sequence_t::const_iterator b = files.begin(); b != files.end(); ++b)
     {
         TEST_BOOLEAN_TRUE(traits_m_t::is_directory(stlsoft::c_str_ptr(*b)));
-        TEST_BOOLEAN_TRUE(!traits_m_t::is_path_absolute(stlsoft::c_str_ptr(*b)));
+        TEST_BOOLEAN_TRUE(!traits_m_t::path_is_absolute(stlsoft::c_str_ptr(*b)));
     }}
 
     TEST_PASSED();
@@ -259,7 +287,7 @@ static void TEST_DOT_AND_absolutePath()
     { for (glob_sequence_t::const_iterator b = files.begin(); b != files.end(); ++b)
     {
         TEST_BOOLEAN_TRUE(traits_m_t::is_directory(stlsoft::c_str_ptr(*b)));
-        TEST_BOOLEAN_TRUE(!traits_m_t::is_path_absolute(stlsoft::c_str_ptr(*b)));
+        TEST_BOOLEAN_TRUE(!traits_m_t::path_is_absolute(stlsoft::c_str_ptr(*b)));
         TEST_MS_EQ(".", *b);
     }}
 
@@ -273,7 +301,7 @@ static void TEST_DOT_AND_absolutePath_includeDots()
     { for (glob_sequence_t::const_iterator b = files.begin(); b != files.end(); ++b)
     {
         TEST_BOOLEAN_TRUE(traits_m_t::is_directory(stlsoft::c_str_ptr(*b)));
-        TEST_BOOLEAN_TRUE(!traits_m_t::is_path_absolute(stlsoft::c_str_ptr(*b)));
+        TEST_BOOLEAN_TRUE(!traits_m_t::path_is_absolute(stlsoft::c_str_ptr(*b)));
         TEST_MS_EQ(".", *b);
     }}
 
@@ -287,7 +315,7 @@ static void TEST_DOTDOT_AND_absolutePath()
     { for (glob_sequence_t::const_iterator b = files.begin(); b != files.end(); ++b)
     {
         TEST_BOOLEAN_TRUE(traits_m_t::is_directory(stlsoft::c_str_ptr(*b)));
-        TEST_BOOLEAN_TRUE(!traits_m_t::is_path_absolute(stlsoft::c_str_ptr(*b)));
+        TEST_BOOLEAN_TRUE(!traits_m_t::path_is_absolute(stlsoft::c_str_ptr(*b)));
     }}
 
     TEST_PASSED();
@@ -300,7 +328,7 @@ static void TEST_DOTDOT_AND_absolutePath_includeDots()
     { for (glob_sequence_t::const_iterator b = files.begin(); b != files.end(); ++b)
     {
         TEST_BOOLEAN_TRUE(traits_m_t::is_directory(stlsoft::c_str_ptr(*b)));
-        TEST_BOOLEAN_TRUE(!traits_m_t::is_path_absolute(stlsoft::c_str_ptr(*b)));
+        TEST_BOOLEAN_TRUE(!traits_m_t::path_is_absolute(stlsoft::c_str_ptr(*b)));
     }}
 
     TEST_PASSED();
@@ -313,7 +341,7 @@ static void TEST_DOTSLASHSTARDOTSTAR_AND_FILES()
     { for (glob_sequence_t::const_iterator b = files.begin(); b != files.end(); ++b)
     {
         TEST_BOOLEAN_TRUE(traits_m_t::is_file(stlsoft::c_str_ptr(*b)));
-        TEST_BOOLEAN_TRUE(!traits_m_t::is_path_absolute(stlsoft::c_str_ptr(*b)));
+        TEST_BOOLEAN_TRUE(!traits_m_t::path_is_absolute(stlsoft::c_str_ptr(*b)));
     }}
 
     TEST_PASSED();
@@ -326,7 +354,7 @@ static void TEST_DOTSLASHSTARDOTSTAR_AND_DIRECTORIES()
     { for (glob_sequence_t::const_iterator b = directories.begin(); b != directories.end(); ++b)
     {
         TEST_BOOLEAN_TRUE(traits_m_t::is_directory(stlsoft::c_str_ptr(*b)));
-        TEST_BOOLEAN_TRUE(!traits_m_t::is_path_absolute(stlsoft::c_str_ptr(*b)));
+        TEST_BOOLEAN_TRUE(!traits_m_t::path_is_absolute(stlsoft::c_str_ptr(*b)));
     }}
 
     TEST_PASSED();
@@ -339,7 +367,7 @@ static void TEST_DOTSLASHSTARDOTSTAR_AND_FILES_absolutePath()
     { for (glob_sequence_t::const_iterator b = files.begin(); b != files.end(); ++b)
     {
         TEST_BOOLEAN_TRUE(traits_m_t::is_file(stlsoft::c_str_ptr(*b)));
-        TEST_BOOLEAN_TRUE(traits_m_t::is_path_absolute(stlsoft::c_str_ptr(*b)));
+        TEST_BOOLEAN_TRUE(entry_is_absolute_path_result_(stlsoft::c_str_ptr(*b)));
     }}
 
     TEST_PASSED();
@@ -352,7 +380,7 @@ static void TEST_DOTSLASHSTARDOTSTAR_AND_DIRECTORIES_absolutePath()
     { for (glob_sequence_t::const_iterator b = directories.begin(); b != directories.end(); ++b)
     {
         TEST_BOOLEAN_TRUE(traits_m_t::is_directory(stlsoft::c_str_ptr(*b)));
-        TEST_BOOLEAN_TRUE(traits_m_t::is_path_absolute(stlsoft::c_str_ptr(*b)));
+        TEST_BOOLEAN_TRUE(entry_is_absolute_path_result_(stlsoft::c_str_ptr(*b)));
     }}
 
     TEST_PASSED();
@@ -365,7 +393,7 @@ static void TEST_DOTDOTSLASHSTARDOTSTAR_AND_FILES_absolutePath()
     { for (glob_sequence_t::const_iterator b = files.begin(); b != files.end(); ++b)
     {
         TEST_BOOLEAN_TRUE(traits_m_t::is_file(stlsoft::c_str_ptr(*b)));
-        TEST_BOOLEAN_TRUE(traits_m_t::is_path_absolute(stlsoft::c_str_ptr(*b)));
+        TEST_BOOLEAN_TRUE(entry_is_absolute_path_result_(stlsoft::c_str_ptr(*b)));
     }}
 
     TEST_PASSED();
@@ -378,7 +406,7 @@ static void TEST_DOTDOTSLASHSTARDOTSTAR_AND_DIRECTORIES_absolutePath()
     { for (glob_sequence_t::const_iterator b = directories.begin(); b != directories.end(); ++b)
     {
         TEST_BOOLEAN_TRUE(traits_m_t::is_directory(stlsoft::c_str_ptr(*b)));
-        TEST_BOOLEAN_TRUE(traits_m_t::is_path_absolute(stlsoft::c_str_ptr(*b)));
+        TEST_BOOLEAN_TRUE(entry_is_absolute_path_result_(stlsoft::c_str_ptr(*b)));
     }}
 
     TEST_PASSED();
@@ -391,7 +419,7 @@ static void TEST_DOTSTAR()
     { for (glob_sequence_t::const_iterator b = files.begin(); b != files.end(); ++b)
     {
         TEST_BOOLEAN_TRUE(traits_m_t::file_exists(stlsoft::c_str_ptr(*b)));
-        TEST_BOOLEAN_TRUE(!traits_m_t::is_path_absolute(stlsoft::c_str_ptr(*b)));
+        TEST_BOOLEAN_TRUE(!traits_m_t::path_is_absolute(stlsoft::c_str_ptr(*b)));
 
         TEST_MS_NE(".", *b);
         TEST_MS_NE("..", *b);
@@ -407,7 +435,7 @@ static void TEST_DOTSTAR_AND_includeDots()
     { for (glob_sequence_t::const_iterator b = files.begin(); b != files.end(); ++b)
     {
         TEST_BOOLEAN_TRUE(traits_m_t::file_exists(stlsoft::c_str_ptr(*b)));
-        TEST_BOOLEAN_TRUE(!traits_m_t::is_path_absolute(stlsoft::c_str_ptr(*b)));
+        TEST_BOOLEAN_TRUE(!traits_m_t::path_is_absolute(stlsoft::c_str_ptr(*b)));
     }}
 
     TEST_PASSED();
@@ -421,7 +449,7 @@ static void TEST_DOTSTAR_AND_matchPeriod()
     { for (glob_sequence_t::const_iterator b = files.begin(); b != files.end(); ++b)
     {
         TEST_BOOLEAN_TRUE(traits_m_t::file_exists(stlsoft::c_str_ptr(*b)));
-        TEST_BOOLEAN_TRUE(!traits_m_t::is_path_absolute(stlsoft::c_str_ptr(*b)));
+        TEST_BOOLEAN_TRUE(!traits_m_t::path_is_absolute(stlsoft::c_str_ptr(*b)));
 
         TEST_MS_NE(".", *b);
         TEST_MS_NE("..", *b);
@@ -439,7 +467,7 @@ static void TEST_DOTSTAR_AND_includeDots_matchPeriod()
     { for (glob_sequence_t::const_iterator b = files.begin(); b != files.end(); ++b)
     {
         TEST_BOOLEAN_TRUE(traits_m_t::file_exists(stlsoft::c_str_ptr(*b)));
-        TEST_BOOLEAN_TRUE(!traits_m_t::is_path_absolute(stlsoft::c_str_ptr(*b)));
+        TEST_BOOLEAN_TRUE(!traits_m_t::path_is_absolute(stlsoft::c_str_ptr(*b)));
     }}
 
     TEST_PASSED();
@@ -473,7 +501,7 @@ static void TEST_DOT_AND_DOT_AND_includeDots()
 #endif
     {
         TEST_BOOLEAN_TRUE(traits_m_t::is_directory(stlsoft::c_str_ptr(*b)));
-        TEST_BOOLEAN_TRUE(!traits_m_t::is_path_absolute(stlsoft::c_str_ptr(*b)));
+        TEST_BOOLEAN_TRUE(!traits_m_t::path_is_absolute(stlsoft::c_str_ptr(*b)));
     }}
 
     TEST_PASSED();
@@ -486,7 +514,7 @@ static void TEST_DOT_AND_DOTDOT()
     { for (glob_sequence_t::const_iterator b = files.begin(); b != files.end(); ++b)
     {
         TEST_BOOLEAN_TRUE(traits_m_t::is_directory(stlsoft::c_str_ptr(*b)));
-        TEST_BOOLEAN_TRUE(!traits_m_t::is_path_absolute(stlsoft::c_str_ptr(*b)));
+        TEST_BOOLEAN_TRUE(!traits_m_t::path_is_absolute(stlsoft::c_str_ptr(*b)));
     }}
 
     TEST_PASSED();
@@ -499,7 +527,7 @@ static void TEST_DOT_AND_DOTDOT_AND_includeDots()
     { for (glob_sequence_t::const_iterator b = files.begin(); b != files.end(); ++b)
     {
         TEST_BOOLEAN_TRUE(traits_m_t::is_directory(stlsoft::c_str_ptr(*b)));
-        TEST_BOOLEAN_TRUE(!traits_m_t::is_path_absolute(stlsoft::c_str_ptr(*b)));
+        TEST_BOOLEAN_TRUE(!traits_m_t::path_is_absolute(stlsoft::c_str_ptr(*b)));
     }}
 
     TEST_PASSED();
@@ -512,7 +540,7 @@ static void TEST_DOT_AND_DOT_AND_absolutePath()
     { for (glob_sequence_t::const_iterator b = files.begin(); b != files.end(); ++b)
     {
         TEST_BOOLEAN_TRUE(traits_m_t::is_directory(stlsoft::c_str_ptr(*b)));
-        TEST_BOOLEAN_TRUE(traits_m_t::is_path_absolute(stlsoft::c_str_ptr(*b)));
+        TEST_BOOLEAN_TRUE(entry_is_absolute_path_result_(stlsoft::c_str_ptr(*b)));
     }}
 
     TEST_PASSED();
@@ -525,7 +553,7 @@ static void TEST_DOT_AND_DOT_AND_absolutePath_includeDots()
     { for (glob_sequence_t::const_iterator b = files.begin(); b != files.end(); ++b)
     {
         TEST_BOOLEAN_TRUE(traits_m_t::is_directory(stlsoft::c_str_ptr(*b)));
-        TEST_BOOLEAN_TRUE(traits_m_t::is_path_absolute(stlsoft::c_str_ptr(*b)));
+        TEST_BOOLEAN_TRUE(entry_is_absolute_path_result_(stlsoft::c_str_ptr(*b)));
     }}
 
     TEST_PASSED();
@@ -538,7 +566,7 @@ static void TEST_DOT_AND_DOTDOT_AND_absolutePath()
     { for (glob_sequence_t::const_iterator b = files.begin(); b != files.end(); ++b)
     {
         TEST_BOOLEAN_TRUE(traits_m_t::is_directory(stlsoft::c_str_ptr(*b)));
-        TEST_BOOLEAN_TRUE(traits_m_t::is_path_absolute(stlsoft::c_str_ptr(*b)));
+        TEST_BOOLEAN_TRUE(entry_is_absolute_path_result_(stlsoft::c_str_ptr(*b)));
     }}
 
     TEST_PASSED();
@@ -551,7 +579,7 @@ static void TEST_DOT_AND_DOTDOT_AND_absolutePath_includeDots()
     { for (glob_sequence_t::const_iterator b = files.begin(); b != files.end(); ++b)
     {
         TEST_BOOLEAN_TRUE(traits_m_t::is_directory(stlsoft::c_str_ptr(*b)));
-        TEST_BOOLEAN_TRUE(traits_m_t::is_path_absolute(stlsoft::c_str_ptr(*b)));
+        TEST_BOOLEAN_TRUE(entry_is_absolute_path_result_(stlsoft::c_str_ptr(*b)));
     }}
 
     TEST_PASSED();
@@ -564,7 +592,7 @@ static void TEST_DOT_AND_STARDOTSTAR_AND_FILES()
     { for (glob_sequence_t::const_iterator b = files.begin(); b != files.end(); ++b)
     {
         TEST_BOOLEAN_TRUE(traits_m_t::is_file(stlsoft::c_str_ptr(*b)));
-        TEST_BOOLEAN_TRUE(!traits_m_t::is_path_absolute(stlsoft::c_str_ptr(*b)));
+        TEST_BOOLEAN_TRUE(!traits_m_t::path_is_absolute(stlsoft::c_str_ptr(*b)));
     }}
 
     TEST_PASSED();
@@ -577,7 +605,7 @@ static void TEST_DOT_AND_STARDOTSTAR_AND_DIRECTORIES()
     { for (glob_sequence_t::const_iterator b = directories.begin(); b != directories.end(); ++b)
     {
         TEST_BOOLEAN_TRUE(traits_m_t::is_directory(stlsoft::c_str_ptr(*b)));
-        TEST_BOOLEAN_TRUE(!traits_m_t::is_path_absolute(stlsoft::c_str_ptr(*b)));
+        TEST_BOOLEAN_TRUE(!traits_m_t::path_is_absolute(stlsoft::c_str_ptr(*b)));
     }}
 
     TEST_PASSED();
@@ -590,7 +618,7 @@ static void TEST_DOT_AND_STARDOTSTAR_AND_FILES_absolutePath()
     { for (glob_sequence_t::const_iterator b = files.begin(); b != files.end(); ++b)
     {
         TEST_BOOLEAN_TRUE(traits_m_t::is_file(stlsoft::c_str_ptr(*b)));
-        TEST_BOOLEAN_TRUE(traits_m_t::is_path_absolute(stlsoft::c_str_ptr(*b)));
+        TEST_BOOLEAN_TRUE(entry_is_absolute_path_result_(stlsoft::c_str_ptr(*b)));
     }}
 
     TEST_PASSED();
@@ -603,7 +631,7 @@ static void TEST_DOT_AND_STARDOTSTAR_AND_DIRECTORIES_absolutePath()
     { for (glob_sequence_t::const_iterator b = directories.begin(); b != directories.end(); ++b)
     {
         TEST_BOOLEAN_TRUE(traits_m_t::is_directory(stlsoft::c_str_ptr(*b)));
-        TEST_BOOLEAN_TRUE(traits_m_t::is_path_absolute(stlsoft::c_str_ptr(*b)));
+        TEST_BOOLEAN_TRUE(entry_is_absolute_path_result_(stlsoft::c_str_ptr(*b)));
     }}
 
     TEST_PASSED();
@@ -616,7 +644,7 @@ static void TEST_DOTDOT_AND_STARDOTSTAR_AND_FILES_absolutePath()
     { for (glob_sequence_t::const_iterator b = files.begin(); b != files.end(); ++b)
     {
         TEST_BOOLEAN_TRUE(traits_m_t::is_file(stlsoft::c_str_ptr(*b)));
-        TEST_BOOLEAN_TRUE(traits_m_t::is_path_absolute(stlsoft::c_str_ptr(*b)));
+        TEST_BOOLEAN_TRUE(entry_is_absolute_path_result_(stlsoft::c_str_ptr(*b)));
     }}
 
     TEST_PASSED();
@@ -629,7 +657,7 @@ static void TEST_DOTDOT_AND_STARDOTSTAR_AND_DIRECTORIES_absolutePath()
     { for (glob_sequence_t::const_iterator b = directories.begin(); b != directories.end(); ++b)
     {
         TEST_BOOLEAN_TRUE(traits_m_t::is_directory(stlsoft::c_str_ptr(*b)));
-        TEST_BOOLEAN_TRUE(traits_m_t::is_path_absolute(stlsoft::c_str_ptr(*b)));
+        TEST_BOOLEAN_TRUE(entry_is_absolute_path_result_(stlsoft::c_str_ptr(*b)));
     }}
 
     TEST_PASSED();

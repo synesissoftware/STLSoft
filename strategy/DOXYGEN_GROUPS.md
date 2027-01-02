@@ -18,6 +18,7 @@ Strategy note for **STLSoft** defining the two forms in which member groups of a
 
 ## Forms
 
+
 ### Full Group Form (FGF)
 
 The form Doxygen requires: a two-line opener, the access specifier, and an explicit closer.
@@ -29,6 +30,7 @@ public:
     typedef int                                             value_type;
 /// @}
 ```
+
 
 ### Simplified Group Form (SGF)
 
@@ -86,6 +88,7 @@ To add a section, add a line to the file. To accept a synonym, append it as an a
 .dev/bin/convert-doxy-groups.rb --to-sgf --check $(find include -name '*.h*')
 ```
 
+
 ### Validation
 
 ```bash
@@ -132,6 +135,7 @@ In `line-preserving` mode the opener becomes a single line, and the closer is pl
 
 `--in-place` is available only for `expansive`.
 
+
 ### Doxygen integration
 
 **generate_doxygen.sh** converts **doc/** and **include/** once, in a single Ruby process:
@@ -141,6 +145,7 @@ ruby .dev/bin/convert-doxy-groups.rb --to-fgf --mode line-preserving --warn-only
 ```
 
 It then runs Doxygen on that copy. Line-preserving conversion keeps warning and source-link line numbers aligned with the SGF sources. `--warn-only` makes problems visible on standard error without failing the conversion. `STRIP_FROM_PATH` is overridden so displayed include names stay relative to **include/** (for example `stlsoft/stlsoft.h`). `SOURCE_BROWSER` listings show the line-preserving FGF copy.
+
 
 ### Reversibility
 
@@ -158,6 +163,5 @@ The tool reports, and leaves unchanged, any group it cannot process. The operato
 | no end of type found | unbalanced braces, or an opener outside a type |
 | no closer found | a malformed `/// @}` (e.g. `///  @}`), or an unterminated group |
 | cannot be represented losslessly | non-canonical layout, e.g. a blank line before the closer, or a bare access specifier following a group |
-
 
 <!-- ########################### end of file ########################### -->

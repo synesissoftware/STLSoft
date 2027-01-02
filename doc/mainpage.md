@@ -82,5 +82,4 @@ Projects that depend on **STLSoft**:
 | [shwild](https://github.com/synesissoftware/shwild) | Optional dependency (`USE_STLSOFT_PKG`) |
 | [xTests](https://github.com/synesissoftware/xTests) | Testing library; used for the **STLSoft** unit and component tests |
 
-
 <!-- ########################### end of file ########################### -->

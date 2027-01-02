@@ -69,8 +69,10 @@ namespace {
     static void TEST_OP_ADDASSIGN();
     static void TEST_OP_ADD();
     static void TEST_PUSH();
-    static void TEST_SWAP();
-    static void TEST_SWAP_STD();
+    static void TEST_SWAP_MEMBER();
+    static void TEST_SWAP_BY_ADL();
+    static void TEST_SWAP_stlsoft_swap();
+    static void TEST_SWAP_USING_std_swap();
     static void TEST_ITERATION_ORDER();
 } // anonymous namespace
 
@@ -104,8 +106,10 @@ int main(int argc, char *argv[])
         XTESTS_RUN_CASE(TEST_OP_ADDASSIGN);
         XTESTS_RUN_CASE(TEST_OP_ADD);
         XTESTS_RUN_CASE(TEST_PUSH);
-        XTESTS_RUN_CASE(TEST_SWAP);
-        XTESTS_RUN_CASE(TEST_SWAP_STD);
+        XTESTS_RUN_CASE(TEST_SWAP_MEMBER);
+        XTESTS_RUN_CASE(TEST_SWAP_BY_ADL);
+        XTESTS_RUN_CASE(TEST_SWAP_stlsoft_swap);
+        XTESTS_RUN_CASE(TEST_SWAP_USING_std_swap);
         XTESTS_RUN_CASE(TEST_ITERATION_ORDER);
 
         XTESTS_PRINT_RESULTS();
@@ -1560,7 +1564,7 @@ static void TEST_PUSH()
 #endif /* C++ */
 }
 
-static void TEST_SWAP()
+static void TEST_SWAP_MEMBER()
 {
     {
         fm_ordered_int_t    fm1;
@@ -1663,8 +1667,216 @@ static void TEST_SWAP()
     }
 }
 
-static void TEST_SWAP_STD()
+static void TEST_SWAP_BY_ADL()
 {
+    {
+        fm_ordered_int_t    fm1;
+        fm_ordered_int_t    fm2;
+
+        TEST_BOOLEAN_TRUE(fm1.empty());
+        TEST_BOOLEAN_TRUE(fm2.empty());
+        TEST_INT_EQ(0u, fm1.size());
+        TEST_INT_EQ(0u, fm1.total());
+        TEST_INT_EQ(0u, fm2.size());
+        TEST_INT_EQ(0u, fm2.total());
+
+        swap(fm1, fm2);
+
+        TEST_BOOLEAN_TRUE(fm1.empty());
+        TEST_BOOLEAN_TRUE(fm2.empty());
+        TEST_INT_EQ(0u, fm1.size());
+        TEST_INT_EQ(0u, fm1.total());
+        TEST_INT_EQ(0u, fm2.size());
+        TEST_INT_EQ(0u, fm2.total());
+
+        swap(fm2, fm1);
+
+        TEST_BOOLEAN_TRUE(fm1.empty());
+        TEST_BOOLEAN_TRUE(fm2.empty());
+        TEST_INT_EQ(0u, fm1.size());
+        TEST_INT_EQ(0u, fm1.total());
+        TEST_INT_EQ(0u, fm2.size());
+        TEST_INT_EQ(0u, fm2.total());
+    }
+
+    {
+        fm_ordered_int_t    fm1;
+        fm_ordered_int_t    fm2;
+
+        fm1.push_n(1, 3);
+        fm1.push(2);
+        fm2.push_n(-2, 7);
+
+        TEST_BOOLEAN_FALSE(fm1.empty());
+        TEST_BOOLEAN_FALSE(fm2.empty());
+        TEST_INT_EQ(2u, fm1.size());
+        TEST_INT_EQ(4u, fm1.total());
+        TEST_INT_EQ(1u, fm2.size());
+        TEST_INT_EQ(7u, fm2.total());
+
+        TEST_INT_EQ(0u, fm1.count(0));
+        TEST_INT_EQ(0u, fm2.count(100));
+        TEST_INT_EQ(3u, fm1.count(1));
+        TEST_INT_EQ(1u, fm1.count(2));
+        TEST_INT_EQ(7u, fm2.count(-2));
+
+        TEST_INT_EQ(0u, fm1[0]);
+        TEST_INT_EQ(0u, fm2[100]);
+        TEST_INT_EQ(3u, fm1[1]);
+        TEST_INT_EQ(1u, fm1[2]);
+        TEST_INT_EQ(7u, fm2[-2]);
+
+        swap(fm1, fm2);
+
+        TEST_BOOLEAN_FALSE(fm1.empty());
+        TEST_BOOLEAN_FALSE(fm2.empty());
+        TEST_INT_EQ(1u, fm1.size());
+        TEST_INT_EQ(7u, fm1.total());
+        TEST_INT_EQ(2u, fm2.size());
+        TEST_INT_EQ(4u, fm2.total());
+
+        TEST_INT_EQ(0u, fm1.count(0));
+        TEST_INT_EQ(0u, fm2.count(100));
+        TEST_INT_EQ(7u, fm1.count(-2));
+        TEST_INT_EQ(3u, fm2.count(1));
+        TEST_INT_EQ(1u, fm2.count(2));
+
+        TEST_INT_EQ(0u, fm1[0]);
+        TEST_INT_EQ(0u, fm2[100]);
+        TEST_INT_EQ(7u, fm1[-2]);
+        TEST_INT_EQ(3u, fm2[1]);
+        TEST_INT_EQ(1u, fm2[2]);
+
+        swap(fm2, fm1);
+
+        TEST_BOOLEAN_FALSE(fm1.empty());
+        TEST_BOOLEAN_FALSE(fm2.empty());
+        TEST_INT_EQ(2u, fm1.size());
+        TEST_INT_EQ(4u, fm1.total());
+        TEST_INT_EQ(1u, fm2.size());
+        TEST_INT_EQ(7u, fm2.total());
+
+        TEST_INT_EQ(0u, fm1.count(0));
+        TEST_INT_EQ(0u, fm2.count(100));
+        TEST_INT_EQ(3u, fm1.count(1));
+        TEST_INT_EQ(1u, fm1.count(2));
+        TEST_INT_EQ(7u, fm2.count(-2));
+
+        TEST_INT_EQ(0u, fm1[0]);
+        TEST_INT_EQ(0u, fm2[100]);
+        TEST_INT_EQ(3u, fm1[1]);
+        TEST_INT_EQ(1u, fm1[2]);
+        TEST_INT_EQ(7u, fm2[-2]);
+    }
+}
+
+static void TEST_SWAP_stlsoft_swap()
+{
+    {
+        fm_ordered_int_t    fm1;
+        fm_ordered_int_t    fm2;
+
+        TEST_BOOLEAN_TRUE(fm1.empty());
+        TEST_BOOLEAN_TRUE(fm2.empty());
+        TEST_INT_EQ(0u, fm1.size());
+        TEST_INT_EQ(0u, fm1.total());
+        TEST_INT_EQ(0u, fm2.size());
+        TEST_INT_EQ(0u, fm2.total());
+
+        stlsoft::swap(fm1, fm2);
+
+        TEST_BOOLEAN_TRUE(fm1.empty());
+        TEST_BOOLEAN_TRUE(fm2.empty());
+        TEST_INT_EQ(0u, fm1.size());
+        TEST_INT_EQ(0u, fm1.total());
+        TEST_INT_EQ(0u, fm2.size());
+        TEST_INT_EQ(0u, fm2.total());
+
+        stlsoft::swap(fm2, fm1);
+
+        TEST_BOOLEAN_TRUE(fm1.empty());
+        TEST_BOOLEAN_TRUE(fm2.empty());
+        TEST_INT_EQ(0u, fm1.size());
+        TEST_INT_EQ(0u, fm1.total());
+        TEST_INT_EQ(0u, fm2.size());
+        TEST_INT_EQ(0u, fm2.total());
+    }
+
+    {
+        fm_ordered_int_t    fm1;
+        fm_ordered_int_t    fm2;
+
+        fm1.push_n(1, 3);
+        fm1.push(2);
+        fm2.push_n(-2, 7);
+
+        TEST_BOOLEAN_FALSE(fm1.empty());
+        TEST_BOOLEAN_FALSE(fm2.empty());
+        TEST_INT_EQ(2u, fm1.size());
+        TEST_INT_EQ(4u, fm1.total());
+        TEST_INT_EQ(1u, fm2.size());
+        TEST_INT_EQ(7u, fm2.total());
+
+        TEST_INT_EQ(0u, fm1.count(0));
+        TEST_INT_EQ(0u, fm2.count(100));
+        TEST_INT_EQ(3u, fm1.count(1));
+        TEST_INT_EQ(1u, fm1.count(2));
+        TEST_INT_EQ(7u, fm2.count(-2));
+
+        TEST_INT_EQ(0u, fm1[0]);
+        TEST_INT_EQ(0u, fm2[100]);
+        TEST_INT_EQ(3u, fm1[1]);
+        TEST_INT_EQ(1u, fm1[2]);
+        TEST_INT_EQ(7u, fm2[-2]);
+
+        stlsoft::swap(fm1, fm2);
+
+        TEST_BOOLEAN_FALSE(fm1.empty());
+        TEST_BOOLEAN_FALSE(fm2.empty());
+        TEST_INT_EQ(1u, fm1.size());
+        TEST_INT_EQ(7u, fm1.total());
+        TEST_INT_EQ(2u, fm2.size());
+        TEST_INT_EQ(4u, fm2.total());
+
+        TEST_INT_EQ(0u, fm1.count(0));
+        TEST_INT_EQ(0u, fm2.count(100));
+        TEST_INT_EQ(7u, fm1.count(-2));
+        TEST_INT_EQ(3u, fm2.count(1));
+        TEST_INT_EQ(1u, fm2.count(2));
+
+        TEST_INT_EQ(0u, fm1[0]);
+        TEST_INT_EQ(0u, fm2[100]);
+        TEST_INT_EQ(7u, fm1[-2]);
+        TEST_INT_EQ(3u, fm2[1]);
+        TEST_INT_EQ(1u, fm2[2]);
+
+        stlsoft::swap(fm2, fm1);
+
+        TEST_BOOLEAN_FALSE(fm1.empty());
+        TEST_BOOLEAN_FALSE(fm2.empty());
+        TEST_INT_EQ(2u, fm1.size());
+        TEST_INT_EQ(4u, fm1.total());
+        TEST_INT_EQ(1u, fm2.size());
+        TEST_INT_EQ(7u, fm2.total());
+
+        TEST_INT_EQ(0u, fm1.count(0));
+        TEST_INT_EQ(0u, fm2.count(100));
+        TEST_INT_EQ(3u, fm1.count(1));
+        TEST_INT_EQ(1u, fm1.count(2));
+        TEST_INT_EQ(7u, fm2.count(-2));
+
+        TEST_INT_EQ(0u, fm1[0]);
+        TEST_INT_EQ(0u, fm2[100]);
+        TEST_INT_EQ(3u, fm1[1]);
+        TEST_INT_EQ(1u, fm1[2]);
+        TEST_INT_EQ(7u, fm2[-2]);
+    }
+}
+
+static void TEST_SWAP_USING_std_swap()
+{
+    using std::swap;
+
     {
         {
             fm_ordered_int_t    fm1;
@@ -1677,7 +1889,7 @@ static void TEST_SWAP_STD()
             TEST_INT_EQ(0u, fm2.size());
             TEST_INT_EQ(0u, fm2.total());
 
-            std::swap(fm1, fm2);
+            swap(fm1, fm2);
 
             TEST_BOOLEAN_TRUE(fm1.empty());
             TEST_BOOLEAN_TRUE(fm2.empty());
@@ -1686,7 +1898,7 @@ static void TEST_SWAP_STD()
             TEST_INT_EQ(0u, fm2.size());
             TEST_INT_EQ(0u, fm2.total());
 
-            std::swap(fm2, fm1);
+            swap(fm2, fm1);
 
             TEST_BOOLEAN_TRUE(fm1.empty());
             TEST_BOOLEAN_TRUE(fm2.empty());
@@ -1723,7 +1935,7 @@ static void TEST_SWAP_STD()
             TEST_INT_EQ(1u, fm1[2]);
             TEST_INT_EQ(7u, fm2[-2]);
 
-            std::swap(fm1, fm2);
+            swap(fm1, fm2);
 
             TEST_BOOLEAN_FALSE(fm1.empty());
             TEST_BOOLEAN_FALSE(fm2.empty());
@@ -1744,7 +1956,7 @@ static void TEST_SWAP_STD()
             TEST_INT_EQ(3u, fm2[1]);
             TEST_INT_EQ(1u, fm2[2]);
 
-            std::swap(fm2, fm1);
+            swap(fm2, fm1);
 
             TEST_BOOLEAN_FALSE(fm1.empty());
             TEST_BOOLEAN_FALSE(fm2.empty());
@@ -1780,7 +1992,7 @@ static void TEST_SWAP_STD()
             TEST_INT_EQ(0u, fm2.size());
             TEST_INT_EQ(0u, fm2.total());
 
-            std::swap(fm1, fm2);
+            swap(fm1, fm2);
 
             TEST_BOOLEAN_TRUE(fm1.empty());
             TEST_BOOLEAN_TRUE(fm2.empty());
@@ -1789,7 +2001,7 @@ static void TEST_SWAP_STD()
             TEST_INT_EQ(0u, fm2.size());
             TEST_INT_EQ(0u, fm2.total());
 
-            std::swap(fm2, fm1);
+            swap(fm2, fm1);
 
             TEST_BOOLEAN_TRUE(fm1.empty());
             TEST_BOOLEAN_TRUE(fm2.empty());
@@ -1826,7 +2038,7 @@ static void TEST_SWAP_STD()
             TEST_INT_EQ(1u, fm1[2]);
             TEST_INT_EQ(7u, fm2[-2]);
 
-            std::swap(fm1, fm2);
+            swap(fm1, fm2);
 
             TEST_BOOLEAN_FALSE(fm1.empty());
             TEST_BOOLEAN_FALSE(fm2.empty());
@@ -1847,7 +2059,7 @@ static void TEST_SWAP_STD()
             TEST_INT_EQ(3u, fm2[1]);
             TEST_INT_EQ(1u, fm2[2]);
 
-            std::swap(fm2, fm1);
+            swap(fm2, fm1);
 
             TEST_BOOLEAN_FALSE(fm1.empty());
             TEST_BOOLEAN_FALSE(fm2.empty());

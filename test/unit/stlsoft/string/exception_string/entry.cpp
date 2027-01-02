@@ -4,7 +4,7 @@
  * Purpose: Unit-tests for `stlsoft::exception_string`.
  *
  * Created: 3rd February 2011
- * Updated: 28th December 2026
+ * Updated: 1st January 2027
  *
  * ////////////////////////////////////////////////////////////////////// */
 
@@ -66,13 +66,11 @@ namespace {
 
     static void TEST_STRING_CONCATENATION_SHORT();
     static void TEST_STRING_CONCATENATION_GROWING_LENGTHS();
-#if _STLSOFT_VER >= 0x010D0000
 
     static void TEST_SWAP_MEMBER();
     static void TEST_SWAP_stlsoft_swap();
-    static void TEST_SWAP_std_swap();
+    static void TEST_SWAP_USING_std_swap();
     static void TEST_CTOR_CHAR_THEN_APPEND_DISABLED();
-#endif
 } // anonymous namespace
 
 
@@ -87,7 +85,7 @@ int main(int argc, char *argv[])
 
     XTESTS_COMMANDLINE_PARSEVERBOSITY(argc, argv, &verbosity);
 
-    if (XTESTS_START_RUNNER("test.unit.stlsoft.string.exception_string", verbosity))
+    if (XTESTS_START_RUNNER(__FILE__, verbosity))
     {
         XTESTS_RUN_CASE(TEST_DEFAULT_INSTANCE);
         XTESTS_RUN_CASE(TEST_CTOR_SHORT);
@@ -105,13 +103,11 @@ int main(int argc, char *argv[])
 
         XTESTS_RUN_CASE(TEST_STRING_CONCATENATION_SHORT);
         XTESTS_RUN_CASE(TEST_STRING_CONCATENATION_GROWING_LENGTHS);
-#if _STLSOFT_VER >= 0x010D0000
 
         XTESTS_RUN_CASE(TEST_SWAP_MEMBER);
         XTESTS_RUN_CASE(TEST_SWAP_stlsoft_swap);
-        XTESTS_RUN_CASE(TEST_SWAP_std_swap);
+        XTESTS_RUN_CASE(TEST_SWAP_USING_std_swap);
         XTESTS_RUN_CASE(TEST_CTOR_CHAR_THEN_APPEND_DISABLED);
-#endif
 
         XTESTS_PRINT_RESULTS();
 
@@ -334,8 +330,6 @@ static void TEST_STRING_CONCATENATION_GROWING_LENGTHS()
     }}
 }
 
-#if _STLSOFT_VER >= 0x010D0000
-
 static void TEST_SWAP_MEMBER()
 {
     { for (size_t i = 1u; i != NUM_ITERATIONS; i *= 10u)
@@ -391,7 +385,7 @@ static void TEST_SWAP_stlsoft_swap()
         TEST_MS_EQ(s1, xs2);
 }
 
-static void TEST_SWAP_std_swap()
+static void TEST_SWAP_USING_std_swap()
 {
         std::string s1("abc");
         std::string s2(2000, '~');
@@ -407,7 +401,9 @@ static void TEST_SWAP_std_swap()
         TEST_INT_EQ(s2.size(), xs2.size());
         TEST_MS_EQ(s2, xs2);
 
-        std::swap(xs1, xs2);
+        using std::swap;
+
+        swap(xs1, xs2);
 
         TEST_BOOLEAN_FALSE(xs1.empty());
         TEST_INT_EQ(s2.size(), xs1.size());
@@ -434,7 +430,6 @@ static void TEST_CTOR_CHAR_THEN_APPEND_DISABLED()
     TEST_MS_EQ("abcdefghijklmnopqrstuvwxyz", xs2);
 # endif /* 0 */
 }
-#endif
 } // anonymous namespace
 
 /* ///////////////////////////// end of file //////////////////////////// */

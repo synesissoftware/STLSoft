@@ -590,7 +590,7 @@ STLSoft_C_string_copy_with_nul_w(
 
 #ifndef STLSOFT_NO_NAMESPACE
 } /* namespace stlsoft */
-#endif /* STLSOFT_NO_NAMESPACE */
+#endif /* !STLSOFT_NO_NAMESPACE */
 
 
 /* /////////////////////////////////////////////////////////////////////////

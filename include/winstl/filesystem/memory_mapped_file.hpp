@@ -4,14 +4,14 @@
  * Purpose: Memory mapped file class.
  *
  * Created: 15th December 1996
- * Updated: 28th December 2026
+ * Updated: 2nd January 2027
  *
  * Thanks:  To Pablo Aguilar for requesting multibyte / wide string
  *          ambivalence. To Joe Mariadassou for requesting swap().
  *
  * Home:    http://stlsoft.org/
  *
- * Copyright (c) 2019-2026, Matthew Wilson and Synesis Information Systems
+ * Copyright (c) 2019-2027, Matthew Wilson and Synesis Information Systems
  * Copyright (c) 1996-2019, Matthew Wilson and Synesis Software
  * All rights reserved.
  *
@@ -56,8 +56,8 @@
 #ifndef STLSOFT_DOCUMENTATION_SKIP_SECTION
 # define WINSTL_VER_WINSTL_FILESYSTEM_HPP_MEMORY_MAPPED_FILE_MAJOR      4
 # define WINSTL_VER_WINSTL_FILESYSTEM_HPP_MEMORY_MAPPED_FILE_MINOR      3
-# define WINSTL_VER_WINSTL_FILESYSTEM_HPP_MEMORY_MAPPED_FILE_REVISION   1
-# define WINSTL_VER_WINSTL_FILESYSTEM_HPP_MEMORY_MAPPED_FILE_EDIT       137
+# define WINSTL_VER_WINSTL_FILESYSTEM_HPP_MEMORY_MAPPED_FILE_REVISION   2
+# define WINSTL_VER_WINSTL_FILESYSTEM_HPP_MEMORY_MAPPED_FILE_EDIT       138
 #endif /* !STLSOFT_DOCUMENTATION_SKIP_SECTION */
 
 
@@ -801,6 +801,7 @@ swap(
 #endif /* !WINSTL_NO_NAMESPACE */
 
 #ifdef STLSOFT_CF_std_NAMESPACE
+# ifdef STLSOFT_ALLOW_std_swap_SPECIALISATIONS
 namespace std
 {
 
@@ -815,6 +816,7 @@ namespace std
     }
 
 } // namespace std
+# endif /* STLSOFT_ALLOW_std_swap_SPECIALISATIONS */
 #endif /* STLSOFT_CF_std_NAMESPACE */
 
 

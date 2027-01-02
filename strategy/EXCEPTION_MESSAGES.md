@@ -241,5 +241,4 @@ Adopt one house form per class and normalise in a single dedicated pass (not mix
 * fix the five ❌ messages immediately, independently of the wider pass;
 * leave `integral_range` printf formats and the identifier-based `out_of_memory_exception` alone — they are deliberate designs, not drift.
 
-
 <!-- ########################### end of file ########################### -->

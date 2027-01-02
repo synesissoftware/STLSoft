@@ -5,11 +5,11 @@
  *          platform discriminations, and definitions of types.
  *
  * Created: 20th March 2005
- * Updated: 10th November 2026
+ * Updated: 7th January 2027
  *
  * Home:    http://stlsoft.org/
  *
- * Copyright (c) 2019-2026, Matthew Wilson and Synesis Information Systems
+ * Copyright (c) 2019-2027, Matthew Wilson and Synesis Information Systems
  * Copyright (c) 2005-2019, Matthew Wilson and Synesis Software
  * All rights reserved.
  *
@@ -50,7 +50,7 @@
 # define PLATFORMSTL_VER_PLATFORMSTL_H_PLATFORMSTL_MAJOR    1
 # define PLATFORMSTL_VER_PLATFORMSTL_H_PLATFORMSTL_MINOR    15
 # define PLATFORMSTL_VER_PLATFORMSTL_H_PLATFORMSTL_REVISION 12
-# define PLATFORMSTL_VER_PLATFORMSTL_H_PLATFORMSTL_EDIT     70
+# define PLATFORMSTL_VER_PLATFORMSTL_H_PLATFORMSTL_EDIT     72
 #endif /* !STLSOFT_DOCUMENTATION_SKIP_SECTION */
 
 /** \file platformstl/platformstl.h
@@ -186,8 +186,8 @@
  * STLSoft version compatibility check(s)
  */
 
-#if _STLSOFT_VER < 0x010C0041
-# error This version of the PlatformSTL libraries requires STLSoft version 1.12.0-alpha1, or later
+#if _STLSOFT_VER < 0x010C0046
+# error This version of the PlatformSTL libraries requires STLSoft version 1.12.0-alpha6, or later
 #endif /* _STLSOFT_VER */
 
 

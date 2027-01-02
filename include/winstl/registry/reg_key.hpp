@@ -5,14 +5,14 @@
  *          specialisations thereof.
  *
  * Created: 19th January 2002
- * Updated: 13th November 2026
+ * Updated: 2nd January 2027
  *
  * Thanks:  To Sam Fisher for spotting the defect in the set_value_()
  *          overload for REG_MULTI_SZ values (widestring only).
  *
  * Home:    http://stlsoft.org/
  *
- * Copyright (c) 2019-2026, Matthew Wilson and Synesis Information Systems
+ * Copyright (c) 2019-2027, Matthew Wilson and Synesis Information Systems
  * Copyright (c) 2002-2019, Matthew Wilson and Synesis Software
  * All rights reserved.
  *
@@ -56,9 +56,9 @@
 
 #ifndef STLSOFT_DOCUMENTATION_SKIP_SECTION
 # define WINSTL_VER_WINSTL_REGISTRY_HPP_REG_KEY_MAJOR       3
-# define WINSTL_VER_WINSTL_REGISTRY_HPP_REG_KEY_MINOR       11
+# define WINSTL_VER_WINSTL_REGISTRY_HPP_REG_KEY_MINOR       12
 # define WINSTL_VER_WINSTL_REGISTRY_HPP_REG_KEY_REVISION    1
-# define WINSTL_VER_WINSTL_REGISTRY_HPP_REG_KEY_EDIT        173
+# define WINSTL_VER_WINSTL_REGISTRY_HPP_REG_KEY_EDIT        174
 #endif /* !STLSOFT_DOCUMENTATION_SKIP_SECTION */
 
 
@@ -1739,6 +1739,25 @@ basic_reg_key<C, T, A>::get_value() const
 
 
 /* /////////////////////////////////////////////////////////////////////////
+ * swapping
+ */
+
+/** Swaps the state of two \link winstl::basic_reg_key basic_reg_key\endlink
+ * instances.
+ */
+template <ss_typename_param_k C, ss_typename_param_k T, ss_typename_param_k A>
+inline
+void
+swap(
+    basic_reg_key<C, T, A>& lhs
+,   basic_reg_key<C, T, A>& rhs
+) STLSOFT_NOEXCEPT
+{
+    lhs.swap(rhs);
+}
+
+
+/* /////////////////////////////////////////////////////////////////////////
  * namespace
  */
 
@@ -1753,6 +1772,7 @@ basic_reg_key<C, T, A>::get_value() const
 #endif /* !WINSTL_NO_NAMESPACE */
 
 #if defined(STLSOFT_CF_std_NAMESPACE)
+# ifdef STLSOFT_ALLOW_std_swap_SPECIALISATIONS
 
 namespace std
 {
@@ -1778,6 +1798,7 @@ namespace std
 #endif /* compiler */
 
 } // anonymous namespace
+# endif /* STLSOFT_ALLOW_std_swap_SPECIALISATIONS */
 #endif /* STLSOFT_CF_std_NAMESPACE */
 
 
