@@ -9,7 +9,7 @@
  *          the terminating NUL (or, for a quoted path, the closing quote).
  *
  * Created: 31st December 2008
- * Updated: 29th December 2026
+ * Updated: 2nd January 2027
  *
  * ////////////////////////////////////////////////////////////////////// */
 
@@ -41,6 +41,9 @@
 /* Standard C header files */
 #include <stdlib.h>
 #include <string.h>
+
+/* Coarse is_path_* coverage is intentional. */
+#include <stlsoft/internal/warnings/push/suppress_deprecation_.h>
 
 
 /* /////////////////////////////////////////////////////////////////////////
@@ -1213,18 +1216,25 @@ static void TEST_path_is_absolute_COUNTED()
         TEST_BOOLEAN_TRUE(filesystem_traits_m_t::path_is_absolute("H:\\a", 3));
         TEST_BOOLEAN_TRUE(filesystem_traits_m_t::path_is_absolute("H:\\./a"));
 
+        /* Truncated UNC prefixes: complete path_is_* false; coarse is_* true. */
         TEST_BOOLEAN_FALSE(filesystem_traits_m_t::path_is_absolute("\\\\svr\\share", 0));
         TEST_BOOLEAN_FALSE(filesystem_traits_m_t::path_is_absolute("\\\\svr\\share", 1));
-        TEST_BOOLEAN_TRUE(filesystem_traits_m_t::path_is_absolute("\\\\svr\\share", 2));
-        TEST_BOOLEAN_TRUE(filesystem_traits_m_t::path_is_absolute("\\\\svr\\share", 3));
+        TEST_BOOLEAN_FALSE(filesystem_traits_m_t::path_is_absolute("\\\\svr\\share", 2));
+        TEST_BOOLEAN_FALSE(filesystem_traits_m_t::path_is_absolute("\\\\svr\\share", 3));
+        TEST_BOOLEAN_TRUE(filesystem_traits_m_t::is_path_absolute("\\\\svr\\share", 2));
+        TEST_BOOLEAN_TRUE(filesystem_traits_m_t::is_path_absolute("\\\\svr\\share", 3));
         TEST_BOOLEAN_FALSE(filesystem_traits_m_t::path_is_absolute("\\\\svr\\share\\a", 0));
         TEST_BOOLEAN_FALSE(filesystem_traits_m_t::path_is_absolute("\\\\svr\\share\\a", 1));
-        TEST_BOOLEAN_TRUE(filesystem_traits_m_t::path_is_absolute("\\\\svr\\share\\a", 2));
-        TEST_BOOLEAN_TRUE(filesystem_traits_m_t::path_is_absolute("\\\\svr\\share\\a", 3));
+        TEST_BOOLEAN_FALSE(filesystem_traits_m_t::path_is_absolute("\\\\svr\\share\\a", 2));
+        TEST_BOOLEAN_FALSE(filesystem_traits_m_t::path_is_absolute("\\\\svr\\share\\a", 3));
+        TEST_BOOLEAN_TRUE(filesystem_traits_m_t::is_path_absolute("\\\\svr\\share\\a", 2));
+        TEST_BOOLEAN_TRUE(filesystem_traits_m_t::is_path_absolute("\\\\svr\\share\\a", 3));
         TEST_BOOLEAN_FALSE(filesystem_traits_m_t::path_is_absolute("\\\\svr\\share\\./a", 0));
         TEST_BOOLEAN_FALSE(filesystem_traits_m_t::path_is_absolute("\\\\svr\\share\\./a", 1));
-        TEST_BOOLEAN_TRUE(filesystem_traits_m_t::path_is_absolute("\\\\svr\\share\\./a", 2));
-        TEST_BOOLEAN_TRUE(filesystem_traits_m_t::path_is_absolute("\\\\svr\\share\\./a", 3));
+        TEST_BOOLEAN_FALSE(filesystem_traits_m_t::path_is_absolute("\\\\svr\\share\\./a", 2));
+        TEST_BOOLEAN_FALSE(filesystem_traits_m_t::path_is_absolute("\\\\svr\\share\\./a", 3));
+        TEST_BOOLEAN_TRUE(filesystem_traits_m_t::is_path_absolute("\\\\svr\\share\\./a", 2));
+        TEST_BOOLEAN_TRUE(filesystem_traits_m_t::is_path_absolute("\\\\svr\\share\\./a", 3));
     }
 
     {
@@ -1277,16 +1287,22 @@ static void TEST_path_is_absolute_COUNTED()
 
         TEST_BOOLEAN_FALSE(filesystem_traits_w_t::path_is_absolute(L"\\\\svr\\share", 0));
         TEST_BOOLEAN_FALSE(filesystem_traits_w_t::path_is_absolute(L"\\\\svr\\share", 1));
-        TEST_BOOLEAN_TRUE(filesystem_traits_w_t::path_is_absolute(L"\\\\svr\\share", 2));
-        TEST_BOOLEAN_TRUE(filesystem_traits_w_t::path_is_absolute(L"\\\\svr\\share", 3));
+        TEST_BOOLEAN_FALSE(filesystem_traits_w_t::path_is_absolute(L"\\\\svr\\share", 2));
+        TEST_BOOLEAN_FALSE(filesystem_traits_w_t::path_is_absolute(L"\\\\svr\\share", 3));
+        TEST_BOOLEAN_TRUE(filesystem_traits_w_t::is_path_absolute(L"\\\\svr\\share", 2));
+        TEST_BOOLEAN_TRUE(filesystem_traits_w_t::is_path_absolute(L"\\\\svr\\share", 3));
         TEST_BOOLEAN_FALSE(filesystem_traits_w_t::path_is_absolute(L"\\\\svr\\share\\a", 0));
         TEST_BOOLEAN_FALSE(filesystem_traits_w_t::path_is_absolute(L"\\\\svr\\share\\a", 1));
-        TEST_BOOLEAN_TRUE(filesystem_traits_w_t::path_is_absolute(L"\\\\svr\\share\\a", 2));
-        TEST_BOOLEAN_TRUE(filesystem_traits_w_t::path_is_absolute(L"\\\\svr\\share\\a", 3));
+        TEST_BOOLEAN_FALSE(filesystem_traits_w_t::path_is_absolute(L"\\\\svr\\share\\a", 2));
+        TEST_BOOLEAN_FALSE(filesystem_traits_w_t::path_is_absolute(L"\\\\svr\\share\\a", 3));
+        TEST_BOOLEAN_TRUE(filesystem_traits_w_t::is_path_absolute(L"\\\\svr\\share\\a", 2));
+        TEST_BOOLEAN_TRUE(filesystem_traits_w_t::is_path_absolute(L"\\\\svr\\share\\a", 3));
         TEST_BOOLEAN_FALSE(filesystem_traits_w_t::path_is_absolute(L"\\\\svr\\share\\./a", 0));
         TEST_BOOLEAN_FALSE(filesystem_traits_w_t::path_is_absolute(L"\\\\svr\\share\\./a", 1));
-        TEST_BOOLEAN_TRUE(filesystem_traits_w_t::path_is_absolute(L"\\\\svr\\share\\./a", 2));
-        TEST_BOOLEAN_TRUE(filesystem_traits_w_t::path_is_absolute(L"\\\\svr\\share\\./a", 3));
+        TEST_BOOLEAN_FALSE(filesystem_traits_w_t::path_is_absolute(L"\\\\svr\\share\\./a", 2));
+        TEST_BOOLEAN_FALSE(filesystem_traits_w_t::path_is_absolute(L"\\\\svr\\share\\./a", 3));
+        TEST_BOOLEAN_TRUE(filesystem_traits_w_t::is_path_absolute(L"\\\\svr\\share\\./a", 2));
+        TEST_BOOLEAN_TRUE(filesystem_traits_w_t::is_path_absolute(L"\\\\svr\\share\\./a", 3));
     }
 }
 
@@ -1638,17 +1654,23 @@ static void TEST_path_is_rooted_COUNTED()
     TEST_BOOLEAN_TRUE(filesystem_traits_m_t::path_is_rooted("H:\\./a"));
 
     TEST_BOOLEAN_FALSE(filesystem_traits_m_t::path_is_rooted("\\\\svr\\share", 0));
-    TEST_BOOLEAN_TRUE(filesystem_traits_m_t::path_is_rooted("\\\\svr\\share", 1));
-    TEST_BOOLEAN_TRUE(filesystem_traits_m_t::path_is_rooted("\\\\svr\\share", 2));
-    TEST_BOOLEAN_TRUE(filesystem_traits_m_t::path_is_rooted("\\\\svr\\share", 3));
+    TEST_BOOLEAN_TRUE(filesystem_traits_m_t::path_is_rooted("\\\\svr\\share", 1)); /* single sep */
+    TEST_BOOLEAN_FALSE(filesystem_traits_m_t::path_is_rooted("\\\\svr\\share", 2)); /* incomplete */
+    TEST_BOOLEAN_FALSE(filesystem_traits_m_t::path_is_rooted("\\\\svr\\share", 3));
+    TEST_BOOLEAN_TRUE(filesystem_traits_m_t::is_path_rooted("\\\\svr\\share", 2));
+    TEST_BOOLEAN_TRUE(filesystem_traits_m_t::is_path_rooted("\\\\svr\\share", 3));
     TEST_BOOLEAN_FALSE(filesystem_traits_m_t::path_is_rooted("\\\\svr\\share\\a", 0));
     TEST_BOOLEAN_TRUE(filesystem_traits_m_t::path_is_rooted("\\\\svr\\share\\a", 1));
-    TEST_BOOLEAN_TRUE(filesystem_traits_m_t::path_is_rooted("\\\\svr\\share\\a", 2));
-    TEST_BOOLEAN_TRUE(filesystem_traits_m_t::path_is_rooted("\\\\svr\\share\\a", 3));
+    TEST_BOOLEAN_FALSE(filesystem_traits_m_t::path_is_rooted("\\\\svr\\share\\a", 2));
+    TEST_BOOLEAN_FALSE(filesystem_traits_m_t::path_is_rooted("\\\\svr\\share\\a", 3));
+    TEST_BOOLEAN_TRUE(filesystem_traits_m_t::is_path_rooted("\\\\svr\\share\\a", 2));
+    TEST_BOOLEAN_TRUE(filesystem_traits_m_t::is_path_rooted("\\\\svr\\share\\a", 3));
     TEST_BOOLEAN_FALSE(filesystem_traits_m_t::path_is_rooted("\\\\svr\\share\\./a", 0));
     TEST_BOOLEAN_TRUE(filesystem_traits_m_t::path_is_rooted("\\\\svr\\share\\./a", 1));
-    TEST_BOOLEAN_TRUE(filesystem_traits_m_t::path_is_rooted("\\\\svr\\share\\./a", 2));
-    TEST_BOOLEAN_TRUE(filesystem_traits_m_t::path_is_rooted("\\\\svr\\share\\./a", 3));
+    TEST_BOOLEAN_FALSE(filesystem_traits_m_t::path_is_rooted("\\\\svr\\share\\./a", 2));
+    TEST_BOOLEAN_FALSE(filesystem_traits_m_t::path_is_rooted("\\\\svr\\share\\./a", 3));
+    TEST_BOOLEAN_TRUE(filesystem_traits_m_t::is_path_rooted("\\\\svr\\share\\./a", 2));
+    TEST_BOOLEAN_TRUE(filesystem_traits_m_t::is_path_rooted("\\\\svr\\share\\./a", 3));
 }
 
 static void TEST_is_path_UNC_C_STRING()
@@ -1746,19 +1768,23 @@ static void TEST_is_path_UNC_COUNTED()
     }
 }
 
-/* R9: string predicates stay coarse; classify lattice is authoritative for
- * incompleteness. Complete UNC roots agree on both surfaces.
+/* R9 revised: is_path_* = coarse (deprecated); path_is_* = complete
+ * classification.
  */
 static void TEST_TRAITS_VS_CLASSIFY_UNC_COARSENESS()
 {
     filesystem_traits_m_t::path_classification_results_type results;
 
-    /* Incomplete host-only: traits UNC+absolute; classify UncIncomplete. */
+    /* Incomplete host-only: coarse is_* true; complete path_is_* false. */
     {
         char const* const path = "\\\\svr";
 
         TEST_BOOLEAN_TRUE(filesystem_traits_m_t::is_path_UNC(path));
-        TEST_BOOLEAN_TRUE(filesystem_traits_m_t::path_is_absolute(path));
+        TEST_BOOLEAN_TRUE(filesystem_traits_m_t::is_path_absolute(path));
+        TEST_BOOLEAN_TRUE(filesystem_traits_m_t::is_path_rooted(path));
+        TEST_BOOLEAN_FALSE(filesystem_traits_m_t::path_is_UNC(path));
+        TEST_BOOLEAN_FALSE(filesystem_traits_m_t::path_is_absolute(path));
+        TEST_BOOLEAN_FALSE(filesystem_traits_m_t::path_is_rooted(path));
 
         filesystem_traits_m_t::path_classification_type const pc =
             filesystem_traits_m_t::path_classify(path, 5u, 0, &results);
@@ -1768,11 +1794,13 @@ static void TEST_TRAITS_VS_CLASSIFY_UNC_COARSENESS()
         TEST_BOOLEAN_FALSE(filesystem_traits_m_t::path_is_rooted(pc));
     }
 
-    /* Complete root without trailing sep: both surfaces absolute. */
+    /* Complete root: coarse and complete agree. */
     {
         char const* const path = "\\\\svr\\share";
 
         TEST_BOOLEAN_TRUE(filesystem_traits_m_t::is_path_UNC(path));
+        TEST_BOOLEAN_TRUE(filesystem_traits_m_t::path_is_UNC(path));
+        TEST_BOOLEAN_TRUE(filesystem_traits_m_t::is_path_absolute(path));
         TEST_BOOLEAN_TRUE(filesystem_traits_m_t::path_is_absolute(path));
 
         filesystem_traits_m_t::path_classification_type const pc =
@@ -1783,12 +1811,15 @@ static void TEST_TRAITS_VS_CLASSIFY_UNC_COARSENESS()
         TEST_BOOLEAN_TRUE(filesystem_traits_m_t::path_is_rooted(pc));
     }
 
-    /* Slash-rooted: neither surface absolute. */
+    /* Slash-rooted: not absolute; rooted on both string families. */
     {
         char const* const path = "\\foo";
 
         TEST_BOOLEAN_FALSE(filesystem_traits_m_t::is_path_UNC(path));
+        TEST_BOOLEAN_FALSE(filesystem_traits_m_t::path_is_UNC(path));
+        TEST_BOOLEAN_FALSE(filesystem_traits_m_t::is_path_absolute(path));
         TEST_BOOLEAN_FALSE(filesystem_traits_m_t::path_is_absolute(path));
+        TEST_BOOLEAN_TRUE(filesystem_traits_m_t::is_path_rooted(path));
         TEST_BOOLEAN_TRUE(filesystem_traits_m_t::path_is_rooted(path));
 
         filesystem_traits_m_t::path_classification_type const pc =
@@ -1802,11 +1833,9 @@ static void TEST_TRAITS_VS_CLASSIFY_UNC_COARSENESS()
 
 /* Finding 10: systematic string vs path_is_*(pc) cross-check.
  *
- * On path-classify, string path_is_absolute / is_path_UNC remain coarse
- * (\\\\ prefix). Lattice-complete string path_is_* lives on
- * path-classify.full. Rows below lock agreement on complete forms and the
- * intentional coarse over-accept on incomplete / Invalid \\\\-prefixed
- * forms (contract side-by-side table).
+ * Complete string path_is_absolute / path_is_rooted agree with the pc
+ * predicates. Coarse is_path_UNC still over-accepts incomplete / Invalid
+ * \\\\-prefixed forms. Rows below lock that split.
  */
 #define TRAITS_STRING_VS_PC_(                                                   \
     path                                                                        \
@@ -1889,18 +1918,20 @@ static void TEST_path_is_string_vs_pc()
         "\\\\a\\b", winstl_C_PathType_UncRooted, 1, 1, 1, 1, 1
     );
 
-    /* Incomplete / bare UNC — string coarse over-accept; pc false. */
+    /* Incomplete / bare UNC — coarse is_path_UNC over-accepts; complete
+     * string path_is_* agree with pc (not absolute / rooted).
+     */
     TRAITS_STRING_VS_PC_(
-        "\\\\", winstl_C_PathType_Invalid, 1, 1, 1, 0, 0
+        "\\\\", winstl_C_PathType_Invalid, 1, 0, 0, 0, 0
     );
     TRAITS_STRING_VS_PC_(
-        "\\\\a", winstl_C_PathType_UncIncomplete, 1, 1, 1, 0, 0
+        "\\\\a", winstl_C_PathType_UncIncomplete, 1, 0, 0, 0, 0
     );
     TRAITS_STRING_VS_PC_(
-        "\\\\ab", winstl_C_PathType_UncIncomplete, 1, 1, 1, 0, 0
+        "\\\\ab", winstl_C_PathType_UncIncomplete, 1, 0, 0, 0, 0
     );
     TRAITS_STRING_VS_PC_(
-        "\\\\svr", winstl_C_PathType_UncIncomplete, 1, 1, 1, 0, 0
+        "\\\\svr", winstl_C_PathType_UncIncomplete, 1, 0, 0, 0, 0
     );
 
     /* Long-path FS — absolute agrees; is_path_UNC is prefix-coarse. */
@@ -1911,21 +1942,23 @@ static void TEST_path_is_string_vs_pc()
         "\\\\?\\UNC\\h\\s", winstl_C_PathType_UncRooted, 1, 1, 1, 1, 1
     );
 
-    /* Long-path / device Invalid — string coarse; pc not absolute. */
+    /* Long-path / device Invalid — coarse is_path_UNC over-accepts;
+     * complete string path_is_* agree with pc (not absolute / rooted).
+     */
     TRAITS_STRING_VS_PC_(
-        "\\\\?\\C:", winstl_C_PathType_Invalid, 1, 1, 1, 0, 0
+        "\\\\?\\C:", winstl_C_PathType_Invalid, 1, 0, 0, 0, 0
     );
     TRAITS_STRING_VS_PC_(
-        "\\\\?\\C:foo", winstl_C_PathType_Invalid, 1, 1, 1, 0, 0
+        "\\\\?\\C:foo", winstl_C_PathType_Invalid, 1, 0, 0, 0, 0
     );
     TRAITS_STRING_VS_PC_(
-        "\\\\?\\UNC", winstl_C_PathType_Invalid, 1, 1, 1, 0, 0
+        "\\\\?\\UNC", winstl_C_PathType_Invalid, 1, 0, 0, 0, 0
     );
     TRAITS_STRING_VS_PC_(
-        "\\\\?\\foo\\bar", winstl_C_PathType_Invalid, 1, 1, 1, 0, 0
+        "\\\\?\\foo\\bar", winstl_C_PathType_Invalid, 1, 0, 0, 0, 0
     );
     TRAITS_STRING_VS_PC_(
-        "\\\\.\\PhysicalDrive0", winstl_C_PathType_Invalid, 1, 1, 1, 0, 0
+        "\\\\.\\PhysicalDrive0", winstl_C_PathType_Invalid, 1, 0, 0, 0, 0
     );
 }
 
@@ -2399,6 +2432,8 @@ static void TEST_get_full_path_name_ppFile_IS_NULL_WHEN_PATH_NOT_WRITTEN_w()
     }
 }
 } // anonymous namespace
+
+#include <stlsoft/internal/warnings/pop/suppress_deprecation_.h>
 
 /* ///////////////////////////// end of file //////////////////////////// */
 

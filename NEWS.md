@@ -3,6 +3,7 @@
 
 | Date                | News Item                           | Details |
 | ------------------- | ----------------------------------- | ------- |
+| 6th January 2027    | Release of [**STLSoft** 1.12.0-alpha6](https://github.com/synesissoftware/STLSoft/releases/tag/1.12.0-alpha6) | complete `path_is_*` and PlatformSTL intersecting `path_classify`; `get_root_len_` removed; **PlatformSTL**, **UNIXSTL**, and **WinSTL** root headers require **STLSoft** 1.12.0-alpha6; |
 | 5th January 2027    | Release of [**STLSoft** 1.12.0-alpha5](https://github.com/synesissoftware/STLSoft/releases/tag/1.12.0-alpha5) | current-release stamps and **_STLSOFT_VER** moved to **1.12.0-alpha5**; |
 | 4th January 2027    | Release of [**STLSoft** 1.12.0-alpha4](https://github.com/synesissoftware/STLSoft/releases/tag/1.12.0-alpha4) | C slice trim: `stlsoft_C_string_trim_{left,right,all}_{m,w}()` and `_chars_` forms in **trim_functions.h**; empty result is `""` / `L""` |
 | 3rd January 2027    | Release of [**STLSoft** 1.12.0-alpha3](https://github.com/synesissoftware/STLSoft/releases/tag/1.12.0-alpha3) | remaining `std::swap` specialisations gated behind `STLSOFT_ALLOW_std_swap_SPECIALISATIONS`; free `winstl::swap()` for `reg_key`; **memory_mapped_file** tests use the gold swap form; **COMSTL**, **UNIXSTL**, and **WinSTL** root headers require **STLSoft** 1.12.0-alpha3; |

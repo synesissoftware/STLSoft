@@ -2546,7 +2546,7 @@ inline
 ss_typename_type_k basic_path<C, T, A>::bool_type
 basic_path<C, T, A>::is_rooted() const STLSOFT_NOEXCEPT
 {
-    return traits_type::is_path_rooted(this->c_str());
+    return traits_type::path_is_rooted(this->c_str());
 }
 
 template<
@@ -2558,7 +2558,7 @@ inline
 ss_typename_type_k basic_path<C, T, A>::bool_type
 basic_path<C, T, A>::is_absolute() const STLSOFT_NOEXCEPT
 {
-    return traits_type::is_path_absolute(this->c_str());
+    return traits_type::path_is_absolute(this->c_str());
 }
 
 template<

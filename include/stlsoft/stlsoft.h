@@ -5,7 +5,7 @@
  *          and platform discriminations, and definitions of types.
  *
  * Created: 15th January 2002
- * Updated: 5th January 2027
+ * Updated: 6th January 2027
  *
  * Home:    http://stlsoft.org/
  *
@@ -56,7 +56,7 @@
 # define STLSOFT_VER_STLSOFT_H_STLSOFT_MAJOR    3
 # define STLSOFT_VER_STLSOFT_H_STLSOFT_MINOR    57
 # define STLSOFT_VER_STLSOFT_H_STLSOFT_REVISION 34
-# define STLSOFT_VER_STLSOFT_H_STLSOFT_EDIT     635
+# define STLSOFT_VER_STLSOFT_H_STLSOFT_EDIT     636
 #else /* ? STLSOFT_DOCUMENTATION_SKIP_SECTION */
 /* # include "./internal/doxygen_defs.h" */
 #endif /* !STLSOFT_DOCUMENTATION_SKIP_SECTION */
@@ -450,7 +450,7 @@
 #define _STLSOFT_VER_MAJOR          1
 #define _STLSOFT_VER_MINOR          12
 #define _STLSOFT_VER_PATCH          0
-#define _STLSOFT_VER_RELSTATUS      0x45
+#define _STLSOFT_VER_RELSTATUS      0x46
 
 #define _STLSOFT_VER \
     (0\

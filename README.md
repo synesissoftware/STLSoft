@@ -593,7 +593,7 @@ Examples are provided in the `examples` directory, along with a markdown descrip
 * [FAQ.md](./FAQ.md);
 * [HOW_YOU_CAN_HELP.md](./HOW_YOU_CAN_HELP.md);
 * [KNOWN_ISSUES.md](./KNOWN_ISSUES.md);
-* [CHANGES.md](./CHANGES.md) and [NEWS.md](./NEWS.md) — current release is **1.12.0-alpha5** (5th January 2027);
+* [CHANGES.md](./CHANGES.md) and [NEWS.md](./NEWS.md) — current release is **1.12.0-alpha6** (6th January 2027);
 * [http://www.stlsoft.org/](http://www.stlsoft.org/);
 
 

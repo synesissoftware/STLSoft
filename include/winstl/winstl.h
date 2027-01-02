@@ -5,7 +5,7 @@
  *          platform discriminations, and definitions of types.
  *
  * Created: 15th January 2002
- * Updated: 3rd January 2027
+ * Updated: 6th January 2027
  *
  * Home:    http://stlsoft.org/
  *
@@ -51,7 +51,7 @@
 # define WINSTL_VER_WINSTL_H_WINSTL_MAJOR       3
 # define WINSTL_VER_WINSTL_H_WINSTL_MINOR       18
 # define WINSTL_VER_WINSTL_H_WINSTL_REVISION    20
-# define WINSTL_VER_WINSTL_H_WINSTL_EDIT        258
+# define WINSTL_VER_WINSTL_H_WINSTL_EDIT        259
 #endif /* !STLSOFT_DOCUMENTATION_SKIP_SECTION */
 
 /** \file winstl/winstl.h
@@ -295,8 +295,8 @@
  * STLSoft version compatibility check(s)
  */
 
-#if _STLSOFT_VER < 0x010C0043
-# error This version of the WinSTL libraries requires STLSoft version 1.12.0-alpha3, or later
+#if _STLSOFT_VER < 0x010C0046
+# error This version of the WinSTL libraries requires STLSoft version 1.12.0-alpha6, or later
 #endif /* _STLSOFT_VER */
 
 

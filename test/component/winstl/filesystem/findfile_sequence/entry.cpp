@@ -4,7 +4,7 @@
  * Purpose: Component tests for `winstl::basic_findfile_sequence`.
  *
  * Created: 9th August 2026
- * Updated: 28th December 2026
+ * Updated: 2nd January 2027
  *
  * ////////////////////////////////////////////////////////////////////// */
 
@@ -376,7 +376,7 @@ static void TEST_findfile_sequence_a_PATTERN_RELATIVE_PATH()
     for (winstl::findfile_sequence_a::const_iterator b = files.begin(); b != files.end(); ++b)
     {
         TEST_BOOLEAN_TRUE(traits_a_t::file_exists((*b).get_path()));
-        TEST_BOOLEAN_FALSE(traits_a_t::is_path_absolute((*b).get_path()));
+        TEST_BOOLEAN_FALSE(traits_a_t::path_is_absolute((*b).get_path()));
     }
 }
 
