@@ -5,31 +5,28 @@
 
 ## Table of Contents <!-- omit in toc -->
 
-- [Active](#active)
-  - [misc.](#misc)
-- [In-preparation](#in-preparation)
-  - [1.12](#112)
-    - [Requires clarification by project maintainers](#requires-clarification-by-project-maintainers)
-- [In-planning](#in-planning)
-  - [1.13](#113)
-- [Released](#released)
-  - [1.11](#111)
-    - [1.11.1](#1111)
-    - [1.11.2](#1112)
-    - [1.11.3](#1113)
-    - [1.11.4](#1114)
-    - [1.11.5](#1115)
-    - [1.11.6](#1116)
-    - [1.11.7](#1117)
-    - [1.11.8](#1118)
-    - [1.11.9](#1119)
-    - [1.11.10](#11110)
-    - [1.11.11](#11111)
-    - [1.11.12](#11112)
-    - [1.11.13](#11113)
-    - [1.11.14](#11114)
-    - [Cross-publish to STLSoft-1.11](#cross-publish-to-stlsoft-111)
-- [Abandoned](#abandoned)
+- [From **1.12.0-beta1** onwards, every new component or feature must ship with an **example**, **unit tests**, and a **blog entry** on the new Website (website work is contemporaneous with 1.12). See **oss-library-modernisation** (STLSoft 1.12+ feature completeness).](#from-1120-beta1-onwards-every-new-component-or-feature-must-ship-with-an-example-unit-tests-and-a-blog-entry-on-the-new-website-website-work-is-contemporaneous-with-112-see-oss-library-modernisation-stlsoft-112-feature-completeness)
+      - [Requires clarification by project maintainers](#requires-clarification-by-project-maintainers)
+  - [In-planning](#in-planning)
+    - [1.13](#113)
+  - [Released](#released)
+    - [1.11](#111)
+      - [1.11.1](#1111)
+      - [1.11.2](#1112)
+      - [1.11.3](#1113)
+      - [1.11.4](#1114)
+      - [1.11.5](#1115)
+      - [1.11.6](#1116)
+      - [1.11.7](#1117)
+      - [1.11.8](#1118)
+      - [1.11.9](#1119)
+      - [1.11.10](#11110)
+      - [1.11.11](#11111)
+      - [1.11.12](#11112)
+      - [1.11.13](#11113)
+      - [1.11.14](#11114)
+      - [Cross-publish to STLSoft-1.11](#cross-publish-to-stlsoft-111)
+  - [Abandoned](#abandoned)
 
 
 ## Active
@@ -45,7 +42,7 @@
 
 ### 1.12
 
-From **1.12.0-alpha3** onwards, every new component or feature must ship with an **example**, **unit tests**, and a **blog entry** on the new Website (website work is contemporaneous with 1.12). See **oss-library-modernisation** (STLSoft 1.12+ feature completeness).
+From **1.12.0-beta1** onwards, every new component or feature must ship with an **example**, **unit tests**, and a **blog entry** on the new Website (website work is contemporaneous with 1.12). See **oss-library-modernisation** (STLSoft 1.12+ feature completeness).
 
 * [ ] Land **path-classify**: **include/platformstl/filesystem/path_classify_functions.h**, the unixstl `path_classify_root` / `path_is_absolute` exposure (R13), and the platformstl unit tests. (The unixstl/winstl UNC / `\\?\` / `\\.\` / ASCII drive-letter fixes, `numDotsDirectoryParts`, the R9 documentation, and the unixstl/winstl host test suites landed in **1.11.7**.) Cherry onto this line from the **STLSoft.b** local `path-classify` tip (`18035dbe`); the `ss/path-classify` tip predates **1.11.2**;
 * [ ] Land **path-classify.full** after **path-classify**: callers prefer `path_is_*`, deprecation-warning suppression, and removal of `get_root_len_` (R24, already done on that branch). Same tip on both clones (`4d907dcd`), and that tip also predates **1.11.2**;
