@@ -1,6 +1,49 @@
 # STLSoft - CHANGES <!-- omit in toc -->
 
 
+## 1.12.0-alpha5 - 5th January 2027
+
+* documentation:
+  * Current-release stamps moved to **1.12.0-alpha5** (5th January 2027): **INSTALL.md** archive and install paths, **README.md** “current release”, **Doxyfile** `PROJECT_NUMBER`, **strategy/COMPONENTS-INVENTORY.md** **Version** cell;
+* version:
+  * **_STLSOFT_VER** is **1.12.0-alpha5** (**_STLSOFT_VER_1_12_0_A05** = `0x010C0045`); **test.unit.versions** asserts it. No subproject composite version changed;
+
+
+## 1.12.0-alpha4 - 4th January 2027
+
+* additions:
+  * **include/stlsoft/string/trim_functions.h** — C slice-trimming API: `stlsoft_C_string_trim_left_m()`, `stlsoft_C_string_trim_right_m()`, `stlsoft_C_string_trim_all_m()`, the `_chars_` forms, and wide counterparts (`_w`). Each returns a non-owning `stlsoft_C_string_slice_m_t` / `stlsoft_C_string_slice_w_t`. An empty result has `ptr` of `""` / `L""`, never `NULL`. Default whitespace is space, newline, carriage return, tab, and vertical tab;
+* testing:
+  * **test.unit.stlsoft.string.trim_functions.C** — new C suite for the multibyte and wide trim functions, including empty slices, each default whitespace character, custom character sets, bounded slices, and the empty-result C-string contract;
+  * **test.unit.stlsoft.string.trim_functions** — C++ suite for `stlsoft::trim_left()`, `trim_right()`, `trim_all()`, and `remove_all()` retained;
+* build:
+  * **.github/workflows/ci-cell.yml** installs **woad** before **xTests** (xTests 0.29 requires **woad** 0.2);
+* documentation and boilerplate:
+  * **INSTALL.md** archive examples name **STLSoft-1.12.0-alpha1**;
+  * **Doxyfile** `PROJECT_NUMBER` is **1.12.0-alpha1**;
+  * **README.md** records the **1.12** line and lists **trim_functions.h** under **New in 1.12**;
+* version:
+  * **_STLSOFT_VER** is **1.12.0-alpha1** (**_STLSOFT_VER_1_12_0_A1** = `0x010C0041`); **test.unit.versions** asserts it. No subproject composite version changed;
+
+
+## 1.12.0-alpha3 - 3rd January 2027
+
+* enhancements:
+  * **include/winstl/registry/reg_key.hpp** — added a free `winstl::swap()` for `basic_reg_key` that forwards to the member `swap()`, so the gold call form works after the `std::swap` specialisation is gated;
+* fixes:
+  * the remaining `std::swap` specialisations in **include/comstl/smartptr/interface_ptr.hpp**, **include/stlsoft/memory/auto_buffer.hpp**, **include/stlsoft/util/exception_string.hpp**, **include/stlsoft/containers/pod_vector.hpp**, **include/stlsoft/smartptr/ref_ptr.hpp**, **include/stlsoft/smartptr/scoped_handle/scoped_handle_cc.hpp**, **include/unixstl/filesystem/path.hpp**, **include/winstl/filesystem/path.hpp**, **include/unixstl/filesystem/file_path_buffer.hpp**, **include/winstl/filesystem/file_path_buffer.hpp**, **include/unixstl/filesystem/memory_mapped_file.hpp**, **include/winstl/filesystem/memory_mapped_file.hpp**, and **include/winstl/registry/reg_key.hpp** are now gated behind `STLSOFT_ALLOW_std_swap_SPECIALISATIONS`; existing Intel / VC++ 7.0 guards, and the Borland omission on `reg_key`, are retained;
+* testing:
+  * **test.component.unixstl.filesystem.memory_mapped_file**, **test.component.winstl.filesystem.memory_mapped_file**, and **test.component.platformstl.filesystem.memory_mapped_file** — replaced qualified `std::swap()` with the `using std::swap; swap(x, y);` idiom;
+* compatibility:
+  * **COMSTL**, **UNIXSTL**, and **WinSTL** root headers require **STLSoft** **1.12.0-alpha3**; unchanged subproject root headers keep their previous **STLSoft** floor;
+* documentation:
+  * **TODO.md** — remaining `std::swap` gating item marked done;
+  * **strategy/concepts/swap.md**, **CONCEPTS.md**, and **FAQ.md** Q7 record the **1.12.0-alpha3** gating, the `reg_key` free `swap()`, and the **memory_mapped_file** tests using the gold idiom;
+  * Current-release stamps moved to **1.12.0-alpha3** (3rd January 2027): **INSTALL.md** archive and install paths, **README.md** “current release”, **Doxyfile** `PROJECT_NUMBER`, **strategy/COMPONENTS-INVENTORY.md** **Version** cell;
+* version:
+  * **_STLSOFT_VER** is **1.12.0-alpha3** (**_STLSOFT_VER_1_12_0_A03** = `0x010C0043`); **test.unit.versions** asserts it. No subproject composite version changed;
+
+
 ## 1.12.0-alpha2 - 2nd January 2027
 
 * enhancements:

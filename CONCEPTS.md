@@ -54,13 +54,16 @@ use ADL.
 From **1.12.0-alpha2**, the `std::swap` specialisations for
 `frequency_map`, `unicode_point_map`, `shared_ptr`, `simple_string`,
 `static_string`, and `string_view` compile only when
-`STLSOFT_ALLOW_std_swap_SPECIALISATIONS` is defined. Qualified
-`std::swap()` on those types then reaches the generic copy-and-assign
-algorithm. `exception_string` gained a member `swap()` and a free
-`stlsoft::swap()`, because copy assignment is proscribed.
+`STLSOFT_ALLOW_std_swap_SPECIALISATIONS` is defined. From
+**1.12.0-alpha3**, the remaining specialisations compile only when that
+same allow-macro is defined, and `winstl::basic_reg_key` gained a free
+`winstl::swap()`. Qualified `std::swap()` on those types then reaches
+the generic copy-and-assign algorithm. `exception_string` gained a
+member `swap()` and a free `stlsoft::swap()`, because copy assignment
+is proscribed.
 
-The gold call form, qualified-call table, gated and remaining
-`std::swap` specialisations, and the role of `stlsoft::std_swap()` live
+The gold call form, qualified-call table, gated `std::swap`
+specialisations, and the role of `stlsoft::std_swap()` live
 in **[strategy/concepts/swap.md](./strategy/concepts/swap.md)**.
 
 
