@@ -9,7 +9,7 @@
  *          the terminating NUL (or, for a quoted path, the closing quote).
  *
  * Created: 31st December 2008
- * Updated: 29th December 2026
+ * Updated: 2nd January 2027
  *
  * ////////////////////////////////////////////////////////////////////// */
 
@@ -1833,11 +1833,9 @@ static void TEST_TRAITS_VS_CLASSIFY_UNC_COARSENESS()
 
 /* Finding 10: systematic string vs path_is_*(pc) cross-check.
  *
- * On path-classify, string path_is_absolute / is_path_UNC remain coarse
- * (\\\\ prefix). Lattice-complete string path_is_* lives on
- * path-classify.full. Rows below lock agreement on complete forms and the
- * intentional coarse over-accept on incomplete / Invalid \\\\-prefixed
- * forms (contract side-by-side table).
+ * Complete string path_is_absolute / path_is_rooted agree with the pc
+ * predicates. Coarse is_path_UNC still over-accepts incomplete / Invalid
+ * \\\\-prefixed forms. Rows below lock that split.
  */
 #define TRAITS_STRING_VS_PC_(                                                   \
     path                                                                        \
@@ -1920,18 +1918,20 @@ static void TEST_path_is_string_vs_pc()
         "\\\\a\\b", winstl_C_PathType_UncRooted, 1, 1, 1, 1, 1
     );
 
-    /* Incomplete / bare UNC — string coarse over-accept; pc false. */
+    /* Incomplete / bare UNC — coarse is_path_UNC over-accepts; complete
+     * string path_is_* agree with pc (not absolute / rooted).
+     */
     TRAITS_STRING_VS_PC_(
-        "\\\\", winstl_C_PathType_Invalid, 1, 1, 1, 0, 0
+        "\\\\", winstl_C_PathType_Invalid, 1, 0, 0, 0, 0
     );
     TRAITS_STRING_VS_PC_(
-        "\\\\a", winstl_C_PathType_UncIncomplete, 1, 1, 1, 0, 0
+        "\\\\a", winstl_C_PathType_UncIncomplete, 1, 0, 0, 0, 0
     );
     TRAITS_STRING_VS_PC_(
-        "\\\\ab", winstl_C_PathType_UncIncomplete, 1, 1, 1, 0, 0
+        "\\\\ab", winstl_C_PathType_UncIncomplete, 1, 0, 0, 0, 0
     );
     TRAITS_STRING_VS_PC_(
-        "\\\\svr", winstl_C_PathType_UncIncomplete, 1, 1, 1, 0, 0
+        "\\\\svr", winstl_C_PathType_UncIncomplete, 1, 0, 0, 0, 0
     );
 
     /* Long-path FS — absolute agrees; is_path_UNC is prefix-coarse. */
@@ -1942,21 +1942,23 @@ static void TEST_path_is_string_vs_pc()
         "\\\\?\\UNC\\h\\s", winstl_C_PathType_UncRooted, 1, 1, 1, 1, 1
     );
 
-    /* Long-path / device Invalid — string coarse; pc not absolute. */
+    /* Long-path / device Invalid — coarse is_path_UNC over-accepts;
+     * complete string path_is_* agree with pc (not absolute / rooted).
+     */
     TRAITS_STRING_VS_PC_(
-        "\\\\?\\C:", winstl_C_PathType_Invalid, 1, 1, 1, 0, 0
+        "\\\\?\\C:", winstl_C_PathType_Invalid, 1, 0, 0, 0, 0
     );
     TRAITS_STRING_VS_PC_(
-        "\\\\?\\C:foo", winstl_C_PathType_Invalid, 1, 1, 1, 0, 0
+        "\\\\?\\C:foo", winstl_C_PathType_Invalid, 1, 0, 0, 0, 0
     );
     TRAITS_STRING_VS_PC_(
-        "\\\\?\\UNC", winstl_C_PathType_Invalid, 1, 1, 1, 0, 0
+        "\\\\?\\UNC", winstl_C_PathType_Invalid, 1, 0, 0, 0, 0
     );
     TRAITS_STRING_VS_PC_(
-        "\\\\?\\foo\\bar", winstl_C_PathType_Invalid, 1, 1, 1, 0, 0
+        "\\\\?\\foo\\bar", winstl_C_PathType_Invalid, 1, 0, 0, 0, 0
     );
     TRAITS_STRING_VS_PC_(
-        "\\\\.\\PhysicalDrive0", winstl_C_PathType_Invalid, 1, 1, 1, 0, 0
+        "\\\\.\\PhysicalDrive0", winstl_C_PathType_Invalid, 1, 0, 0, 0, 0
     );
 }
 

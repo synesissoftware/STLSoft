@@ -16,6 +16,7 @@
 * testing:
   * Unit suites `test.unit.unixstl.filesystem.path_classify`, `test.unit.winstl.filesystem.path_classify`, `test.unit.platformstl.filesystem.path_classify`;
   * **test.unit.unixstl.filesystem.filesystem_traits** — complete `path_is_absolute` / `path_is_UNC` expects on Win-hosted builds; **test.component.winstl.filesystem.findfile_sequence** uses `path_is_absolute`; **test.component.unixstl.filesystem.glob_sequence** accepts drive-rooted `absolutePath` results under **UNIXem**;
+  * **test.unit.winstl.filesystem.filesystem_traits** — `TEST_path_is_string_vs_pc` expects complete string `path_is_absolute` / `path_is_rooted` to agree with `path_is_*(pc)` on incomplete / Invalid `\\`-prefixed forms; coarse `is_path_UNC` still over-accepts those prefixes;
   * **test.unit.versions** — aligned with **1.11.2** (**_STLSOFT_VER_1_11_2**);
 * version:
   * **STLSoft** — **1.11.2** (**_STLSOFT_VER_1_11_2**);
