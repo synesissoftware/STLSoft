@@ -1,6 +1,19 @@
 # STLSoft - CHANGES <!-- omit in toc -->
 
 
+## 1.12.0-alpha7 - 7th January 2027
+
+* additions:
+  * **include/stlsoft/inserters/ljust.hpp**, **include/stlsoft/inserters/mjust.hpp**, and **include/stlsoft/inserters/rjust.hpp** — `stlsoft::ljust()`, `stlsoft::mjust()`, and `stlsoft::rjust()` stream inserters that pad a value to a requested width; **include/stlsoft/inserters.hpp** includes the three headers;
+* testing:
+  * **test.unit.stlsoft.inserters.ljust**, **test.unit.stlsoft.inserters.mjust**, and **test.unit.stlsoft.inserters.rjust** — unit suites for padding, exact width, overlong values, empty values, fill character, and wide strings;
+* documentation:
+  * **README.md** lists **ljust**, **mjust**, and **rjust** under **New in 1.12**;
+  * Current-release stamps moved to **1.12.0-alpha7** (7th January 2027): **INSTALL.md** archive and install paths, **README.md** “current release”, **Doxyfile** `PROJECT_NUMBER`, **strategy/COMPONENTS-INVENTORY.md** **Version** cell;
+* version:
+  * **_STLSOFT_VER** is **1.12.0-alpha7** (**_STLSOFT_VER_1_12_0_A07** = `0x010C0047`); **test.unit.versions** asserts it. No subproject composite version changed;
+
+
 ## 1.12.0-alpha6 - 6th January 2027
 
 * additions:

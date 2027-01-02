@@ -183,6 +183,9 @@ The tables below list the significant components of **STLSoft** by *header stem*
 
 | Component | Sub-project | Since |
 | --- | --- | --- |
+| [`stlsoft/inserters/ljust`](include/stlsoft/inserters/ljust.hpp) | STLSoft | [![since 1.12.0-alpha7](https://img.shields.io/badge/since-1.12.0--alpha7-8250df.svg)](https://github.com/synesissoftware/STLSoft/releases/tag/1.12.0-alpha7) |
+| [`stlsoft/inserters/mjust`](include/stlsoft/inserters/mjust.hpp) | STLSoft | [![since 1.12.0-alpha7](https://img.shields.io/badge/since-1.12.0--alpha7-8250df.svg)](https://github.com/synesissoftware/STLSoft/releases/tag/1.12.0-alpha7) |
+| [`stlsoft/inserters/rjust`](include/stlsoft/inserters/rjust.hpp) | STLSoft | [![since 1.12.0-alpha7](https://img.shields.io/badge/since-1.12.0--alpha7-8250df.svg)](https://github.com/synesissoftware/STLSoft/releases/tag/1.12.0-alpha7) |
 | [`stlsoft/string/trim_functions`](include/stlsoft/string/trim_functions.h) | STLSoft | [![since 1.12.0-alpha1](https://img.shields.io/badge/since-1.12.0--alpha1-8250df.svg)](https://github.com/synesissoftware/STLSoft/releases/tag/1.12.0-alpha1) |
 
 
@@ -593,7 +596,7 @@ Examples are provided in the `examples` directory, along with a markdown descrip
 * [FAQ.md](./FAQ.md);
 * [HOW_YOU_CAN_HELP.md](./HOW_YOU_CAN_HELP.md);
 * [KNOWN_ISSUES.md](./KNOWN_ISSUES.md);
-* [CHANGES.md](./CHANGES.md) and [NEWS.md](./NEWS.md) — current release is **1.12.0-alpha6** (6th January 2027);
+* [CHANGES.md](./CHANGES.md) and [NEWS.md](./NEWS.md) — current release is **1.12.0-alpha7** (7th January 2027);
 * [http://www.stlsoft.org/](http://www.stlsoft.org/);
 
 

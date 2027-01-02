@@ -5,7 +5,7 @@
  *          and platform discriminations, and definitions of types.
  *
  * Created: 15th January 2002
- * Updated: 6th January 2027
+ * Updated: 7th January 2027
  *
  * Home:    http://stlsoft.org/
  *
@@ -56,7 +56,7 @@
 # define STLSOFT_VER_STLSOFT_H_STLSOFT_MAJOR    3
 # define STLSOFT_VER_STLSOFT_H_STLSOFT_MINOR    57
 # define STLSOFT_VER_STLSOFT_H_STLSOFT_REVISION 34
-# define STLSOFT_VER_STLSOFT_H_STLSOFT_EDIT     636
+# define STLSOFT_VER_STLSOFT_H_STLSOFT_EDIT     637
 #else /* ? STLSOFT_DOCUMENTATION_SKIP_SECTION */
 /* # include "./internal/doxygen_defs.h" */
 #endif /* !STLSOFT_DOCUMENTATION_SKIP_SECTION */
@@ -445,12 +445,13 @@
 # define _STLSOFT_VER_1_12_0_A04    0x010C0044  /*!< Version 1.12.0-alpha4 (4th January 2027) */
 # define _STLSOFT_VER_1_12_0_A05    0x010C0045  /*!< Version 1.12.0-alpha5 (5th January 2027) */
 # define _STLSOFT_VER_1_12_0_A06    0x010C0046  /*!< Version 1.12.0-alpha6 (6th January 2027) */
+# define _STLSOFT_VER_1_12_0_A07    0x010C0047  /*!< Version 1.12.0-alpha7 (7th January 2027) */
 #endif /* !STLSOFT_DOCUMENTATION_SKIP_SECTION */
 
 #define _STLSOFT_VER_MAJOR          1
 #define _STLSOFT_VER_MINOR          12
 #define _STLSOFT_VER_PATCH          0
-#define _STLSOFT_VER_RELSTATUS      0x46
+#define _STLSOFT_VER_RELSTATUS      0x47
 
 #define _STLSOFT_VER \
     (0\
