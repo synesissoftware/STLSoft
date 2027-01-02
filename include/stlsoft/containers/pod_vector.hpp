@@ -4,7 +4,7 @@
  * Purpose: Contains the pod_vector class.
  *
  * Created: 23rd December 2003
- * Updated: 28th December 2026
+ * Updated: 2nd January 2027
  *
  * Thanks:  Chris Newcombe for requesting sufficient enhancements to
  *          auto_buffer such that pod_vector was born. Christian Roessel,
@@ -13,7 +13,7 @@
  *
  * Home:    http://stlsoft.org/
  *
- * Copyright (c) 2019-2026, Matthew Wilson and Synesis Information Systems
+ * Copyright (c) 2019-2027, Matthew Wilson and Synesis Information Systems
  * Copyright (c) 2003-2019, Matthew Wilson and Synesis Software
  * All rights reserved.
  *
@@ -59,8 +59,8 @@
 #ifndef STLSOFT_DOCUMENTATION_SKIP_SECTION
 # define STLSOFT_VER_STLSOFT_CONTAINERS_HPP_POD_VECTOR_MAJOR    4
 # define STLSOFT_VER_STLSOFT_CONTAINERS_HPP_POD_VECTOR_MINOR    5
-# define STLSOFT_VER_STLSOFT_CONTAINERS_HPP_POD_VECTOR_REVISION 1
-# define STLSOFT_VER_STLSOFT_CONTAINERS_HPP_POD_VECTOR_EDIT     113
+# define STLSOFT_VER_STLSOFT_CONTAINERS_HPP_POD_VECTOR_REVISION 2
+# define STLSOFT_VER_STLSOFT_CONTAINERS_HPP_POD_VECTOR_EDIT     114
 #endif /* !STLSOFT_DOCUMENTATION_SKIP_SECTION */
 
 
@@ -1405,6 +1405,7 @@ pod_vector<T_value, T_allocator, V_internalSize>::erase(
 # if ( ( defined(STLSOFT_COMPILER_IS_INTEL) && \
          defined(_MSC_VER))) && \
      _MSC_VER < 1310
+#  ifdef STLSOFT_ALLOW_std_swap_SPECIALISATIONS
 namespace std
 {
     template <
@@ -1422,6 +1423,7 @@ namespace std
         lhs.swap(rhs);
     }
 } // namespace std
+#  endif /* STLSOFT_ALLOW_std_swap_SPECIALISATIONS */
 # endif /* INTEL && _MSC_VER < 1310 */
 #endif /* STLSOFT_CF_std_NAMESPACE */
 

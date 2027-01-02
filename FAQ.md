@@ -98,7 +98,9 @@ copy-and-assign algorithm is intended.
 From **1.12.0-alpha2**, the `std::swap` specialisations for
 `frequency_map`, `unicode_point_map`, `shared_ptr`, `simple_string`,
 `static_string`, and `string_view` compile only when
-`STLSOFT_ALLOW_std_swap_SPECIALISATIONS` is defined.
+`STLSOFT_ALLOW_std_swap_SPECIALISATIONS` is defined. From
+**1.12.0-alpha3**, the remaining specialisations compile only when that
+same allow-macro is defined.
 
 See [**CONCEPTS.md**](./CONCEPTS.md) for the summary, and
 [**strategy/concepts/swap.md**](./strategy/concepts/swap.md) for the

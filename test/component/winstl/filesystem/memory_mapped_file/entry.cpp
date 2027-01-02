@@ -4,7 +4,7 @@
  * Purpose: Component tests for `winstl::memory_mapped_file`.
  *
  * Created: 9th August 2026
- * Updated: 28th December 2026
+ * Updated: 2nd January 2027
  *
  * ////////////////////////////////////////////////////////////////////// */
 
@@ -311,7 +311,9 @@ static void TEST_SWAP_FULL_AND_PARTIAL()
     void const* const               memory1 = mmf1.memory();
     winstl::memory_mapped_file      mmf2(f.c_str(), 0, 999);
 
-    std::swap(mmf1, mmf2);
+    using std::swap;
+
+    swap(mmf1, mmf2);
 
     TEST_INT_EQ(size1, mmf2.size());
     TEST_PTR_EQ(memory1, mmf2.memory());
