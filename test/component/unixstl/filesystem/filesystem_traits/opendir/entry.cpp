@@ -6,7 +6,7 @@
  *          `rewind_dir()`, and `close_dir()`.
  *
  * Created: 8th October 2026
- * Updated: 28th December 2026
+ * Updated: 3rd January 2027
  *
  * ////////////////////////////////////////////////////////////////////// */
 
@@ -25,13 +25,14 @@
  * general includes
  */
 
-#include <platformstl/filesystem/path.hpp>
-
 /* xTests header files */
 #include <xtests/xtests.h>
 #include <xtests/terse-api.h>
 #include <xtests/util/temp_directory.hpp>
 #include <xtests/util/temp_file.hpp>
+
+/* STLSoft header files */
+#include <platformstl/filesystem/path.hpp>
 
 /* Standard C++ header files */
 #include <algorithm>

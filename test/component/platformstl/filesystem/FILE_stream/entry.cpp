@@ -4,7 +4,7 @@
  * Purpose: Unit-tests for `stlsoft::FILE_iterator`.
  *
  * Created: 24th March 2025
- * Updated: 28th December 2026
+ * Updated: 3rd January 2027
  *
  * ////////////////////////////////////////////////////////////////////// */
 
@@ -17,13 +17,7 @@
  * test component header file include(s)
  */
 
- #include <platformstl/filesystem/file_lines.hpp>
 #include <platformstl/filesystem/FILE_stream.hpp>
-#include <stlsoft/iterator/FILE_iterator.hpp>
-#include <xtests/xtests.h>
-#include <xtests/terse-api.h>
-#include <xtests/util/temp_file.hpp>
-#include <stlsoft/stlsoft.h>
 
 /* /////////////////////////////////////
  * general includes
@@ -35,8 +29,9 @@
 #include <xtests/util/temp_file.hpp>
 
 /* STLSoft header files */
-#include <platformstl/filesystem/FILE_stream.hpp>
 #include <platformstl/filesystem/file_lines.hpp>
+#include <stlsoft/iterator/FILE_iterator.hpp>
+#include <stlsoft/stlsoft.h>
 
 /* Standard C++ header files */
 #include <algorithm>
