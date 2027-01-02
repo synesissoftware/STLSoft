@@ -5,14 +5,14 @@
  *          Unicode specialisations thereof.
  *
  * Created: 7th February 2002
- * Updated: 28th December 2026
+ * Updated: 2nd January 2027
  *
  * Thanks:  Pablo Aguilar for discovering the Borland weirdness which is now
  *          addressed with the calc_path_max_() method.
  *
  * Home:    http://stlsoft.org/
  *
- * Copyright (c) 2019-2026, Matthew Wilson and Synesis Information Systems
+ * Copyright (c) 2019-2027, Matthew Wilson and Synesis Information Systems
  * Copyright (c) 2002-2019, Matthew Wilson and Synesis Software
  * All rights reserved.
  *
@@ -58,8 +58,8 @@
 #ifndef STLSOFT_DOCUMENTATION_SKIP_SECTION
 # define WINSTL_VER_WINSTL_FILESYSTEM_HPP_FILE_PATH_BUFFER_MAJOR    4
 # define WINSTL_VER_WINSTL_FILESYSTEM_HPP_FILE_PATH_BUFFER_MINOR    6
-# define WINSTL_VER_WINSTL_FILESYSTEM_HPP_FILE_PATH_BUFFER_REVISION 17
-# define WINSTL_VER_WINSTL_FILESYSTEM_HPP_FILE_PATH_BUFFER_EDIT     160
+# define WINSTL_VER_WINSTL_FILESYSTEM_HPP_FILE_PATH_BUFFER_REVISION 18
+# define WINSTL_VER_WINSTL_FILESYSTEM_HPP_FILE_PATH_BUFFER_EDIT     161
 #endif /* !STLSOFT_DOCUMENTATION_SKIP_SECTION */
 
 
@@ -755,6 +755,7 @@ operator <<(
 # if ( ( defined(STLSOFT_COMPILER_IS_INTEL) && \
          defined(_MSC_VER))) && \
      _MSC_VER < 1310
+#  ifdef STLSOFT_ALLOW_std_swap_SPECIALISATIONS
 namespace std
 {
     template<   ss_typename_param_k C
@@ -765,6 +766,7 @@ namespace std
         lhs.swap(rhs);
     }
 } // namespace std
+#  endif /* STLSOFT_ALLOW_std_swap_SPECIALISATIONS */
 # endif /* INTEL && _MSC_VER < 1310 */
 #endif /* STLSOFT_CF_std_NAMESPACE */
 

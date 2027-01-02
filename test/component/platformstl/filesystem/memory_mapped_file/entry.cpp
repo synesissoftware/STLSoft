@@ -4,7 +4,7 @@
  * Purpose: Component test for `platformstl::memory_mapped_file`.
  *
  * Created: sometime in 2010s
- * Updated: 28th December 2026
+ * Updated: 2nd January 2027
  *
  * ////////////////////////////////////////////////////////////////////// */
 
@@ -176,7 +176,9 @@ static void TEST_SWAP_STD()
     TEST_INT_GE(1024u, mmf1.size());
     TEST_INT_GE(2048u, mmf2.size());
 
-    std::swap(mmf1, mmf2);
+    using std::swap;
+
+    swap(mmf1, mmf2);
 
     TEST_INT_GE(2048u, mmf1.size());
     TEST_INT_GE(1024u, mmf2.size());
