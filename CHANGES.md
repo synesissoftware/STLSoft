@@ -8,7 +8,7 @@
   * **unixstl** — `path_classify_root` and `path_is_absolute` / related helpers aligned with complete classification semantics; UNIXem `\` as slash-rooted where applicable;
   * **unixstl** / **winstl** `filesystem_traits` — dual predicates: deprecated coarse `is_path_*` (historical orthography) and complete-classification `path_is_*`;
 * fixes:
-  * **unixstl** — removed defective `filesystem_traits::get_root_len_` (and its **1.11.2** `#error` tripwire); under `_WIN32`/UNIXem, `basic_path::pop` mirrors WinSTL via `path_classify` and `get_full_path_name` `..` uses `path_classify_root` → `root.len`; on native Unix both keep the cheap slash-root (0/1) path (R24);
+  * **unixstl** — removed defective `filesystem_traits::get_root_len_` (and its `#error` tripwire); under `_WIN32`/UNIXem, `basic_path::pop` mirrors WinSTL via `path_classify` and `get_full_path_name` `..` uses `path_classify_root` → `root.len`; on native Unix both keep the cheap slash-root (0/1) path (R24);
   * **unixstl** — `glob_sequence` `absolutePath` treats Win-hosted drive-rooted directories as already full; previously complete `path_is_rooted` rejected **UNIXem** `get_full_path_name` results and re-entered conversion;
 * docs:
   * **CONCEPTS.md** — Path classification (dual model; PlatformSTL intersecting rules; root length via classify, not a private helper);
@@ -17,18 +17,31 @@
   * Unit suites `test.unit.unixstl.filesystem.path_classify`, `test.unit.winstl.filesystem.path_classify`, `test.unit.platformstl.filesystem.path_classify`;
   * **test.unit.unixstl.filesystem.filesystem_traits** — complete `path_is_absolute` / `path_is_UNC` expects on Win-hosted builds; **test.component.winstl.filesystem.findfile_sequence** uses `path_is_absolute`; **test.component.unixstl.filesystem.glob_sequence** accepts drive-rooted `absolutePath` results under **UNIXem**;
   * **test.unit.winstl.filesystem.filesystem_traits** — `TEST_path_is_string_vs_pc` expects complete string `path_is_absolute` / `path_is_rooted` to agree with `path_is_*(pc)` on incomplete / Invalid `\\`-prefixed forms; coarse `is_path_UNC` still over-accepts those prefixes;
-  * **test.unit.versions** — aligned with **1.11.2** (**_STLSOFT_VER_1_11_2**);
 * version:
-  * **STLSoft** — **1.11.2** (**_STLSOFT_VER_1_11_2**);
-  * **platformstl** — **1.10.0** (**_PLATFORMSTL_VER_1_10_0**), with **STLSoft 1.11.2**;
-  * **unixstl** — **1.8.6** (**_UNIXSTL_VER_1_8_6**), with **STLSoft 1.11.2**;
-  * **winstl** — **1.13.0** (**_WINSTL_VER_1_13_0**), with **STLSoft 1.11.2**;
+  * **_STLSOFT_VER** remains **1.12.0-alpha2** (**_STLSOFT_VER_1_12_0_A02** = `0x010C0042`) until the **1.12.0-alpha3** release bump; **test.unit.versions** asserts **alpha2**. No subproject composite version changed;
 
 
-## 1.12.0-alpha2 - 8th January 2027
+## 1.12.0-alpha2 - 2nd January 2027
+
+* enhancements:
+  * **include/stlsoft/util/exception_string.hpp** — added a `noexcept` `exception_string::swap()` member and a free `stlsoft::swap()` overload, so unqualified (ADL) `swap()` works even though copy assignment is proscribed; a legacy `std::swap` forwarder is kept for Intel behaving as VC++ 7.0 or earlier;
+* fixes:
+  * `swap()` usage standardised to the pattern `{ using std::swap; swap(x, y); }`, so Argument-Dependent Lookup finds a type's free `swap()`; qualified `std::swap()` does not use ADL;
+  * the `std::swap` specialisations in **include/stlsoft/containers/frequency_map.hpp**, **include/stlsoft/containers/unicode_point_map.hpp**, **include/stlsoft/smartptr/shared_ptr.hpp**, **include/stlsoft/string/simple_string.hpp**, **include/stlsoft/string/static_string.hpp**, and **include/stlsoft/string/string_view.hpp** are now gated behind `STLSOFT_ALLOW_std_swap_SPECIALISATIONS`, replacing the legacy compiler-specific checks;
+* testing:
+  * **test.unit.stlsoft.containers.frequency_map**, **test.unit.stlsoft.containers.unicode_point_map**, **test.unit.stlsoft.smartptr.shared_ptr**, **test.unit.stlsoft.string.simple_string**, **test.unit.stlsoft.string.static_string**, and **test.unit.stlsoft.string.string_view** — added ADL `swap()` (`TEST_SWAP_BY_ADL`) and `stlsoft::swap()` (`TEST_SWAP_stlsoft_swap`) cases, and replaced qualified `std::swap()` calls with the `using std::swap; swap(x, y);` idiom (`TEST_SWAP_USING_std_swap`);
+  * **test.unit.stlsoft.string.exception_string** — enabled the previously 1.13-gated swap cases and `TEST_CTOR_CHAR_THEN_APPEND_DISABLED`, and moved the former `std::swap()` case to the `using std::swap; swap(x, y);` idiom;
+* compatibility:
+  * subproject root headers require **STLSoft** **1.12.0-alpha2** (**ACESTL**, **ATLSTL**, **COMSTL**, **InetSTL**, **MFCSTL**, **PlatformSTL**, **RangeLib**, **UNIXSTL**, **WinSTL**, **WTLSTL**);
+* documentation:
+  * **TODO.md** — **1.12** `1_12.std-swap` item marked done, with a follow-up for the remaining ungated `std::swap` specialisations;
+  * **swap** gold note added as **strategy/concepts/swap.md**; **CONCEPTS.md** keeps a short summary; **FAQ.md** Q7 and **README.md** point at that note;
+  * Current-release stamps moved to **1.12.0-alpha2** (2nd January 2027): **INSTALL.md** archive and install paths, **README.md** “current release”, **Doxyfile** `PROJECT_NUMBER`, **strategy/COMPONENTS-INVENTORY.md** **Version** cell;
+* version:
+  * **_STLSOFT_VER** is **1.12.0-alpha2** (**_STLSOFT_VER_1_12_0_A02** = `0x010C0042`); **test.unit.versions** asserts it. No subproject composite version changed;
 
 
-## 1.12.0-alpha1 - 2nd January 2027
+## 1.12.0-alpha1 - 1st January 2027
 
 * fixes:
   * **include/stlsoft/internal/cccap/clang.h** now defines `STLSOFT_ASSERT()` and `__STLSOFT_CF_ASSERT_INCLUDE_NAME` for **1.12** and later, matching the other compiler-capability headers; the previous `STLSOFT_STOCK_ASSERT_()` forms left Clang without those macros once `STLSOFT_HEAD_VER` reached **1.12**, and **stlsoft.h** then `#error`ed;
@@ -40,7 +53,8 @@
 * compatibility:
   * subproject root headers require **STLSoft** **1.12.0-alpha1** (**ACESTL**, **ATLSTL**, **COMSTL**, **InetSTL**, **MFCSTL**, **PlatformSTL**, **RangeLib**, **UNIXSTL**, **WinSTL**, **WTLSTL**);
 * documentation:
-  * Current-release stamps moved to **1.12.0-alpha1** (2nd January 2027): **INSTALL.md** archive and install paths, **README.md** “current release”, **Doxyfile** `PROJECT_NUMBER`, **strategy/COMPONENTS-INVENTORY.md** **Version** cell;
+  * **Resizeable Buffer** gold note moved from **CONCEPTS.md** to **strategy/concepts/resizable_buffer.md**; **CONCEPTS.md** keeps a short summary and points at that file;
+  * Current-release stamps moved to **1.12.0-alpha1** (1st January 2027): **INSTALL.md** archive and install paths, **README.md** “current release”, **Doxyfile** `PROJECT_NUMBER`, **strategy/COMPONENTS-INVENTORY.md** **Version** cell;
 * version:
   * **_STLSOFT_VER** is **1.12.0-alpha1** (**_STLSOFT_VER_1_12_0_A01** = `0x010C0041`); **test.unit.versions** asserts it. No subproject composite version changed;
 
@@ -4117,4 +4131,3 @@
 * winstl/find_file_sequence.hpp - fix for bug when zero-length sub-path matched;
 
 <!-- ########################### end of file ########################### -->
-

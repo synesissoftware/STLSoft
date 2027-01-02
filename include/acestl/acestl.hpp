@@ -5,11 +5,11 @@
  *          platform discriminations, and definitions of types.
  *
  * Created: 15th September 2004
- * Updated: 10th November 2026
+ * Updated: 2nd January 2027
  *
  * Home:    http://stlsoft.org/
  *
- * Copyright (c) 2019-2026, Matthew Wilson and Synesis Information Systems
+ * Copyright (c) 2019-2027, Matthew Wilson and Synesis Information Systems
  * Copyright (c) 2004-2019, Matthew Wilson and Synesis Software
  * All rights reserved.
  *
@@ -50,7 +50,7 @@
 # define ACESTL_VER_ACESTL_HPP_ACESTL_MAJOR     1
 # define ACESTL_VER_ACESTL_HPP_ACESTL_MINOR     8
 # define ACESTL_VER_ACESTL_HPP_ACESTL_REVISION  5
-# define ACESTL_VER_ACESTL_HPP_ACESTL_EDIT      63
+# define ACESTL_VER_ACESTL_HPP_ACESTL_EDIT      64
 #endif /* !STLSOFT_DOCUMENTATION_SKIP_SECTION */
 
 /** \file acestl/acestl.hpp
@@ -199,8 +199,8 @@
  * STLSoft version compatibility check(s)
  */
 
-#if _STLSOFT_VER < 0x010C0041
-# error This version of the ACESTL libraries requires STLSoft version 1.12.0-alpha1, or later
+#if _STLSOFT_VER < 0x010C0042
+# error This version of the ACESTL libraries requires STLSoft version 1.12.0-alpha2, or later
 #endif /* _STLSOFT_VER */
 
 

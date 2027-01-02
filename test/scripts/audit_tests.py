@@ -16,6 +16,7 @@ from pathlib import Path
 ROOT = Path(__file__).resolve().parents[2]
 TEST_ROOT = ROOT / "test"
 OUTPUT = ROOT / "TESTING.md"
+EOF_MARKER = '<!-- ########################### end of file ########################### -->'
 
 PROJECTS = (
     "acestl",
@@ -376,6 +377,60 @@ def substance_emoji(value: str) -> str:
     }.get(value, value)
 
 
+def heading_level(line: str) -> int:
+    if not line.startswith('#'):
+        return 0
+    i = 0
+    while i < len(line) and line[i] == '#':
+        i += 1
+    if i < 2 or i > 6:
+        return 0
+    if i < len(line) and line[i] != ' ':
+        return 0
+    return i
+
+
+def normalize_markdown(text: str) -> str:
+    """Two blank lines before ##+ headings; one blank line before the EOF marker."""
+    lines = text.splitlines()
+    out: list[str] = []
+    in_fence = False
+    for line in lines:
+        stripped = line.strip()
+        if stripped.startswith('```'):
+            in_fence = not in_fence
+            out.append(line)
+            continue
+        if (not in_fence) and heading_level(line) >= 2:
+            while out and out[-1] == '':
+                out.pop()
+            if out:
+                out.append('')
+                out.append('')
+            out.append(line)
+            continue
+        out.append(line)
+
+    while out and out[-1] == '':
+        out.pop()
+
+    eof_idx = None
+    for i in range(len(out) - 1, -1, -1):
+        if 'end of file' in out[i].lower():
+            eof_idx = i
+            break
+    if eof_idx is None:
+        out.append('')
+        out.append(EOF_MARKER)
+    else:
+        body = out[:eof_idx]
+        while body and body[-1] == '':
+            body.pop()
+        out = body + ['', out[eof_idx]]
+
+    return '\n'.join(out) + '\n'
+
+
 def render_legend() -> str:
     return """## Legend
 
@@ -709,7 +764,7 @@ def main() -> int:
     entries = discover_entries()
     rows = [audit_file(p, git_status) for p in entries]
 
-    doc = build_document(rows, base)
+    doc = normalize_markdown(build_document(rows, base))
     OUTPUT.write_text(doc, encoding="utf-8")
 
     # Brief stdout summary

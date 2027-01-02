@@ -73,7 +73,9 @@ namespace {
     static void TEST_CTOR_C_STRING_AND_POINTER_RANGE();
     static void TEST_CTOR_SUBSTRING();
     static void TEST_SWAP_MEMBER();
-    static void TEST_SWAP_std_swap();
+    static void TEST_SWAP_BY_ADL();
+    static void TEST_SWAP_stlsoft_swap();
+    static void TEST_SWAP_USING_std_swap();
     static void TEST_SWAP_FREE();
     static void TEST_CLEAR();
     static void TEST_get_allocator();
@@ -136,7 +138,9 @@ int main(int argc, char *argv[])
         XTESTS_RUN_CASE(TEST_CTOR_C_STRING_AND_POINTER_RANGE);
         XTESTS_RUN_CASE(TEST_CTOR_SUBSTRING);
         XTESTS_RUN_CASE(TEST_SWAP_MEMBER);
-        XTESTS_RUN_CASE(TEST_SWAP_std_swap);
+        XTESTS_RUN_CASE(TEST_SWAP_BY_ADL);
+        XTESTS_RUN_CASE(TEST_SWAP_stlsoft_swap);
+        XTESTS_RUN_CASE(TEST_SWAP_USING_std_swap);
         XTESTS_RUN_CASE(TEST_SWAP_FREE);
         XTESTS_RUN_CASE(TEST_CLEAR);
         XTESTS_RUN_CASE(TEST_get_allocator);
@@ -393,7 +397,7 @@ static void TEST_SWAP_MEMBER()
     }
 }
 
-static void TEST_SWAP_std_swap()
+static void TEST_SWAP_BY_ADL()
 {
     {
         string_v_t  s1;
@@ -402,7 +406,7 @@ static void TEST_SWAP_std_swap()
         TEST_BOOLEAN_TRUE(s1.empty());
         TEST_BOOLEAN_TRUE(s2.empty());
 
-        std::swap(s1, s2);
+        swap(s2, s1);
 
         TEST_BOOLEAN_TRUE(s1.empty());
         TEST_BOOLEAN_TRUE(s2.empty());
@@ -417,7 +421,75 @@ static void TEST_SWAP_std_swap()
         TEST_MS_EQ_N("abc", s1, s1.size());
         TEST_BOOLEAN_TRUE(s2.empty());
 
-        std::swap(s1, s2);
+        swap(s1, s2);
+
+        TEST_BOOLEAN_TRUE(s1.empty());
+        TEST_BOOLEAN_FALSE(s2.empty());
+        TEST_INT_EQ(3u, s2.size());
+        TEST_MS_EQ_N("abc", s2, s2.size());
+    }
+}
+
+static void TEST_SWAP_stlsoft_swap()
+{
+    {
+        string_v_t  s1;
+        string_v_t  s2;
+
+        TEST_BOOLEAN_TRUE(s1.empty());
+        TEST_BOOLEAN_TRUE(s2.empty());
+
+        stlsoft::swap(s2, s1);
+
+        TEST_BOOLEAN_TRUE(s1.empty());
+        TEST_BOOLEAN_TRUE(s2.empty());
+    }
+
+    {
+        string_v_t  s1("abc");
+        string_v_t  s2;
+
+        TEST_BOOLEAN_FALSE(s1.empty());
+        TEST_INT_EQ(3u, s1.size());
+        TEST_MS_EQ_N("abc", s1, s1.size());
+        TEST_BOOLEAN_TRUE(s2.empty());
+
+        stlsoft::swap(s1, s2);
+
+        TEST_BOOLEAN_TRUE(s1.empty());
+        TEST_BOOLEAN_FALSE(s2.empty());
+        TEST_INT_EQ(3u, s2.size());
+        TEST_MS_EQ_N("abc", s2, s2.size());
+    }
+}
+
+static void TEST_SWAP_USING_std_swap()
+{
+    using std::swap;
+
+    {
+        string_v_t  s1;
+        string_v_t  s2;
+
+        TEST_BOOLEAN_TRUE(s1.empty());
+        TEST_BOOLEAN_TRUE(s2.empty());
+
+        swap(s1, s2);
+
+        TEST_BOOLEAN_TRUE(s1.empty());
+        TEST_BOOLEAN_TRUE(s2.empty());
+    }
+
+    {
+        string_v_t  s1("abc");
+        string_v_t  s2;
+
+        TEST_BOOLEAN_FALSE(s1.empty());
+        TEST_INT_EQ(3u, s1.size());
+        TEST_MS_EQ_N("abc", s1, s1.size());
+        TEST_BOOLEAN_TRUE(s2.empty());
+
+        swap(s1, s2);
 
         TEST_BOOLEAN_TRUE(s1.empty());
         TEST_BOOLEAN_FALSE(s2.empty());
