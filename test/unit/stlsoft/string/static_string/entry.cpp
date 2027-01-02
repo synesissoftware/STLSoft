@@ -109,8 +109,10 @@ namespace {
     static void TEST_RESERVE();
     static void TEST_RESERVE_TOO_LARGE();
     static void TEST_SWAP_MEMBER();
+    static void TEST_SWAP_BY_ADL();
+    static void TEST_SWAP_stlsoft_swap();
     static void TEST_SWAP_FREE();
-    static void TEST_SWAP_std_swap();
+    static void TEST_SWAP_USING_std_swap();
     static void TEST_RESIZE();
     static void TEST_RESIZE_TOO_LARGE();
     static void TEST_CLEAR();
@@ -138,7 +140,7 @@ namespace {
 
     // accessors
 
-    static void TEST_AT();
+    static void TEST_at();
     static void TEST_at_EMPTY_OUT_OF_RANGE();
     static void TEST_at_NONEMPTY_OUT_OF_RANGE();
     static void TEST_COPY();
@@ -246,8 +248,10 @@ int main(int argc, char* argv[])
         XTESTS_RUN_CASE(TEST_RESERVE);
         XTESTS_RUN_CASE_THAT_THROWS(TEST_RESERVE_TOO_LARGE, std::length_error);
         XTESTS_RUN_CASE(TEST_SWAP_MEMBER);
+        XTESTS_RUN_CASE(TEST_SWAP_BY_ADL);
+        XTESTS_RUN_CASE(TEST_SWAP_stlsoft_swap);
         XTESTS_RUN_CASE(TEST_SWAP_FREE);
-        XTESTS_RUN_CASE(TEST_SWAP_std_swap);
+        XTESTS_RUN_CASE(TEST_SWAP_USING_std_swap);
         XTESTS_RUN_CASE(TEST_RESIZE);
         XTESTS_RUN_CASE_THAT_THROWS(TEST_RESIZE_TOO_LARGE, std::length_error);
         XTESTS_RUN_CASE(TEST_CLEAR);
@@ -273,7 +277,7 @@ int main(int argc, char* argv[])
 
         // accessors
 
-        XTESTS_RUN_CASE(TEST_AT);
+        XTESTS_RUN_CASE(TEST_at);
         XTESTS_RUN_CASE_THAT_THROWS(TEST_at_EMPTY_OUT_OF_RANGE, std::out_of_range);
         XTESTS_RUN_CASE_THAT_THROWS(TEST_at_NONEMPTY_OUT_OF_RANGE, std::out_of_range);
         XTESTS_RUN_CASE(TEST_COPY);
@@ -1289,6 +1293,80 @@ static void TEST_SWAP_MEMBER()
     }
 }
 
+static void TEST_SWAP_BY_ADL()
+{
+    typedef string_10_t string_t;
+
+    {
+        string_t s1;
+        string_t s2;
+
+        TEST_BOOLEAN_TRUE(s1.empty());
+        TEST_BOOLEAN_TRUE(s2.empty());
+
+        swap(s2, s1);
+
+        TEST_BOOLEAN_TRUE(s1.empty());
+        TEST_BOOLEAN_TRUE(s2.empty());
+    }
+
+    {
+        string_t    s1("abc");
+        string_t    s2;
+
+        TEST_INT_EQ(3u, s1.size());
+        TEST_MS_EQ("abc", s1);
+
+        TEST_INT_EQ(0u, s2.size());
+        TEST_MS_EQ("", s2);
+
+        swap(s1, s2);
+
+        TEST_INT_EQ(0u, s1.size());
+        TEST_MS_EQ("", s1);
+
+        TEST_INT_EQ(3u, s2.size());
+        TEST_MS_EQ("abc", s2);
+    }
+}
+
+static void TEST_SWAP_stlsoft_swap()
+{
+    typedef string_10_t string_t;
+
+    {
+        string_t s1;
+        string_t s2;
+
+        TEST_BOOLEAN_TRUE(s1.empty());
+        TEST_BOOLEAN_TRUE(s2.empty());
+
+        stlsoft::swap(s2, s1);
+
+        TEST_BOOLEAN_TRUE(s1.empty());
+        TEST_BOOLEAN_TRUE(s2.empty());
+    }
+
+    {
+        string_t    s1("abc");
+        string_t    s2;
+
+        TEST_INT_EQ(3u, s1.size());
+        TEST_MS_EQ("abc", s1);
+
+        TEST_INT_EQ(0u, s2.size());
+        TEST_MS_EQ("", s2);
+
+        stlsoft::swap(s1, s2);
+
+        TEST_INT_EQ(0u, s1.size());
+        TEST_MS_EQ("", s1);
+
+        TEST_INT_EQ(3u, s2.size());
+        TEST_MS_EQ("abc", s2);
+    }
+}
+
 static void TEST_SWAP_FREE()
 {
     typedef string_10_t string_t;
@@ -1326,8 +1404,10 @@ static void TEST_SWAP_FREE()
     }
 }
 
-static void TEST_SWAP_std_swap()
+static void TEST_SWAP_USING_std_swap()
 {
+    using std::swap;
+
     typedef string_10_t string_t;
 
     {
@@ -1337,7 +1417,7 @@ static void TEST_SWAP_std_swap()
         TEST_BOOLEAN_TRUE(s1.empty());
         TEST_BOOLEAN_TRUE(s2.empty());
 
-        std::swap(s1, s2);
+        swap(s1, s2);
 
         TEST_BOOLEAN_TRUE(s1.empty());
         TEST_BOOLEAN_TRUE(s2.empty());
@@ -1353,7 +1433,7 @@ static void TEST_SWAP_std_swap()
         TEST_INT_EQ(0u, s2.size());
         TEST_MS_EQ("", s2);
 
-        std::swap(s1, s2);
+        swap(s1, s2);
 
         TEST_INT_EQ(0u, s1.size());
         TEST_MS_EQ("", s1);
@@ -2047,7 +2127,7 @@ static void TEST_ends_with_ALPHABET()
 
 // accessors
 
-static void TEST_AT()
+static void TEST_at()
 {
     typedef string_10_t string_t;
 

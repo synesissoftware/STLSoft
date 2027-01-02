@@ -4,11 +4,11 @@
  * Purpose: Root header for the STLSoft implementation of RangeLib.
  *
  * Created: 12th October 2004
- * Updated: 11th November 2026
+ * Updated: 2nd January 2027
  *
  * Home:    http://stlsoft.org/
  *
- * Copyright (c) 2019-2026, Matthew Wilson and Synesis Information Systems
+ * Copyright (c) 2019-2027, Matthew Wilson and Synesis Information Systems
  * Copyright (c) 2004-2019, Matthew Wilson and Synesis Software
  * All rights reserved.
  *
@@ -48,7 +48,7 @@
 # define RANGELIB_VER_RANGELIB_HPP_RANGELIB_MAJOR       1
 # define RANGELIB_VER_RANGELIB_HPP_RANGELIB_MINOR       4
 # define RANGELIB_VER_RANGELIB_HPP_RANGELIB_REVISION    6
-# define RANGELIB_VER_RANGELIB_HPP_RANGELIB_EDIT        47
+# define RANGELIB_VER_RANGELIB_HPP_RANGELIB_EDIT        48
 #endif /* !STLSOFT_DOCUMENTATION_SKIP_SECTION */
 
 /** \file rangelib/rangelib.hpp
@@ -184,8 +184,8 @@ STLSOFT_COMPILER_IS_MSVC:     _MSC_VER < 1200
  * STLSoft version compatibility check(s)
  */
 
-#if _STLSOFT_VER < 0x010C0041
-# error This version of the RangeLib libraries requires STLSoft version 1.12.0-alpha1, or later
+#if _STLSOFT_VER < 0x010C0042
+# error This version of the RangeLib libraries requires STLSoft version 1.12.0-alpha2, or later
 #endif /* _STLSOFT_VER */
 
 

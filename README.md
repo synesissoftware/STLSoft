@@ -49,7 +49,7 @@ The overarching characteristic of **STLSoft** is that it is *lightweight*. Speci
 
 **NOTE**: **STLSoft** is *not* a framework. Each library component is as thin as possible for its given function. The intent is that **STLSoft** components are used as building blocks for higher-level software — applications, classes, libraries, servers. **STLSoft** has been used extensively in all these guises.
 
-Further reading: [CONCEPTS.md](./CONCEPTS.md), [FAQ.md](./FAQ.md), [INSTALL.md](./INSTALL.md), [http://www.stlsoft.org/](http://www.stlsoft.org/). API reference is generated with **generate_doxygen.sh** (catalogues under **doc/src/**; member-group form in [strategy/DOXYGEN_GROUPS.md](./strategy/DOXYGEN_GROUPS.md)).
+Further reading: [CONCEPTS.md](./CONCEPTS.md) (including [Resizeable Buffer](./strategy/concepts/resizable_buffer.md) and [swap](./strategy/concepts/swap.md)), [FAQ.md](./FAQ.md), [INSTALL.md](./INSTALL.md), [http://www.stlsoft.org/](http://www.stlsoft.org/). API reference is generated with **generate_doxygen.sh** (catalogues under **doc/src/**; member-group form in [strategy/DOXYGEN_GROUPS.md](./strategy/DOXYGEN_GROUPS.md)).
 
 
 ## Developer Experience
@@ -96,7 +96,7 @@ STLSOFT_C_AUTO_BUFFER_FREE(buff);
 
 Consumer **CMake** projects use `find_package(STLSoft)` and link `STLSoft::STLSoft`.
 
-**Read next**: [INSTALL.md](./INSTALL.md) for installation, [EXAMPLES.md](./EXAMPLES.md) for usage (starting with **examples/by_library/memory/auto_buffer**), [FAQ.md](./FAQ.md) for common questions, and `./generate_doxygen.sh` for the generated API reference.
+**Read next**: [INSTALL.md](./INSTALL.md) for installation, [EXAMPLES.md](./EXAMPLES.md) for usage (starting with **examples/by_library/memory/auto_buffer**), [CONCEPTS.md](./CONCEPTS.md) for Resizeable Buffer and swap, [FAQ.md](./FAQ.md) for common questions, and `./generate_doxygen.sh` for the generated API reference.
 
 
 ## Installation
@@ -585,7 +585,7 @@ Examples are provided in the `examples` directory, along with a markdown descrip
 * [FAQ.md](./FAQ.md);
 * [HOW_YOU_CAN_HELP.md](./HOW_YOU_CAN_HELP.md);
 * [KNOWN_ISSUES.md](./KNOWN_ISSUES.md);
-* [CHANGES.md](./CHANGES.md) and [NEWS.md](./NEWS.md) — current release is **1.12.0-alpha1** (2nd January 2027);
+* [CHANGES.md](./CHANGES.md) and [NEWS.md](./NEWS.md) — current release is **1.12.0-alpha2** (2nd January 2027);
 * [http://www.stlsoft.org/](http://www.stlsoft.org/);
 
 

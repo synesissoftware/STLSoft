@@ -5,11 +5,11 @@
  *          platform discriminations, and definitions of types.
  *
  * Created: 15th January 2002
- * Updated: 28th December 2026
+ * Updated: 2nd January 2027
  *
  * Home:    http://stlsoft.org/
  *
- * Copyright (c) 2019-2026, Matthew Wilson and Synesis Information Systems
+ * Copyright (c) 2019-2027, Matthew Wilson and Synesis Information Systems
  * Copyright (c) 2002-2019, Matthew Wilson and Synesis Software
  * All rights reserved.
  *
@@ -51,7 +51,7 @@
 # define WINSTL_VER_WINSTL_H_WINSTL_MAJOR       3
 # define WINSTL_VER_WINSTL_H_WINSTL_MINOR       18
 # define WINSTL_VER_WINSTL_H_WINSTL_REVISION    20
-# define WINSTL_VER_WINSTL_H_WINSTL_EDIT        256
+# define WINSTL_VER_WINSTL_H_WINSTL_EDIT        257
 #endif /* !STLSOFT_DOCUMENTATION_SKIP_SECTION */
 
 /** \file winstl/winstl.h
@@ -295,8 +295,8 @@
  * STLSoft version compatibility check(s)
  */
 
-#if _STLSOFT_VER < 0x010C0041
-# error This version of the WinSTL libraries requires STLSoft version 1.12.0-alpha1, or later
+#if _STLSOFT_VER < 0x010C0042
+# error This version of the WinSTL libraries requires STLSoft version 1.12.0-alpha2, or later
 #endif /* _STLSOFT_VER */
 
 
