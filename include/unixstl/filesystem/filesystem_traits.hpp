@@ -5,7 +5,7 @@
  *          Unicode specialisations thereof.
  *
  * Created: 15th November 2002
- * Updated: 29th December 2026
+ * Updated: 2nd January 2027
  *
  * Thanks:  To Sergey Nikulov, for spotting a preprocessor typo that broke
  *          GCC -pedantic; to Michal Makowski and Zar Eindl for reporting
@@ -14,7 +14,7 @@
  *
  * Home:    http://stlsoft.org/
  *
- * Copyright (c) 2019-2026, Matthew Wilson and Synesis Information Systems
+ * Copyright (c) 2019-2027, Matthew Wilson and Synesis Information Systems
  * Copyright (c) 2002-2019, Matthew Wilson and Synesis Software
  * All rights reserved.
  *
@@ -491,6 +491,23 @@ public:
     ,   size_t                              len
     ,   int                                 parseFlags
     ,   path_classification_results_type*   results
+    );
+
+    /// Classifies only the root of a path (R13; PlatformSTL façade parity).
+    ///
+    /// \param path
+    /// \param len
+    /// \param parseFlags
+    /// \param root Receives the root slice when rooted / home-rooted
+    ///
+    /// \pre 0 == len || nullptr != path
+    static
+    path_classification_t
+    path_classify_root(
+        char_type const*                        path
+    ,   size_t                                  len
+    ,   int                                     parseFlags
+    ,   path_classification_string_slice_type*  root
     );
 
     /// Whether a classification result is rooted. Distinct from the string
@@ -1298,6 +1315,18 @@ public: // path classification and analysis
     }
 
     static
+    path_classification_t
+    path_classify_root(
+        char_type const*                        path
+    ,   size_t                                  len
+    ,   int                                     parseFlags
+    ,   path_classification_string_slice_type*  root
+    )
+    {
+        return unixstl_C_path_classify_root(path, len, parseFlags, root);
+    }
+
+    static
     bool
     path_is_rooted(
         path_classification_t               pc
@@ -1312,7 +1341,7 @@ public: // path classification and analysis
         path_classification_t               pc
     )
     {
-        return path_is_rooted(pc);
+        return 0 != unixstl_C_path_is_absolute(pc);
     }
 
 

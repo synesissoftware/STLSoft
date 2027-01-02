@@ -11,7 +11,7 @@ Detailed note for **swap** usage in **STLSoft**. **[CONCEPTS.md](../../CONCEPTS.
 - [Qualified calls](#qualified-calls)
 - [std::swap specialisations](#stdswap-specialisations)
   - [Gated from 1.12.0-alpha2](#gated-from-1120-alpha2)
-  - [Still present without the allow-macro](#still-present-without-the-allow-macro)
+  - [Gated from 1.12.0-alpha3](#gated-from-1120-alpha3)
 - [`exception_string`](#exception_string)
 - [`stlsoft::std_swap()`](#stlsoftstd_swap)
 - [See also](#see-also)
@@ -33,10 +33,12 @@ namespace `std`.
 Historically several headers specialised `std::swap` so that a qualified
 `std::swap()` still reached the member. From **1.12.0-alpha2**, six of
 those specialisations compile only when
-`STLSOFT_ALLOW_std_swap_SPECIALISATIONS` is defined. Callers who keep
-writing qualified `std::swap()` on those types now reach the generic
-algorithm: a copyable type still compiles, but copies; a type whose copy
-assignment is proscribed fails to compile.
+`STLSOFT_ALLOW_std_swap_SPECIALISATIONS` is defined. From
+**1.12.0-alpha3**, the remaining specialisations compile only when that
+same allow-macro is defined. Callers who keep writing qualified
+`std::swap()` on a gated type now reach the generic algorithm: a
+copyable type still compiles, but copies; a type whose copy assignment
+is proscribed fails to compile.
 
 
 ## Gold call form
@@ -83,12 +85,10 @@ A type `T` that wants efficient swapping provides:
 this shape without a `std::swap` specialisation: member `swap()` plus
 free `stlsoft::swap()`.
 
-`winstl::basic_reg_key` currently provides the member and a
-`std::swap` specialisation, and does **not** provide a free
-`winstl::swap()`. Until a free function is added, the gold call form
-on `reg_key` falls through to generic `std::swap` unless the
-`std::swap` specialisation is visible. Gating that specialisation is
-follow-up work (**TODO.md**).
+From **1.12.0-alpha3**, `winstl::basic_reg_key` provides the member,
+a free `winstl::swap()`, and a `std::swap` specialisation that
+compiles only when `STLSOFT_ALLOW_std_swap_SPECIALISATIONS` is
+defined. The gold call form finds the free function by ADL.
 
 
 ## Qualified calls
@@ -103,8 +103,7 @@ follow-up work (**TODO.md**).
 Write `std::swap(x, y)` only when the generic copy-and-assign algorithm
 is intended, or when a visible `std::swap` specialisation is a
 deliberate compatibility choice. The **memory_mapped_file** component
-tests still use the qualified form; **TODO.md** tracks moving them to
-the gold idiom.
+tests now use the gold idiom.
 
 
 ## std::swap specialisations
@@ -131,37 +130,36 @@ omitted for Watcom):
 | `stlsoft::basic_static_string` | **include/stlsoft/string/static_string.hpp**; |
 | `stlsoft::basic_string_view` | **include/stlsoft/string/string_view.hpp**; |
 
-Define the allow-macro only to restore the historical qualified
-`std::swap()` path for those six types.
 
+### Gated from 1.12.0-alpha3
 
-### Still present without the allow-macro
+These `std::swap` specialisations likewise compile only when
+`STLSOFT_ALLOW_std_swap_SPECIALISATIONS` is defined. Existing Intel /
+VC++ 7.0 or earlier guards, and the Borland omission on `reg_key`,
+remain. Each type also has a member `swap()` and a free `swap()` in
+its own namespace:
 
-The remaining `std::swap` specialisations are follow-up work. Current
-shape:
-
-| Type | `std::swap` today | Free `swap()` in the type's namespace |
+| Type | Header | Previous `std::swap` shape |
 | --- | --- | --- |
-| `stlsoft::auto_buffer` | Intel behaving as VC++ 7.0 or earlier | ✅ |
-| `stlsoft::exception_string` | Intel behaving as VC++ 7.0 or earlier | ✅ |
-| `stlsoft::pod_vector` | Intel behaving as VC++ 7.0 or earlier | ✅ |
-| `stlsoft::ref_ptr` | Intel behaving as VC++ 7.0 or earlier | ✅ |
-| `stlsoft::scoped_handle` | Intel behaving as VC++ 7.0 or earlier | ✅ |
-| `comstl::interface_ptr` | Intel behaving as VC++ 7.0 or earlier | ✅ |
-| `unixstl::basic_path` / `winstl::basic_path` | Intel behaving as VC++ 7.0 or earlier | ✅ |
-| `unixstl::basic_file_path_buffer` / `winstl::basic_file_path_buffer` | Intel behaving as VC++ 7.0 or earlier | ✅ |
-| `unixstl::memory_mapped_file` / `winstl::memory_mapped_file` | Always, when `std` exists | ✅ |
-| `winstl::basic_reg_key` | Always, except Borland | ❌ member only; |
+| `stlsoft::auto_buffer` | **include/stlsoft/memory/auto_buffer.hpp** | Intel behaving as VC++ 7.0 or earlier; |
+| `stlsoft::exception_string` | **include/stlsoft/util/exception_string.hpp** | Intel behaving as VC++ 7.0 or earlier; |
+| `stlsoft::pod_vector` | **include/stlsoft/containers/pod_vector.hpp** | Intel behaving as VC++ 7.0 or earlier; |
+| `stlsoft::ref_ptr` | **include/stlsoft/smartptr/ref_ptr.hpp** | Intel behaving as VC++ 7.0 or earlier; |
+| `stlsoft::scoped_handle` | **include/stlsoft/smartptr/scoped_handle/scoped_handle_cc.hpp** | Intel behaving as VC++ 7.0 or earlier; |
+| `comstl::interface_ptr` | **include/comstl/smartptr/interface_ptr.hpp** | Intel behaving as VC++ 7.0 or earlier; |
+| `unixstl::basic_path` / `winstl::basic_path` | **include/unixstl/filesystem/path.hpp** / **include/winstl/filesystem/path.hpp** | Intel behaving as VC++ 7.0 or earlier; |
+| `unixstl::basic_file_path_buffer` / `winstl::basic_file_path_buffer` | **include/unixstl/filesystem/file_path_buffer.hpp** / **include/winstl/filesystem/file_path_buffer.hpp** | Intel behaving as VC++ 7.0 or earlier; |
+| `unixstl::memory_mapped_file` / `winstl::memory_mapped_file` | **include/unixstl/filesystem/memory_mapped_file.hpp** / **include/winstl/filesystem/memory_mapped_file.hpp** | Always, when `std` exists; |
+| `winstl::basic_reg_key` | **include/winstl/registry/reg_key.hpp** | Always, except Borland; |
 
 The Intel VC++ 7.0 cases exist because that compiler's ADL did not
 reliably find a free `swap()`; the headers describe the insertion as
-illegal. On current compilers those specialisations are already absent,
-so the gold call form is the portable path for those types today.
+illegal. On current compilers those specialisations were already
+absent, so the gold call form was already the portable path for those
+types.
 
-**TODO.md** tracks extending `STLSOFT_ALLOW_std_swap_SPECIALISATIONS`
-to the remaining specialisations, adding the missing `reg_key` free
-`swap()` if that specialisation is gated, and moving the
-**memory_mapped_file** tests off qualified `std::swap()`.
+Define the allow-macro only to restore the historical qualified
+`std::swap()` path.
 
 
 ## `exception_string`
@@ -170,7 +168,9 @@ to the remaining specialisations, adding the missing `reg_key` free
 `std::swap` cannot exchange two instances. **1.12.0-alpha2** added a
 `noexcept` member `swap()` and a free `stlsoft::swap()`, so ADL and the
 gold call form work. A legacy `std::swap` forwarder remains for Intel
-behaving as VC++ 7.0 or earlier.
+behaving as VC++ 7.0 or earlier, and from **1.12.0-alpha3** that
+forwarder compiles only when
+`STLSOFT_ALLOW_std_swap_SPECIALISATIONS` is defined.
 
 
 ## `stlsoft::std_swap()`

@@ -189,29 +189,6 @@ option(STLSOFT_FEATURE_TESTS_ONLY "Build only feature-library unit tests and the
 
 
 # ############################
-# ACE
-#
-# Discovery (when NO_ACE is not set): find_package(ACE) via cmake/FindACE.cmake
-# (system packages such as libace-dev, or ACE / ACE_ROOT hints).
-
-set(HAS_ACE OFF)
-
-if(NOT NO_ACE)
-
-	find_package(ACE QUIET)
-
-	if(ACE_FOUND)
-
-		set(HAS_ACE ON)
-
-		add_compile_definitions(STLSOFT_HAS_ACE)
-
-		message("-- ACE found")
-	endif()
-endif()
-
-
-# ############################
 # STLSoft
 #
 # Since we use xTests for testing, and it relies in turn on STLSoft, we must
@@ -239,13 +216,36 @@ endif(BUILD_TESTING)
 
 
 # ############################
+# ACE
+#
+# Discovery (when NO_ACE is not set): find_package(ACE) via cmake/FindACE.cmake
+# (system packages such as libace-dev, or ACE / ACE_ROOT hints).
+
+set(HAS_ACE OFF)
+
+if(NOT NO_ACE)
+
+	find_package(ACE QUIET)
+
+	if(ACE_FOUND)
+
+		set(HAS_ACE ON)
+
+		add_compile_definitions(STLSOFT_HAS_ACE)
+
+		message("-- ACE found")
+	endif()
+endif()
+
+
+# ############################
 # cstring
 
 if(NOT (NO_CSTRING))
 
 	if(BUILD_TESTING)
 
-		set(cstring_REQUIRED_VERSION_ 4.0.19)
+		set(cstring_REQUIRED_VERSION_ 4.1)
 
 		find_package(cstring ${cstring_REQUIRED_VERSION_} QUIET)
 
@@ -269,7 +269,7 @@ if(NOT (NO_SHWILD))
 
 	if(BUILD_TESTING)
 
-		set(shwild_REQUIRED_VERSION_ 0.12.15)
+		set(shwild_REQUIRED_VERSION_ 0.12.16)
 
 		find_package(shwild ${shwild_REQUIRED_VERSION_} QUIET)
 
@@ -299,7 +299,7 @@ if((USE_UNIXEM) AND (WIN32))
 
 	if((BUILD_EXAMPLES) OR (BUILD_TESTING))
 
-		set(UNIXem_REQUIRED_VERSION_ 1.14.2)
+		set(UNIXem_REQUIRED_VERSION_ 1.15)
 
 		find_package(UNIXem ${UNIXem_REQUIRED_VERSION_} REQUIRED)
 
@@ -366,7 +366,7 @@ if(USE_WOAD)
 
 	if(BUILD_TESTING)
 
-		set(woad_REQUIRED_VERSION_ 0.2.1)
+		set(woad_REQUIRED_VERSION_ 0.3)
 
 		find_package(woad ${woad_REQUIRED_VERSION_} REQUIRED)
 
@@ -387,7 +387,7 @@ endif()
 
 if(BUILD_TESTING)
 
-	set(xTests_REQUIRED_VERSION_ 0.28.2)
+	set(xTests_REQUIRED_VERSION_ 0.29)
 
 	find_package(xTests ${xTests_REQUIRED_VERSION_} REQUIRED)
 

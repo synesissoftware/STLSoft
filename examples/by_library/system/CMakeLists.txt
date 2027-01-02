@@ -1,7 +1,5 @@
-# unixstl::pid_sequence is Linux/macOS only. Under USE_UNIXEM,
-# PLATFORMSTL_OS_IS_UNIX selects that implementation on Windows and the
-# header #errors; skip the example for this cell.
-
+# unixstl::pid_sequence is Linux/macOS only. Under UNIXem, PlatformSTL selects
+# the UNIX arm but those OS APIs are absent — skip on that cell only.
 if(NOT USE_UNIXEM)
 
 	add_subdirectory(pid_sequence)

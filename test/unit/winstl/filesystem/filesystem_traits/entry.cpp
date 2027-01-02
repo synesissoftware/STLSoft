@@ -2,11 +2,11 @@
  * File:    test/unit/winstl/filesystem/filesystem_traits/entry.cpp
  *
  * Purpose: Unit-tests for `winstl::filesystem_traits` (incl. R9 traits vs
- *          classify UNC coarseness); `get_full_path_name(..., ppFile)` —
- *          when `*ppFile` is non-`nullptr` it must address the basename,
- *          not the last path-name separator; with a trailing separator
- *          it must address the terminating NUL (or, for a quoted path,
- *          the closing quote).
+ *          classify UNC coarseness; Finding 10 string vs pc agreement);
+ *          `get_full_path_name(..., ppFile)` — when `*ppFile` is
+ *          non-`nullptr` it must address the basename, not the last
+ *          path-name separator; with a trailing separator it must address
+ *          the terminating NUL (or, for a quoted path, the closing quote).
  *
  * Created: 31st December 2008
  * Updated: 29th December 2026
@@ -40,6 +40,7 @@
 
 /* Standard C header files */
 #include <stdlib.h>
+#include <string.h>
 
 
 /* /////////////////////////////////////////////////////////////////////////
@@ -70,6 +71,7 @@ namespace {
     static void TEST_is_path_UNC_C_STRING();
     static void TEST_is_path_UNC_COUNTED();
     static void TEST_TRAITS_VS_CLASSIFY_UNC_COARSENESS();
+    static void TEST_path_is_string_vs_pc();
 
     static void TEST_is_path_name_separator();
     static void TEST_is_root_designator();
@@ -129,6 +131,7 @@ int main(int argc, char *argv[])
         XTESTS_RUN_CASE(TEST_is_path_UNC_C_STRING);
         XTESTS_RUN_CASE(TEST_is_path_UNC_COUNTED);
         XTESTS_RUN_CASE(TEST_TRAITS_VS_CLASSIFY_UNC_COARSENESS);
+        XTESTS_RUN_CASE(TEST_path_is_string_vs_pc);
 
         XTESTS_RUN_CASE(TEST_is_path_name_separator);
         XTESTS_RUN_CASE(TEST_is_root_designator);
@@ -1795,6 +1798,135 @@ static void TEST_TRAITS_VS_CLASSIFY_UNC_COARSENESS()
         TEST_BOOLEAN_FALSE(filesystem_traits_m_t::path_is_absolute(pc));
         TEST_BOOLEAN_TRUE(filesystem_traits_m_t::path_is_rooted(pc));
     }
+}
+
+/* Finding 10: systematic string vs path_is_*(pc) cross-check.
+ *
+ * On path-classify, string path_is_absolute / is_path_UNC remain coarse
+ * (\\\\ prefix). Lattice-complete string path_is_* lives on
+ * path-classify.full. Rows below lock agreement on complete forms and the
+ * intentional coarse over-accept on incomplete / Invalid \\\\-prefixed
+ * forms (contract side-by-side table).
+ */
+#define TRAITS_STRING_VS_PC_(                                                   \
+    path                                                                        \
+,   expected_kind                                                               \
+,   str_unc                                                                     \
+,   str_abs                                                                     \
+,   str_rt                                                                      \
+,   pc_abs                                                                      \
+,   pc_rt                                                                       \
+)                                                                               \
+                                                                                \
+    do                                                                          \
+    {                                                                           \
+        char const* const                                       path_   =       \
+            (path);                                                             \
+        size_t const                                            cch_    =       \
+            strlen(path_);                                                      \
+        filesystem_traits_m_t::path_classification_results_type results_;       \
+        filesystem_traits_m_t::path_classification_type const   pc_     =       \
+            filesystem_traits_m_t::path_classify(                               \
+                path_, cch_, 0, &results_                                       \
+            );                                                                  \
+                                                                                \
+        TEST_INT_EQ(                                                            \
+            (str_unc) ? 1 : 0                                                   \
+        ,   filesystem_traits_m_t::is_path_UNC(path_) ? 1 : 0                   \
+        );                                                                      \
+        TEST_INT_EQ(                                                            \
+            (str_abs) ? 1 : 0                                                   \
+        ,   filesystem_traits_m_t::path_is_absolute(path_) ? 1 : 0              \
+        );                                                                      \
+        TEST_INT_EQ(                                                            \
+            (str_rt) ? 1 : 0                                                    \
+        ,   filesystem_traits_m_t::path_is_rooted(path_) ? 1 : 0                \
+        );                                                                      \
+        TEST_INT_EQ(int(expected_kind), int(pc_));                              \
+        TEST_INT_EQ(                                                            \
+            (pc_abs) ? 1 : 0                                                    \
+        ,   filesystem_traits_m_t::path_is_absolute(pc_) ? 1 : 0                \
+        );                                                                      \
+        TEST_INT_EQ(                                                            \
+            (pc_rt) ? 1 : 0                                                     \
+        ,   filesystem_traits_m_t::path_is_rooted(pc_) ? 1 : 0                  \
+        );                                                                      \
+    } while (0)
+
+static void TEST_path_is_string_vs_pc()
+{
+    /* Portable / drive — string and pc agree. */
+    TRAITS_STRING_VS_PC_(
+        "", winstl_C_PathType_Empty, 0, 0, 0, 0, 0
+    );
+    TRAITS_STRING_VS_PC_(
+        "file.txt", winstl_C_PathType_Relative, 0, 0, 0, 0, 0
+    );
+    TRAITS_STRING_VS_PC_(
+        "\\foo", winstl_C_PathType_SlashRooted, 0, 0, 1, 0, 1
+    );
+    TRAITS_STRING_VS_PC_(
+        "C:foo", winstl_C_PathType_DriveLetterRelative, 0, 0, 0, 0, 0
+    );
+    TRAITS_STRING_VS_PC_(
+        "C:\\", winstl_C_PathType_DriveLetterRooted, 0, 1, 1, 1, 1
+    );
+    TRAITS_STRING_VS_PC_(
+        "C:\\a\\b", winstl_C_PathType_DriveLetterRooted, 0, 1, 1, 1, 1
+    );
+
+    /* Complete classic UNC — string and pc agree (absolute + rooted). */
+    TRAITS_STRING_VS_PC_(
+        "\\\\svr\\share", winstl_C_PathType_UncRooted, 1, 1, 1, 1, 1
+    );
+    TRAITS_STRING_VS_PC_(
+        "\\\\svr\\share\\", winstl_C_PathType_UncRooted, 1, 1, 1, 1, 1
+    );
+    TRAITS_STRING_VS_PC_(
+        "\\\\svr\\share\\a", winstl_C_PathType_UncRooted, 1, 1, 1, 1, 1
+    );
+    TRAITS_STRING_VS_PC_(
+        "\\\\a\\b", winstl_C_PathType_UncRooted, 1, 1, 1, 1, 1
+    );
+
+    /* Incomplete / bare UNC — string coarse over-accept; pc false. */
+    TRAITS_STRING_VS_PC_(
+        "\\\\", winstl_C_PathType_Invalid, 1, 1, 1, 0, 0
+    );
+    TRAITS_STRING_VS_PC_(
+        "\\\\a", winstl_C_PathType_UncIncomplete, 1, 1, 1, 0, 0
+    );
+    TRAITS_STRING_VS_PC_(
+        "\\\\ab", winstl_C_PathType_UncIncomplete, 1, 1, 1, 0, 0
+    );
+    TRAITS_STRING_VS_PC_(
+        "\\\\svr", winstl_C_PathType_UncIncomplete, 1, 1, 1, 0, 0
+    );
+
+    /* Long-path FS — absolute agrees; is_path_UNC is prefix-coarse. */
+    TRAITS_STRING_VS_PC_(
+        "\\\\?\\C:\\a", winstl_C_PathType_DriveLetterRooted, 1, 1, 1, 1, 1
+    );
+    TRAITS_STRING_VS_PC_(
+        "\\\\?\\UNC\\h\\s", winstl_C_PathType_UncRooted, 1, 1, 1, 1, 1
+    );
+
+    /* Long-path / device Invalid — string coarse; pc not absolute. */
+    TRAITS_STRING_VS_PC_(
+        "\\\\?\\C:", winstl_C_PathType_Invalid, 1, 1, 1, 0, 0
+    );
+    TRAITS_STRING_VS_PC_(
+        "\\\\?\\C:foo", winstl_C_PathType_Invalid, 1, 1, 1, 0, 0
+    );
+    TRAITS_STRING_VS_PC_(
+        "\\\\?\\UNC", winstl_C_PathType_Invalid, 1, 1, 1, 0, 0
+    );
+    TRAITS_STRING_VS_PC_(
+        "\\\\?\\foo\\bar", winstl_C_PathType_Invalid, 1, 1, 1, 0, 0
+    );
+    TRAITS_STRING_VS_PC_(
+        "\\\\.\\PhysicalDrive0", winstl_C_PathType_Invalid, 1, 1, 1, 0, 0
+    );
 }
 
 static void TEST_is_path_name_separator()
