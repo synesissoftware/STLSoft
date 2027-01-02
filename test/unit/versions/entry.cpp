@@ -4,7 +4,7 @@
  * Purpose: Unit-tests for versions
  *
  * Created: 23rd August 2025
- * Updated: 2nd January 2027
+ * Updated: 3rd January 2027
  *
  * ////////////////////////////////////////////////////////////////////// */
 
@@ -134,7 +134,7 @@ namespace {
 
 static void TEST__STLSOFT_VER()
 {
-	TEST_INT_EQ(_STLSOFT_VER_1_12_0_A02, _STLSOFT_VER);
+	TEST_INT_EQ(_STLSOFT_VER_1_12_0_A03, _STLSOFT_VER);
 }
 #ifdef STLSOFT_HAS_ACE
 

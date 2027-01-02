@@ -4,11 +4,11 @@
  * Purpose: Contains the exception_string limited functionality string class.
  *
  * Created: 26th December 2005
- * Updated: 28th December 2026
+ * Updated: 2nd January 2027
  *
  * Home:    http://stlsoft.org/
  *
- * Copyright (c) 2019-2026, Matthew Wilson and Synesis Information Systems
+ * Copyright (c) 2019-2027, Matthew Wilson and Synesis Information Systems
  * Copyright (c) 2005-2019, Matthew Wilson and Synesis Software
  * All rights reserved.
  *
@@ -53,8 +53,8 @@
 #ifndef STLSOFT_DOCUMENTATION_SKIP_SECTION
 # define STLSOFT_VER_STLSOFT_UTIL_HPP_EXCEPTION_STRING_MAJOR    1
 # define STLSOFT_VER_STLSOFT_UTIL_HPP_EXCEPTION_STRING_MINOR    5
-# define STLSOFT_VER_STLSOFT_UTIL_HPP_EXCEPTION_STRING_REVISION 1
-# define STLSOFT_VER_STLSOFT_UTIL_HPP_EXCEPTION_STRING_EDIT     43
+# define STLSOFT_VER_STLSOFT_UTIL_HPP_EXCEPTION_STRING_REVISION 2
+# define STLSOFT_VER_STLSOFT_UTIL_HPP_EXCEPTION_STRING_EDIT     44
 #endif /* !STLSOFT_DOCUMENTATION_SKIP_SECTION */
 
 
@@ -423,6 +423,7 @@ swap(
 #  if ( ( defined(STLSOFT_COMPILER_IS_INTEL) && \
           defined(_MSC_VER))) && \
       _MSC_VER < 1310
+#   ifdef STLSOFT_ALLOW_std_swap_SPECIALISATIONS
 
 namespace std
 {
@@ -436,6 +437,7 @@ namespace std
         lhs.swap(rhs);
     }
 } // namespace std
+#   endif /* STLSOFT_ALLOW_std_swap_SPECIALISATIONS */
 #  endif /* INTEL && _MSC_VER < 1310 */
 # endif /* STLSOFT_CF_std_NAMESPACE */
 #endif /* STLSOFT_NO_NAMESPACE */
