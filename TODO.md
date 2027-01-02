@@ -5,31 +5,28 @@
 
 ## Table of Contents <!-- omit in toc -->
 
-- [Active](#active)
-  - [misc.](#misc)
-- [In-preparation](#in-preparation)
-  - [1.12](#112)
-    - [Requires clarification by project maintainers](#requires-clarification-by-project-maintainers)
-- [In-planning](#in-planning)
-  - [1.13](#113)
-- [Released](#released)
-  - [1.11](#111)
-    - [1.11.1](#1111)
-    - [1.11.2](#1112)
-    - [1.11.3](#1113)
-    - [1.11.4](#1114)
-    - [1.11.5](#1115)
-    - [1.11.6](#1116)
-    - [1.11.7](#1117)
-    - [1.11.8](#1118)
-    - [1.11.9](#1119)
-    - [1.11.10](#11110)
-    - [1.11.11](#11111)
-    - [1.11.12](#11112)
-    - [1.11.13](#11113)
-    - [1.11.14](#11114)
-    - [Cross-publish to STLSoft-1.11](#cross-publish-to-stlsoft-111)
-- [Abandoned](#abandoned)
+- [From **1.12.0-beta1** onwards, every new component or feature must ship with an **example**, **unit tests**, and a **blog entry** on the new Website (website work is contemporaneous with 1.12). See **oss-library-modernisation** (STLSoft 1.12+ feature completeness).](#from-1120-beta1-onwards-every-new-component-or-feature-must-ship-with-an-example-unit-tests-and-a-blog-entry-on-the-new-website-website-work-is-contemporaneous-with-112-see-oss-library-modernisation-stlsoft-112-feature-completeness)
+      - [Requires clarification by project maintainers](#requires-clarification-by-project-maintainers)
+  - [In-planning](#in-planning)
+    - [1.13](#113)
+  - [Released](#released)
+    - [1.11](#111)
+      - [1.11.1](#1111)
+      - [1.11.2](#1112)
+      - [1.11.3](#1113)
+      - [1.11.4](#1114)
+      - [1.11.5](#1115)
+      - [1.11.6](#1116)
+      - [1.11.7](#1117)
+      - [1.11.8](#1118)
+      - [1.11.9](#1119)
+      - [1.11.10](#11110)
+      - [1.11.11](#11111)
+      - [1.11.12](#11112)
+      - [1.11.13](#11113)
+      - [1.11.14](#11114)
+      - [Cross-publish to STLSoft-1.11](#cross-publish-to-stlsoft-111)
+  - [Abandoned](#abandoned)
 
 
 ## Active
@@ -52,7 +49,7 @@ From **1.12.0-beta1** onwards, every new component or feature must ship with an 
 
 
 * [ ] Take down https://github.com/synesissoftware/STLSoft-1.10-delta;
-* [ ] Bring in **include/stlsoft/string/trim_functions.h** and **test/unit/stlsoft/string/trim_functions** from `mwsis/trim_functions` (on the **STLSoft** clone);
+* [x] ~~~Bring in **include/stlsoft/string/trim_functions.h** and **test/unit/stlsoft/string/trim_functions** from `mwsis/trim_functions` (on the **STLSoft** clone)~~~ - ✅;
 * [ ] `basic_environment_block`: `begin()` / `end()` / `cbegin()` / `cend()` over the environment entries (`char_type const*`), excluding the terminating null that `base()` keeps. `value_type` is the character type and must match the entry iterator. Unit tests for an empty block, one entry, and several entries;
 * [ ] Cover `winstl::searchpath_sequence` environment-variable name case-insensitivity on Windows (noted in **CHANGES.md** **1.11.14**);
 * [ ] `stlsoft::string_tokeniser<>` **1.12** follow-ups (defect hardening landed in **1.11** on the `str-tok` line). Per **1.12** feature completeness: ship **example(s)**, **unit tests**, and a **blog entry** with each landed feature:

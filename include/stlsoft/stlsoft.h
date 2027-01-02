@@ -5,7 +5,7 @@
  *          and platform discriminations, and definitions of types.
  *
  * Created: 15th January 2002
- * Updated: 3rd January 2027
+ * Updated: 4th January 2027
  *
  * Home:    http://stlsoft.org/
  *
@@ -442,12 +442,15 @@
 # define _STLSOFT_VER_1_12_0_A01    0x010C0041  /*!< Version 1.12.0-alpha1 (1st January 2027) */
 # define _STLSOFT_VER_1_12_0_A02    0x010C0042  /*!< Version 1.12.0-alpha2 (2nd January 2027) */
 # define _STLSOFT_VER_1_12_0_A03    0x010C0043  /*!< Version 1.12.0-alpha3 (3rd January 2027) */
+# define _STLSOFT_VER_1_12_0_A04    0x010C0044  /*!< Version 1.12.0-alpha4 (4th January 2027) */
+# define _STLSOFT_VER_1_12_0_A05    0x010C0045  /*!< Version 1.12.0-alpha5 (5th January 2027) */
+# define _STLSOFT_VER_1_12_0_A06    0x010C0046  /*!< Version 1.12.0-alpha6 (6th January 2027) */
 #endif /* !STLSOFT_DOCUMENTATION_SKIP_SECTION */
 
 #define _STLSOFT_VER_MAJOR          1
 #define _STLSOFT_VER_MINOR          12
 #define _STLSOFT_VER_PATCH          0
-#define _STLSOFT_VER_RELSTATUS      0x43
+#define _STLSOFT_VER_RELSTATUS      0x44
 
 #define _STLSOFT_VER \
     (0\
