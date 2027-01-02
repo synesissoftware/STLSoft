@@ -4,14 +4,14 @@
  * Purpose: Simple class that represents a path.
  *
  * Created: 1st May 1993
- * Updated: 28th December 2026
+ * Updated: 2nd January 2027
  *
  * Thanks:  Pablo Aguilar for reporting defect in push_ext() (which doesn't
  *          work for wide-string builds).
  *
  * Home:    http://stlsoft.org/
  *
- * Copyright (c) 2019-2026, Matthew Wilson and Synesis Information Systems
+ * Copyright (c) 2019-2027, Matthew Wilson and Synesis Information Systems
  * Copyright (c) 1993-2019, Matthew Wilson and Synesis Software
  * All rights reserved.
  *
@@ -2534,6 +2534,7 @@ basic_path<C, T, A>::equal(
 # if ( ( defined(STLSOFT_COMPILER_IS_INTEL) && \
          defined(_MSC_VER))) && \
      _MSC_VER < 1310
+#  ifdef STLSOFT_ALLOW_std_swap_SPECIALISATIONS
 namespace std
 {
     template<
@@ -2551,6 +2552,7 @@ namespace std
         lhs.swap(rhs);
     }
 } // namespace std
+#  endif /* STLSOFT_ALLOW_std_swap_SPECIALISATIONS */
 # endif /* INTEL && _MSC_VER < 1310 */
 #endif /* STLSOFT_CF_std_NAMESPACE */
 

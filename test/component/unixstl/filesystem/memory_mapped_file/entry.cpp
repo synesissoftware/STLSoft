@@ -4,7 +4,7 @@
  * Purpose: Component test for `unixstl::memory_mapped_file`.
  *
  * Created: sometime in 2010s
- * Updated: 28th December 2026
+ * Updated: 2nd January 2027
  *
  * ////////////////////////////////////////////////////////////////////// */
 
@@ -139,7 +139,9 @@ static void TEST_SWAP()
     void const* const               memory1 = mmf1.memory();
     unixstl::memory_mapped_file     mmf2(f.c_str(), 0, 4096);
 
-    std::swap(mmf1, mmf2);
+    using std::swap;
+
+    swap(mmf1, mmf2);
 
     TEST_INT_EQ(size1, mmf2.size());
     TEST_PTR_EQ(memory1, mmf2.memory());

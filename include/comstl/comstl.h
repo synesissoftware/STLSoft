@@ -5,7 +5,7 @@
  *          platform discriminations, and definitions of types.
  *
  * Created: 15th January 2002
- * Updated: 2nd January 2027
+ * Updated: 3rd January 2027
  *
  * Home:    http://stlsoft.org/
  *
@@ -56,7 +56,7 @@
 # define COMSTL_VER_COMSTL_H_COMSTL_MAJOR       3
 # define COMSTL_VER_COMSTL_H_COMSTL_MINOR       9
 # define COMSTL_VER_COMSTL_H_COMSTL_REVISION    14
-# define COMSTL_VER_COMSTL_H_COMSTL_EDIT        143
+# define COMSTL_VER_COMSTL_H_COMSTL_EDIT        144
 #endif /* !STLSOFT_DOCUMENTATION_SKIP_SECTION */
 
 /** \file comstl/comstl.h
@@ -228,8 +228,8 @@
  * STLSoft version compatibility check(s)
  */
 
-#if _STLSOFT_VER < 0x010C0042
-# error This version of the COMSTL libraries requires STLSoft version 1.12.0-alpha2, or later
+#if _STLSOFT_VER < 0x010C0043
+# error This version of the COMSTL libraries requires STLSoft version 1.12.0-alpha3, or later
 #endif /* _STLSOFT_VER */
 
 

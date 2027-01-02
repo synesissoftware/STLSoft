@@ -5,7 +5,7 @@
  *          platform discriminations, and definitions of types.
  *
  * Created: 20th March 2005
- * Updated: 2nd January 2027
+ * Updated: 6th January 2027
  *
  * Home:    http://stlsoft.org/
  *
@@ -50,7 +50,7 @@
 # define PLATFORMSTL_VER_PLATFORMSTL_H_PLATFORMSTL_MAJOR    1
 # define PLATFORMSTL_VER_PLATFORMSTL_H_PLATFORMSTL_MINOR    15
 # define PLATFORMSTL_VER_PLATFORMSTL_H_PLATFORMSTL_REVISION 12
-# define PLATFORMSTL_VER_PLATFORMSTL_H_PLATFORMSTL_EDIT     71
+# define PLATFORMSTL_VER_PLATFORMSTL_H_PLATFORMSTL_EDIT     72
 #endif /* !STLSOFT_DOCUMENTATION_SKIP_SECTION */
 
 /** \file platformstl/platformstl.h
@@ -186,8 +186,8 @@
  * STLSoft version compatibility check(s)
  */
 
-#if _STLSOFT_VER < 0x010C0042
-# error This version of the PlatformSTL libraries requires STLSoft version 1.12.0-alpha2, or later
+#if _STLSOFT_VER < 0x010C0046
+# error This version of the PlatformSTL libraries requires STLSoft version 1.12.0-alpha6, or later
 #endif /* _STLSOFT_VER */
 
 

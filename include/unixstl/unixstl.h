@@ -5,7 +5,7 @@
  *          platform discriminations, and definitions of types.
  *
  * Created: 15th January 2002
- * Updated: 2nd January 2027
+ * Updated: 6th January 2027
  *
  * Home:    http://stlsoft.org/
  *
@@ -51,7 +51,7 @@
 # define UNIXSTL_VER_UNIXSTL_H_UNIXSTL_MAJOR    3
 # define UNIXSTL_VER_UNIXSTL_H_UNIXSTL_MINOR    11
 # define UNIXSTL_VER_UNIXSTL_H_UNIXSTL_REVISION 8
-# define UNIXSTL_VER_UNIXSTL_H_UNIXSTL_EDIT     140
+# define UNIXSTL_VER_UNIXSTL_H_UNIXSTL_EDIT     142
 #endif /* !STLSOFT_DOCUMENTATION_SKIP_SECTION */
 
 /** \file unixstl/unixstl.h
@@ -202,8 +202,8 @@
  * STLSoft version compatibility check(s)
  */
 
-#if _STLSOFT_VER < 0x010C0042
-# error This version of the UNIXSTL libraries requires STLSoft version 1.12.0-alpha2, or later
+#if _STLSOFT_VER < 0x010C0046
+# error This version of the UNIXSTL libraries requires STLSoft version 1.12.0-alpha6, or later
 #endif /* _STLSOFT_VER */
 
 
