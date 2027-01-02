@@ -4,7 +4,7 @@
  * Purpose: Unit-tests for `stlsoft::shared_ptr`.
  *
  * Created: 7th October 2024
- * Updated: 18th December 2026
+ * Updated: 28th December 2026
  *
  * ////////////////////////////////////////////////////////////////////// */
 
@@ -51,8 +51,10 @@ namespace {
 
     static void TEST_CTOR_MOVE();
 #endif
-    static void TEST_SWAP();
-    static void TEST_std_swap();
+    static void TEST_SWAP_MEMBER();
+    static void TEST_SWAP_BY_ADL();
+    static void TEST_SWAP_stlsoft_swap();
+    static void TEST_SWAP_USING_std_swap();
     static void TEST_STREAM_INSERTION();
 } // anonymous namespace
 
@@ -80,8 +82,10 @@ int main(int argc, char* argv[])
 
         XTESTS_RUN_CASE(TEST_CTOR_MOVE);
 #endif
-        XTESTS_RUN_CASE(TEST_SWAP);
-        XTESTS_RUN_CASE(TEST_std_swap);
+        XTESTS_RUN_CASE(TEST_SWAP_MEMBER);
+        XTESTS_RUN_CASE(TEST_SWAP_BY_ADL);
+        XTESTS_RUN_CASE(TEST_SWAP_stlsoft_swap);
+        XTESTS_RUN_CASE(TEST_SWAP_USING_std_swap);
         XTESTS_RUN_CASE(TEST_STREAM_INSERTION);
 
         XTESTS_PRINT_RESULTS();
@@ -407,7 +411,7 @@ static void TEST_CTOR_MOVE()
 }
 #endif
 
-static void TEST_SWAP()
+static void TEST_SWAP_MEMBER()
 {
     {
         stlsoft::shared_ptr<int> ptr(new int(123));
@@ -495,7 +499,7 @@ static void TEST_SWAP()
     }
 }
 
-static void TEST_std_swap()
+static void TEST_SWAP_BY_ADL()
 {
     {
         stlsoft::shared_ptr<int> ptr(new int(123));
@@ -508,7 +512,7 @@ static void TEST_std_swap()
 
         stlsoft::shared_ptr<int> ptr2;
 
-        std::swap(ptr, ptr2);
+        swap(ptr2, ptr);
 
         TEST_INT_EQ(0, ptr.count());
         TEST_INT_EQ(0, ptr.use_count());
@@ -532,7 +536,185 @@ static void TEST_std_swap()
 
         stlsoft::shared_ptr<std::string> ptr2;
 
-        std::swap(ptr, ptr2);
+        swap(ptr2, ptr);
+
+        TEST_INT_EQ(0, ptr.count());
+        TEST_INT_EQ(0, ptr.use_count());
+        TEST_PTR_NULL(ptr.get());
+
+        TEST_INT_EQ(1, ptr2.count());
+        TEST_INT_EQ(1, ptr2.use_count());
+        TEST_PTR_NOT_NULL(ptr2.get());
+
+        TEST_MS_EQ("123", *ptr2);
+        TEST_INT_EQ(3u, ptr2->size());
+    }
+
+    {
+        int i = 123;
+
+        {
+            stlsoft::shared_ptr<CountHolder> ptr(new CountHolder(i));
+
+            TEST_INT_EQ(1, ptr.count());
+            TEST_INT_EQ(1, ptr.use_count());
+            TEST_PTR_NOT_NULL(ptr.get());
+
+            TEST_INT_EQ(124, ptr->i());
+
+            {
+                stlsoft::shared_ptr<CountHolder> ptr2;
+
+                swap(ptr2, ptr);
+
+                TEST_INT_EQ(0, ptr.count());
+                TEST_INT_EQ(0, ptr.use_count());
+                TEST_PTR_NULL(ptr.get());
+
+                TEST_INT_EQ(1, ptr2.count());
+                TEST_INT_EQ(1, ptr2.use_count());
+                TEST_PTR_NOT_NULL(ptr2.get());
+
+                TEST_INT_EQ(124, ptr2->i());
+            }
+
+            TEST_INT_EQ(0, ptr.count());
+            TEST_INT_EQ(0, ptr.use_count());
+            TEST_PTR_NULL(ptr.get());
+        }
+
+        TEST_INT_EQ(123, i);
+    }
+}
+
+static void TEST_SWAP_stlsoft_swap()
+{
+    {
+        stlsoft::shared_ptr<int> ptr(new int(123));
+
+        TEST_INT_EQ(1, ptr.count());
+        TEST_INT_EQ(1, ptr.use_count());
+        TEST_PTR_NOT_NULL(ptr.get());
+
+        TEST_INT_EQ(123, *ptr);
+
+        stlsoft::shared_ptr<int> ptr2;
+
+        stlsoft::swap(ptr2, ptr);
+
+        TEST_INT_EQ(0, ptr.count());
+        TEST_INT_EQ(0, ptr.use_count());
+        TEST_PTR_NULL(ptr.get());
+
+        TEST_INT_EQ(1, ptr2.count());
+        TEST_INT_EQ(1, ptr2.use_count());
+        TEST_PTR_NOT_NULL(ptr2.get());
+
+        TEST_INT_EQ(123, *ptr2);
+    }
+
+    {
+        stlsoft::shared_ptr<std::string> ptr(new std::string("123"));
+
+        TEST_INT_EQ(1, ptr.count());
+        TEST_INT_EQ(1, ptr.use_count());
+        TEST_PTR_NOT_NULL(ptr.get());
+
+        TEST_MS_EQ("123", *ptr);
+
+        stlsoft::shared_ptr<std::string> ptr2;
+
+        stlsoft::swap(ptr2, ptr);
+
+        TEST_INT_EQ(0, ptr.count());
+        TEST_INT_EQ(0, ptr.use_count());
+        TEST_PTR_NULL(ptr.get());
+
+        TEST_INT_EQ(1, ptr2.count());
+        TEST_INT_EQ(1, ptr2.use_count());
+        TEST_PTR_NOT_NULL(ptr2.get());
+
+        TEST_MS_EQ("123", *ptr2);
+        TEST_INT_EQ(3u, ptr2->size());
+    }
+
+    {
+        int i = 123;
+
+        {
+            stlsoft::shared_ptr<CountHolder> ptr(new CountHolder(i));
+
+            TEST_INT_EQ(1, ptr.count());
+            TEST_INT_EQ(1, ptr.use_count());
+            TEST_PTR_NOT_NULL(ptr.get());
+
+            TEST_INT_EQ(124, ptr->i());
+
+            {
+                stlsoft::shared_ptr<CountHolder> ptr2;
+
+                stlsoft::swap(ptr2, ptr);
+
+                TEST_INT_EQ(0, ptr.count());
+                TEST_INT_EQ(0, ptr.use_count());
+                TEST_PTR_NULL(ptr.get());
+
+                TEST_INT_EQ(1, ptr2.count());
+                TEST_INT_EQ(1, ptr2.use_count());
+                TEST_PTR_NOT_NULL(ptr2.get());
+
+                TEST_INT_EQ(124, ptr2->i());
+            }
+
+            TEST_INT_EQ(0, ptr.count());
+            TEST_INT_EQ(0, ptr.use_count());
+            TEST_PTR_NULL(ptr.get());
+        }
+
+        TEST_INT_EQ(123, i);
+    }
+}
+
+static void TEST_SWAP_USING_std_swap()
+{
+    using std::swap;
+
+    {
+        stlsoft::shared_ptr<int> ptr(new int(123));
+
+        TEST_INT_EQ(1, ptr.count());
+        TEST_INT_EQ(1, ptr.use_count());
+        TEST_PTR_NOT_NULL(ptr.get());
+
+        TEST_INT_EQ(123, *ptr);
+
+        stlsoft::shared_ptr<int> ptr2;
+
+        swap(ptr, ptr2);
+
+        TEST_INT_EQ(0, ptr.count());
+        TEST_INT_EQ(0, ptr.use_count());
+        TEST_PTR_NULL(ptr.get());
+
+        TEST_INT_EQ(1, ptr2.count());
+        TEST_INT_EQ(1, ptr2.use_count());
+        TEST_PTR_NOT_NULL(ptr2.get());
+
+        TEST_INT_EQ(123, *ptr2);
+    }
+
+    {
+        stlsoft::shared_ptr<std::string> ptr(new std::string("123"));
+
+        TEST_INT_EQ(1, ptr.count());
+        TEST_INT_EQ(1, ptr.use_count());
+        TEST_PTR_NOT_NULL(ptr.get());
+
+        TEST_MS_EQ("123", *ptr);
+
+        stlsoft::shared_ptr<std::string> ptr2;
+
+        swap(ptr, ptr2);
 
         TEST_INT_EQ(0, ptr.count());
         TEST_INT_EQ(0, ptr.use_count());

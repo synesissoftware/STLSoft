@@ -45,7 +45,7 @@
 
 ### 1.12
 
-From **1.12** onwards, every new component or feature must ship with an **example**, **unit tests**, and a **blog entry** on the new Website (website work is contemporaneous with 1.12). See **oss-library-modernisation** (STLSoft 1.12+ feature completeness).
+From **1.12.0-alpha3** onwards, every new component or feature must ship with an **example**, **unit tests**, and a **blog entry** on the new Website (website work is contemporaneous with 1.12). See **oss-library-modernisation** (STLSoft 1.12+ feature completeness).
 
 * [ ] Land **path-classify**: **include/platformstl/filesystem/path_classify_functions.h**, the unixstl `path_classify_root` / `path_is_absolute` exposure (R13), and the platformstl unit tests. (The unixstl/winstl UNC / `\\?\` / `\\.\` / ASCII drive-letter fixes, `numDotsDirectoryParts`, the R9 documentation, and the unixstl/winstl host test suites landed in **1.11.7**.) Cherry onto this line from the **STLSoft.b** local `path-classify` tip (`18035dbe`); the `ss/path-classify` tip predates **1.11.2**;
 * [ ] Land **path-classify.full** after **path-classify**: callers prefer `path_is_*`, deprecation-warning suppression, and removal of `get_root_len_` (R24, already done on that branch). Same tip on both clones (`4d907dcd`), and that tip also predates **1.11.2**;
@@ -86,7 +86,8 @@ From **1.12** onwards, every new component or feature must ship with an **exampl
   * [ ] **P3** — `ensure_dir_end(rb)` grows by exactly **+1**, which forces a heap realloc when an `auto_buffer` is already on its internal array boundary; internal callers often avoid the `rb` form for this reason — consider amortized growth or document that pointer/`&sz[0]` forms remain preferred for hot paths; cover with unit tests if behaviour changes;
 * [ ] Complete per-member Doxygen API documentation (`\param` / `\return` / `\pre`), populate or retire the empty `group__techniques` group, and consider a CI `documentation` job — see also [**KNOWN_ISSUES.md**](./KNOWN_ISSUES.md);
 * [ ] Bring in **include/stlsoft/diagnostics/par_strip.hpp** (example, unit test, and performance test) from `par_strip`. Cherry the component; that branch predates **1.11.1-rc10**;
-* [ ] `exception_string` `swap()`, ADL `swap` tests, and gated `std::swap` specialisations, from `1_12.std-swap` on the **STLSoft** clone;
+* [x] ~~~`exception_string` `swap()`, ADL `swap` tests, and gated `std::swap` specialisations, from `1_12.std-swap` on the **STLSoft** clone~~~ - ✅ (`exception_string::swap()` and free `stlsoft::swap()`; `std::swap` specialisations for `frequency_map`, `unicode_point_map`, `shared_ptr`, `simple_string`, `static_string`, and `string_view` gated behind `STLSOFT_ALLOW_std_swap_SPECIALISATIONS`; ADL, `stlsoft::swap()`, and `using std::swap` unit cases);
+* [ ] Extend `STLSOFT_ALLOW_std_swap_SPECIALISATIONS` gating to the remaining `std::swap` specialisations (**comstl** `interface_ptr`; **stlsoft** `auto_buffer`, `exception_string`, `pod_vector`, `ref_ptr`, `scoped_handle_cc`; **unixstl** / **winstl** `file_path_buffer`, `memory_mapped_file`, `path`; **winstl** `reg_key`), add a free `winstl::swap()` for `reg_key` if that specialisation is gated (today `reg_key` has a member `swap()` and `std::swap` only), and move the `memory_mapped_file` component tests from qualified `std::swap()` to `using std::swap; swap(x, y);` (gold contract is **strategy/concepts/swap.md**; summary remains in **CONCEPTS.md**);
 * [ ] Memory-mapped-file class minor issues;
 * [ ] Deprecate various iterator types;
 * [ ] Standard names of integer-to-string and string-to-integer (for multiple bases; may already be done — verify);
